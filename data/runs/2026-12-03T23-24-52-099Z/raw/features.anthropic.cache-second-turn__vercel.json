@@ -1,0 +1,252 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[13084 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[13090 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 913,
+      "body": {
+        "id": "gen_01M8Z3VNBCBJWZQ4E0FZS15JDE",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "OK"
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 13,
+          "output_tokens": 4,
+          "cache_creation_input_tokens": 4503,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4503,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 13,
+              "output_tokens": 4,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "cache_creation_input_tokens": 4503,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 4503,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 4503,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796340569505,
+                      "endTime": 1796340570162,
+                      "providerRequestId": "req_011ChffKoGUMx51ooF9zA4wx",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011ChffKoXMdyDTiiA8KG7q6"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "98bc80bb32e6f5334d7fb8e39db7a3e6",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.000566175",
+            "marketCost": "0.000566175",
+            "surchargeCost": "0",
+            "gatewayCost": "0.000566175",
+            "inferenceCost": "0.000566175",
+            "inputInferenceCost": "0.000564175",
+            "outputInferenceCost": "0.000002",
+            "generationId": "gen_01M8Z3VNBCBJWZQ4E0FZS15JDE"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 755,
+      "body": {
+        "id": "gen_01M8Z3VP5BEK8W37427FCCHGXE",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "OK"
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 14,
+          "output_tokens": 4,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4503,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 14,
+              "output_tokens": 4,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 4503,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796340570310,
+                      "endTime": 1796340570911,
+                      "providerRequestId": "req_011ChffKriqEWiYRgaPJja6J",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011ChffKs3ByU9TxDVaXKEbw"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "3930a0f83b801f1008155fdd6f9db7f9",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.00004843",
+            "marketCost": "0.00004843",
+            "surchargeCost": "0",
+            "gatewayCost": "0.00004843",
+            "inferenceCost": "0.00004843",
+            "inputInferenceCost": "0.00004643",
+            "outputInferenceCost": "0.000002",
+            "generationId": "gen_01M8Z3VP5BEK8W37427FCCHGXE"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "turn 1: baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

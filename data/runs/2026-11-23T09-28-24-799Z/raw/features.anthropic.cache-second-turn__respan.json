@@ -1,0 +1,114 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[13074 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://api.respan.ai/api/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[13080 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 668,
+      "body": {
+        "id": "msg_011ChKdJcrZSPPa7tjHm3b7o",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "text",
+            "text": "OK"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 13,
+          "output_tokens": 4,
+          "cache_creation_input_tokens": 4503,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4503,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 650,
+      "body": {
+        "id": "msg_011ChKdJfgyk6eAPFGQZqoxL",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "text",
+            "text": "OK"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 14,
+          "output_tokens": 4,
+          "cache_read_input_tokens": 4503,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: container",
+      "turn 1: missing field: stop_details",
+      "turn 1: missing field: usage.cache_read_input_tokens",
+      "turn 1: missing field: usage.output_tokens_details.thinking_tokens",
+      "turn 1: missing field: diagnostics",
+      "turn 2: missing field: container",
+      "turn 2: missing field: stop_details",
+      "turn 2: missing field: usage.cache_creation_input_tokens",
+      "turn 2: missing field: usage.output_tokens_details.thinking_tokens",
+      "turn 2: missing field: diagnostics"
+    ],
+    "info": []
+  }
+}

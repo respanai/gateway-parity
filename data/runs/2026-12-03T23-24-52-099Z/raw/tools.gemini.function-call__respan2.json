@@ -1,0 +1,106 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Get the weather in Paris."
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "get_weather",
+                "description": "Get the weather for a city",
+                "parameters": {
+                  "type": "OBJECT",
+                  "properties": {
+                    "city": {
+                      "type": "STRING"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY"
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 527,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "get_weather",
+                    "args": {
+                      "city": "Paris"
+                    },
+                    "id": "call_16321692253767492097"
+                  },
+                  "thoughtSignature": "EqMBCqABAVjVB3sMArL/uYjJRPBWddRnmF7U8nXhq/iOF+Uoc6Kl58OsrFI6A5LX53u6PYWxu/mToA2bFzokQ5q6AYytAMu4WR4k5NLGNvWJeOG+wQljmSQUt6uk9Bk7STiUnPyD9cJHhHzMCVaoMi3A6CLDklAXIKWuD0DT2pG/ZiVD4hqSzx0JeEovakKb5nsG/pGznpmIlUk1EiF2uusl5LbDzw=="
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0,
+            "finishMessage": "Model generated function call(s)."
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 50,
+          "totalTokenCount": 66,
+          "candidatesTokenCount": 16,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 50
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "-PoRa-3pPL_nwbUPw5ez4Qk"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

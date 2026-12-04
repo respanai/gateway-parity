@@ -1,0 +1,156 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "system_instruction": {
+            "parts": [
+              {
+                "text": "Always reply with exactly the word PINEAPPLE."
+              }
+            ]
+          },
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "hi"
+                }
+              ]
+            }
+          ],
+          "generation_config": {
+            "max_output_tokens": 200
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 583,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "PINEAPPLE",
+                    "thoughtSignature": "EqQBCqEBAVjVB3uExWSyo8aW1Q6NtdlZTbi/HUOadIuuPRTaJ1gu1n/MnsXW4NO7E6lxtrjNCVo0QNHQaQBzSZv54k7Z34aoYumaqGVdFSR0K1E9katdAx+BvLY8xGkcE2LakJOJ/cjbNHwdw3dggwzx1jBUxu5CqWDgQWtVRiAhIscOZZwVSG9eZDHpQRRNdUWmaW/FjO3O5qDns53LcG7HsPYQ2JQ="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 12,
+            "candidatesTokenCount": 3,
+            "totalTokenCount": 15,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 12
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "Cf8Ra6CpKvervMcPoO-p4Ak"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "system_instruction": {
+            "parts": [
+              {
+                "text": "Always reply with exactly the word PINEAPPLE."
+              }
+            ]
+          },
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "hi"
+                }
+              ]
+            }
+          ],
+          "generation_config": {
+            "max_output_tokens": 200
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 574,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "PINEAPPLE",
+                    "thoughtSignature": "EqQBCqEBAVjVB3u5ZVRxvAijsBSfcM34ej7+qtt4BJcHllJdmLB/pongdm6qzGSCR/Mlgr3ugfeApnMrdMVVLW+Q+Pl02FYVO4vkeisMERQcytopJNgXsETlFX3S+Wl8pJT7seYmCHzWEyHXPfEpI6/z3UaEl7ScupDNvrJYrZn+vLGqbqxkUGU3uY/EVHFHzc5WfecQ3JRYqdVY2uUN9EgTBsXdpI4="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 12,
+            "candidatesTokenCount": 3,
+            "totalTokenCount": 15,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 12
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "Cv8Ra6u9D8WiodAPr6iukAM"
+        }
+      }
+    ]
+  }
+]

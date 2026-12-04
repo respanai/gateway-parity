@@ -1,0 +1,159 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 256,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Check order ORD-123456"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup_order",
+              "strict": true,
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 733,
+      "body": {
+        "id": "gen-1796341435-YoHth4GXkNlClrsHv2N2",
+        "object": "chat.completion",
+        "created": 1796341435,
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_a72df3b02f8142ef8c0426438434f0f1",
+                  "function": {
+                    "name": "lookup_order",
+                    "arguments": "{\"order_id\":\"ORD-123456\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 42,
+          "completion_tokens": 22,
+          "total_tokens": 64,
+          "cost": 0.0001305,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0001305,
+            "upstream_inference_prompt_cost": 0.0000315,
+            "upstream_inference_completions_cost": 0.000099
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.message",
+      "missing field: error.type",
+      "missing field: error.param",
+      "missing field: error.code"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: object",
+      "extra field: created",
+      "extra field: model",
+      "extra field: provider",
+      "extra field: system_fingerprint",
+      "extra field: service_tier",
+      "extra field: choices[].index",
+      "extra field: choices[].logprobs",
+      "extra field: choices[].finish_reason",
+      "extra field: choices[].native_finish_reason",
+      "extra field: choices[].message.role",
+      "extra field: choices[].message.content",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.reasoning",
+      "extra field: choices[].message.tool_calls[].type",
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].id",
+      "extra field: choices[].message.tool_calls[].function.name",
+      "extra field: choices[].message.tool_calls[].function.arguments",
+      "extra field: usage.prompt_tokens",
+      "extra field: usage.completion_tokens",
+      "extra field: usage.total_tokens",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.audio_tokens",
+      "extra field: usage.prompt_tokens_details.video_tokens",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.image_tokens",
+      "extra field: usage.completion_tokens_details.audio_tokens"
+    ],
+    "minor": []
+  }
+}

@@ -1,0 +1,218 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 256,
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "run",
+                "description": "Run the job",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Run it, then say done."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_1",
+                  "type": "function",
+                  "function": {
+                    "name": "run",
+                    "arguments": "{}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_1",
+              "content": ""
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_7d8ea843cdc144e2a8c610f7ece3d709",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999990",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 823,
+        "body": {
+          "id": "chatcmpl-ErAiimofEFuKcoMUmfSpCdkdoprun",
+          "object": "chat.completion",
+          "created": 1796341300,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Done.",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 144,
+            "completion_tokens": 5,
+            "total_tokens": 149,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 256,
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "run",
+                "description": "Run the job",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Run it, then say done."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_1",
+                  "type": "function",
+                  "function": {
+                    "name": "run",
+                    "arguments": "{}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_1",
+              "content": ""
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_20724ca782f442b0a74f3931996b9ede",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999990",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 551,
+        "body": {
+          "id": "chatcmpl-ErAijznLWBJjYpugLECAeNRQWlZ1y",
+          "object": "chat.completion",
+          "created": 1796341301,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "done",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 144,
+            "completion_tokens": 4,
+            "total_tokens": 148,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  }
+]

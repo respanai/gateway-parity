@@ -1,0 +1,131 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_time",
+              "description": "Get the current UTC time",
+              "parameters": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "What time is it?"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-ratelimit-limit-requests": "15",
+        "x-ratelimit-limit-tokens": "250000",
+        "x-ratelimit-remaining-requests": "12",
+        "x-ratelimit-remaining-tokens": "249640"
+      },
+      "durationMs": 626,
+      "body": {
+        "id": "7PsRa6XZKJyJzLEP4_eZ4Q0",
+        "created": 1796340716,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "provider_specific_fields": {
+                    "thought_signature": "EqQBCqEBAVjVB3usYgGFB8H9UEGuW0OfCSWWup/N5ix7pECu55Hhn8qLALp2JthuygppCYfc9Ew5QxN5HsjSuahXbvRIUBK4Z4o459u9/dqWqlH+hX1yf1HQULbNSoFFuNjEjgHc7ZTnH8HZ/QBsbjhv49H3m4GkoG8O8h/ODYUR5T+iKClk2otTqGaYUgEpjOeGFTKZnh2NExk8t1aMFYr3IoBniVw="
+                  },
+                  "function": {
+                    "arguments": "{}",
+                    "name": "get_time"
+                  },
+                  "id": "call_12095847384794387725__thought__EqQBCqEBAVjVB3usYgGFB8H9UEGuW0OfCSWWup/N5ix7pECu55Hhn8qLALp2JthuygppCYfc9Ew5QxN5HsjSuahXbvRIUBK4Z4o459u9/dqWqlH+hX1yf1HQULbNSoFFuNjEjgHc7ZTnH8HZ/QBsbjhv49H3m4GkoG8O8h/ODYUR5T+iKClk2otTqGaYUgEpjOeGFTKZnh2NExk8t1aMFYr3IoBniVw=",
+                  "type": "function"
+                }
+              ],
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "EqQBCqEBAVjVB3usYgGFB8H9UEGuW0OfCSWWup/N5ix7pECu55Hhn8qLALp2JthuygppCYfc9Ew5QxN5HsjSuahXbvRIUBK4Z4o459u9/dqWqlH+hX1yf1HQULbNSoFFuNjEjgHc7ZTnH8HZ/QBsbjhv49H3m4GkoG8O8h/ODYUR5T+iKClk2otTqGaYUgEpjOeGFTKZnh2NExk8t1aMFYr3IoBniVw="
+                ]
+              },
+              "content": null
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 32,
+          "total_tokens": 42,
+          "completion_tokens_details": {
+            "text_tokens": 10
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 32
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].provider_specific_fields.thought_signature",
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.thinking_blocks[]",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].message.content",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier"
+    ],
+    "minor": []
+  }
+}

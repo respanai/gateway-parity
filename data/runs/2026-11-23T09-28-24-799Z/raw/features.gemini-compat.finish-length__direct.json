@@ -1,0 +1,122 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 300-word story about a lighthouse."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 606,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "content": "Saltwater caked the brass housing of the third-order",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "Eo4BCosBAWkUfRNB3415iqVpdzckyiMMcmUvg2t4HNHR712qo8JpbZKb0NDGezfacdT/GUNc8BoFI2iidZS8JyGJdUXNG9gOuwMnEO2aZ/4lmOphv2gp9tsqHUeT5g1J65/c51+AnDWv0N19jFqkY5ifFiq3qwTVruvLXdSI9Dh5Ivj3DAArHDsdd6ds2RKG3A=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1795426316,
+          "id": "CwgEa6u4Kq6IzLEPvZGg0As",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 14,
+            "total_tokens": 26
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 300-word story about a lighthouse."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 1919,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "content": "For over a century, the granite bones of Cape Sorrow Lighthouse",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "Eo4BCosBAWkUfRMP03eOb/cc/rPzEYMW0HNyIZ4NyH/MShaOR4gh3+uh6xnE+fE5WR7sM0VIXm2bBZ8NoW/spxN8DNk1YXC7B94yh1CIN30UhDb/7U2hMTp+YqSaKNY/g+Uz8KTs7n3FzPrgP/QrQHCraKrMsLQUcpnttvrqxY9sc8X/jO2RwIijqHdK8RipzA=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1795426318,
+          "id": "DAgEa534ENaJzLEP1rK-6Aw",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 14,
+            "total_tokens": 26
+          }
+        }
+      }
+    ]
+  }
+]

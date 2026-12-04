@@ -1,0 +1,156 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "reasoning_effort": "high",
+          "max_completion_tokens": 4096,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_3f3c492e88dd4b1aa6b379273db8026e",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999981",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 14950,
+        "body": {
+          "id": "chatcmpl-ErAfCIZdyv58o2xj7XKYjZvyMt9b0",
+          "object": "chat.completion",
+          "created": 1796341082,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "length"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 24,
+            "completion_tokens": 4096,
+            "total_tokens": 4120,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4096,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "reasoning_effort": "high",
+          "max_completion_tokens": 4096,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_d22ecb6ac0324810ab256f1f3763df69",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999981",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 14873,
+        "body": {
+          "id": "chatcmpl-ErAfRwIfXeOQ867jl3p8Wtntpmg62",
+          "object": "chat.completion",
+          "created": 1796341097,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "length"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 24,
+            "completion_tokens": 4096,
+            "total_tokens": 4120,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 4096,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  }
+]

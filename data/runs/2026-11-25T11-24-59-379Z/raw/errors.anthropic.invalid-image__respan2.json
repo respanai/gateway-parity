@@ -1,0 +1,63 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "bm90IGFuIGltYWdl"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Describe this."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 7014,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "media_unreadable",
+          "message": "An image in the request could not be read. Send a valid JPEG, PNG, GIF or WebP image."
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing metadata: request_id"
+    ]
+  }
+}

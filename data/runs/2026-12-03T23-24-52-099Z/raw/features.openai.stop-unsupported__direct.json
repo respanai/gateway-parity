@@ -1,0 +1,106 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 64,
+          "stop": [
+            "6"
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_57f065deb76c43a8bd9a26d234ffdc04",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999979",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 135,
+        "body": {
+          "error": {
+            "message": "Unsupported parameter: 'stop' is not supported with this model.",
+            "type": "invalid_request_error",
+            "param": "stop",
+            "code": "unsupported_parameter"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 64,
+          "stop": [
+            "6"
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_039ec65e1471411a89f0a56718d9f1a4",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999979",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 674,
+        "body": {
+          "error": {
+            "message": "Unsupported parameter: 'stop' is not supported with this model.",
+            "type": "invalid_request_error",
+            "param": "stop",
+            "code": "unsupported_parameter"
+          }
+        }
+      }
+    ]
+  }
+]

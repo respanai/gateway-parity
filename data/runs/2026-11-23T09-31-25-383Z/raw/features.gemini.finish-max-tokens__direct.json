@@ -1,0 +1,142 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Write a 300-word story about a lighthouse."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 16
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 730,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "For over a century, the granite bones of Cape Sorrow Lighthouse",
+                    "thoughtSignature": "Eo4BCosBAWkUfRN3pNLOy1GfWhILhh3DEkW7JCOLecuPC47Wx5k4ajk3ZXX4E0EbOa5qFcRmUlNni30wbZ+5EhzSfzN2k+U+tWtIiAYaMLyF/IpJgIAKlYaSx6Yx4DYaSi2wnbGOFzpRZU1Min0KVpxbZ1s/9F+Nwq76wYHbvgZAkDR0fKyEMxhQ9iEQa+ExaA=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "MAX_TOKENS",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 14,
+            "candidatesTokenCount": 12,
+            "totalTokenCount": 26,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 14
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "pwgEa5KUMfmGzLEPv4Xf8QI"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Write a 300-word story about a lighthouse."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 16
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 542,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "For over a century, the salt-weathered beacon of",
+                    "thoughtSignature": "Eo4BCosBAWkUfRO6Sa/yEluVSKscJC/HWrYva/YbBT8dWu+onYSmbrwuoKFfyCAsGk7RbvrpyIQhetg/pJEPpHMBdfWyojS8U7fHyRtBKB+14cPMKOgBzcoOxMFb9qihfuey+VV4hdKjyJQgl5LSno1g3ENi5OLpL2XzFLXRBNMuHGo81V9qYOOyaxt/gZn9cg=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "MAX_TOKENS",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 14,
+            "candidatesTokenCount": 12,
+            "totalTokenCount": 26,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 14
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "qAgEa8HXHuOEzLEP78nD-Ag"
+        }
+      }
+    ]
+  }
+]

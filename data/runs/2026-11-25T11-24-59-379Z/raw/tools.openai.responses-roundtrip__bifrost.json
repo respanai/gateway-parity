@@ -1,0 +1,488 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris, then say in one sentence if I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:8080/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris, then say in one sentence if I need an umbrella."
+          },
+          {
+            "arguments": "{\"city\":\"Paris\"}",
+            "id": "fc_06e075de50349c87016b06c8ea5be087d0b31bde80a4c06558",
+            "type": "function_call",
+            "status": "completed",
+            "call_id": "call_b7f56a8ebaa942afa170381ddcb3e25b",
+            "name": "get_weather"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_b7f56a8ebaa942afa170381ddcb3e25b",
+            "output": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "req_04b791c9e31a4d7badd74ea3af01559c",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 712,
+      "body": {
+        "id": "resp_06e075de50349c87016b06c8e9e93087d08aac17b371b8f98a",
+        "object": "response",
+        "background": false,
+        "created_at": 1795606762,
+        "completed_at": 1795606762,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "max_output_tokens": null,
+        "max_tool_calls": null,
+        "metadata": {},
+        "model": "gpt-5.4-mini-2026-03-17",
+        "output": [
+          {
+            "arguments": "{\"city\":\"Paris\"}",
+            "id": "fc_06e075de50349c87016b06c8ea5be087d0b31bde80a4c06558",
+            "type": "function_call",
+            "status": "completed",
+            "call_id": "call_b7f56a8ebaa942afa170381ddcb3e25b",
+            "name": "get_weather"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "previous_response_id": null,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": "24h",
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "safety_identifier": null,
+        "service_tier": "default",
+        "status": "completed",
+        "store": false,
+        "temperature": 1,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "top_logprobs": 0,
+        "top_p": 0.98,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          }
+        ],
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 61,
+          "input_tokens_details": {
+            "cached_read_tokens": 0,
+            "cached_write_tokens": 0,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 18,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 79
+        },
+        "tool_usage": {
+          "web_search": {
+            "num_requests": 0
+          },
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          }
+        },
+        "extra_fields": {
+          "request_type": "responses",
+          "routing_info": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "key": "openai",
+            "requested_provider": "openai",
+            "requested_model": "gpt-5.4-mini"
+          },
+          "provider": "openai",
+          "original_model_requested": "gpt-5.4-mini",
+          "resolved_model_used": "gpt-5.4-mini",
+          "latency": 705,
+          "upstream_latency": 705,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "X-Ratelimit-Remaining-Requests": "4999",
+            "Cf-Ray": "a6005f55984bc213-LAX",
+            "X-Ratelimit-Limit-Requests": "5000",
+            "X-Ratelimit-Remaining-Tokens": "2000000",
+            "X-Ratelimit-Reset-Requests": "12ms",
+            "X-Ratelimit-Reset-Tokens": "0s",
+            "X-Request-Id": "req_04b791c9e31a4d7badd74ea3af01559c",
+            "Cf-Cache-Status": "DYNAMIC",
+            "X-Content-Type-Options": "nosniff",
+            "Openai-Organization": "user-REDACTED",
+            "Openai-Processing-Ms": "614",
+            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Version": "2020-10-01",
+            "X-Ratelimit-Limit-Tokens": "2000000"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "req_a1bc3550bd4f4b219c95ce337d1aac05",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 691,
+      "body": {
+        "id": "resp_06e075de50349c87016b06c8eaa3ec87d0b21dca44ffb7c936",
+        "object": "response",
+        "background": false,
+        "created_at": 1795606762,
+        "completed_at": 1795606763,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "max_output_tokens": null,
+        "max_tool_calls": null,
+        "metadata": {},
+        "model": "gpt-5.4-mini-2026-03-17",
+        "output": [
+          {
+            "id": "msg_06e075de50349c87016b06c8eaffbc87d08b77654bc12d04bd",
+            "type": "message",
+            "status": "completed",
+            "phase": "final_answer",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Paris is rainy and 14°C, so yes, you should bring an umbrella.",
+                "annotations": [],
+                "logprobs": []
+              }
+            ]
+          }
+        ],
+        "parallel_tool_calls": true,
+        "previous_response_id": null,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": "24h",
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "safety_identifier": null,
+        "service_tier": "default",
+        "status": "completed",
+        "store": false,
+        "temperature": 1,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "top_logprobs": 0,
+        "top_p": 0.98,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            },
+            "strict": true
+          }
+        ],
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 95,
+          "input_tokens_details": {
+            "cached_read_tokens": 0,
+            "cached_write_tokens": 0,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 21,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 116
+        },
+        "tool_usage": {
+          "web_search": {
+            "num_requests": 0
+          },
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          }
+        },
+        "extra_fields": {
+          "request_type": "responses",
+          "routing_info": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "key": "openai",
+            "requested_provider": "openai",
+            "requested_model": "gpt-5.4-mini"
+          },
+          "provider": "openai",
+          "original_model_requested": "gpt-5.4-mini",
+          "resolved_model_used": "gpt-5.4-mini",
+          "latency": 686,
+          "upstream_latency": 686,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "X-Ratelimit-Limit-Requests": "5000",
+            "X-Ratelimit-Limit-Tokens": "2000000",
+            "X-Ratelimit-Remaining-Requests": "4999",
+            "X-Ratelimit-Remaining-Tokens": "2000000",
+            "X-Ratelimit-Reset-Requests": "12ms",
+            "X-Ratelimit-Reset-Tokens": "0s",
+            "Cf-Ray": "a6005f5a0c5ec213-LAX",
+            "Cf-Cache-Status": "DYNAMIC",
+            "X-Content-Type-Options": "nosniff",
+            "Openai-Organization": "user-REDACTED",
+            "Openai-Processing-Ms": "590",
+            "X-Request-Id": "req_a1bc3550bd4f4b219c95ce337d1aac05",
+            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Version": "2020-10-01"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: billing.payer",
+      "turn 1: missing field: image.context_compression",
+      "turn 2: missing field: billing.payer",
+      "turn 2: missing field: image.context_compression"
+    ],
+    "info": [
+      "turn 1: extra field: usage.input_tokens_details.cached_read_tokens",
+      "turn 1: extra field: usage.input_tokens_details.cached_write_tokens",
+      "turn 1: extra field: extra_fields.request_type",
+      "turn 1: extra field: extra_fields.routing_info.provider",
+      "turn 1: extra field: extra_fields.routing_info.model",
+      "turn 1: extra field: extra_fields.routing_info.key",
+      "turn 1: extra field: extra_fields.routing_info.requested_provider",
+      "turn 1: extra field: extra_fields.routing_info.requested_model",
+      "turn 1: extra field: extra_fields.provider",
+      "turn 1: extra field: extra_fields.original_model_requested",
+      "turn 1: extra field: extra_fields.resolved_model_used",
+      "turn 1: extra field: extra_fields.latency",
+      "turn 1: extra field: extra_fields.upstream_latency",
+      "turn 1: extra field: extra_fields.chunk_index",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+      "turn 1: extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Request-Id",
+      "turn 1: extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "turn 1: extra field: extra_fields.provider_response_headers.Openai-Organization",
+      "turn 1: extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+      "turn 1: extra field: extra_fields.provider_response_headers.Openai-Project",
+      "turn 1: extra field: extra_fields.provider_response_headers.Openai-Version",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+      "turn 2: extra field: usage.input_tokens_details.cached_read_tokens",
+      "turn 2: extra field: usage.input_tokens_details.cached_write_tokens",
+      "turn 2: extra field: extra_fields.request_type",
+      "turn 2: extra field: extra_fields.routing_info.provider",
+      "turn 2: extra field: extra_fields.routing_info.model",
+      "turn 2: extra field: extra_fields.routing_info.key",
+      "turn 2: extra field: extra_fields.routing_info.requested_provider",
+      "turn 2: extra field: extra_fields.routing_info.requested_model",
+      "turn 2: extra field: extra_fields.provider",
+      "turn 2: extra field: extra_fields.original_model_requested",
+      "turn 2: extra field: extra_fields.resolved_model_used",
+      "turn 2: extra field: extra_fields.latency",
+      "turn 2: extra field: extra_fields.upstream_latency",
+      "turn 2: extra field: extra_fields.chunk_index",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+      "turn 2: extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "turn 2: extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "turn 2: extra field: extra_fields.provider_response_headers.Openai-Organization",
+      "turn 2: extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Request-Id",
+      "turn 2: extra field: extra_fields.provider_response_headers.Openai-Project",
+      "turn 2: extra field: extra_fields.provider_response_headers.Openai-Version"
+    ],
+    "minor": [
+      "turn 1: missing empty field: access_programs",
+      "turn 1: missing empty field: input_transformations[]",
+      "turn 1: missing empty field: moderation",
+      "turn 1: missing empty field: tools[].output_schema",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 1: missing empty field: user",
+      "turn 2: missing empty field: access_programs",
+      "turn 2: missing empty field: input_transformations[]",
+      "turn 2: missing empty field: moderation",
+      "turn 2: missing empty field: tools[].output_schema",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 2: missing empty field: user"
+    ]
+  }
+}

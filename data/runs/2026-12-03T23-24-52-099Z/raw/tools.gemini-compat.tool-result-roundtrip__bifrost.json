@@ -1,0 +1,339 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "reasoning_details": [
+              {
+                "id": "tool_call_call_1341855984968158865",
+                "index": 0,
+                "type": "reasoning.encrypted",
+                "signature": "EqQBCqEBAVjVB3tFL8kL6CRY1AbeJ1znUn87HnFJoVh1N4Od7wreN65INQ2jMQvVwd2X0qoH8i9GyPQiL5loAeu95mbz9g+igHlDubgsBwIkI2Eumd+CO4aKAk/U/2YmTSnoLWuDf2QSq8U+QqzWoKVO0Sgdlrice6xdkuIBp8UgwNhLmjOOjrCuj9Tg2a1viH/WQ5wYT5MmFAHZ7hajTXLX2YNg2k8="
+              }
+            ],
+            "tool_calls": [
+              {
+                "index": 0,
+                "type": "function",
+                "id": "call_1341855984968158865_ts_EqQBCqEBAVjVB3tFL8kL6CRY1AbeJ1znUn87HnFJoVh1N4Od7wreN65INQ2jMQvVwd2X0qoH8i9GyPQiL5loAeu95mbz9g-igHlDubgsBwIkI2Eumd-CO4aKAk_U_2YmTSnoLWuDf2QSq8U-QqzWoKVO0Sgdlrice6xdkuIBp8UgwNhLmjOOjrCuj9Tg2a1viH_WQ5wYT5MmFAHZ7hajTXLX2YNg2k8",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\n                \"city\": \"Paris\"\n              }"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1341855984968158865_ts_EqQBCqEBAVjVB3tFL8kL6CRY1AbeJ1znUn87HnFJoVh1N4Od7wreN65INQ2jMQvVwd2X0qoH8i9GyPQiL5loAeu95mbz9g-igHlDubgsBwIkI2Eumd-CO4aKAk_U_2YmTSnoLWuDf2QSq8U-QqzWoKVO0Sgdlrice6xdkuIBp8UgwNhLmjOOjrCuj9Tg2a1viH_WQ5wYT5MmFAHZ7hajTXLX2YNg2k8",
+            "content": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "18ccd24f-0ae9-4f9b-b224-fd25a90a33d6"
+      },
+      "durationMs": 601,
+      "body": {
+        "id": "NvsRa-SKJYWMkPIPxcrn-QY",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning_details": [
+                {
+                  "id": "tool_call_call_1341855984968158865",
+                  "index": 0,
+                  "type": "reasoning.encrypted",
+                  "signature": "EqQBCqEBAVjVB3tFL8kL6CRY1AbeJ1znUn87HnFJoVh1N4Od7wreN65INQ2jMQvVwd2X0qoH8i9GyPQiL5loAeu95mbz9g+igHlDubgsBwIkI2Eumd+CO4aKAk/U/2YmTSnoLWuDf2QSq8U+QqzWoKVO0Sgdlrice6xdkuIBp8UgwNhLmjOOjrCuj9Tg2a1viH/WQ5wYT5MmFAHZ7hajTXLX2YNg2k8="
+                }
+              ],
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "type": "function",
+                  "id": "call_1341855984968158865_ts_EqQBCqEBAVjVB3tFL8kL6CRY1AbeJ1znUn87HnFJoVh1N4Od7wreN65INQ2jMQvVwd2X0qoH8i9GyPQiL5loAeu95mbz9g-igHlDubgsBwIkI2Eumd-CO4aKAk_U_2YmTSnoLWuDf2QSq8U-QqzWoKVO0Sgdlrice6xdkuIBp8UgwNhLmjOOjrCuj9Tg2a1viH_WQ5wYT5MmFAHZ7hajTXLX2YNg2k8",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\n                \"city\": \"Paris\"\n              }"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796340535,
+        "model": "gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 67,
+          "prompt_tokens_details": {
+            "text_tokens": 67,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 16,
+          "total_tokens": 83
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "key": "gemini",
+            "requested_provider": "gemini",
+            "requested_model": "gemini-3.5-flash-lite"
+          },
+          "provider": "gemini",
+          "original_model_requested": "gemini-3.5-flash-lite",
+          "resolved_model_used": "gemini-3.5-flash-lite",
+          "latency": 593,
+          "upstream_latency": 593,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Accept-Ranges": "none",
+            "Server-Timing": "gfet4t7; dur=583",
+            "Vary": "X-Origin, Referer, Origin,Accept-Encoding",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "SAMEORIGIN",
+            "X-Gemini-Service-Tier": "standard",
+            "X-Xss-Protection": "0"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "5252566b-86e4-4968-9758-eb3cdaf705ed"
+      },
+      "durationMs": 811,
+      "body": {
+        "id": "N_sRa7bhDNy8odAPw6y4QQ",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "stop",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": "Yes, you will need an umbrella because it is currently raining in Paris.",
+              "refusal": null,
+              "reasoning_details": [
+                {
+                  "index": 0,
+                  "type": "reasoning.encrypted",
+                  "signature": "EqQBCqEBAVjVB3vvB2+cCsTdjELd7vvDk18kquGkgyq5Q1p8lA1wVIQjB/pCSX1zAL3cbincGRtFXUBNx6a5wTVKNC8mx1JpcWMR119EmGP9o8C5IPSb1EDS4bIwiLrk7UMiQMCzcE3RRkYHWoVPTrJ2xl9pY7gpW5AJPzf68P88eVQN4SP2CfCE7YiwMcxNjq8oqB/0lznaQVOBK45tGDSuVKdXyIg="
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796340535,
+        "model": "gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 102,
+          "prompt_tokens_details": {
+            "text_tokens": 102,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 15,
+          "total_tokens": 117
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "key": "gemini",
+            "requested_provider": "gemini",
+            "requested_model": "gemini-3.5-flash-lite"
+          },
+          "provider": "gemini",
+          "original_model_requested": "gemini-3.5-flash-lite",
+          "resolved_model_used": "gemini-3.5-flash-lite",
+          "latency": 804,
+          "upstream_latency": 804,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Accept-Ranges": "none",
+            "Server-Timing": "gfet4t7; dur=786",
+            "Vary": "X-Origin, Referer, Origin,Accept-Encoding",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "SAMEORIGIN",
+            "X-Gemini-Service-Tier": "standard",
+            "X-Xss-Protection": "0"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: choices[].message.tool_calls[].extra_content.google.thought_signature",
+      "turn 2: missing field: choices[].message.extra_content.google.thought_signature"
+    ],
+    "info": [
+      "turn 1: extra field: choices[].logprobs",
+      "turn 1: extra field: choices[].message.content",
+      "turn 1: extra field: choices[].message.refusal",
+      "turn 1: extra field: choices[].message.reasoning_details[].id",
+      "turn 1: extra field: choices[].message.reasoning_details[].index",
+      "turn 1: extra field: choices[].message.reasoning_details[].type",
+      "turn 1: extra field: choices[].message.reasoning_details[].signature",
+      "turn 1: extra field: choices[].message.tool_calls[].index",
+      "turn 1: extra field: service_tier",
+      "turn 1: extra field: system_fingerprint",
+      "turn 1: extra field: usage.prompt_tokens_details.text_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.cached_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 1: extra field: extra_fields.request_type",
+      "turn 1: extra field: extra_fields.routing_info.provider",
+      "turn 1: extra field: extra_fields.routing_info.model",
+      "turn 1: extra field: extra_fields.routing_info.key",
+      "turn 1: extra field: extra_fields.routing_info.requested_provider",
+      "turn 1: extra field: extra_fields.routing_info.requested_model",
+      "turn 1: extra field: extra_fields.provider",
+      "turn 1: extra field: extra_fields.original_model_requested",
+      "turn 1: extra field: extra_fields.resolved_model_used",
+      "turn 1: extra field: extra_fields.latency",
+      "turn 1: extra field: extra_fields.upstream_latency",
+      "turn 1: extra field: extra_fields.chunk_index",
+      "turn 1: extra field: extra_fields.provider_response_headers.Accept-Ranges",
+      "turn 1: extra field: extra_fields.provider_response_headers.Server-Timing",
+      "turn 1: extra field: extra_fields.provider_response_headers.Vary",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Frame-Options",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Gemini-Service-Tier",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Xss-Protection",
+      "turn 2: extra field: choices[].logprobs",
+      "turn 2: extra field: choices[].message.refusal",
+      "turn 2: extra field: choices[].message.reasoning_details[].index",
+      "turn 2: extra field: choices[].message.reasoning_details[].type",
+      "turn 2: extra field: choices[].message.reasoning_details[].signature",
+      "turn 2: extra field: service_tier",
+      "turn 2: extra field: system_fingerprint",
+      "turn 2: extra field: usage.prompt_tokens_details.text_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.cached_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 2: extra field: extra_fields.request_type",
+      "turn 2: extra field: extra_fields.routing_info.provider",
+      "turn 2: extra field: extra_fields.routing_info.model",
+      "turn 2: extra field: extra_fields.routing_info.key",
+      "turn 2: extra field: extra_fields.routing_info.requested_provider",
+      "turn 2: extra field: extra_fields.routing_info.requested_model",
+      "turn 2: extra field: extra_fields.provider",
+      "turn 2: extra field: extra_fields.original_model_requested",
+      "turn 2: extra field: extra_fields.resolved_model_used",
+      "turn 2: extra field: extra_fields.latency",
+      "turn 2: extra field: extra_fields.upstream_latency",
+      "turn 2: extra field: extra_fields.chunk_index",
+      "turn 2: extra field: extra_fields.provider_response_headers.Accept-Ranges",
+      "turn 2: extra field: extra_fields.provider_response_headers.Server-Timing",
+      "turn 2: extra field: extra_fields.provider_response_headers.Vary",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Frame-Options",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Gemini-Service-Tier",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Xss-Protection"
+    ],
+    "minor": []
+  }
+}

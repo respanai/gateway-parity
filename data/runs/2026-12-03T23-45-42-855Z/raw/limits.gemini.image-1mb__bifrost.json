@@ -1,0 +1,78 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "[1398329 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "6523fbec-8e8d-4526-bad4-99baf98b5b68"
+      },
+      "durationMs": 1399,
+      "body": {
+        "createTime": "2026-12-03T23:52:49Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "EqQBCqEBAVjVB3vkJuo6Nj8ZkZKkjgpBP2hiVNyd8Tog/3u+Ez28b8EqCOx+fLK7BCC5fTMvFFWe78BCofc4TV3AuYx/xUfj/A5F+yOFSTeMC6rWXH8kqAseJaI+AsgJvrvAsnAvZdrRKPQjG4G5/ZegX6FAlX2ve/KfgzfVC45nmLrCZXPO4LVN7tk4Oe0p+rwxe1WfOOqPhhnlhN539+EKdOSi264=",
+                  "text": "OK."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "0AASa-PGFdbgkPIPwL_G-A4",
+        "usageMetadata": {
+          "candidatesTokenCount": 2,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 1097,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 8
+            },
+            {
+              "modality": "IMAGE",
+              "tokenCount": 1089
+            }
+          ],
+          "totalTokenCount": 1099,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ],
+    "minor": [
+      "missing empty field: candidates[].index"
+    ]
+  }
+}

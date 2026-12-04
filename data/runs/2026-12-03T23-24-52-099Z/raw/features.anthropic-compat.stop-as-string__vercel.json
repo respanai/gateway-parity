@@ -1,0 +1,155 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 128,
+        "stop": "6",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 763,
+      "body": {
+        "id": "gen_01M8Z4HGV97TZ0E38AA5EFA17S",
+        "object": "chat.completion",
+        "created": 1796341286,
+        "model": "anthropic/claude-haiku-5.5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "1,2,3,4,5,",
+              "provider_metadata": {
+                "anthropic": {
+                  "usage": {
+                    "input_tokens": 35,
+                    "output_tokens": 11,
+                    "output_tokens_details": {
+                      "thinking_tokens": 0
+                    },
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 0
+                    },
+                    "service_tier": "standard",
+                    "inference_geo": "global",
+                    "speed": "standard"
+                  },
+                  "cacheCreationInputTokens": 0,
+                  "stopSequence": "6",
+                  "iterations": null,
+                  "container": null,
+                  "contextManagement": null
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "anthropic/claude-haiku-5-5",
+                    "resolvedProvider": "anthropic",
+                    "fallbacksAvailable": [
+                      "bedrock",
+                      "claudeaws",
+                      "vertexAnthropic"
+                    ],
+                    "canonicalSlug": "anthropic/claude-haiku-5.5",
+                    "finalProvider": "anthropic",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "anthropic/claude-haiku-5.5",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "anthropic",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1796341285844,
+                            "endTime": 1796341286364,
+                            "providerRequestId": "req_011ChfgEbvpotqPfr5BoVy74",
+                            "statusCode": 200,
+                            "providerResponseId": "msg_011ChfgEcQLuAePF7oCqiscW"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "clientSessionId": "2074b27ba632c5651743238d2bf665ab",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.000009",
+                  "marketCost": "0.000009",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.000009",
+                  "inferenceCost": "0.000009",
+                  "inputInferenceCost": "0.0000035",
+                  "outputInferenceCost": "0.0000055",
+                  "generationId": "gen_01M8Z4HGV97TZ0E38AA5EFA17S"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 35,
+          "completion_tokens": 11,
+          "total_tokens": 46,
+          "cost": 0.000009,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.000009,
+          "gateway_cost": 0.000009
+        },
+        "system_fingerprint": "fp_0fpi71daf1",
+        "generationId": "gen_01M8Z4HGV97TZ0E38AA5EFA17S"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

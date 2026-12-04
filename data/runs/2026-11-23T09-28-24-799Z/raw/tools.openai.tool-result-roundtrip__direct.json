@@ -1,0 +1,414 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 1024,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      },
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 1024,
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_JjVgN0EJ5eUFYvFDbbWJ7fpP",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  }
+                }
+              ],
+              "refusal": null,
+              "annotations": []
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_JjVgN0EJ5eUFYvFDbbWJ7fpP",
+              "content": "Rain, 14C"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_2ce5e9c1ff31495cadce6ae7dd9409b9"
+        },
+        "durationMs": 550,
+        "body": {
+          "id": "chatcmpl-EnKf2EkJdJuCrnorSbFSU11WC2X7I",
+          "object": "chat.completion",
+          "created": 1795426200,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_JjVgN0EJ5eUFYvFDbbWJ7fpP",
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"Paris\"}"
+                    }
+                  }
+                ],
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 148,
+            "completion_tokens": 17,
+            "total_tokens": 165,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      },
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_3bd86a5a90cb4abdb4f5d1b155a0b1ed"
+        },
+        "durationMs": 439,
+        "body": {
+          "id": "chatcmpl-EnKf2qO3V5JtjRPZoMxAkWAyosQFQ",
+          "object": "chat.completion",
+          "created": 1795426200,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Yes — it’s raining in Paris, so you’ll need an umbrella.",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 181,
+            "completion_tokens": 18,
+            "total_tokens": 199,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 1024,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      },
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 1024,
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_8RUPvsPH8BKlUKA8Hy3iOZBz",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  }
+                }
+              ],
+              "refusal": null,
+              "annotations": []
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_8RUPvsPH8BKlUKA8Hy3iOZBz",
+              "content": "Rain, 14C"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_1951eaeff67248d0856afc6787b6d175"
+        },
+        "durationMs": 603,
+        "body": {
+          "id": "chatcmpl-EnKf3xzIis7R8N4S3TAOFB45DOgJZ",
+          "object": "chat.completion",
+          "created": 1795426201,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_8RUPvsPH8BKlUKA8Hy3iOZBz",
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\":\"Paris\"}"
+                    }
+                  }
+                ],
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 148,
+            "completion_tokens": 17,
+            "total_tokens": 165,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      },
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_ccbccbd04ec841ddb6af6036c17cbd0d"
+        },
+        "durationMs": 527,
+        "body": {
+          "id": "chatcmpl-EnKf3tpBD8pp2DtRSZszQNkz1iwmr",
+          "object": "chat.completion",
+          "created": 1795426201,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Yes—it's raining in Paris, so you should bring an umbrella.",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 181,
+            "completion_tokens": 17,
+            "total_tokens": 198,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  }
+]

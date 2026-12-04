@@ -1,0 +1,174 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "google/gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "stream": true,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "book_trip",
+              "description": "Book a trip",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "traveler": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "seat": {
+                        "type": "string",
+                        "enum": [
+                          "window",
+                          "aisle"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "seat"
+                    ]
+                  },
+                  "legs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to"
+                      ]
+                    }
+                  },
+                  "budget": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "traveler",
+                  "legs"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 990,
+      "events": [
+        {
+          "data": "{\"id\":\"gen-1796340724-WRgUGbJkpmwrxYWpJZtW\",\"object\":\"chat.completion.chunk\",\"created\":1796340724,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null,\"reasoning_details\":[{\"type\":\"reasoning.encrypted\",\"data\":\"AY89a18T6+2KeP2pKkwbVgJrHkuQc/IZbmQ0Mk3WUAbCqCLLzaA3QbF+uT1aTXcDDdRsiR3oq64FSlncmBJJDJaXqY43RuHf5F79lXxCgNIav49Jg+nC8aqDV+ymkiXZOcwFzFUpRjWCEeazl0c7zqLErSZFTmUfUBSrOVOua54wgsc9X2NX14Ix/NY=.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjUtZmxhc2gtbGl0ZS0yMDI2MDcyMXxnb29nbGUtdmVydGV4L2dsb2JhbCJ9\",\"format\":\"google-gemini-v1\",\"id\":\"call_2528666932821804874\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796340724-WRgUGbJkpmwrxYWpJZtW\",\"object\":\"chat.completion.chunk\",\"created\":1796340724,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_2528666932821804874\",\"type\":\"function\",\"function\":{\"name\":\"book_trip\",\"arguments\":\"\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796340724-WRgUGbJkpmwrxYWpJZtW\",\"object\":\"chat.completion.chunk\",\"created\":1796340724,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"legs\\\":[{\\\"date\\\":\\\"2026-12-01\\\",\\\"to\\\":\\\"Rome\\\",\\\"from\\\":\\\"Paris\\\"}],\\\"traveler\\\":{\\\"name\\\":\\\"Ana\\\",\\\"seat\\\":\\\"window\\\"},\\\"budget\\\":300}\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796340724-WRgUGbJkpmwrxYWpJZtW\",\"object\":\"chat.completion.chunk\",\"created\":1796340724,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null},\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"STOP\"}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796340724-WRgUGbJkpmwrxYWpJZtW\",\"object\":\"chat.completion.chunk\",\"created\":1796340724,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"STOP\"}],\"usage\":{\"prompt_tokens\":93,\"completion_tokens\":61,\"total_tokens\":154,\"cost\":0.0001804,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.0001804,\"upstream_inference_prompt_cost\":0.0000279,\"upstream_inference_completions_cost\":0.0001525},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: event:tool_call_delta.choices[].delta.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: event:delta.id",
+      "extra field: event:delta.object",
+      "extra field: event:delta.created",
+      "extra field: event:delta.model",
+      "extra field: event:delta.provider",
+      "extra field: event:delta.choices[].index",
+      "extra field: event:delta.choices[].delta.content",
+      "extra field: event:delta.choices[].delta.role",
+      "extra field: event:delta.choices[].delta.reasoning",
+      "extra field: event:delta.choices[].delta.reasoning_details[].type",
+      "extra field: event:delta.choices[].delta.reasoning_details[].data",
+      "extra field: event:delta.choices[].delta.reasoning_details[].format",
+      "extra field: event:delta.choices[].delta.reasoning_details[].id",
+      "extra field: event:delta.choices[].delta.reasoning_details[].index",
+      "extra field: event:delta.choices[].finish_reason",
+      "extra field: event:delta.choices[].native_finish_reason",
+      "extra field: event:tool_call_delta.provider",
+      "extra field: event:tool_call_delta.choices[].delta.content",
+      "extra field: event:tool_call_delta.choices[].delta.tool_calls[].index",
+      "extra field: event:tool_call_delta.choices[].finish_reason",
+      "extra field: event:tool_call_delta.choices[].native_finish_reason",
+      "extra field: event:finish.provider",
+      "extra field: event:finish.choices[].delta.content",
+      "extra field: event:finish.choices[].delta.reasoning",
+      "extra field: event:finish.choices[].native_finish_reason",
+      "extra field: event:finish.service_tier",
+      "extra field: event:finish.usage.prompt_tokens",
+      "extra field: event:finish.usage.completion_tokens",
+      "extra field: event:finish.usage.total_tokens",
+      "extra field: event:finish.usage.cost",
+      "extra field: event:finish.usage.is_byok",
+      "extra field: event:finish.usage.prompt_tokens_details.cached_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.audio_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.video_tokens",
+      "extra field: event:finish.usage.cost_details.upstream_inference_cost",
+      "extra field: event:finish.usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: event:finish.usage.cost_details.upstream_inference_completions_cost",
+      "extra field: event:finish.usage.completion_tokens_details.reasoning_tokens",
+      "extra field: event:finish.usage.completion_tokens_details.image_tokens",
+      "extra field: event:finish.usage.completion_tokens_details.audio_tokens"
+    ],
+    "minor": []
+  }
+}

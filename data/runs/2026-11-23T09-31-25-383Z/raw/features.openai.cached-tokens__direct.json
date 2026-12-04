@@ -1,0 +1,234 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": "[13038 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      },
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": "[13038 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_2f77eaa0bc27471ab74ba4174534a5df"
+        },
+        "durationMs": 504,
+        "body": {
+          "id": "chatcmpl-EnKikqpwsnQhKwdTnwjQCqg4qzf2D",
+          "object": "chat.completion",
+          "created": 1795426430,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "OK",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 2715,
+            "completion_tokens": 4,
+            "total_tokens": 2719,
+            "prompt_tokens_details": {
+              "cached_tokens": 2560,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      },
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_9f214fafcfbd428582142e120cf8bf70"
+        },
+        "durationMs": 521,
+        "body": {
+          "id": "chatcmpl-EnKikp7RxzEMEgvfJ5HpmH1HDacRg",
+          "object": "chat.completion",
+          "created": 1795426430,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "OK",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 2715,
+            "completion_tokens": 4,
+            "total_tokens": 2719,
+            "prompt_tokens_details": {
+              "cached_tokens": 2560,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": "[13038 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      },
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": "[13038 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_da63764db87b41008d937180296e4f20"
+        },
+        "durationMs": 482,
+        "body": {
+          "id": "chatcmpl-EnKilEKcun0Hr4rrgp58BQU0aFcnr",
+          "object": "chat.completion",
+          "created": 1795426431,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "OK",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 2715,
+            "completion_tokens": 4,
+            "total_tokens": 2719,
+            "prompt_tokens_details": {
+              "cached_tokens": 2560,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      },
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_904b3b58055546f69e46dd0d7f5d560d"
+        },
+        "durationMs": 370,
+        "body": {
+          "id": "chatcmpl-EnKilkSY1XDTcFavjyjqBwPXQLaYU",
+          "object": "chat.completion",
+          "created": 1795426431,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "OK",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 2715,
+            "completion_tokens": 4,
+            "total_tokens": 2719,
+            "prompt_tokens_details": {
+              "cached_tokens": 2560,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  }
+]

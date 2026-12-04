@@ -1,0 +1,372 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 1024,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "tool_calls": [
+              {
+                "index": 0,
+                "type": "function",
+                "id": "toolu_01NLFCx93yBfrPnDtfLF3Bg4",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01NLFCx93yBfrPnDtfLF3Bg4",
+            "content": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "0cb5bcb9-6312-4fea-a585-5c6b27c60cfd",
+        "request-id": "req_011ChKdTGg8AAiBuVGJAuVaa"
+      },
+      "durationMs": 738,
+      "body": {
+        "id": "msg_011ChKdTGyj4djq8DHfHhVf6",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "type": "function",
+                  "id": "toolu_01NLFCx93yBfrPnDtfLF3Bg4",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1795426384,
+        "model": "claude-haiku-5-5",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "speed": "standard",
+        "inference_geo": "global",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 519,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 40,
+          "completion_tokens_details": {},
+          "total_tokens": 559
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "anthropic",
+            "model": "claude-haiku-5-5",
+            "key": "anthropic",
+            "requested_provider": "anthropic",
+            "requested_model": "claude-haiku-5-5"
+          },
+          "provider": "anthropic",
+          "original_model_requested": "claude-haiku-5-5",
+          "resolved_model_used": "claude-haiku-5-5",
+          "latency": 732,
+          "upstream_latency": 732,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Anthropic-Organization-Id": "4ee35e10-84a1-4308-9811-ef15b6ef375c",
+            "Anthropic-Ratelimit-Input-Tokens-Limit": "10000000",
+            "Anthropic-Ratelimit-Input-Tokens-Remaining": "10000000",
+            "Anthropic-Ratelimit-Input-Tokens-Reset": "2026-11-23T09:33:04Z",
+            "Anthropic-Ratelimit-Output-Tokens-Limit": "2000000",
+            "Anthropic-Ratelimit-Output-Tokens-Remaining": "2000000",
+            "Anthropic-Ratelimit-Output-Tokens-Reset": "2026-11-23T09:33:04Z",
+            "Anthropic-Ratelimit-Requests-Limit": "13000",
+            "Anthropic-Ratelimit-Requests-Remaining": "12999",
+            "Anthropic-Ratelimit-Requests-Reset": "2026-11-23T09:33:04Z",
+            "Anthropic-Ratelimit-Tokens-Limit": "12000000",
+            "Anthropic-Ratelimit-Tokens-Remaining": "12000000",
+            "Anthropic-Ratelimit-Tokens-Reset": "2026-11-23T09:33:04Z",
+            "Anthropic-Workspace-Id": "wrkspc_01HLzmnfSoJrU7o1NzASgvRe",
+            "Cf-Cache-Status": "DYNAMIC",
+            "Cf-Ray": "a5ef2b9598cf2ed1-SJC",
+            "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+            "Request-Id": "req_011ChKdTGg8AAiBuVGJAuVaa",
+            "Server-Timing": "x-originResponse;dur=661",
+            "Traceresponse": "00-2e7e718b26d873d76443aa8abc6bca8c-ae6143a8c3b6f7b4-01",
+            "Vary": "Accept-Encoding",
+            "X-Robots-Tag": "none"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "f8ac3078-3045-47f5-befe-79077423cb26",
+        "request-id": "req_011ChKdTKscVujXx14u6zpKc"
+      },
+      "durationMs": 608,
+      "body": {
+        "id": "msg_011ChKdTLAj3qhF54F76Any2",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "stop",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": "Yes, you should bring an umbrella, since it's currently raining in Paris at 14°C."
+            }
+          }
+        ],
+        "created": 1795426385,
+        "model": "claude-haiku-5-5",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "speed": "standard",
+        "inference_geo": "global",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 461,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 33,
+          "completion_tokens_details": {},
+          "total_tokens": 494
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "anthropic",
+            "model": "claude-haiku-5-5",
+            "key": "anthropic",
+            "requested_provider": "anthropic",
+            "requested_model": "claude-haiku-5-5"
+          },
+          "provider": "anthropic",
+          "original_model_requested": "claude-haiku-5-5",
+          "resolved_model_used": "claude-haiku-5-5",
+          "latency": 602,
+          "upstream_latency": 602,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Anthropic-Organization-Id": "4ee35e10-84a1-4308-9811-ef15b6ef375c",
+            "Anthropic-Ratelimit-Input-Tokens-Limit": "10000000",
+            "Anthropic-Ratelimit-Input-Tokens-Remaining": "10000000",
+            "Anthropic-Ratelimit-Input-Tokens-Reset": "2026-11-23T09:33:05Z",
+            "Anthropic-Ratelimit-Output-Tokens-Limit": "2000000",
+            "Anthropic-Ratelimit-Output-Tokens-Remaining": "2000000",
+            "Anthropic-Ratelimit-Output-Tokens-Reset": "2026-11-23T09:33:05Z",
+            "Anthropic-Ratelimit-Requests-Limit": "13000",
+            "Anthropic-Ratelimit-Requests-Remaining": "12999",
+            "Anthropic-Ratelimit-Requests-Reset": "2026-11-23T09:33:05Z",
+            "Anthropic-Ratelimit-Tokens-Limit": "12000000",
+            "Anthropic-Ratelimit-Tokens-Remaining": "12000000",
+            "Anthropic-Ratelimit-Tokens-Reset": "2026-11-23T09:33:05Z",
+            "Anthropic-Workspace-Id": "wrkspc_01HLzmnfSoJrU7o1NzASgvRe",
+            "Cf-Cache-Status": "DYNAMIC",
+            "Cf-Ray": "a5ef2b9a38312ed1-SJC",
+            "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+            "Request-Id": "req_011ChKdTKscVujXx14u6zpKc",
+            "Server-Timing": "x-originResponse;dur=528",
+            "Traceresponse": "00-6d30e20b7266a30c43e2005c77489cda-b472b235062e9411-01",
+            "Vary": "Accept-Encoding",
+            "X-Robots-Tag": "none"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: choices[].logprobs",
+      "turn 1: extra field: choices[].message.refusal",
+      "turn 1: extra field: choices[].message.tool_calls[].index",
+      "turn 1: extra field: service_tier",
+      "turn 1: extra field: speed",
+      "turn 1: extra field: inference_geo",
+      "turn 1: extra field: system_fingerprint",
+      "turn 1: extra field: usage.prompt_tokens_details.cached_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 1: extra field: usage.completion_tokens_details",
+      "turn 1: extra field: extra_fields.request_type",
+      "turn 1: extra field: extra_fields.routing_info.provider",
+      "turn 1: extra field: extra_fields.routing_info.model",
+      "turn 1: extra field: extra_fields.routing_info.key",
+      "turn 1: extra field: extra_fields.routing_info.requested_provider",
+      "turn 1: extra field: extra_fields.routing_info.requested_model",
+      "turn 1: extra field: extra_fields.provider",
+      "turn 1: extra field: extra_fields.original_model_requested",
+      "turn 1: extra field: extra_fields.resolved_model_used",
+      "turn 1: extra field: extra_fields.latency",
+      "turn 1: extra field: extra_fields.upstream_latency",
+      "turn 1: extra field: extra_fields.chunk_index",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Organization-Id",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Limit",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Remaining",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Reset",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Limit",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Remaining",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Reset",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Limit",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Remaining",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Reset",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Limit",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Remaining",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Reset",
+      "turn 1: extra field: extra_fields.provider_response_headers.Anthropic-Workspace-Id",
+      "turn 1: extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "turn 1: extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "turn 1: extra field: extra_fields.provider_response_headers.Content-Security-Policy",
+      "turn 1: extra field: extra_fields.provider_response_headers.Request-Id",
+      "turn 1: extra field: extra_fields.provider_response_headers.Server-Timing",
+      "turn 1: extra field: extra_fields.provider_response_headers.Traceresponse",
+      "turn 1: extra field: extra_fields.provider_response_headers.Vary",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Robots-Tag",
+      "turn 2: extra field: choices[].logprobs",
+      "turn 2: extra field: service_tier",
+      "turn 2: extra field: speed",
+      "turn 2: extra field: inference_geo",
+      "turn 2: extra field: system_fingerprint",
+      "turn 2: extra field: usage.prompt_tokens_details.cached_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 2: extra field: usage.completion_tokens_details",
+      "turn 2: extra field: extra_fields.request_type",
+      "turn 2: extra field: extra_fields.routing_info.provider",
+      "turn 2: extra field: extra_fields.routing_info.model",
+      "turn 2: extra field: extra_fields.routing_info.key",
+      "turn 2: extra field: extra_fields.routing_info.requested_provider",
+      "turn 2: extra field: extra_fields.routing_info.requested_model",
+      "turn 2: extra field: extra_fields.provider",
+      "turn 2: extra field: extra_fields.original_model_requested",
+      "turn 2: extra field: extra_fields.resolved_model_used",
+      "turn 2: extra field: extra_fields.latency",
+      "turn 2: extra field: extra_fields.upstream_latency",
+      "turn 2: extra field: extra_fields.chunk_index",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Organization-Id",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Limit",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Remaining",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Reset",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Limit",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Remaining",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Reset",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Limit",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Remaining",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Reset",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Limit",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Remaining",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Reset",
+      "turn 2: extra field: extra_fields.provider_response_headers.Anthropic-Workspace-Id",
+      "turn 2: extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "turn 2: extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "turn 2: extra field: extra_fields.provider_response_headers.Content-Security-Policy",
+      "turn 2: extra field: extra_fields.provider_response_headers.Request-Id",
+      "turn 2: extra field: extra_fields.provider_response_headers.Server-Timing",
+      "turn 2: extra field: extra_fields.provider_response_headers.Traceresponse",
+      "turn 2: extra field: extra_fields.provider_response_headers.Vary",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Robots-Tag"
+    ]
+  }
+}

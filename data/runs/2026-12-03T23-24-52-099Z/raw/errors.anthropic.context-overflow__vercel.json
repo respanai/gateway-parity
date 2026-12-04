@@ -1,0 +1,145 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[12583008 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 9353,
+      "body": {
+        "error": {
+          "message": "prompt is too long: 6524531 tokens > 1000000 maximum",
+          "type": "AI_APICallError",
+          "param": {
+            "error": "prompt is too long: 6524531 tokens > 1000000 maximum",
+            "statusCode": 400,
+            "name": "AI_APICallError",
+            "message": "prompt is too long: 6524531 tokens > 1000000 maximum",
+            "isRetryable": false,
+            "type": "AI_APICallError"
+          }
+        },
+        "providerMetadata": {
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": false,
+                  "providerAttemptCount": 4,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "prompt is too long: 6524531 tokens > 1000000 maximum",
+                      "startTime": 1796340993849,
+                      "endTime": 1796340994779,
+                      "providerRequestId": "req_011Chffs6BpNsL9HmkJ7kkLN",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "claudeaws",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "prompt is too long: 6524531 tokens > 1000000 maximum",
+                      "startTime": 1796340994792,
+                      "endTime": 1796340995660,
+                      "providerRequestId": "req_011ChffsBChZco8ufoeUx6mm",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "bedrock",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "prompt is too long: 6524531 tokens > 1000000 maximum",
+                      "startTime": 1796340995671,
+                      "endTime": 1796341000247,
+                      "providerRequestId": "adf27b59-f3c2-4071-8972-ce8003ea9f59",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "vertexAnthropic",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "prompt is too long: 6524531 tokens > 1000000 maximum",
+                      "startTime": 1796341000253,
+                      "endTime": 1796341001913,
+                      "providerRequestId": "req_vrtx_011Chffse3EVFd4vp2fNRoWq",
+                      "statusCode": 400
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 4,
+              "clientSessionId": "df9259b816bf0a8af6f7eb47025a44e1",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "generationId": "gen_01M8Z48K3RRYMZ3QRPT2YPCCPF"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: type"
+    ],
+    "info": [
+      "extra field: error.param.error",
+      "extra field: error.param.statusCode",
+      "extra field: error.param.name",
+      "extra field: error.param.message",
+      "extra field: error.param.isRetryable",
+      "extra field: error.param.type",
+      "extra field: providerMetadata.gateway.routing.originalModelId",
+      "extra field: providerMetadata.gateway.routing.resolvedProvider",
+      "extra field: providerMetadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: providerMetadata.gateway.routing.canonicalSlug",
+      "extra field: providerMetadata.gateway.routing.modelAttemptCount",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].success",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].error",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: providerMetadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: providerMetadata.gateway.routing.clientSessionId",
+      "extra field: providerMetadata.gateway.routing.clientSessionIdSource",
+      "extra field: providerMetadata.gateway.generationId"
+    ],
+    "minor": [
+      "missing metadata: request_id"
+    ]
+  }
+}

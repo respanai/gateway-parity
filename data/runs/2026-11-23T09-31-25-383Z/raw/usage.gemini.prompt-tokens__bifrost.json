@@ -1,0 +1,87 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Reply with OK."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 8
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "a777488d-5634-45b3-96ef-bc299e9c7c92"
+      },
+      "durationMs": 562,
+      "body": {
+        "createTime": "2026-11-23T09:32:30Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "Eo4BCosBAWkUfRMJZCEByDGW8SwEblRZYh6S4TkpFj0RPqUBmqAoBelNKT7QmxYraL4IQoNrs1bX6LYEHeS0wnB+uT1N91qBh8QmqjU/KsvM9YVFnI+DF5kkDnNVtQuqB7ytptWFxnKTOkA9H7b3WX3gF7HXTyZ9SJWKdN9mXMLVcs+ytFTP1vChEPTdO8CPkw==",
+                  "text": "OK."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "LggEa8fWCJO7ur8PmaqFUQ",
+        "usageMetadata": {
+          "candidatesTokenCount": 2,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 5,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 5
+            }
+          ],
+          "totalTokenCount": 7,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: candidates[].index"
+    ],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ]
+  }
+}

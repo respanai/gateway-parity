@@ -1,0 +1,186 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 512,
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "req_cf23e7fd3f204e2abfb4ecbd2ade9d6c",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 442,
+      "body": {
+        "id": "resp_0953a2dace9a1084006b11fbc98ecc87d0a6440914310c6617",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "type": "function",
+                  "id": "call_5461f272552849a0920a28f007b06e02",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796340681,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 131,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 18,
+          "completion_tokens_details": {},
+          "total_tokens": 149,
+          "tool_usage": {
+            "web_search": {
+              "num_requests": 0
+            }
+          }
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "key": "openai",
+            "requested_provider": "openai",
+            "requested_model": "gpt-5.4-mini"
+          },
+          "provider": "openai",
+          "original_model_requested": "gpt-5.4-mini",
+          "resolved_model_used": "gpt-5.4-mini",
+          "latency": 439,
+          "upstream_latency": 439,
+          "chunk_index": 0,
+          "converted_request_type": "responses",
+          "provider_response_headers": {
+            "Cf-Cache-Status": "DYNAMIC",
+            "Cf-Ray": "a6465d4b6fd072d5-LAX",
+            "Openai-Organization": "user-REDACTED",
+            "Openai-Processing-Ms": "371",
+            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Version": "2020-10-01",
+            "X-Content-Type-Options": "nosniff",
+            "X-Ratelimit-Limit-Requests": "5000",
+            "X-Ratelimit-Limit-Tokens": "2000000",
+            "X-Ratelimit-Remaining-Requests": "4999",
+            "X-Ratelimit-Remaining-Tokens": "2000000",
+            "X-Ratelimit-Reset-Requests": "12ms",
+            "X-Ratelimit-Reset-Tokens": "0s",
+            "X-Request-Id": "req_cf23e7fd3f204e2abfb4ecbd2ade9d6c"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].logprobs",
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.tool_usage.web_search.num_requests",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.latency",
+      "extra field: extra_fields.upstream_latency",
+      "extra field: extra_fields.chunk_index",
+      "extra field: extra_fields.converted_request_type",
+      "extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "extra field: extra_fields.provider_response_headers.Openai-Organization",
+      "extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+      "extra field: extra_fields.provider_response_headers.Openai-Project",
+      "extra field: extra_fields.provider_response_headers.Openai-Version",
+      "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+      "extra field: extra_fields.provider_response_headers.X-Request-Id"
+    ],
+    "minor": [
+      "missing empty field: choices[].message.annotations[]",
+      "missing empty field: usage.prompt_tokens_details.audio_tokens",
+      "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+      "missing empty field: usage.completion_tokens_details.audio_tokens",
+      "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+    ]
+  }
+}

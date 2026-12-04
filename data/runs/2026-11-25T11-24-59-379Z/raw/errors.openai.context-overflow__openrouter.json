@@ -1,0 +1,46 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": "[1730250 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 418,
+      "body": {
+        "error": {
+          "message": "This endpoint's maximum context length is 400000 tokens. However, you requested about 432554 tokens (432538 of text input, 16 in the output). Please reduce the length of the input, or use the context-compression plugin to compress your prompt automatically.",
+          "code": 400,
+          "metadata": {
+            "provider_name": null
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: error.type",
+      "missing field: error.param",
+      "type of error.code: string became number"
+    ],
+    "info": [
+      "extra field: error.metadata.provider_name"
+    ],
+    "minor": []
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Give me a JSON object with a key \"city\" set to Paris."
+          },
+          {
+            "role": "assistant",
+            "content": "{"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "9f616dc1-aab1-4f22-bdcc-8a5a36323eb4",
+        "request-id": "req_011ChKdXcEybkoyD1bwFGrGY"
+      },
+      "durationMs": 607,
+      "body": {
+        "id": "msg_011ChKdXcZKX21JA1rUhs8xA",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "```json\n{\n  \"city\": \"Paris\"\n}\n```"
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 28,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 20,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.type",
+      "missing field: error.message",
+      "missing field: request_id"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: role",
+      "extra field: content[].type",
+      "extra field: content[].text",
+      "extra field: model",
+      "extra field: stop_reason",
+      "extra field: stop_sequence",
+      "extra field: usage.input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: usage.output_tokens",
+      "extra field: usage.output_tokens_details.thinking_tokens",
+      "extra field: usage.service_tier",
+      "extra field: usage.speed"
+    ]
+  }
+}

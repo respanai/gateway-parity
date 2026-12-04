@@ -1,0 +1,147 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "book_trip",
+              "description": "Book a trip",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "traveler": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "seat": {
+                        "type": "string",
+                        "enum": [
+                          "window",
+                          "aisle"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "seat"
+                    ]
+                  },
+                  "legs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to"
+                      ]
+                    }
+                  },
+                  "budget": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "traveler",
+                  "legs"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 726,
+      "body": {
+        "id": "5PsRa7K_NJLI0_gP9-270Ao",
+        "object": "chat.completion",
+        "created": 1796340709,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_3455600418822125951",
+                  "type": "function",
+                  "function": {
+                    "name": "book_trip",
+                    "arguments": "{\"budget\":300,\"legs\":[{\"from\":\"Paris\",\"to\":\"Rome\",\"date\":\"2026-12-01\"}],\"traveler\":{\"seat\":\"window\",\"name\":\"Ana\"}}"
+                  },
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "EqQBCqEBAVjVB3tp4/WZ9YTvfqKTkaUBC1e80bwy6yqLkDp0YFpTxECrBvuTzQBmN8I8A42dqwflMEgiTrHJMkvltwz04P6nPfm2n6uIfGIHgNyoMlewBS4MKYLdFa3fQkVifIskSggM9sHu/4hpK1Jedq11BQjpaA6tdupLhXNwrztbINtXELW5ZvBlsWNqqAOa20s7gyaj8NS3JNGny0fqYP06yBo="
+                    }
+                  }
+                }
+              ]
+            },
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 190,
+          "completion_tokens": 61,
+          "total_tokens": 251
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.content"
+    ],
+    "minor": []
+  }
+}

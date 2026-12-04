@@ -1,0 +1,111 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gpt-5.4-mini",
+        "max_completion_tokens": 512,
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call probe with the raw text hello. Do not call other."
+          }
+        ],
+        "tools": [
+          {
+            "type": "custom",
+            "custom": {
+              "name": "probe",
+              "description": "Takes raw text",
+              "format": {
+                "type": "text"
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "other",
+              "description": "Unused",
+              "parameters": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 851,
+      "body": {
+        "id": "chatcmpl-ErAlO3gsM0w3e31QcpSSYvS9DDzot",
+        "object": "chat.completion",
+        "created": 1796341466,
+        "model": "gpt-5.4-mini",
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "tool_calls": [
+                {
+                  "id": "call_6D60J3F7PWC8d7eJbO6XyEKM",
+                  "type": "custom",
+                  "custom": {
+                    "name": "probe",
+                    "input": "hello"
+                  }
+                }
+              ]
+            },
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 141,
+          "completion_tokens": 11,
+          "total_tokens": 152,
+          "prompt_tokens_details": {
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing empty field: choices[].message.refusal",
+      "missing empty field: choices[].message.annotations[]",
+      "missing empty field: usage.prompt_tokens_details.cached_tokens",
+      "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+      "missing empty field: system_fingerprint"
+    ]
+  }
+}

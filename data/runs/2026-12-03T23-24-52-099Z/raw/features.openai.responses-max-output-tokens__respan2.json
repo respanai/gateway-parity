@@ -1,0 +1,136 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gpt-5.4-mini",
+        "max_output_tokens": 16,
+        "reasoning": {
+          "effort": "low"
+        },
+        "input": "Write a 500 word story about a lighthouse."
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 701,
+      "body": {
+        "created_at": 1796341332,
+        "instructions": null,
+        "max_output_tokens": 16,
+        "metadata": {},
+        "parallel_tool_calls": true,
+        "previous_response_id": null,
+        "temperature": 1,
+        "tool_choice": "auto",
+        "tools": [],
+        "top_p": 0.98,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "presence_penalty": 0,
+        "prompt_cache_retention": "24h",
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "low",
+          "mode": "standard",
+          "summary": null
+        },
+        "safety_identifier": "36253bba-bb22-40f9-9f83-c87baac9a833",
+        "service_tier": "default",
+        "store": true,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0,
+        "truncation": "disabled",
+        "id": "resp_01b542087df26d35006b11fe54d28087d1ab6797b8e066a53e",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "incomplete",
+        "completed_at": null,
+        "error": null,
+        "incomplete_details": {
+          "reason": "max_output_tokens"
+        },
+        "output": [
+          {
+            "id": "rs_01b542087df26d35006b11fe550e8087d1a7da3cdf31973eeb",
+            "type": "reasoning",
+            "summary": [],
+            "content": [],
+            "encrypted_content": "gAAAAABrEf5Vexy-yLojrVm9IZaD87lZTayNdxRHrhqmE2xfBEdnLb_Tz6Wy2GiLQM1GoQIWsIdXVdwkst0YtylqUjaBn8rFl-ATQKeZt5yGTi8Q5sw3NzEVyrEF8Wv8sFjV8u-euRIO8ihrFyZVBUW6ZjbmYl6IR3tTtL6NQLRV8yJ9c6TYlEpyTADponmS1u3VCg6kCB4a6pblcw9URGApknT_54eaxZsj8vxv5ZaudrIYgVr010RnhZPh8LGMyDBDBdpqaRhrBkyAQyexHW8zUogh9Z_hIaVoiNES_MPyJsybvtS0WOKqW55KUBAubds0wcseRfgBQPGJ0OicvXqK6f9pXXahhQZiReQHWHe_zj16-O0zgtRj56Bt6mjEiNHbPGHdO0VWo8pRY3YgA2I006QmAB9qpwU1RJ36ER1Bb9V7gLJc7q6hFcEHskpLzxpn2Cp9wB-r7R_mVToOpjA1gnAkUm3Zco_0ongXVzNSqr-0T97ofwRGMx9NXoRGYztcBDLtSb1ItzxqoBrMfeyHl84atAxBnwDiugUUpn6B5JT8ufI9kwNH5XDfzpim5VKFFwrWg0NMQCgXfClyzDFkCOwtRVTbBO-sm7aD20u11ZJuNTLCcYMePYto797i_iVJ8byv8YIzgDdy0uGp84FT61O6A-8VA1gpMnw0rRvc3v12ziMKnRPVD4Ac18-VZiATngGBHAnqffk9_M7Ywo8hGsNL_wpXcCVx-_lo8eA7picpolTdFYUdihiOJmc4A6vEocrQdt5RBJ4wpIgekFZ1mEKuhore1SsUpWUjua1Y7TIkiCoBbftFJnhnrT1LvfkbAD3ORxJTuZXggTtwRhf2-pbVmbc7y6CjFl707kmMCArsyj3GGjeE10iRwTrQh9p9Y6vqUOTnw5e6IeF2wpTMOrb0iPtAGYGTQ-tsX2TjmnWzaCm99Gz8tS-eZBByFjDMpmrgNMop3tPlXJjhk1xv3llKY_5k3laxZGXvgLYs5m_JihjkQk1-DILDbUFD1ZE42dPpYjOqHQ0Slb8Ec9hd3aylmzpQoJ82PFq3NJms--J-sx3sQNjun2JOADuZLArlEDXzMp_He-AojPnA5nFVva-jos0R3y9z54aQus5MakymV69pDApcJ210XJ11MzwKrzvioccaMQc_Xc_btb3dcQ7WHUWDEMM0fvOEJVUgC3LkNoxB4HeWZz4zMoLSFW-1pvN5sC3H2KuZUVXdAJsJEypq8wQaMOFCcQGccSefCPHlF-eLrH_JdL8L7tXRJs8U9nsbHdCMczlApTHAYgkp7RajUIHIPvLyw0Rtcer06WG4FN2Yacqw5xtkLCbJm8tSGKaGagjJfdXI7qQorRagu_OzWKWF0E-hTo30y1TWbWgoSC-H5P0ASjS1r7f07U1Y9UxCM0bQO8ErB8KlUqTR0l4ycjIz_-TrcTYKWxaQxITX7h2sJwxsnkcHmAKTTKYXvdLhvPIsKYxwh_4nl5cAFH19cZdSp6UxmPX72BfjoJ2CNj5HFVXmgpj_ugGO6SlVlmhp6t-CyNOSKuQYQrlkr-4SeRJCnBkqw9cKbMkmmow3CLqeu_8Q9XRkWlU2wumKyxZgecoB9Ek7-RWlO36g_3sAETt2JFH3DTPc1HYqcFRQF8LSSK8RAUpMu33s6p3SvMDxtJ9WnT_c4hVJIcNMxBTAFKJbaBYSNbAtS0H4x9JjGU77cKl5stI-1V9FLAnz-nOXKZ19Jq7MqhTFgEXUUx7ZZX0o9tsVyiPpmkKk_-cG85BjwlF6zVCjzAuKym87Uz58zkpKKoMEZm8Zh4HhSkFf_wZaB8_64vgJBWSUDkjNtZwMZlkaiqFX-Nh1RhLDdm9JxIqMFmBOqY4Igu15XfFnLhRrcGh2HwyNeLskxoms8gE_nq5jZsyUr6Tv7Uj2o7oF67extIVgH4YQX0iw3hRlk8kHpuOWtZEIsNZtpZTeDbea9hiNAhidcGCk5WqJ195T98-7A35-jFstHDJ4CWpj4MtFWx4-Txm2mYI_nG-Vb5xXhErbE-Aib9hdHDuHFlmG4BHq-e7wNCGgpRu41xtOzWWJAf3TolHteD-RcUven3NXWKhe0GD9RB9-sHjGvHvE9NJP6ga5-mSTPW5Y9snP5JN1RFkL8TWmsFva7mOoK1jFz3rXZuprRP5pgZ1d6MV23pMn5rvj-1pKXcNs-E4-OgQg8LANXGG9cRr-rtuiV8Iupohz8zs0m0qOCnAPmUUntVzg3MPQEIxUDZcN5lIavfe6umDoyjevfYN7m7T9m-8qcGhjiswQBfzUUcsViDQIUqSZsM_bHKyUaVJ0Gqvai1CwByZGomBH4Qu-Tv7wGSJiez-i68wE__AkgpPsIqgmOu98U6eLpW0reJp0kWTtulfFLw=="
+          }
+        ],
+        "usage": {
+          "input_tokens": 16,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 16,
+          "output_tokens_details": {
+            "reasoning_tokens": 16
+          },
+          "total_tokens": 32
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing empty field: access_programs",
+      "missing empty field: input_transformations[]",
+      "missing empty field: max_tool_calls",
+      "missing empty field: moderation",
+      "missing empty field: prompt_cache_key",
+      "missing empty field: user"
+    ]
+  }
+}

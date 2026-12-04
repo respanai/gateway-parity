@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "unsupported": "Vercel AI Gateway has no route for openai.responses"
+    }
+  ],
+  "responses": [
+    {
+      "unsupported": "Vercel AI Gateway has no route for openai.responses"
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "unsupported: Vercel AI Gateway has no route for openai.responses"
+    ],
+    "info": []
+  }
+}

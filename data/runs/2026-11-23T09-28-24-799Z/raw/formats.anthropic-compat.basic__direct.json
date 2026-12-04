@@ -1,0 +1,114 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with the word OK."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011ChKdBgpjbK7K23tBSw7TF"
+        },
+        "durationMs": 593,
+        "body": {
+          "id": "msg_011ChKdBgzQxvkWdjkzV6sk6",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "OK"
+              }
+            }
+          ],
+          "created": 1795426173,
+          "model": "claude-haiku-5-5",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 17,
+            "total_tokens": 21
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with the word OK."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011ChKdBjD6zL13z4ipKgLUr"
+        },
+        "durationMs": 526,
+        "body": {
+          "id": "msg_011ChKdBjNn5pxd1mqeSz8df",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "OK"
+              }
+            }
+          ],
+          "created": 1795426173,
+          "model": "claude-haiku-5-5",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 4,
+            "prompt_tokens": 17,
+            "total_tokens": 21
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 256,
+          "stop": [
+            "6"
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_b20878ca5680480e954f2dd8c4ca9c66"
+        },
+        "durationMs": 188,
+        "body": {
+          "error": {
+            "message": "Unsupported parameter: 'stop' is not supported with this model.",
+            "type": "invalid_request_error",
+            "param": "stop",
+            "code": "unsupported_parameter"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 256,
+          "stop": [
+            "6"
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_7a94e14a8264456f9de41b887ce1a232"
+        },
+        "durationMs": 270,
+        "body": {
+          "error": {
+            "message": "Unsupported parameter: 'stop' is not supported with this model.",
+            "type": "invalid_request_error",
+            "param": "stop",
+            "code": "unsupported_parameter"
+          }
+        }
+      }
+    ]
+  }
+]

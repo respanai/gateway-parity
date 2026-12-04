@@ -1,0 +1,140 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Check order ORD-123456"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_order",
+                "strict": true,
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_550cf42f34b240c598c287309b4d8637",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999992",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 144,
+        "body": {
+          "error": {
+            "message": "Invalid schema for function 'lookup_order': In context=(), 'additionalProperties' is required to be supplied and to be false.",
+            "type": "invalid_request_error",
+            "param": "tools[0].function.parameters",
+            "code": "invalid_function_parameters"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Check order ORD-123456"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_order",
+                "strict": true,
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "order_id"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_a10f5416cbde4fa3931ba31153a36536",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999992",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 187,
+        "body": {
+          "error": {
+            "message": "Invalid schema for function 'lookup_order': In context=(), 'additionalProperties' is required to be supplied and to be false.",
+            "type": "invalid_request_error",
+            "param": "tools[0].function.parameters",
+            "code": "invalid_function_parameters"
+          }
+        }
+      }
+    ]
+  }
+]

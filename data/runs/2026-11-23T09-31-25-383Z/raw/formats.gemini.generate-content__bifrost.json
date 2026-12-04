@@ -1,0 +1,84 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Reply with the word OK."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "5838684d-8a46-495f-85f4-68c35c5c7e41"
+      },
+      "durationMs": 517,
+      "body": {
+        "createTime": "2026-11-23T09:31:40Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "Eo4BCosBAWkUfROi7kIqnhRq47G8gF5uIkRe8Pe/beIhkozcogEECzacRtrAeE7xqd1P3/pcYCypiX44PqBcxS7IAxMDgIEXIkvRgmrxSs+EVfu3XEt2yNyCJSt3b4S+izOrt3N0Kd1xzMLk7Qq4daF0PFPGO2Ks17gRBMP/kvh/BHqjbLYU+ytb6vBNVUgHfg==",
+                  "text": "OK."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "-wcEa9e3MfuKzLEP-8fcwA8",
+        "usageMetadata": {
+          "candidatesTokenCount": 2,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 7,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 7
+            }
+          ],
+          "totalTokenCount": 9,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: candidates[].index"
+    ],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ]
+  }
+}

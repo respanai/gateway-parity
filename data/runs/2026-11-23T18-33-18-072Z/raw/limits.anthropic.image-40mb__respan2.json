@@ -1,0 +1,32 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[55934301 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 0,
+      "transportError": "timeout",
+      "durationMs": 300004
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "transport error: timeout"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 64,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Pick level 2."
+            }
+          ],
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "o",
+              "strict": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ]
+                  }
+                },
+                "required": [
+                  "level"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 858,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "{\n  \"level\": 2\n}",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqMBCqABAVjVB3sOqZqFnmKFU+ULFzbvj+DhwVN2fnQGwao1MV6nN06Zki/hMeSo9+7b2kBmt13IQFmtc641RwgI22gSU9No7AS5KDsuX2eH2tYD457mxZzse2r8Sij6kjDLT0Ta1Z94ytxrG/SBPSxgSr3m+L51ZmtFmxs+066R68kHAu0e0a5BJAdQn0Nepfm0Zm8JppJdv7q7WqQ7RxXQbER0pg=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341321,
+          "id": "SP4Ra7KqOsvokPIPyLbJiA0",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 6,
+            "total_tokens": 16
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 64,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Pick level 2."
+            }
+          ],
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "o",
+              "strict": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ]
+                  }
+                },
+                "required": [
+                  "level"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 676,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "{\n  \"level\": 2\n}",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3tGCBcR5VnWI5DkxqIgItJ9/c4QP2fays8elcdyFwesZWr+ihRe5mzGPZib3pkjXTbm4Y0eLW7UFCA9oCAqp/IjJ1+rEZlcyxKmf+3jKyoj5z40DWcUT5+W+6q0hBMLM/pT6a66Sre3pc84AnnNh0658ltyGLoBbVWyBKSz/kgp9YZglDPbzD1yK2mfH3i/vEAcV9vuHPketjSUdRc="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341322,
+          "id": "Sf4Ra5mTLY2aodAPrdK-kAI",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 6,
+            "total_tokens": 16
+          }
+        }
+      }
+    ]
+  }
+]

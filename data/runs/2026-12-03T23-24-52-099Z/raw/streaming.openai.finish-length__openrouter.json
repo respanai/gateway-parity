@@ -1,0 +1,92 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "stream": true,
+        "max_completion_tokens": 16,
+        "reasoning_effort": "low",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 726,
+      "events": [
+        {
+          "data": "{\"id\":\"gen-1796341242-NU2Se8PqQpbGmX5ILF4M\",\"object\":\"chat.completion.chunk\",\"created\":1796341242,\"model\":\"openai/gpt-5.4-mini\",\"provider\":\"OpenAI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null,\"reasoning_details\":[{\"type\":\"reasoning.encrypted\",\"data\":\"gAAAAABrEf37qialHTRaHxVfslBfdceELM0C_SdAeS_Xt_-r4YvM4vvzAcfTzCmcMdggVHKl6BMzsA7aq5VlHAC5ebIIGMjNNMoTPwY5Szxo8Nerj8aF1hdvfliZZN70cnohpYUZJ2BOzXhDTA17LY_ultQ2sNY-oc09_2dH1w6-YHkpQYQ68GTMgnVIQH5e2ZTGxueIs_fXTtZsFdW51hHNqedYXMwLzlWgVONL9MblIHglDnuqLWXa7GVcEKSBG5eGg1sQAJPCFIRocStk7SoUrHBMz9jUmbUHKhw43N78mFklDtP3zCALyGbE4KiKKipbeNyvSOMEIrDJboRK4xK0nAWyxnrLAFFSLji1-ZoRmA3e8lL4juI4WgXV0qADVMQKMRCrylXZY2ZXgXs4bQrRVt0D976G4y1Ar9vhngy_KtzmEDoJq-QG7Z8OUI3TgsIJ4gQAbIQnevIXkq7uz6COSwEECPJo3Xdp9hgRJTWnyAok68HB50dcgiLOj7fURpunGkue0_rpZL3YwJmAJFz5rjF5Bd3TjEm5Pn-YnXS4u5t42yDhNALm1_g9n_xGNCCvulDO_qRjDv9qU8aSFIQEJwBfdFn4SBVd7jolw3WpSyBTGlr38SN8CLvYVx6E1hkjPpaKS_DQZNoUGgsVF7z2kisogq8vL6_c-W_e1gFuk7lyr8z84T-gQgsmaDROpjMMNL2y_H-KTE_RU81lTYxaCxvIjTiRJvLYyZCXu0g30KhSZTTIPF8JdhPoprLCNJefc8HPYm-73weMt0O8ZdF1Xvt9RfcSLCRgJcxmIOx-ThBs-p8547GXt6Lh1FWDIZ1yYFo17tu8Rtb-3KSrqmnYzCUfuvfnmQO8kicFx5BqyPw7t17O0chS623EWkO89vk4cn9uC6-SZBwwXef8ZwgNHnARZZtpgOaFx4BvYeX8WODIcnyXSJjn58JBZGRm9gcsDE1IGwyWLc_ESdeDVl4gXUEfUyZPE9X28Gzq_zI-vIWXdPPM7dav6IofAQmy-O7rz_FxzHuqCVo9XpspCQl5_07h1lzyw5Ku3Ri6370710yA6IVxPSUB3Ab_umBLQjE7GP_nrFkbIyzTZRF882CfnJeiMNhcbfZIoTAYxlpFZEseR0GDXNu1zpyN62m8dmsNYiIZu9dxM23CwzOrVw-uvfHUwnsN2xp3y7C21rEja3nTKIScJXXf1-I2xErfV3Ly60LiTfIBprtLd_q-e3VkwBnHGUugI7oTWk_a5ttakrwTozR7e0syoUUAE-3AV0-xuyZ5iIO9ot6eonyPCNTEnJWz2CL2CWis6jXxYryV02IiALTa74C52IGHsZuxXmnwtgZn8KSc91MBRvnRvx8bhEWR9YEi51fcQgA9ZiyPA6WUqLcx5Y-7_DtEVM9Y3CpNqwfKBcyGjC4m2JqaXPH9W6otIYJKbrcnLEW2fN-B-qQQhyvzBgCbLcVATC4DcSp8-KGozpwh2EAHa2R9g7K4sVuC1wM_92m7TeTSWehLTJ2IaTupZYfwrohdsjXaiV94C6H0RNXxAOz_gpYLBJzifmyHmqLN8jQLh9mr2AiAzj5Ckjv27HXPSfd1tZYWnKNvwqmX3Eei_UXxqA9xKPFi9C8S-zKb1DGRwVT7C0kkUMhTTBd-szAXObYCCdFfWMMH3ZDT_9jcHGf3l8bFz4Ox4bmJp5MmLY1W-pnBnw_mpKwZ4qIPH7pBL6BZiD4rfpZz_FaodGzNOrfaLxdgFq5tYAspjX_fy9yNrTpQD0erCyhIrlQyTwjPFK7aqJ58DdLs9D3yvfwCpw3xBATx0QRtDBkJkpiY5pi2ihIgBzAtrRfZz37wcC_eeM-7imNsWspB4ewT_QF9xbYjRdj8CcPx11j1LMHHHSqJuSWUaUB72UM4g8CF2OgYGHnzNI09_D_JUK7ADThFx1AyfAj1pLyemLE4SQjeoddAqISsEjOUGY1iyp5yKHJPm5lIj-nrGSdVLxKWr8XkWG7hlOpps39hbF8VznkS6KvHwPfbQpbuz32ASLakf1gdnzrhdeK6T6sYof3P_9_wvheaVpniE_CmfrQe0W5ftw9aShstsXehUm1Qf0l9CjMhIp-INec5EWjuSA0pnBcYpzCXRJ0lJ7JuhPTqsjY5QINPmuOxVii_RwV9yNhy-8lW4vHtWFjjCWi1XqrNyAsbu4cZb4iPLRUXOBSeIGT8zu6YypTyxYCC81ybmqoZd1NYOdgVYk9Fzc-yWsC5C0N6o0mUilTwECfgRQXHJQbGNvPr2lH7v8XJxQCLwivU3ew7yzUnBARZEU54RrX7mHD38zgT1ak-vRHs2iSWagufyUB3GyAtKyJ6r4BRTe1P7r-xrXS3HBb3cxBDPcPvQNk_FE_Jr1XR3-mW_T76Bpo-Fr76A9FFUICBZsW1N1lmD4CPaAMKg4F-x-h_C9z6vLUsWkaxNRe13VjmDOg-hIHtUvfoKHGMKU6PP-RIgmdmpQk=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjQtbWluaS0yMDI2MDMxN3xvcGVuYWkifQ\",\"format\":\"openai-responses-v1\",\"id\":\"rs_0d75b970b94ad871016b11fdfae76c87d1841800c4b9ea589e\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796341242-NU2Se8PqQpbGmX5ILF4M\",\"object\":\"chat.completion.chunk\",\"created\":1796341242,\"model\":\"openai/gpt-5.4-mini\",\"provider\":\"OpenAI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null},\"finish_reason\":\"length\",\"native_finish_reason\":\"max_output_tokens\"}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796341242-NU2Se8PqQpbGmX5ILF4M\",\"object\":\"chat.completion.chunk\",\"created\":1796341242,\"model\":\"openai/gpt-5.4-mini\",\"provider\":\"OpenAI\",\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"length\",\"native_finish_reason\":\"max_output_tokens\"}],\"usage\":{\"prompt_tokens\":16,\"completion_tokens\":16,\"total_tokens\":32,\"cost\":0.000084,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.000084,\"upstream_inference_prompt_cost\":0.000012,\"upstream_inference_completions_cost\":0.000072},\"completion_tokens_details\":{\"reasoning_tokens\":16,\"image_tokens\":0,\"audio_tokens\":0}}}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: event:delta.provider",
+      "extra field: event:delta.choices[].delta.reasoning",
+      "extra field: event:delta.choices[].delta.reasoning_details[].type",
+      "extra field: event:delta.choices[].delta.reasoning_details[].data",
+      "extra field: event:delta.choices[].delta.reasoning_details[].format",
+      "extra field: event:delta.choices[].delta.reasoning_details[].id",
+      "extra field: event:delta.choices[].delta.reasoning_details[].index",
+      "extra field: event:delta.choices[].native_finish_reason",
+      "extra field: event:finish.provider",
+      "extra field: event:finish.choices[].delta.content",
+      "extra field: event:finish.choices[].delta.role",
+      "extra field: event:finish.choices[].delta.reasoning",
+      "extra field: event:finish.choices[].native_finish_reason",
+      "extra field: event:finish.usage.prompt_tokens",
+      "extra field: event:finish.usage.completion_tokens",
+      "extra field: event:finish.usage.total_tokens",
+      "extra field: event:finish.usage.cost",
+      "extra field: event:finish.usage.is_byok",
+      "extra field: event:finish.usage.prompt_tokens_details.cached_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.audio_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.video_tokens",
+      "extra field: event:finish.usage.cost_details.upstream_inference_cost",
+      "extra field: event:finish.usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: event:finish.usage.cost_details.upstream_inference_completions_cost",
+      "extra field: event:finish.usage.completion_tokens_details.reasoning_tokens",
+      "extra field: event:finish.usage.completion_tokens_details.image_tokens",
+      "extra field: event:finish.usage.completion_tokens_details.audio_tokens"
+    ],
+    "minor": [
+      "missing metadata: event:delta.service_tier",
+      "missing empty field: event:delta.system_fingerprint",
+      "missing empty field: event:delta.choices[].delta.refusal",
+      "missing empty field: event:delta.obfuscation",
+      "missing empty field: event:finish.system_fingerprint",
+      "missing metadata: event:finish.obfuscation"
+    ]
+  }
+}

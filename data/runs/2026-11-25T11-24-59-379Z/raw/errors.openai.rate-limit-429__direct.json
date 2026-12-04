@@ -1,0 +1,82 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": "[12583005 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 300000
+      }
+    ],
+    "responses": [
+      {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "x-request-id": "req_f81a4c0d30ed46b0be21127afd5cd0a4",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "2000000",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 6475,
+        "body": {
+          "error": {
+            "message": "Request too large for gpt-5.4-mini in organization org-REDACTED on tokens per min (TPM): Limit 2000000, Requested 3145730. The input or output tokens must be reduced in order to run successfully. Visit https://platform.openai.com/account/rate-limits to learn more.",
+            "type": "tokens",
+            "param": null,
+            "code": "rate_limit_exceeded"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": "[12583005 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 300000
+      }
+    ],
+    "responses": [
+      {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json; charset=utf-8",
+          "x-request-id": "req_ab7f3b4b74a3496586ec3fc0c4f4e3a1",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999999",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 10572,
+        "body": {
+          "error": {
+            "message": "Request too large for gpt-5.4-mini in organization org-REDACTED on tokens per min (TPM): Limit 2000000, Requested 3145730. The input or output tokens must be reduced in order to run successfully. Visit https://platform.openai.com/account/rate-limits to learn more.",
+            "type": "tokens",
+            "param": null,
+            "code": "rate_limit_exceeded"
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gpt-5.4-mini",
+        "n": 2,
+        "max_completion_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 84,
+      "body": {
+        "error": {
+          "message": "several choices (n > 1) cannot be represented",
+          "type": "bad_request",
+          "param": null,
+          "code": "bad_request"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (400)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

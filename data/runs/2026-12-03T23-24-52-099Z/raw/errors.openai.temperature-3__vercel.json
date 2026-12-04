@@ -1,0 +1,49 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 16,
+        "temperature": 3,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 108,
+      "body": {
+        "error": {
+          "message": "Too big: expected number to be <=2",
+          "type": "invalid_request_error",
+          "param": "temperature",
+          "code": "invalid_request_error"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gpt-does-not-exist-9",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 82,
+      "body": {
+        "error": {
+          "message": "Model 'gpt-does-not-exist-9' is not available. See the available models at https://platform.respan.ai/platform/models.",
+          "type": "invalid_request_error",
+          "param": "model",
+          "code": "model_not_found"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

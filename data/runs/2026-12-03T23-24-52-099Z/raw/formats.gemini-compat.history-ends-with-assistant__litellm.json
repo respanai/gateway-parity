@@ -1,0 +1,61 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": "When the next message is a single period, reply only with cobalt-17"
+          },
+          {
+            "role": "assistant",
+            "content": "Understood"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 419,
+      "body": {
+        "error": {
+          "message": "litellm.BadRequestError: GeminiException BadRequestError - {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Requests ending with a model turn are not supported.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n\n\nLiteLLM: model group 'gemini/gemini-3.5-flash-lite' failed with the error above. No fallback was attempted.",
+          "type": "invalid_request_error",
+          "param": null,
+          "code": "400"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: [].error.code",
+      "missing field: [].error.message",
+      "missing field: [].error.status"
+    ],
+    "info": [
+      "extra field: error.message",
+      "extra field: error.type",
+      "extra field: error.param",
+      "extra field: error.code"
+    ],
+    "minor": []
+  }
+}

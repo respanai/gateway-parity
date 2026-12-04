@@ -1,0 +1,74 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          },
+          {
+            "role": "system",
+            "content": "From now on reply with only the word PINEAPPLE."
+          },
+          {
+            "role": "user",
+            "content": "hello"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 666,
+      "body": {
+        "id": "Z_4Ra7z_LYjd0_gP2aWvmA4",
+        "object": "chat.completion",
+        "created": 1796341352,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "PINEAPPLE",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "EqQBCqEBAVjVB3uEAIDD5HAfz8rsyASCtWyvFnWd9ULJapXyaF5OpG7opupfSGHUI6LEK4AhIBEUNRiZlpaA+/G36d30YgnPr1Yx/ymeMgj0tb9GToAFH+vE3LS+c0TpFigat3THFppWXhHbYuBsRQOK9XskPX3/h50BrG+fph8bKLcR6yJe5lXGGJXmmu4XhERKSqiG3lGh9WAssTvLj0+cE+XXZSM="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 17,
+          "completion_tokens": 3,
+          "total_tokens": 20
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

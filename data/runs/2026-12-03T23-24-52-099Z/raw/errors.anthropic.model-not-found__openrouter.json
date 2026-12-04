@@ -1,0 +1,53 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-does-not-exist-9",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796341018-kO6wKZG1Gb6Wg8KLeLa4"
+      },
+      "durationMs": 43,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "anthropic/claude-does-not-exist-9 is not a valid model ID",
+          "error_type": "invalid_request"
+        },
+        "request_id": "gen-1796341018-kO6wKZG1Gb6Wg8KLeLa4"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: error.error_type"
+    ],
+    "minor": []
+  }
+}

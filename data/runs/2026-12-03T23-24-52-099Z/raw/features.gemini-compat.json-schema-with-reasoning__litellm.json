@@ -1,0 +1,133 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return greeting hello and score 1."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "r",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "greeting": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "greeting",
+                "score"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-ratelimit-limit-requests": "15",
+        "x-ratelimit-limit-tokens": "250000",
+        "x-ratelimit-remaining-requests": "12",
+        "x-ratelimit-remaining-tokens": "249602"
+      },
+      "durationMs": 3541,
+      "body": {
+        "id": "HP8Ra86CJM-e6tkPjfeToQM",
+        "created": 1796341532,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\"greeting\":\"hello\",\"score\":1}",
+              "role": "assistant",
+              "images": [],
+              "reasoning_content": "**My Thought Process: JSON Construction**\n\nOkay, let's break this down. The user is requesting a very specific JSON output. I need to deliver a \"hello\" greeting and a score of 1, strictly adhering to the schema provided. No extras, no nonsense. This is a simple request, perfect.\n\nFirst, I need to understand what's required and how it must be formatted. I've identified the core requirements: a \"greeting\" string and an integer \"score\", both within a single JSON object. The schema defines the structure. It *must* be valid JSON; no extraneous text, no comments, no control characters like tabs or newlines, and it needs to be properly quoted. I can't deviate from this.\n\nThe schema defines an object with two properties: a string called \"greeting\" and an integer called \"score.\" I can create this JSON object: `{\"greeting\": \"hello\", \"score\": 1}`. That satisfies the structural requirements from the start.\n\nNow, for constraint checks. I need to be absolutely certain this is valid, so I need to go through it carefully. The provided structure looks solid; however, I need to make sure the format is valid, that there are no hidden characters that could be interpreted as control tokens, and that the output adheres to the structure. I'll need to go through and minify it; this means stripping out any whitespace that's not strictly necessary.\n\nI'm removing any newlines or tabs to produce the minified version: `{\"greeting\":\"hello\",\"score\":1}`.\n\nFinally, I'll double-check everything against the schema:\n*   The \"greeting\" property is a string, and \"hello\" is indeed a string.\n*   The \"score\" property is an integer, and 1 is a valid integer.\n*   Both required fields are present.\n\nExcellent. That's a properly formatted and validated JSON response, which meets all the requirements perfectly. This should be exactly what the user is looking for.\n\n\n",
+              "thinking_blocks": [
+                {
+                  "type": "thinking",
+                  "thinking": "**My Thought Process: JSON Construction**\n\nOkay, let's break this down. The user is requesting a very specific JSON output. I need to deliver a \"hello\" greeting and a score of 1, strictly adhering to the schema provided. No extras, no nonsense. This is a simple request, perfect.\n\nFirst, I need to understand what's required and how it must be formatted. I've identified the core requirements: a \"greeting\" string and an integer \"score\", both within a single JSON object. The schema defines the structure. It *must* be valid JSON; no extraneous text, no comments, no control characters like tabs or newlines, and it needs to be properly quoted. I can't deviate from this.\n\nThe schema defines an object with two properties: a string called \"greeting\" and an integer called \"score.\" I can create this JSON object: `{\"greeting\": \"hello\", \"score\": 1}`. That satisfies the structural requirements from the start.\n\nNow, for constraint checks. I need to be absolutely certain this is valid, so I need to go through it carefully. The provided structure looks solid; however, I need to make sure the format is valid, that there are no hidden characters that could be interpreted as control tokens, and that the output adheres to the structure. I'll need to go through and minify it; this means stripping out any whitespace that's not strictly necessary.\n\nI'm removing any newlines or tabs to produce the minified version: `{\"greeting\":\"hello\",\"score\":1}`.\n\nFinally, I'll double-check everything against the schema:\n*   The \"greeting\" property is a string, and \"hello\" is indeed a string.\n*   The \"score\" property is an integer, and 1 is a valid integer.\n*   Both required fields are present.\n\nExcellent. That's a properly formatted and validated JSON response, which meets all the requirements perfectly. This should be exactly what the user is looking for.\n\n\n"
+                }
+              ],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "EowLCokLAVjVB3vAkEn8s/GDYJH2DYE4rcnkF3bNxK75ExGsumMtr+m+fz2QzRHe69mv91syoU55QQbAGkT4aktR89qa6ot/3bi4idwRKQ6jv2DaDLKIHIGKcItJoQn4AgdTpIIwR3GB67ynuqSkSv/jAgE6EYjmAKA2dP6RLU0GeN7acAwoFD+DfFl5iczDB8F+o3tFnCFUOlWOY6VGndEVPkB7V6TbxkLM6euiFF6JTrfyICIXWxk8RoJ+d1RDxndm9UIBKxmPRZrcZcrMQFky2yXSCITGVSixXx3uz9YRmG5oEOu6fKWtHvpnG1oiXG872M3d9Ks9515ULeMTLCj7NbG3+I+iUjZ77z0FnTzaefdHGvhZUphm0X8Jb1xXmBMtlFnn4xQNu9HT2MAKoQkbmmAvKv6RaEfLgmqLV7GoPb/ie6z3dIqU7IcCwFKmJ6ZAPFDqaPzR2gUx+a8IPeJGA14ZQ+KetHxMZ2btFmT5hFq6q9PdZ4DoUKpl60HPc4A45KzsmkGHbBHd1qUD41akzRM1NyYXvGszxUCJ4iOhbXk5Oejf1dgsBaW7hKrE3QKYqiWWfTHC7ECKdnKoUYIkQ9I3myA5amgXPKfU6dcAUs5BRzPByJvIn8jeuEEqkB9TU9TiHn8fAGCtatI8xkPIuiw+t+j4GbSdSED+Ak5jzONUieVc68hl4b+z+WWdpe/LEp6Ijlf9+qwfw174tli/UWyY7ZJu/ScEna8+RMsOy+MpeI0bR3BeYLSOOjFOWStaEXdV/AajMOcpvk2Td5TlsjxD6EZVuV+rNs0Hr1gKJqwNBxL+M4DAYzCVEJ5zsa2UkeDiq23OMWdBefKc+r5oyFeARAdiYIPQMkd46VKYr0bEQkMPvHFS+JBOgL9GptP7KtiWCzSuf4B3WAoia9M/vR/y+PADFvYzELFrRoR38XZV/LogmkEXUOi9z9gk4nufJ1xHZD8KDF7sBcy0KoIcdVt0jhPngb0pYwOo0lUoXo40dJ+YASJQRmzovRQqDY1FP5fIe8/H7nOlUqZvnAbjiQFBcOfP57jTBnqWTLsjT3QWNtYuD87q3Ret9LYETbLm/i+Rqk72sKgZUKgZimVgxN3pvo6fBF3FjrTFdACUqNbWQD6aaPf6wlV2fND0Q8PlvjZahQ2BhKsB1601iZohLavfPT4pGF0wwitLcF129B54LTyVZDDk9gc6XVJpkrqVzjzRweKxtvNx4qr5ZxSRl8YHdIFwLpET/J0YXuzSc2Xo7iWDRLUmFc72FOg5fOuGHHgikjgGMSOA6nq87pLozcUax4EBnP+AiKc1FNCqFsBADg2mLccnVGsSwjSsVOoRt751v/zou2nDuCJPhUr5ea+Lx0v3HeDLZNrfFSCbJxVh4RliVBrzVDuGf40aRCwH+AWsMScFY1VehywA9JH/XjYDRrma+0PDHip2aMOlWRuu95vnRFj8FAyBl6D9U0dVnDEASaORyt7P+iG7vy9cgr/+jYawfsAQc2rB73cQiufq0Oq2eP5CUHjhLZs1Jdb5jJOlBKZ7HQUUQ33nd8VnqFgsbJt37k2s54KDHP/p9CqWvPb7qaMK2bpKBJx9HVSmYhIS5AP9fd8KFKlKSdQBJP9QVQLkse0KXX/7dKFQJkpT/sC6XSNUptlbqBLGpfOJ+GEKHkceeOqW/jzOTXq0Zf9BpJaPws+s6vMwPtRVw44WMIPGEDvuWFTNMxNu5NpEW7pSzA8IZuKscf5mYnUNTrwo3YPxG+aZEj5FkcDrx0q0Fu8ktdy+uzxnJHX06wy06B4BM9K8nD1f4KvaTgH143VLsyHdHk+sIufR757UMQ2nOiIvSo64ZCcpQTjwiNZknQ8ydG/FqWbxo3IbFiHCoB/lbYHJAzUljLjM+g=="
+                ]
+              }
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 389,
+          "prompt_tokens": 9,
+          "total_tokens": 398,
+          "completion_tokens_details": {
+            "reasoning_tokens": 380,
+            "text_tokens": 9
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 9
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.reasoning_content",
+      "extra field: choices[].message.thinking_blocks[].type",
+      "extra field: choices[].message.thinking_blocks[].thinking",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier"
+    ],
+    "minor": []
+  }
+}

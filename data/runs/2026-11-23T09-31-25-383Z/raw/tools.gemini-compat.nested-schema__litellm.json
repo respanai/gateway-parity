@@ -1,0 +1,181 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "book_trip",
+              "description": "Book a trip",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "traveler": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "seat": {
+                        "type": "string",
+                        "enum": [
+                          "window",
+                          "aisle"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "seat"
+                    ]
+                  },
+                  "legs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to"
+                      ]
+                    }
+                  },
+                  "budget": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "traveler",
+                  "legs"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 815,
+      "body": {
+        "id": "3AgEa_zTA_abur8P_9uU0Qo",
+        "created": 1795426523,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "provider_specific_fields": {
+                    "thought_signature": "Eo4BCosBAWkUfRNtjnHD62zBLdRdnu2MH4K42EnqizUbAeJfRL5xmIm5xedGJH90VAo2FMwgIvyMEGMtB1WE4tIhtzAzb3lA1e1xhl40DqbE3IIn+FcOYlKEHcx+o2/aOqYdqtakH4lr0v28oSARPB/FCWh1nhzgGX+AUMLMxOG4eV+UFonJljcTMlswkAK8Ew=="
+                  },
+                  "function": {
+                    "arguments": "{\"budget\": 300, \"traveler\": {\"seat\": \"window\", \"name\": \"Ana\"}, \"legs\": [{\"to\": \"Rome\", \"from\": \"Paris\", \"date\": \"2026-12-01\"}]}",
+                    "name": "book_trip"
+                  },
+                  "id": "call_12267989867103586718__thought__Eo4BCosBAWkUfRNtjnHD62zBLdRdnu2MH4K42EnqizUbAeJfRL5xmIm5xedGJH90VAo2FMwgIvyMEGMtB1WE4tIhtzAzb3lA1e1xhl40DqbE3IIn+FcOYlKEHcx+o2/aOqYdqtakH4lr0v28oSARPB/FCWh1nhzgGX+AUMLMxOG4eV+UFonJljcTMlswkAK8Ew==",
+                  "type": "function"
+                }
+              ],
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "Eo4BCosBAWkUfRNtjnHD62zBLdRdnu2MH4K42EnqizUbAeJfRL5xmIm5xedGJH90VAo2FMwgIvyMEGMtB1WE4tIhtzAzb3lA1e1xhl40DqbE3IIn+FcOYlKEHcx+o2/aOqYdqtakH4lr0v28oSARPB/FCWh1nhzgGX+AUMLMxOG4eV+UFonJljcTMlswkAK8Ew=="
+                ]
+              },
+              "content": null
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 61,
+          "prompt_tokens": 184,
+          "total_tokens": 245,
+          "completion_tokens_details": {
+            "text_tokens": 61
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 184
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].provider_specific_fields.thought_signature",
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.thinking_blocks[]",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].message.content",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier"
+    ]
+  }
+}

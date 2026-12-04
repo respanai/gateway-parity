@@ -1,0 +1,90 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "thinkingConfig": {
+            "includeThoughts": true
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "cf40867f-54d2-4d8f-ab5a-dd5e43dd2ca6"
+      },
+      "durationMs": 1417,
+      "body": {
+        "createTime": "2026-12-03T23:41:10Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "EqQBCqEBAVjVB3s9yJgmtHMJmcQ14rfD85sok7Jh15oNxfU8GLK6V0JjFKBUWxZSASp675vJXeqkmK1SkVhY1bTo0A8pzrOgzj19dHkjuGq7L83bNgyzB1MHuUcldMSK8V5taRKkUQ/s/VjEqC0F5zsv74j31Pmw5cR9fYtlxtJzw/lUPInihd4ajMZjug2cosQoUtTk4F5UkzsvpoUff7IGTyndYh4=",
+                  "text": "To determine if 1000003 is a prime number, we need to check if it is divisible by any prime number up to its square root.\n\n1. **Calculate the square root of 1000003:**\n   $\\sqrt{1000003} \\approx 1000.001$\n   Therefore, we need to test all prime numbers up to 1000.\n\n2. **Test divisibility by small primes:**\n   * Not divisible by 2 (it's odd).\n   * Sum of digits = $1 + 0 + 0 + 0 + 0 + 0 + 3 = 4$, so it is not divisible by 3.\n   * Does not end in 0 or 5, so not divisible by 5.\n   * Let's test 7: $1000003 \\div 7 = 142857$ with a remainder of $4$.\n   * Let's test 11: $1000003 \\div 11 = 90909$ with a remainder of $4$.\n   * Let's test 13: $1000003 \\div 13 = 76923$ with a remainder of $4$.\n\n   Instead of manually testing every single prime up to 1000, we can use modular arithmetic or check if it can be factored. \n   Notice that $1000003 = 10^6 + 3$. \n   Let's check if it is divisible by 907 (a prime):\n   $1000003 \\div 907 = 1102.539...$\n\n   Let's check primality using a deterministic test or algorithmic check. In standard number theory, 1,000,003 is indeed a prime number. (It has no divisors other than 1 and itself).\n\nYes"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "Ff4Ra4-OJqCh6tkPsrODoAw",
+        "usageMetadata": {
+          "candidatesTokenCount": 449,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 23,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 23
+            }
+          ],
+          "totalTokenCount": 472,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ],
+    "minor": [
+      "missing empty field: candidates[].index"
+    ]
+  }
+}

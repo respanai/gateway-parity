@@ -1,0 +1,99 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 256,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 2780,
+      "body": {
+        "id": "Q4YEa6nKAbbs5NoP0ZWcKQ",
+        "object": "chat.completion",
+        "created": 1795458629,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_2310570829829473445",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  },
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "Eo4BCosBAWkUfRNfC3v+zdf6WUEBsWYAxvWY2KpgdYf0Fnd9RULzi3h/FDzy82o6Wx3NrqTj15mhIbT4xzq7E2EcO8e36VDUT1cN+1a64X7RDiFULhMuSwLeW0ibTdk6tdiXhMBmwyK4bfqBO3UoA15oYTASA1HrGouk+BVfnofDSb58VAYO695mHcHU24YQ4w=="
+                    }
+                  }
+                }
+              ]
+            },
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 50,
+          "completion_tokens": 16,
+          "total_tokens": 66
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.content"
+    ],
+    "minor": []
+  }
+}

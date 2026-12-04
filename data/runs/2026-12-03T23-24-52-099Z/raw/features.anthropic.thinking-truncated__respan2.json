@@ -1,0 +1,78 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 200,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Prove that the square root of 2 is irrational, then prove there are infinitely many primes, in full detail."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1425,
+      "body": {
+        "id": "msg_011ChfgJWvJ7CZJSKz91MMMb",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSpQkKEAgUGAI4AUIIdGhpbmtpbmcSDOBZQSot8yvS1MjqXBoM9w9TDFQWxk1YU1lCIjAXF1SaqExy+mrHSN+Axd7kH2Yr6j5u5hKtXzHS56L/mVF5cvdwTGrMl/ivzq+xpiMqwgjXJ/xYfd7fF44th1rPdq5WgURX6AH8XXSoyq0Td4YbnwsPMH26K+xjRxblDegv1WzG4o9FdqljIcrE47Vw5eed2M4/ANBgBpUxUB2reilCnJ+YBwxSE6PNeV9Vj0C20wT2Dm/G/hC+mcnZB1OCBU494t4Voq3BunaAX9DnMelkmdQEHmjFlzIX6wvF8uLy0jtk53ysYH8z+fVdG/obK4xZQ8mbxVymIqDbduYIS58ac4wrI4SJMEopJ2ytr/Y39dBO05I88q4TvQ+wfjxTU84b/g7ff25zOmJUt7zHhctdbWLcr/LPuGJH3D2FutCeYpRKMkxn0jwEMVXgWBOAqXCuGAi+4MfKWC+Ep0bnG70Na1Njn0Z+Cqvjqh/3PAj3pkXOwIHCJ+7oclqFWQWIk5buRDcfKMHc6l3OBirMxnQQZmOTVlmnASLXMfBSJuA4ebqLOuAFYMVHQ9pMfJE3GOxcrxDS71wqdIrFzKuB5IyGAxCa00Cv76qZpU43w2CefTxR/oXoBihf4FN5bHkSl7KW7OKcjYdm6+VqKZYog+M+vs9UvJ0QEYoMx0LTnsIhXSUlgzmFXO4in12kp3YT+BwFnPkCF0TORt/Ena0C/6siLWjCpElvub++gK51sS1PRyr1Ztcfd0deRO3ZixqCPWxx6X3W67ZZnectLspFOxr4GqrjRtf1ooPq8Kw5iIG+ipfora4vyRDD7hIKnw8QaD0ei78ZFHd2PFokGhGD74CnaygeuCUOWJ5VHYDtHw4/BkD2H0Bhmgr5t8/R31njE/EFeiS9ayzA2tuwKivAd5+XsGjCZ9d9xTv1uIwcrWuGkI1jLAti19EsATl9qXd3Q327GCpQadDFa9JeF2Ll1eZpsF0NucMBJfkTx/3FD3jZaPERUcEvzfCSINx6yKSdU+gCt8Z46mdHQt3MYy7bV3JCEEArtA+QTwDtj1er7Mb3M3kA0t+tbTKkDotoFOBhGY+SZm6q2wpXI62GxQLWpZzUptvaSYpfow7k6i8lfFZ/G5PRytFeimKA8RriHlnTtTixyWtbYdcrGwHdzGdsWCuHEBcnyV4ODFRdw1ElDWOZGQs+9xkrDJQNiFg4uZ7Vwfu9sxQ8y+av8X51BQ5x8P4X5YMw29mds/muWCYJ3R3di4qBtrrlUk4KLKbEIvAXvuUnjGa/cf76Evj7kiK1aA6LSx75tqatA65CQZkTDsSbXtczqDyUgW24jkS/j/AIKfS13OyvQvwYzUkc4HJR5sx7Enu9nj69XdAH2YEhK1XwqgXgwE64SI4EMMkgxsDS/iC7z+9kI7t1hEwvSNZ4jwM4NNZdnk7H0TxvA+n9LlObAURUDyNzRiqFevozvQjYe9iKN6hWveUjHcOBi6iN2dFhj5gXyCkXAHl/o1vhEhS62tsWaFhSI4xIxzyC9A3T3tYcgrOXhlXssx7rHHXgpuwih+rVGAE="
+          }
+        ],
+        "stop_reason": "max_tokens",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 42,
+          "output_tokens": 200,
+          "output_tokens_details": {
+            "thinking_tokens": 200
+          },
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

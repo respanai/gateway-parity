@@ -1,0 +1,66 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 654,
+      "body": {
+        "id": "jvsRa431Gujs5NoP7tzckAI",
+        "object": "chat.completion",
+        "created": 1796340622,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "For over a century, the granite bones of Cape Sorrow Lighthouse",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "EqQBCqEBAVjVB3tw19Gjfi73i6mGQfpj2ShZOcFRlU4XL0lP378IrYFLGKpBwfjJApWjoF7ldt+Y4dLMDETtzC0jjvRjRKVULeZrhibF066qso+gO2HUWtKnnpvvmUiS+gLscR7Xf0pe+9RLVVqbRV6A38weHhJyXEnILTr61emmtykN9Nq9JQxwSwxqw4moawyavPLwMeGyRsVwWdFn10Z7xEviseY="
+                }
+              }
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 14,
+          "completion_tokens": 12,
+          "total_tokens": 26
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

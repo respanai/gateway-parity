@@ -1,0 +1,146 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "tool_choice": "required",
+        "parallel_tool_calls": true,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false
+              },
+              "strict": true
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1003,
+      "body": {
+        "id": "gen-1795426150-Bz9KerVzu1Af62WkJZXP",
+        "object": "chat.completion",
+        "created": 1795426150,
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_51710d7a90ba47bab3df04ffa5026d55",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\": \"Paris\"}"
+                  }
+                },
+                {
+                  "type": "function",
+                  "index": 1,
+                  "id": "call_e34e9255e4c14033b56420d9169eb1af",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\": \"Tokyo\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 52,
+          "completion_tokens": 48,
+          "total_tokens": 100,
+          "cost": 0.000255,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000255,
+            "upstream_inference_prompt_cost": 0.000039,
+            "upstream_inference_completions_cost": 0.000216
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.annotations[]",
+      "missing field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "missing field: usage.completion_tokens_details.rejected_prediction_tokens"
+    ],
+    "info": [
+      "extra field: provider",
+      "extra field: choices[].logprobs",
+      "extra field: choices[].native_finish_reason",
+      "extra field: choices[].message.reasoning",
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.video_tokens",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: usage.completion_tokens_details.image_tokens"
+    ]
+  }
+}

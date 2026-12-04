@@ -1,0 +1,313 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": true,
+        "max_output_tokens": 256,
+        "input": "Remember the code word \"aurora\". Reply with OK."
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:4000/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "previous_response_id": "resp_30F3mh7gCpMCudUtpOvurrcrjhPS-RUbpp0xyayoKy4R3Fdj_62tRliVztVjyx_u_TeeF0d8-vg1jsrWdRx84XEDiZf3dG4SCkhi-vnUEuZ67DrSpsvs6QU1QaTkM61tA0GMB_IF-eKKefd2fP1TBMKhIyMWEMdfdu8oNUpslfg8WuEwS8QILzYfRyk6Aa8Se_aYrkLMuPvWzkTURW7bZarRX3DjS8vzKSCitNu-JMqKPMEvz0uOdy057FX4RVxghNfGAsUQsZ8sOe_vDYDBVj_yVMR2qQ_ghzJSn89jAqmdnFuYGgui0x0JRDLtNI3b4L6kRdRCoPPQx2g7RFb04p8FQxjYtlqpkWI2aNEE2xrEA0Wdlh-h8WDmdwW5YT3k6Wahp8RWJy7WLWHHvroaYkfstvaGGlZ_NVYMAcbVLBbRMEMKJ6BG1-8Cfz1LqsEVeSY1n1uE6i_U-R0RFtYz7ls-",
+        "max_output_tokens": 256,
+        "input": "What was the code word? One word."
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_d9a14fd5bc1e4ded97eba24318f689dd",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 575,
+      "body": {
+        "id": "resp_30F3mh7gCpMCudUtpOvurrcrjhPS-RUbpp0xyayoKy4R3Fdj_62tRliVztVjyx_u_TeeF0d8-vg1jsrWdRx84XEDiZf3dG4SCkhi-vnUEuZ67DrSpsvs6QU1QaTkM61tA0GMB_IF-eKKefd2fP1TBMKhIyMWEMdfdu8oNUpslfg8WuEwS8QILzYfRyk6Aa8Se_aYrkLMuPvWzkTURW7bZarRX3DjS8vzKSCitNu-JMqKPMEvz0uOdy057FX4RVxghNfGAsUQsZ8sOe_vDYDBVj_yVMR2qQ_ghzJSn89jAqmdnFuYGgui0x0JRDLtNI3b4L6kRdRCoPPQx2g7RFb04p8FQxjYtlqpkWI2aNEE2xrEA0Wdlh-h8WDmdwW5YT3k6Wahp8RWJy7WLWHHvroaYkfstvaGGlZ_NVYMAcbVLBbRMEMKJ6BG1-8Cfz1LqsEVeSY1n1uE6i_U-R0RFtYz7ls-",
+        "created_at": 1796340585,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "metadata": {},
+        "model": "openai/gpt-5.4-mini",
+        "object": "response",
+        "output": [
+          {
+            "id": "msg_059e2fd8d11eda8f006b11fb693c3887d0a866448c8624f74a",
+            "content": [
+              {
+                "annotations": [],
+                "text": "OK",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ],
+            "role": "assistant",
+            "status": "completed",
+            "type": "message",
+            "phase": "final_answer"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1,
+        "tool_choice": "auto",
+        "tools": [],
+        "top_p": 0.98,
+        "max_output_tokens": 256,
+        "previous_response_id": null,
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 18,
+          "input_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "cached_tokens_details": null,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_30m_tokens": 0,
+              "ttl_12h_tokens": 0
+            },
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          },
+          "output_tokens": 5,
+          "output_tokens_details": {
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "text_tokens": null
+          },
+          "total_tokens": 23,
+          "cost": null
+        },
+        "user": null,
+        "store": true,
+        "access_programs": null,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1796340585,
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "max_tool_calls": null,
+        "moderation": null,
+        "presence_penalty": 0,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": "24h",
+        "safety_identifier": null,
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_e6cc629faffa43f2b0e08ade299cceb3",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 857,
+      "body": {
+        "id": "resp_HdGWcmKgX-eG9AXWmG1jkGiggeMpBFak38i7d2ijW1ntjjRLFOGPTW2PAKsPcOHKkVnBI62o6-Z_qfQuF9WV6YS1IrHkzhCpd9JJUK09QmqTuo4ueC1TX0-EE2w9wHI20ZHigOydZgFq2pmBZyhmXtsT-tLiiPLMi7fvljcsAzrM9suBwCcOMEe9lberKY0ILyhlS796JJ-rEL5joT_U9pe8q7ZzjBf45P9HigVOG8OoxMSxPix9W7Z_zxWf3qmrrOPbp6dENsv8kcOI8XWomCaq8MfABeB-UbTZ08UR-OnCc5MjHjKIXt90drTPpiX1QZxpB9M-te9NNaQBFTK7z9n9Yx3hrLGDUet5Jm4RgIqknqHt89tJyrDJjFHSVd_4iG9WAPE70wAbAu7iI2fy5HkMv4AGAHN32ESAOXUy4raWNfG1hWaf-a2KAg9oFHRPwfON6I1iiysqs3zGc17E43ig",
+        "created_at": 1796340585,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "metadata": {},
+        "model": "openai/gpt-5.4-mini",
+        "object": "response",
+        "output": [
+          {
+            "id": "msg_059e2fd8d11eda8f006b11fb69d3a087d08e0c3f066d750cd7",
+            "content": [
+              {
+                "annotations": [],
+                "text": "aurora",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ],
+            "role": "assistant",
+            "status": "completed",
+            "type": "message",
+            "phase": "final_answer"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1,
+        "tool_choice": "auto",
+        "tools": [],
+        "top_p": 0.98,
+        "max_output_tokens": 256,
+        "previous_response_id": "resp_059e2fd8d11eda8f006b11fb6900e487d092a513c16354ed7b",
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 38,
+          "input_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "cached_tokens_details": null,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_30m_tokens": 0,
+              "ttl_12h_tokens": 0
+            },
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          },
+          "output_tokens": 6,
+          "output_tokens_details": {
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "text_tokens": null
+          },
+          "total_tokens": 44,
+          "cost": null
+        },
+        "user": null,
+        "store": true,
+        "access_programs": null,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1796340586,
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "max_tool_calls": null,
+        "moderation": null,
+        "presence_penalty": 0,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": "24h",
+        "safety_identifier": null,
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: usage.input_tokens_details.audio_tokens",
+      "turn 1: extra field: usage.input_tokens_details.cached_tokens_details",
+      "turn 1: extra field: usage.input_tokens_details.image_tokens",
+      "turn 1: extra field: usage.input_tokens_details.text_tokens",
+      "turn 1: extra field: usage.input_tokens_details.video_tokens",
+      "turn 1: extra field: usage.output_tokens_details.audio_tokens",
+      "turn 1: extra field: usage.output_tokens_details.text_tokens",
+      "turn 1: extra field: usage.cost",
+      "turn 2: extra field: usage.input_tokens_details.audio_tokens",
+      "turn 2: extra field: usage.input_tokens_details.cached_tokens_details",
+      "turn 2: extra field: usage.input_tokens_details.image_tokens",
+      "turn 2: extra field: usage.input_tokens_details.text_tokens",
+      "turn 2: extra field: usage.input_tokens_details.video_tokens",
+      "turn 2: extra field: usage.output_tokens_details.audio_tokens",
+      "turn 2: extra field: usage.output_tokens_details.text_tokens",
+      "turn 2: extra field: usage.cost"
+    ],
+    "minor": []
+  }
+}

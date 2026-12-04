@@ -1,0 +1,60 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 8,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 596,
+      "body": {
+        "id": "msg_011ChKdCSDgkBmfuVCPemmV8",
+        "object": "chat.completion",
+        "created": 1795426183,
+        "model": "claude-haiku-5-5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 15,
+          "completion_tokens": 4,
+          "total_tokens": 19
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": []
+  }
+}

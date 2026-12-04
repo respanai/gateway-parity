@@ -1,0 +1,200 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 2048,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 3757,
+      "body": {
+        "id": "gen_01M83W4WFG0YHTTG8558AHWJTZ",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSpAoKEAgUGAI4AUIIdGhpbmtpbmcSDLGZOoSPjAn+VpT8RBoMr1mdGFUsql5natQEIjAqD6w7l8AAMs+XFXJsnR0oRvBcJzWiH5b3zoH61GuA1fJIP483jozbcvWWxgouduEqwQlPPnBHKe4aahoIlcjPLb/9pBFgPwCwxadXm3WPRAxBVCADaf2D6VpHLgjf4RYvsZHv80dOw4kX1+aTPN8sY1eeBYOhm+T+YHzEcQyRNdYoADgN1giYrlVXsJA+8xGt1ody8/6K3XJSsWSN3PDprke1zetel/UUWLyMCDOgclNOByO6xouO6eZcfPEj4G52uDxxsL6rjRBdeyYecg9FYYJT9eXPFIT/xiK8LTnnw5dcni6kNtMRbJ5FiRWSEn66Ir33f/wvVwoY+bWZ1UgQvNYTltLoHm6d6JEf5+qATV5I11TJlF8Oi2r3tDqoO1KZ+9VSVaPe8av80OcpbraYMd/eAUhXtfZ2RR/swY5s1MBlp+2hZHlB3PWzXsILMsQgLTAjeIWJCGH5BiPh2FbLGA19h5y/ic44I8STOFcUU6MQmDfp9bv7C1rSx+kyaybZi6qeLA2rKnrL/jEXLllZdvnFi+CRCCSTVS5GBpTTGfMpVpJ0tWNQqHpPkJu52q4ld4o3KAuzQGzKPis9OoDP3B4f7cMtwGH7/GOj1sl+18Yy/f7cKNw04sk9UMBC6c+IIdfZBPiClKysalMcRaZBx6ePrTW+9LWEdtKoc8gWzZGBqyvZQGwRM18Bz6A5SiKwyNmlcjdPrkfRYZnmNItCJccakawt4PRQtokKZtxByYP5ZNYIOR9690ZSKElR93U3wxnlkP2VDlf0RfO/+3MrMlVadX23Rdhyk/tgbwbddOm/dVQAfZ8JY3Ev1vr9iJ12Zw9cAAgdTLN5jz/frfgI27Q+xAOqj0EesKAHRdG744L0RcZH77K58NxGXG1iJ+KSbgoNBJLQz4QVllx9sX9SYdooQ90Qp4m/MDXitx3TFzOUqMPlDim6mxfW00SkEI2294vvoGtZHqR4QdL5tNIZ4VsqZ0NdvnZsR69/kt1JFWe/CUNaJgYeysiLebP86gbVjFQfGQMWJ61yFo+ztkYjh4qR88BdPT7qUVG0tAvHASyjxNeOaI85/jgzUX/6dP1Ufjd3Rk9bJvlLILN5VGltceyy28Vf12YBgd1wDn0p/rO26fseMZxhAuv5MRGlsbMT2F6H+F7w8TUDyXBsdzskSCRScqJpAka4dCBlLWIP08hBNHQLg+Vafedknc2fIYx5NDrY7xr4oF3WIudS1wqG+mU3/ikxJW3TFA5fa3L7/+TzkMUAnvDkOiaU1rBCjt7J0dCzuNDqZ7z81GzqxAgX1JNtNT2h+nq60poNvlNtQ6DKj8OOTnveSDhecDkN80tcoZUgTiTHJ+4XeHrLZh9qpDtI4oVljVXpxjwJKLRXtBjv0OYa1xQBJ8HiTOInT+SG26PIKc2lo1wtkQSZQ45nX3innh6Rn/53QfVTiYUWfldUefotrk6vAJ83eyXZyC7io+m8/Hern0YCBM4f9nry+8S+sBKFbNx4GpnWN1F0Y5IQkLXl5RlLJI1W7quc59xDQiH+tqpqxo6gC4WjnhzDqqh8bxJAmK+h/Ze6ovC3efU6PDBXeHoXc8mOor2qfNpHH7cM92HXkvYucRCSk/FqzZSTvwU4/Ty6HhAIJwuxV4FX8vx6CsLv1Vy4Sf5P9rxrQJYY4VAO5kYdEh3/BdQkQrG+6hgB"
+          },
+          {
+            "type": "text",
+            "text": "**Yes.** 1000003 is prime. It is the smallest prime greater than 10^6, and it has no divisors up to its square root (about 1000.0015).\n\nI spot-checked the small primes: the digit sum is 4, so it isn't divisible by 3. Since 999999 is divisible by 3, 7, 11, and 13, the remainder is 4 for 7 and 13, and the alternating digit sum is 4 for 11. The full check requires testing primes up to 1000, which I didn't do exhaustively, so the answer relies on the known fact that 1000003 is the first prime after 10^6."
+          }
+        ],
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 34,
+          "output_tokens": 511,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 312
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 34,
+              "output_tokens": 511,
+              "output_tokens_details": {
+                "thinking_tokens": 312
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1795426513434,
+                      "endTime": 1795426517020,
+                      "providerRequestId": "req_011ChKdcnv3sbMJV6RLYKz16",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011ChKdcoARw6txpLRepQ4UA"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "63a83c22f13e8c656dc3d6c8fab29fb4",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0002589",
+            "marketCost": "0.0002589",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0002589",
+            "inferenceCost": "0.0002589",
+            "inputInferenceCost": "0.0000034",
+            "outputInferenceCost": "0.0002555",
+            "generationId": "gen_01M83W4WFG0YHTTG8558AHWJTZ"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: usage.inference_geo"
+    ],
+    "info": [
+      "extra field: provider_metadata.anthropic.usage.input_tokens",
+      "extra field: provider_metadata.anthropic.usage.output_tokens",
+      "extra field: provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_creation_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_read_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.service_tier",
+      "extra field: provider_metadata.anthropic.usage.inference_geo",
+      "extra field: provider_metadata.anthropic.usage.speed",
+      "extra field: provider_metadata.anthropic.cacheCreationInputTokens",
+      "extra field: provider_metadata.anthropic.stopSequence",
+      "extra field: provider_metadata.anthropic.iterations",
+      "extra field: provider_metadata.anthropic.container",
+      "extra field: provider_metadata.anthropic.contextManagement",
+      "extra field: provider_metadata.gateway.routing.originalModelId",
+      "extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "extra field: provider_metadata.gateway.routing.finalProvider",
+      "extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: provider_metadata.gateway.routing.clientSessionId",
+      "extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "extra field: provider_metadata.gateway.cost",
+      "extra field: provider_metadata.gateway.marketCost",
+      "extra field: provider_metadata.gateway.surchargeCost",
+      "extra field: provider_metadata.gateway.gatewayCost",
+      "extra field: provider_metadata.gateway.inferenceCost",
+      "extra field: provider_metadata.gateway.inputInferenceCost",
+      "extra field: provider_metadata.gateway.outputInferenceCost",
+      "extra field: provider_metadata.gateway.generationId"
+    ],
+    "minor": [
+      "missing empty field: container",
+      "missing empty field: stop_details",
+      "missing empty field: diagnostics"
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "document",
+                "source": {
+                  "type": "text",
+                  "media_type": "text/plain",
+                  "data": "The Aurora Bridge opened in 1932. It is 2,945 feet long. It carries State Route 99 over the west end of Lake Union."
+                },
+                "title": "Aurora Bridge",
+                "citations": {
+                  "enabled": true
+                }
+              },
+              {
+                "type": "text",
+                "text": "When did the bridge open, and how long is it? Cite the document."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1178,
+      "body": {
+        "id": "msg_011ChPaHEUojj5JQbixhqocd",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "text",
+            "text": "The Aurora Bridge opened in "
+          },
+          {
+            "type": "text",
+            "text": "1932",
+            "citations": [
+              {
+                "type": "char_location",
+                "cited_text": "The Aurora Bridge opened in 1932. ",
+                "document_index": 0,
+                "document_title": "Aurora Bridge",
+                "start_char_index": 0,
+                "end_char_index": 34
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": ". It is "
+          },
+          {
+            "type": "text",
+            "text": "2,945 feet long",
+            "citations": [
+              {
+                "type": "char_location",
+                "cited_text": "It is 2,945 feet long. ",
+                "document_index": 0,
+                "document_title": "Aurora Bridge",
+                "start_char_index": 34,
+                "end_char_index": 57
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ],
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 904,
+          "output_tokens": 65,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing empty field: container",
+      "missing empty field: stop_details",
+      "missing empty field: usage.cache_creation_input_tokens",
+      "missing empty field: usage.cache_read_input_tokens",
+      "missing empty field: usage.output_tokens_details.thinking_tokens",
+      "missing empty field: diagnostics"
+    ]
+  }
+}

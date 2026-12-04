@@ -1,0 +1,92 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_time",
+              "description": "Get the current UTC time",
+              "parameters": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "What time is it?"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 647,
+      "body": {
+        "id": "6vsRa9jfIYiEytMPj-iW0AQ",
+        "object": "chat.completion",
+        "created": 1796340714,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_10762000196664121851",
+                  "type": "function",
+                  "function": {
+                    "name": "get_time",
+                    "arguments": "{}"
+                  },
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "EqQBCqEBAVjVB3v6efk2hycW5XrM7Kq11kSGHZOC8NUvFB+PxWJILRtQvU75i/Hipzg2wFM5uiY5nhMuLZsAickk23XDC5S7wvLJmY2fHd8w1ObiBbKPDtVzKxQ69zpA2Bpjw1xKIITsP3YJM167YoLP1XU7d6yWry15c5Neq6jwExtR2AqWiBdiE8J6pZ18WvEKpv2KywO6tBnPzLHpmNvYZicoq0Y="
+                    }
+                  }
+                }
+              ]
+            },
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 32,
+          "completion_tokens": 10,
+          "total_tokens": 42
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.content"
+    ],
+    "minor": []
+  }
+}

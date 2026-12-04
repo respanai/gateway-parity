@@ -1,0 +1,68 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "browse",
+              "description": "Open a URL",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "evidence": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 5218,
+      "body": {
+        "error": {
+          "message": "Invalid request format: litellm.APIConnectionError: 'bool' object has no attribute 'get'\nTraceback (most recent call last):\n  File \"/app/.venv/lib/python3.13/site-packages/litellm/main.py\", line 6083, in completion\n    optional_params = optional_params_for_model_info(validated_model_info)\n  File \"/app/.venv/lib/python3.13/site-packages/litellm/main.py\", line 6077, in optional_params_for_model_info\n    return get_optional_params(**mapping_args, model_info=deployment_info, **mapping_special_params)\n  File \"/app/.venv/lib/python3.13/site-packages/litellm/utils.py\", line 5786, in get_optional_params\n    optional_params = litellm.GoogleAIStudioGeminiConfig().map_openai_params(\n        non_default_params=non_default_params,\n    ...<2 lines>...\n        drop_params=bool(drop_params),\n    )\n  File \"/app/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py\", line 1903, in map_openai_params\n    mapped_tools = with_integer_enums_that_fit(\n        partial(\n    ...<5 lines>...\n        allow_integer_enums and self._is_gemini_3_or_newer(model),\n    )\n  File \"/app/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/common_utils.py\", line 765, in with_integer_enums_that_fit\n    with_integer_enums: Final = build(True)\n                                ~~~~~^^^^^^\n  File \"/app/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/gemini/vertex_and_google_ai_studio_gemini.py\", line 1270, in _map_function\n    _openai_function_object[\"parameters\"] = build_vertex_schema(\n                                            ~~~~~~~~~~~~~~~~~~~^\n        _openai_function_object[\"parameters\"], send_integer_enums=send_integer_enums\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/app/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/common_utils.py\", line 868, in build_vertex_schema\n    convert_anyof_null_to_nullable(parameters)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/common_utils.py\", line 1072, in convert_anyof_null_to_nullable\n    convert_anyof_null_to_nullable(value, depth=depth + 1)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.13/site-packages/litellm/llms/vertex_ai/common_utils.py\", line 1049, in convert_anyof_null_to_nullable\n    anyof: Final = schema.get(\"anyOf\", None)\n                   ^^^^^^^^^^\nAttributeError: 'bool' object has no attribute 'get'\n\nThis looks like a bug in LiteLLM rather than in your request. File it with one click (prefilled, no request data or error text, review before submitting): https://github.com/BerriAI/litellm/issues/new?template=bug_report.yml&labels=bug&title=%5BBug%5D%3A+AttributeError+in+litellm%2Fllms%2Fvertex_ai%2Fcommon_utils.py&version=1.110.2&domain=Python+SDK%3A+the+litellm+package+itself&description=Auto-generated+by+LiteLLM%27s+bug+report+link.+It+carries+no+request+data+or+error+text.+Please+describe+what+you+were+doing%2C+and+paste+the+error+message+from+your+log+below+if+it+contains+nothing+sensitive.%0A%0A%60%60%60%0A%0A%60%60%60%0A%0AException%3A+%60AttributeError%60%0A%0ALiteLLM+frames%3A%0A%60%60%60%0Alitellm%2Fmain.py%3A6083+in+completion%0Alitellm%2Fmain.py%3A6077+in+optional_params_for_model_info%0Alitellm%2Futils.py%3A5786+in+get_optional_params%0Alitellm%2Fllms%2Fvertex_ai%2Fgemini%2Fvertex_and_google_ai_studio_gemini.py%3A1903+in+map_openai_params%0Alitellm%2Fllms%2Fvertex_ai%2Fcommon_utils.py%3A765+in+with_integer_enums_that_fit%0Alitellm%2Fllms%2Fvertex_ai%2Fgemini%2Fvertex_and_google_ai_studio_gemini.py%3A1270+in+_map_function%0Alitellm%2Fllms%2Fvertex_ai%2Fcommon_utils.py%3A868+in+build_vertex_schema%0Alitellm%2Fllms%2Fvertex_ai%2Fcommon_utils.py%3A1072+in+convert_anyof_null_to_nullable%0Alitellm%2Fllms%2Fvertex_ai%2Fcommon_utils.py%3A1049+in+convert_anyof_null_to_nullable%0A%60%60%60%0A%0ASurface%3A+sdk%0AEndpoint+%2F+call%3A+unknown%0AProvider%3A+gemini%0ALiteLLM%3A+1.110.2%0APython%3A+3.13.18%0A&deployment=pip+%2F+Python+SDK\n\nLiteLLM: model group 'gemini/gemini-3.5-flash-lite' failed with the error above. No fallback was attempted. LiteLLM Retried: 2 times, LiteLLM Max Retries: 2",
+          "type": "invalid_request_error",
+          "param": null,
+          "code": "400"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (400)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

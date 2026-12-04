@@ -1,0 +1,162 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 512,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_time",
+                "description": "Get the current UTC time",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "What time is it?"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011ChKdSK5xFLbWt9eTd5oXG"
+        },
+        "durationMs": 525,
+        "body": {
+          "id": "msg_011ChKdSKGd4aF34GFQBtdcL",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "toolu_01DqwtLEiFinXiqGuTWvsrCj",
+                    "type": "function",
+                    "function": {
+                      "name": "get_time",
+                      "arguments": "{}"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1795426371,
+          "model": "claude-haiku-5-5",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 469,
+            "total_tokens": 485
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 512,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_time",
+                "description": "Get the current UTC time",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "What time is it?"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011ChKdSMHAYrKXPq2YS28vq"
+        },
+        "durationMs": 520,
+        "body": {
+          "id": "msg_011ChKdSMT5mEhsRypkyAU2D",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "toolu_01T43qseSDUDnYFZ1hKBV252",
+                    "type": "function",
+                    "function": {
+                      "name": "get_time",
+                      "arguments": "{}"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1795426372,
+          "model": "claude-haiku-5-5",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 469,
+            "total_tokens": 485
+          }
+        }
+      }
+    ]
+  }
+]

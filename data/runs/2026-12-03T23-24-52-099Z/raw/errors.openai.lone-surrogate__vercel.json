@@ -1,0 +1,120 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "rawBody": "{\"model\":\"openai/gpt-5.4-mini\",\"max_completion_tokens\":64,\"messages\":[{\"role\":\"user\",\"content\":\"Echo this: before\\ud83dafter\"}]}",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 423,
+      "body": {
+        "error": {
+          "message": "Invalid body: failed to parse JSON value. Please check the value to ensure it is valid JSON. (Common errors include trailing commas, missing closing brackets, missing quotation marks, etc.)",
+          "type": "AI_APICallError",
+          "param": {
+            "error": "Invalid body: failed to parse JSON value. Please check the value to ensure it is valid JSON. (Common errors include trailing commas, missing closing brackets, missing quotation marks, etc.)",
+            "statusCode": 400,
+            "name": "AI_APICallError",
+            "message": "Invalid body: failed to parse JSON value. Please check the value to ensure it is valid JSON. (Common errors include trailing commas, missing closing brackets, missing quotation marks, etc.)",
+            "isRetryable": false,
+            "type": "AI_APICallError"
+          }
+        },
+        "providerMetadata": {
+          "gateway": {
+            "routing": {
+              "originalModelId": "openai/gpt-5.4-mini",
+              "resolvedProvider": "openai",
+              "fallbacksAvailable": [
+                "azure"
+              ],
+              "canonicalSlug": "openai/gpt-5.4-mini",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "openai/gpt-5.4-mini",
+                  "success": false,
+                  "providerAttemptCount": 2,
+                  "providerAttempts": [
+                    {
+                      "provider": "openai",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "Invalid body: failed to parse JSON value. Please check the value to ensure it is valid JSON. (Common errors include trailing commas, missing closing brackets, missing quotation marks, etc.)",
+                      "startTime": 1796341541434,
+                      "endTime": 1796341541522,
+                      "providerRequestId": "req_baf5687491944acd9a06461b0f7cc88b",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "azure",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "Invalid body: failed to parse JSON value. Please check the value to ensure it is valid JSON. (Common errors include trailing commas, missing closing brackets, missing quotation marks, etc.)",
+                      "startTime": 1796341541527,
+                      "endTime": 1796341541708,
+                      "providerRequestId": "b289caf6-bc33-413d-b047-8cbaaf85fb0f",
+                      "statusCode": 400
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 2,
+              "clientSessionId": "d7c075be42ed4dfca64f881869c5d971",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "generationId": "gen_01M8Z4SAGHTFX1JQ2D5RAFGR6F"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: error.code"
+    ],
+    "info": [
+      "extra field: error.param.error",
+      "extra field: error.param.statusCode",
+      "extra field: error.param.name",
+      "extra field: error.param.message",
+      "extra field: error.param.isRetryable",
+      "extra field: error.param.type",
+      "extra field: providerMetadata.gateway.routing.originalModelId",
+      "extra field: providerMetadata.gateway.routing.resolvedProvider",
+      "extra field: providerMetadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: providerMetadata.gateway.routing.canonicalSlug",
+      "extra field: providerMetadata.gateway.routing.modelAttemptCount",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].success",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].error",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: providerMetadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: providerMetadata.gateway.routing.clientSessionId",
+      "extra field: providerMetadata.gateway.routing.clientSessionIdSource",
+      "extra field: providerMetadata.gateway.generationId"
+    ],
+    "minor": []
+  }
+}

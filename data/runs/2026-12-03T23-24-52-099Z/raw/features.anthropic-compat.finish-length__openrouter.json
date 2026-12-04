@@ -1,0 +1,96 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 614,
+      "body": {
+        "id": "gen-1796340605-Z4fJpaMUQQlJYDubCD0K",
+        "object": "chat.completion",
+        "created": 1796340605,
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "length",
+            "native_finish_reason": "max_tokens",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "signature": "CAQSlgUKEAgUGAI4AUIIdGhpbmtpbmcSDDfyXJJru2KAKYe1wBoMuTMx/HaB9DlklgF+IjAxfG8KL9bGMqsJpcbg8LFaCYNJvVagZiFDc9fv44NQI9/Se6+bw50Rqqe6eDjtDbcqswRs02mnTGGIZKN+Lmg25sSBhvf0xAC9541cvZn+HazZbhGeNgRSRvZTKtdhDxVuLv4ARiC5NbsioNsz8pEnXnE1cYAqB0FvkqwtJPBOq4m+KbpLpjOuvPnaQVhe0UnU+C/XQzX8+AS8ajtwFb+avLdL3eYd+mpO7veEJcNzyq2beI1Uzvh/rR79dhsOg+wOLR78TcH+JZ0n5VbrFNCbw5fq+iavosK8Vm2BxQk4Xz2MEhtzw7rM6/PSnIvl0RfEPBUrTDl/EREyoJlJwHqqmxVGPRw6Z30mTjgwOVjfh7v2v/w4+kB6eu2bCuppqqf/7yEf9IxJWtw5+j7VecVcrYQ4NWPvPbtiaRB63Vt4b3FS19z2DXn/FYlrw+Gn2tIkfXcU7j8baGx67t3flJ+42Zf196DTB60aO3jLdlItBBOo4LLwVzlf0L1pISaOVOVeeaJlmdc+IWfTeBZht7G9KYwOGOYeWiAm1Hn5nvOT6CtZWYYdMbV24D+YSYy/ObXcdgbE2yt0+cI17PYAL6HMa2TgEuA1p7pCCE4aFiA7wXbXE0gHp/01N1gPsG2usML496DaHel8WVJ0V6ALtkTw1vJbVWW9YLup5APuqZYxI4rw41Nn+j5IkJQsG1vPeOXxon4bMZ3I8VxPWzaxnS3becbsekwZ367m2w126TvoT2X0llYCz803lOz9w2td7uzXcsG7rs4TSfrZ2ZJvy67DlLxdoblyITgr84A5JQhZghU1/9Dh+hgB.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+                  "format": "anthropic-claude-v1",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 16,
+          "total_tokens": 40,
+          "cost": 0.0000104,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0000104,
+            "upstream_inference_prompt_cost": 0.0000024,
+            "upstream_inference_completions_cost": 0.000008
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 16,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

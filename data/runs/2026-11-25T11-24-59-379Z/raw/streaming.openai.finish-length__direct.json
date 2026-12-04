@@ -1,0 +1,110 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "stream": true,
+          "max_completion_tokens": 16,
+          "reasoning_effort": "low",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 300-word story about a lighthouse."
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "x-request-id": "req_43d2bc0546744b9dbe1a71fe94fc8c29",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999987",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 1448,
+        "events": [
+          {
+            "data": "{\"id\":\"chatcmpl-Eo5dMUhN79EZS6k2u8zGCGfLgjsve\",\"object\":\"chat.completion.chunk\",\"created\":1795606764,\"model\":\"gpt-5.4-mini-2026-03-17\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\",\"refusal\":null},\"finish_reason\":null}],\"obfuscation\":\"\"}"
+          },
+          {
+            "data": "{\"id\":\"chatcmpl-Eo5dMUhN79EZS6k2u8zGCGfLgjsve\",\"object\":\"chat.completion.chunk\",\"created\":1795606764,\"model\":\"gpt-5.4-mini-2026-03-17\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"length\"}],\"obfuscation\":\"Vo7XXZTfQr\"}"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "stream": true,
+          "max_completion_tokens": 16,
+          "reasoning_effort": "low",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 300-word story about a lighthouse."
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream; charset=utf-8",
+          "x-request-id": "req_99394c4ad9a04ec2bff8cc504b2a0316",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999987",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 1000,
+        "events": [
+          {
+            "data": "{\"id\":\"chatcmpl-Eo5dN2l6bRE772AFpa8xj4J7wlq2X\",\"object\":\"chat.completion.chunk\",\"created\":1795606765,\"model\":\"gpt-5.4-mini-2026-03-17\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\",\"refusal\":null},\"finish_reason\":null}],\"obfuscation\":\"\"}"
+          },
+          {
+            "data": "{\"id\":\"chatcmpl-Eo5dN2l6bRE772AFpa8xj4J7wlq2X\",\"object\":\"chat.completion.chunk\",\"created\":1795606765,\"model\":\"gpt-5.4-mini-2026-03-17\",\"service_tier\":\"default\",\"system_fingerprint\":null,\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"length\"}],\"obfuscation\":\"rioJtcSsnL\"}"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  }
+]

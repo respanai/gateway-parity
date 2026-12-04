@@ -1,0 +1,54 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-does-not-exist-9",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 71,
+      "body": {
+        "error": {
+          "message": "openai/gpt-does-not-exist-9 is not a valid model ID",
+          "code": 400
+        },
+        "user_id": "user_37aipENdDpz78W1UsueZltgUQXx"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "status 404 became 400",
+      "missing field: error.type",
+      "type of error.code: string became number"
+    ],
+    "info": [
+      "extra field: user_id"
+    ],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[13074 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "6671e70f-673c-4751-b0ee-0936694f65b0",
+        "request-id": "req_011ChffKvfDU2BxJmFzFzLuA"
+      },
+      "durationMs": 168,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "turn 1: baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

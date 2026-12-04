@@ -1,0 +1,88 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": -1,
+          "messages": [
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_b37173f687ef4b319e835e21f124df89"
+        },
+        "durationMs": 83,
+        "body": {
+          "error": {
+            "message": "Invalid 'max_completion_tokens': integer below minimum value. Expected a value >= 1, but got -1 instead.",
+            "type": "invalid_request_error",
+            "param": "max_completion_tokens",
+            "code": "integer_below_min_value"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": -1,
+          "messages": [
+            {
+              "role": "user",
+              "content": "hi"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_c26f9a8a72c142c29fd5de22a827be45"
+        },
+        "durationMs": 188,
+        "body": {
+          "error": {
+            "message": "Invalid 'max_completion_tokens': integer below minimum value. Expected a value >= 1, but got -1 instead.",
+            "type": "invalid_request_error",
+            "param": "max_completion_tokens",
+            "code": "integer_below_min_value"
+          }
+        }
+      }
+    ]
+  }
+]

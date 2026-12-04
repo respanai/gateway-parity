@@ -1,0 +1,98 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2048,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796340428-eXmtdpHxQVtslSIBZwyt"
+      },
+      "durationMs": 3882,
+      "body": {
+        "id": "msg_011Chff9PgryPKjC1V3651NP",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "I'm checking whether 1000003 is prime, starting from the known fact that it's the smallest prime above 10^6, and I'll verify it with some quick checks. The square root is about 1000, so I'd need to test primes up to 1000, which is a lot of work. I'm recalling that 1000001 factors as 101 times 9901 and 1000002 is even, which leaves 1000003 as the candidate.\n\nI'm checking the next prime candidates by confirming 999983 is the prime just below 10^6, and I'm running through divisibility tests by 3, 5, 7, 11, and 13. The digit sum, the alternating sum, and the modular arithmetic with 10^3 ≡ -1 all leave a remainder of 4, so 1000003 is not divisible by any of them. I'll go with yes and give that as the justification.\n\n",
+            "signature": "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.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9"
+          },
+          {
+            "type": "text",
+            "text": "**Yes.** 1000003 is prime.\n\nIt is not divisible by 2, 3, 5, 7, 11, or 13. Since 10^3 ≡ -1 (mod 7, 11, 13), 10^6 ≡ 1, so 1000003 ≡ 4 modulo each of these. Its digit sum is 4, so it is not divisible by 3, and it does not end in 0 or 5.\n\nA complete check requires testing all primes up to √1000003 ≈ 1000, which I haven't done by hand. The result is well established, though: 1000003 is the smallest prime greater than 10^6 (the previous prime is 999983).",
+            "citations": []
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "end_turn",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 34,
+          "output_tokens": 690,
+          "output_tokens_details": {
+            "thinking_tokens": 478
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.0003484,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0003484,
+            "upstream_inference_prompt_cost": 0.0000034,
+            "upstream_inference_completions_cost": 0.000345
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

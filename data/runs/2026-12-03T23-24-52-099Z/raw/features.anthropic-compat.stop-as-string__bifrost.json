@@ -1,0 +1,53 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 128,
+        "stop": "6",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "de3d477c-4571-468a-bd7f-ad6cded898ba"
+      },
+      "durationMs": 1,
+      "body": {
+        "is_bifrost_error": false,
+        "status_code": 400,
+        "error": {
+          "message": "Invalid request payload"
+        },
+        "extra_fields": {
+          "routing_info": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": "[12583012 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 3231,
+      "body": {
+        "error": {
+          "message": "Invalid 'input[0].content[0].text': string too long. Expected a string with maximum length 10485760, but got a string with length 12582912 instead.",
+          "type": "AI_APICallError",
+          "param": {
+            "error": "Invalid 'input[0].content[0].text': string too long. Expected a string with maximum length 10485760, but got a string with length 12582912 instead.",
+            "statusCode": 400,
+            "name": "AI_APICallError",
+            "message": "Invalid 'input[0].content[0].text': string too long. Expected a string with maximum length 10485760, but got a string with length 12582912 instead.",
+            "isRetryable": false,
+            "type": "AI_APICallError"
+          }
+        },
+        "providerMetadata": {
+          "gateway": {
+            "routing": {
+              "originalModelId": "openai/gpt-5.4-mini",
+              "resolvedProvider": "openai",
+              "fallbacksAvailable": [
+                "azure"
+              ],
+              "canonicalSlug": "openai/gpt-5.4-mini",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "openai/gpt-5.4-mini",
+                  "success": false,
+                  "providerAttemptCount": 2,
+                  "providerAttempts": [
+                    {
+                      "provider": "openai",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "Invalid 'input[0].content[0].text': string too long. Expected a string with maximum length 10485760, but got a string with length 12582912 instead.",
+                      "startTime": 1796340740269,
+                      "endTime": 1796340741201,
+                      "providerRequestId": "req_3a14935a30a84a0583dfc33a93c5908f",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "azure",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "Invalid 'input[0].content[0].text': string too long. Expected a string with maximum length 10485760, but got a string with length 12582912 instead.",
+                      "startTime": 1796340741209,
+                      "endTime": 1796340741983,
+                      "providerRequestId": "f2e543e6-d88f-4436-9134-504e8a95eb7f",
+                      "statusCode": 400
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 2,
+              "clientSessionId": "df9259b816bf0a8af6f7eb47025a44e1",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "generationId": "gen_01M8Z40VAQ6X0DXQE1TSZGHCJ6"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "status 429 became 400",
+      "missing field: error.code",
+      "response header x-ratelimit-*: provider sent it, gateway did not"
+    ],
+    "info": [
+      "extra field: error.param.error",
+      "extra field: error.param.statusCode",
+      "extra field: error.param.name",
+      "extra field: error.param.message",
+      "extra field: error.param.isRetryable",
+      "extra field: error.param.type",
+      "extra field: providerMetadata.gateway.routing.originalModelId",
+      "extra field: providerMetadata.gateway.routing.resolvedProvider",
+      "extra field: providerMetadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: providerMetadata.gateway.routing.canonicalSlug",
+      "extra field: providerMetadata.gateway.routing.modelAttemptCount",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].success",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].error",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: providerMetadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: providerMetadata.gateway.routing.clientSessionId",
+      "extra field: providerMetadata.gateway.routing.clientSessionIdSource",
+      "extra field: providerMetadata.gateway.generationId"
+    ],
+    "minor": []
+  }
+}

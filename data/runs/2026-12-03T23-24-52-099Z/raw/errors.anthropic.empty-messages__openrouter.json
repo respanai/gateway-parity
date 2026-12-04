@@ -1,0 +1,48 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 16,
+        "messages": []
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796341009-YmqjRyNYYG70C21LatwJ"
+      },
+      "durationMs": 39,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "Input required: specify \"prompt\" or \"messages\"",
+          "error_type": "invalid_request"
+        },
+        "request_id": "gen-1796341009-YmqjRyNYYG70C21LatwJ"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: error.error_type"
+    ],
+    "minor": []
+  }
+}

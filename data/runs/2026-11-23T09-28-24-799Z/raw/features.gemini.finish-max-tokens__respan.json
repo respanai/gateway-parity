@@ -1,0 +1,75 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/google/gemini/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Write a 300-word story about a lighthouse."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 16
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 740,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Salt crust caked the windows of Cape Sorrow Lighthouse, blurring",
+                  "thoughtSignature": "Eo4BCosBAWkUfROWStaWVau1v6eTJ21VqMkJoSg3Z+343EkjS9HIkpsMP1oxB0/QlXaYhvyegzpsuNd4rBU+ZsiuyBHI9mST+ctZ+6qRGV8ztVrTGo1G51rI0bJK2hTZE/jdqd4FhwO2KEU58Q8S+vK8m2ww9yqbrjfdBVI3RphQWw8EWgxWG4T8JxnFzn5YJg=="
+                }
+              ]
+            },
+            "finishReason": "MAX_TOKENS",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 14,
+          "totalTokenCount": 26,
+          "candidatesTokenCount": 12,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 14
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "HQgEa8v4Bf23xdIPusai0AQ"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": []
+  }
+}

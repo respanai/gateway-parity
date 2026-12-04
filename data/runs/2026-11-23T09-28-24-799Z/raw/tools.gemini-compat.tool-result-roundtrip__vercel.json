@@ -1,0 +1,570 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "google/gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "google/gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_3519099515623056415",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "AY89a19enPsDrj2vUX/YUqgIZoK9mBfbjSeJVOMRK21SLOuZg4V+9N13uamQ1tEv7tCJhb+byCn5Vzz/ilfIuOv3nipcwOtlfy5tnFe/KhDY+6uRhIXuonBV+/JG66G/y0YGnkV0vDBoCRpx4VRry/9nD6Yk+z4="
+                  }
+                }
+              }
+            ],
+            "provider_metadata": {
+              "vertex": {
+                "promptFeedback": null,
+                "groundingMetadata": null,
+                "urlContextMetadata": null,
+                "safetyRatings": null,
+                "usageMetadata": {
+                  "promptTokenCount": 46,
+                  "candidatesTokenCount": 16,
+                  "totalTokenCount": 62,
+                  "trafficType": "ON_DEMAND",
+                  "promptTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 46
+                    }
+                  ],
+                  "candidatesTokensDetails": [
+                    {
+                      "modality": "TEXT",
+                      "tokenCount": 16
+                    }
+                  ]
+                },
+                "finishMessage": null,
+                "serviceTier": null
+              },
+              "gateway": {
+                "routing": {
+                  "originalModelId": "google/gemini-3.5-flash-lite",
+                  "resolvedProvider": "vertex",
+                  "fallbacksAvailable": [
+                    "google"
+                  ],
+                  "canonicalSlug": "google/gemini-3.5-flash-lite",
+                  "finalProvider": "vertex",
+                  "modelAttemptCount": 1,
+                  "modelAttempts": [
+                    {
+                      "canonicalSlug": "google/gemini-3.5-flash-lite",
+                      "success": true,
+                      "providerAttemptCount": 1,
+                      "providerAttempts": [
+                        {
+                          "provider": "vertex",
+                          "credentialType": "system",
+                          "success": true,
+                          "startTime": 1795426235205,
+                          "endTime": 1795426235947,
+                          "statusCode": 200,
+                          "providerResponseId": "uwcEa5rWFJ3S8eEPxueH2AM"
+                        }
+                      ]
+                    }
+                  ],
+                  "totalProviderAttemptCount": 1,
+                  "clientSessionId": "72fab2659631dd050f5bee5d01a6d2b5",
+                  "clientSessionIdSource": "fingerprint"
+                },
+                "cost": "0.0000538",
+                "marketCost": "0.0000538",
+                "surchargeCost": "0",
+                "gatewayCost": "0.0000538",
+                "inferenceCost": "0.0000538",
+                "inputInferenceCost": "0.0000138",
+                "outputInferenceCost": "0.00004",
+                "generationId": "gen_01M83VWCQ7091MYSFA0B1Y72QA"
+              }
+            }
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_3519099515623056415",
+            "content": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1029,
+      "body": {
+        "id": "gen_01M83VWCQ7091MYSFA0B1Y72QA",
+        "object": "chat.completion",
+        "created": 1795426235,
+        "model": "google/gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_3519099515623056415",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  },
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "AY89a19enPsDrj2vUX/YUqgIZoK9mBfbjSeJVOMRK21SLOuZg4V+9N13uamQ1tEv7tCJhb+byCn5Vzz/ilfIuOv3nipcwOtlfy5tnFe/KhDY+6uRhIXuonBV+/JG66G/y0YGnkV0vDBoCRpx4VRry/9nD6Yk+z4="
+                    }
+                  }
+                }
+              ],
+              "provider_metadata": {
+                "vertex": {
+                  "promptFeedback": null,
+                  "groundingMetadata": null,
+                  "urlContextMetadata": null,
+                  "safetyRatings": null,
+                  "usageMetadata": {
+                    "promptTokenCount": 46,
+                    "candidatesTokenCount": 16,
+                    "totalTokenCount": 62,
+                    "trafficType": "ON_DEMAND",
+                    "promptTokensDetails": [
+                      {
+                        "modality": "TEXT",
+                        "tokenCount": 46
+                      }
+                    ],
+                    "candidatesTokensDetails": [
+                      {
+                        "modality": "TEXT",
+                        "tokenCount": 16
+                      }
+                    ]
+                  },
+                  "finishMessage": null,
+                  "serviceTier": null
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "google/gemini-3.5-flash-lite",
+                    "resolvedProvider": "vertex",
+                    "fallbacksAvailable": [
+                      "google"
+                    ],
+                    "canonicalSlug": "google/gemini-3.5-flash-lite",
+                    "finalProvider": "vertex",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "google/gemini-3.5-flash-lite",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "vertex",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1795426235205,
+                            "endTime": 1795426235947,
+                            "statusCode": 200,
+                            "providerResponseId": "uwcEa5rWFJ3S8eEPxueH2AM"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "clientSessionId": "72fab2659631dd050f5bee5d01a6d2b5",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.0000538",
+                  "marketCost": "0.0000538",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.0000538",
+                  "inferenceCost": "0.0000538",
+                  "inputInferenceCost": "0.0000138",
+                  "outputInferenceCost": "0.00004",
+                  "generationId": "gen_01M83VWCQ7091MYSFA0B1Y72QA"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 46,
+          "completion_tokens": 16,
+          "total_tokens": 62,
+          "cost": 0.0000538,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0000538,
+          "gateway_cost": 0.0000538
+        },
+        "system_fingerprint": "fp_1oktjgepnm",
+        "generationId": "gen_01M83VWCQ7091MYSFA0B1Y72QA"
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1131,
+      "body": {
+        "id": "gen_01M83VWDMGSMTVXZKQSEEFK6G9",
+        "object": "chat.completion",
+        "created": 1795426237,
+        "model": "google/gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Since it is currently rainy in Paris with a temperature of 14°C, you will definitely need to bring an umbrella.",
+              "reasoning_details": [
+                {
+                  "type": "reasoning.encrypted",
+                  "data": "AY89a18S68ld7EJkfKORporL+Ck9qdbQ6cE8T+wo8UbFnmgyKkTv2LhjDyymVSI2iqIvRhs57N8NSEHyxlzNqteTSgKUzGd3MKOBotrBTPCeYdhOvNpBmFdNA22uROlQ4vt+yYSeak+sNCnvsjHpDHop3ci+hYY=",
+                  "format": "google-gemini-v1",
+                  "index": 0
+                }
+              ],
+              "provider_metadata": {
+                "vertex": {
+                  "promptFeedback": null,
+                  "groundingMetadata": null,
+                  "urlContextMetadata": null,
+                  "safetyRatings": null,
+                  "usageMetadata": {
+                    "promptTokenCount": 73,
+                    "candidatesTokenCount": 26,
+                    "totalTokenCount": 99,
+                    "trafficType": "ON_DEMAND",
+                    "promptTokensDetails": [
+                      {
+                        "modality": "TEXT",
+                        "tokenCount": 73
+                      }
+                    ],
+                    "candidatesTokensDetails": [
+                      {
+                        "modality": "TEXT",
+                        "tokenCount": 26
+                      }
+                    ]
+                  },
+                  "finishMessage": null,
+                  "serviceTier": null
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "google/gemini-3.5-flash-lite",
+                    "resolvedProvider": "vertex",
+                    "fallbacksAvailable": [
+                      "google"
+                    ],
+                    "canonicalSlug": "google/gemini-3.5-flash-lite",
+                    "finalProvider": "vertex",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "google/gemini-3.5-flash-lite",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "vertex",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1795426236090,
+                            "endTime": 1795426237080,
+                            "statusCode": 200,
+                            "providerResponseId": "vAcEa7XHDPLEiLsP1oSGuQI"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "clientSessionId": "72fab2659631dd050f5bee5d01a6d2b5",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.0000869",
+                  "marketCost": "0.0000869",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.0000869",
+                  "inferenceCost": "0.0000869",
+                  "inputInferenceCost": "0.0000219",
+                  "outputInferenceCost": "0.000065",
+                  "generationId": "gen_01M83VWDMGSMTVXZKQSEEFK6G9"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 73,
+          "completion_tokens": 26,
+          "total_tokens": 99,
+          "cost": 0.0000869,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0000869,
+          "gateway_cost": 0.0000869
+        },
+        "system_fingerprint": "fp_55j11m1ubk",
+        "generationId": "gen_01M83VWDMGSMTVXZKQSEEFK6G9"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 2: missing field: choices[].message.extra_content.google.thought_signature"
+    ],
+    "info": [
+      "turn 1: extra field: choices[].message.content",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.promptFeedback",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.groundingMetadata",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.urlContextMetadata",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.safetyRatings",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.usageMetadata.promptTokenCount",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.usageMetadata.candidatesTokenCount",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.usageMetadata.totalTokenCount",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.usageMetadata.trafficType",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.usageMetadata.promptTokensDetails[].modality",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.usageMetadata.promptTokensDetails[].tokenCount",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.usageMetadata.candidatesTokensDetails[].modality",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.usageMetadata.candidatesTokensDetails[].tokenCount",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.finishMessage",
+      "turn 1: extra field: choices[].message.provider_metadata.vertex.serviceTier",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.cost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.marketCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.generationId",
+      "turn 1: extra field: choices[].logprobs",
+      "turn 1: extra field: usage.cost",
+      "turn 1: extra field: usage.is_byok",
+      "turn 1: extra field: usage.prompt_tokens_details.cached_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.audio_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.video_tokens",
+      "turn 1: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_completions_cost",
+      "turn 1: extra field: usage.completion_tokens_details.reasoning_tokens",
+      "turn 1: extra field: usage.completion_tokens_details.image_tokens",
+      "turn 1: extra field: usage.cache_creation_input_tokens",
+      "turn 1: extra field: usage.market_cost",
+      "turn 1: extra field: usage.gateway_cost",
+      "turn 1: extra field: system_fingerprint",
+      "turn 1: extra field: generationId",
+      "turn 2: extra field: choices[].message.reasoning_details[].type",
+      "turn 2: extra field: choices[].message.reasoning_details[].data",
+      "turn 2: extra field: choices[].message.reasoning_details[].format",
+      "turn 2: extra field: choices[].message.reasoning_details[].index",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.promptFeedback",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.groundingMetadata",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.urlContextMetadata",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.safetyRatings",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.usageMetadata.promptTokenCount",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.usageMetadata.candidatesTokenCount",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.usageMetadata.totalTokenCount",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.usageMetadata.trafficType",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.usageMetadata.promptTokensDetails[].modality",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.usageMetadata.promptTokensDetails[].tokenCount",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.usageMetadata.candidatesTokensDetails[].modality",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.usageMetadata.candidatesTokensDetails[].tokenCount",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.finishMessage",
+      "turn 2: extra field: choices[].message.provider_metadata.vertex.serviceTier",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.cost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.marketCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.generationId",
+      "turn 2: extra field: choices[].logprobs",
+      "turn 2: extra field: usage.cost",
+      "turn 2: extra field: usage.is_byok",
+      "turn 2: extra field: usage.prompt_tokens_details.cached_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.audio_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.video_tokens",
+      "turn 2: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_completions_cost",
+      "turn 2: extra field: usage.completion_tokens_details.reasoning_tokens",
+      "turn 2: extra field: usage.completion_tokens_details.image_tokens",
+      "turn 2: extra field: usage.cache_creation_input_tokens",
+      "turn 2: extra field: usage.market_cost",
+      "turn 2: extra field: usage.gateway_cost",
+      "turn 2: extra field: system_fingerprint",
+      "turn 2: extra field: generationId"
+    ]
+  }
+}

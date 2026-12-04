@@ -1,0 +1,246 @@
+{
+  "runId": "2026-11-23T18-33-18-072Z",
+  "cases": [
+    "limits.openai.image-1mb",
+    "limits.openai.image-4mb",
+    "limits.openai.image-10mb",
+    "limits.openai.image-20mb",
+    "limits.openai.image-40mb",
+    "limits.anthropic.image-1mb",
+    "limits.anthropic.image-4mb",
+    "limits.anthropic.image-10mb",
+    "limits.anthropic.image-20mb",
+    "limits.anthropic.image-40mb",
+    "limits.gemini.image-1mb",
+    "limits.gemini.image-4mb",
+    "limits.gemini.image-10mb",
+    "limits.gemini.image-20mb",
+    "limits.gemini.image-40mb"
+  ],
+  "results": [
+    {
+      "gateway": "respan2",
+      "case": "limits.openai.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.openai.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.openai.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.openai.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.openai.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing empty field: usage.cache_creation_input_tokens",
+        "missing empty field: usage.cache_read_input_tokens",
+        "missing empty field: usage.output_tokens_details.thinking_tokens",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing empty field: usage.cache_creation_input_tokens",
+        "missing empty field: usage.cache_read_input_tokens",
+        "missing empty field: usage.output_tokens_details.thinking_tokens",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "transport error: timeout"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "transport error: timeout"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.gemini.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.gemini.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.gemini.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.gemini.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.gemini.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    }
+  ],
+  "rows": [
+    {
+      "gateway": "respan2",
+      "overall": 0.8666666666666667,
+      "categories": {
+        "limits": 0.8666666666666667,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 5,
+        "minor": 8,
+        "changed": 0,
+        "fail": 2,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    }
+  ]
+}

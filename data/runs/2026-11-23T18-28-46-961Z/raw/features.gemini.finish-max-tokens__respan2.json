@@ -1,0 +1,76 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Write a 300-word story about a lighthouse."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 16
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 557,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "For over a century, the granite bones of Cape Sorrow Lighthouse",
+                  "thoughtSignature": "EpYBCpMBAWkUfRNkUnsy/d9AaIASPzESz6hkSc2J2fWM2hb12N/CporMi/2fsNvoWt48ncWUXCd/T9AMOrQcf94CMQ+mIqAdo4Ezerug4x1xgaDKXKr71Myixn5w6j8m3YA67xxmCn51+LYCy9R2fl2sy8oHX8UnFsfHXiS7s1FosPQE3gCoAXRqKtaMsPkvnYq2m7ILpVS+"
+                }
+              ]
+            },
+            "finishReason": "MAX_TOKENS",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 14,
+          "totalTokenCount": 26,
+          "candidatesTokenCount": 12,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 14
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "tYYEa-O-COTnytMProuB6Ak"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

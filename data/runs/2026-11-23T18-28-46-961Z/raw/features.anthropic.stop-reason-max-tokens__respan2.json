@@ -1,0 +1,76 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 783,
+      "body": {
+        "id": "msg_011ChLLaBzKa6QFQFcENfDGq",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSnwUKEAgUGAI4AUIIdGhpbmtpbmcSDJDeHT0ZN8Rmb8u56RoMQhBuhM+ehSD46vB2IjBerBa1+HtYfY3Kp/Qf/CB7H82n/iZpY4ChxppBWETOJ39jAZZcP7wK7T4/Ja2YbpIqvAS0ZjzqDEtUZJ8QosLluArOmkTY5TPH267rG7q+eDiMj47SMas3G35oNfDeAxVgCO1qDLr/3KHmx9NURaLgZ4RGK53oD1KCdPaH61ncOFIXV1kLqLLu7ovKCtWpt6GVaY+iNcxZR5wKk0KriUrhsIvvHTApdjMeBGeV730yBw9arGp3rRoBl+otLq6PjasaDErit288vgmBZ3sKlXtimcOOxz8dZDzchOj1H+cKbhLlhB9wk5Q56EcrYdRuHaxF4lSn0mbv4GfAmaJmYQvQ8Ayv17y4tZ5NOVec1dmGSQFCG3wPjcUVOMBk7Zfc4LBZGKd2mIiEukogantgbKo/AxQFC/4xKXH9UBbg4ixK9BCMCPjusT1U4/YPoZ/Bodh6JCsHwfl8nw5g2H6nCsX/3D1XGXuiRJpsyc9exr0fLJLM9zqiP5IceXwIkHPLdeoMmzqZ/eX/WJQ/NXux2qyvSeLsrofmppIbrsTOVQfA2rbogDqDCSGEH15czhPx9NArMo1Qqz61wecK+IQglhvXyNyKEKGRBDehV7P8FBD8egZD5qC3iuN3/QvWGVsId1bQhVuN7F8f9lQ8sSg+jpRM3sFd2J152nkXyqbbLZndyN3vFZXEO6zgCoaZ/0d+qX6F23kfoEqjzWwX9oluNtjmIS7PnkZNIQs1GZrZkC+PvtwsZWzHgHmquMiDu8csslXTFpqgzijH1jPIcuDpjJS6Ie4joRJlRtocxtBy3qX6CkyhtwdWrdIqMfNsvjwKNRgB"
+          }
+        ],
+        "stop_reason": "max_tokens",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 24,
+          "output_tokens": 16,
+          "output_tokens_details": {
+            "thinking_tokens": 16
+          },
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing empty field: container",
+      "missing empty field: stop_details",
+      "missing empty field: usage.cache_creation_input_tokens",
+      "missing empty field: usage.cache_read_input_tokens",
+      "missing empty field: diagnostics"
+    ]
+  }
+}

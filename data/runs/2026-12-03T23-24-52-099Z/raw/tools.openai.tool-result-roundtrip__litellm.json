@@ -1,0 +1,377 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 1024,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "index": 0,
+                "function": {
+                  "arguments": "{\"city\":\"Paris\"}",
+                  "name": "get_weather"
+                },
+                "id": "call_51c13dea9bde4f1682736185174c9820",
+                "type": "function"
+              }
+            ],
+            "provider_specific_fields": {
+              "openai_responses_replay": {
+                "version": 1,
+                "items": [
+                  {
+                    "type": "function_call",
+                    "index": 0
+                  }
+                ],
+                "checksum": "1684e4cbecac18d020a151afa66369201d90e28b210a2858253f181c87da73ee"
+              }
+            },
+            "content": null
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_51c13dea9bde4f1682736185174c9820",
+            "content": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_423b41f74d5d4234babb9ce717146e97",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 921,
+      "body": {
+        "id": "resp_0275e1a5a3be6e53006b11fb25a2a087d09593dbcd736f3178",
+        "created": 1796340517,
+        "model": "openai/gpt-5.4-mini",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"city\":\"Paris\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_51c13dea9bde4f1682736185174c9820",
+                  "type": "function"
+                }
+              ],
+              "provider_specific_fields": {
+                "openai_responses_replay": {
+                  "version": 1,
+                  "items": [
+                    {
+                      "type": "function_call",
+                      "index": 0
+                    }
+                  ],
+                  "checksum": "1684e4cbecac18d020a151afa66369201d90e28b210a2858253f181c87da73ee"
+                }
+              },
+              "content": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 18,
+          "prompt_tokens": 66,
+          "total_tokens": 84,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_30m_input_tokens": 0,
+              "ephemeral_12h_input_tokens": 0
+            }
+          }
+        },
+        "billing": {
+          "payer": "developer"
+        },
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "presence_penalty": 0,
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_50cd07a1dbd34aa0a8de0cea553a0cbd",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 837,
+      "body": {
+        "id": "resp_014b57dbc2234c23006b11fb266ba887d09020952efed772b4",
+        "created": 1796340518,
+        "model": "openai/gpt-5.4-mini",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "It’s rainy in Paris, so yes, you should bring an umbrella.",
+              "role": "assistant",
+              "provider_specific_fields": {
+                "phase": "final_answer",
+                "openai_responses_replay": {
+                  "version": 1,
+                  "items": [
+                    {
+                      "type": "message",
+                      "parts": [
+                        58
+                      ],
+                      "phase": "final_answer"
+                    }
+                  ],
+                  "checksum": "6ff7e3c6b74acef2d0e3f0643b7f5b795202ae9b2d5d955dfb411b1e40ec432b"
+                }
+              }
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 19,
+          "prompt_tokens": 100,
+          "total_tokens": 119,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_30m_input_tokens": 0,
+              "ephemeral_12h_input_tokens": 0
+            }
+          }
+        },
+        "billing": {
+          "payer": "developer"
+        },
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "presence_penalty": 0,
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: choices[].message.tool_calls[].index",
+      "turn 1: extra field: choices[].message.provider_specific_fields.openai_responses_replay.version",
+      "turn 1: extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].type",
+      "turn 1: extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].index",
+      "turn 1: extra field: choices[].message.provider_specific_fields.openai_responses_replay.checksum",
+      "turn 1: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_30m_input_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_12h_input_tokens",
+      "turn 1: extra field: billing.payer",
+      "turn 1: extra field: frequency_penalty",
+      "turn 1: extra field: image.context_compression",
+      "turn 1: extra field: input_transformations[]",
+      "turn 1: extra field: presence_penalty",
+      "turn 1: extra field: tool_usage.image_gen.input_tokens",
+      "turn 1: extra field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 1: extra field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 1: extra field: tool_usage.image_gen.output_tokens",
+      "turn 1: extra field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 1: extra field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 1: extra field: tool_usage.image_gen.total_tokens",
+      "turn 1: extra field: tool_usage.web_search.num_requests",
+      "turn 2: extra field: choices[].message.provider_specific_fields.phase",
+      "turn 2: extra field: choices[].message.provider_specific_fields.openai_responses_replay.version",
+      "turn 2: extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].type",
+      "turn 2: extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].parts[]",
+      "turn 2: extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].phase",
+      "turn 2: extra field: choices[].message.provider_specific_fields.openai_responses_replay.checksum",
+      "turn 2: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_30m_input_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_12h_input_tokens",
+      "turn 2: extra field: billing.payer",
+      "turn 2: extra field: frequency_penalty",
+      "turn 2: extra field: image.context_compression",
+      "turn 2: extra field: input_transformations[]",
+      "turn 2: extra field: presence_penalty",
+      "turn 2: extra field: tool_usage.image_gen.input_tokens",
+      "turn 2: extra field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 2: extra field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 2: extra field: tool_usage.image_gen.output_tokens",
+      "turn 2: extra field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 2: extra field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 2: extra field: tool_usage.image_gen.total_tokens",
+      "turn 2: extra field: tool_usage.web_search.num_requests"
+    ],
+    "minor": [
+      "turn 1: missing empty field: choices[].message.refusal",
+      "turn 1: missing empty field: choices[].message.annotations[]",
+      "turn 1: missing empty field: usage.prompt_tokens_details.audio_tokens",
+      "turn 1: missing empty field: usage.completion_tokens_details.audio_tokens",
+      "turn 1: missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "turn 1: missing empty field: usage.completion_tokens_details.rejected_prediction_tokens",
+      "turn 1: missing empty field: system_fingerprint",
+      "turn 2: missing empty field: choices[].message.refusal",
+      "turn 2: missing empty field: choices[].message.annotations[]",
+      "turn 2: missing empty field: usage.prompt_tokens_details.audio_tokens",
+      "turn 2: missing empty field: usage.completion_tokens_details.audio_tokens",
+      "turn 2: missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "turn 2: missing empty field: usage.completion_tokens_details.rejected_prediction_tokens",
+      "turn 2: missing empty field: system_fingerprint"
+    ]
+  }
+}

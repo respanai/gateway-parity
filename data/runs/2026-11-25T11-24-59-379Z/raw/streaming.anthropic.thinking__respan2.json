@@ -1,0 +1,229 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 4096,
+        "stream": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 4317,
+      "events": [
+        {
+          "event": "message_start",
+          "data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_011ChPaJu5JF2SRyv5UU8Eb4\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-haiku-5-5\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":34,\"output_tokens\":2}}}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"
+        },
+        {
+          "event": "ping",
+          "data": "{\"type\":\"ping\"}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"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\"}}"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":0}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"**\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"Yes**\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\", 1000003 is pr\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ime.\\n\\nI checked div\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"isibility by the\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" primes up to √1000003\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" ≈ 1000\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" I ver\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ified \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"2, 3, 5,\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 7, 11, 13\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\", 17, 19, \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"23, 29, 31,\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 37, 41, 43\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\", and\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 47 by hand, and\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" none divides it. I did\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" not check every\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" prime up to 1000 \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"by hand,\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" so\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" this\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" rests part\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ly on the\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" well\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"-known fact that 1000\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"003 is the smallest pr\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ime greater than 10\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"⁶.\"}}"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":1}"
+        },
+        {
+          "event": "message_delta",
+          "data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":34,\"output_tokens\":972,\"output_tokens_details\":{\"thinking_tokens\":817},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"}}"
+        },
+        {
+          "event": "message_stop",
+          "data": "{\"type\":\"message_stop\"}"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: event:message_delta.usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: event:message_delta.usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: event:message_delta.usage.service_tier",
+      "extra field: event:message_delta.usage.inference_geo",
+      "extra field: event:message_delta.usage.speed"
+    ],
+    "minor": [
+      "missing empty field: event:message_start.message.container",
+      "missing empty field: event:message_start.message.stop_details",
+      "missing empty field: event:message_start.message.usage.cache_creation_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_read_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_creation.ephemeral_5m_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_creation.ephemeral_1h_input_tokens",
+      "missing metadata: event:message_start.message.usage.service_tier",
+      "missing metadata: event:message_start.message.usage.inference_geo",
+      "missing metadata: event:message_start.message.usage.speed",
+      "missing empty field: event:message_start.message.diagnostics",
+      "missing empty field: event:content_block_start.content_block.signature",
+      "missing empty field: event:content_block_delta.delta.thinking",
+      "missing empty field: event:message_delta.delta.stop_details",
+      "missing empty field: event:message_delta.delta.container",
+      "missing empty field: event:message_delta.usage.cache_creation_input_tokens",
+      "missing empty field: event:message_delta.usage.cache_read_input_tokens"
+    ]
+  }
+}

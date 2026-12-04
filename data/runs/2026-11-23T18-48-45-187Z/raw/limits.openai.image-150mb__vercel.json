@@ -1,0 +1,36 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": "[209712361 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 900000
+    }
+  ],
+  "responses": [
+    {
+      "status": 413,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8"
+      },
+      "durationMs": 7324,
+      "body": {
+        "_text": "Request Entity Too Large\n\nFUNCTION_PAYLOAD_TOO_LARGE\n\nsfo1::5kk99-1795459912031-15ae08e72a45\n"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (413)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

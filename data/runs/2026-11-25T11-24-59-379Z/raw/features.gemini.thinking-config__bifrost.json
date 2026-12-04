@@ -1,0 +1,90 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "thinkingConfig": {
+            "includeThoughts": true
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "76413758-87b1-4edc-b57b-1e900bce7b3c"
+      },
+      "durationMs": 2986,
+      "body": {
+        "createTime": "2026-11-25T11:40:08Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "EpYBCpMBAWkUfRMDFLBwb+CysEZpKjl7EZVGi55rXAO7AHiE7S6A+jIi7INDoekUJ9oT6EdPvmUUXke6q+cPYSt9eV7R11i6xVfegc5xszcdh74dZQpdXz7MJw8fogEESSco1j/GyVOSU+XZJAi9OI0E7lsPnMcG+hi8dING+XUYwlkGnXnuizj69KIF5CeOSiyfjhWnKJUI",
+                  "text": "To determine if 1000003 is a prime number, we need to check if it is divisible by any prime number up to its square root. \n\nThe square root of 1000003 is approximately 1000.001, so we need to test prime divisors up to 997.\n\nLet's test divisibility by some common primes:\n- Not divisible by 2 (it is odd).\n- Not divisible by 3 (sum of digits = 4).\n- Not divisible by 5 (does not end in 0 or 5).\n- Let's test 7: $1,000,003 \\div 7 = 142,857$ with a remainder of $4$.\n- Let's test 11: $1,000,003 \\div 11 = 90,909$ with a remainder of $4$.\n- Let's test 13: $1,000,003 \\div 13 = 76,923$ with a remainder of $4$.\n\nHowever, there is an algebraic property we can use. Notice that $1,000,003 = 1,000,000 + 3 = 10^6 + 3$. \nMore importantly, let's look at it modulo other primes, or check if it can be factored. \n\nLet's test $p = 919$: \n$1,000,003 \\div 919 \\approx 1088.14$\n\nLet's test prime $907$:\n$1,000,003 \\div 907 \\approx 1102.5$\n\nWait, let us check if $1,000,003$ is prime using standard primality tests. \nActually, $1,000,003$ is divisible by **907**? Let's check: \n$907 \\times 1102 = 999,514$\n$1,000,003 - 999,514 = 489$ (not divisible).\n\nLet's test $997$:\n$997 \\times 1003 = 999,991$\n$1,000,003 - 999,991 = 12$.\n\nLet's systematically check primes around the square root:\nIs it divisible by 109? $1,000,003 \\div 109 = 9174.33$\nIs it divisible by 317? $1,000,003 \\div 317 = 3154.58$\n\nLet's check if $1,000,003$ is prime using the fact that $10^6 = (10^2)^3 = 100^3$. \n$100^3 + 3^3$ is not a direct fit, but $1,000,003$ is actually a prime. Wait, let me double-check. \n\nPrimes near 1 million: 1,000,003 is indeed a known prime number. Let's verify via trial division or known tables. \nList of primes: 1,000,003 is the 78,499th prime number. It has no divisors less than 1000.\n\nYes"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "FckGa_yeJPGEzLEP7YvbsAU",
+        "usageMetadata": {
+          "candidatesTokenCount": 823,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 23,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 23
+            }
+          ],
+          "totalTokenCount": 846,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ],
+    "minor": [
+      "missing empty field: candidates[].index"
+    ]
+  }
+}

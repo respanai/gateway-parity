@@ -1,0 +1,415 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris, then say in one sentence if I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:4000/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris, then say in one sentence if I need an umbrella."
+          },
+          {
+            "arguments": "{\"city\":\"Paris\"}",
+            "call_id": "call_293862e7b27d4baebb38cab37d26121e",
+            "name": "get_weather",
+            "type": "function_call",
+            "id": "fc_04b534f39ecf66f1016b11fdf63c9087d0bddfc981c3753ae5",
+            "namespace": null,
+            "status": "completed"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_293862e7b27d4baebb38cab37d26121e",
+            "output": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_6a71cd96d2664e5fbe3a5585f5184c59",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 485,
+      "body": {
+        "id": "resp_wRKWa037i_v5Pbkt_ALX1muWR3Gbkhu0Y16hLJeVxhCADEkEnDwJqS27YpgiGGm-v-3zb09MXkz7ykQwEO4w3TOGe8CDY__5q9x-nMf_oIqsrhTLYgFm4-VorA6YPzHz1CRsExd-jDlFyDV4Rmn4eJCGiMG3Lm0eyb49eNhcSSdrNahxHQXnqMD4Zkt6p5a3Ooc1cquKLeOmDmjBVpf31DEwucafDErTzpXamJJmZD42pWUsWnp61sc1vdGZJyXkSm7hUsQ-ScUrUV_YURADm8Sa78Y3qGTsIxotyuxJc_im5u-fIPkBtaEK9RhXVQEotHTCzMC1GvoAv-4DwSQcZWx4b2TcKwvr0CWcdF7MMNNoN4GHQnTWLbWnM8UHsN1Tm18gfdXjaeWxK2GrJMQ0bCX9p4-_Zsqvp_TJMP5hRLPEQdoYoX0fkJYti4HeQcGb1SvvTVl48ppAgs4_WPBg0PKO",
+        "created_at": 1796341238,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "metadata": {},
+        "model": "openai/gpt-5.4-mini",
+        "object": "response",
+        "output": [
+          {
+            "arguments": "{\"city\":\"Paris\"}",
+            "call_id": "call_293862e7b27d4baebb38cab37d26121e",
+            "name": "get_weather",
+            "type": "function_call",
+            "id": "fc_04b534f39ecf66f1016b11fdf63c9087d0bddfc981c3753ae5",
+            "namespace": null,
+            "status": "completed"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "name": "get_weather",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            },
+            "strict": true,
+            "type": "function",
+            "defer_loading": null,
+            "description": "Get the current weather for a city",
+            "output_schema": null
+          }
+        ],
+        "top_p": 0.98,
+        "max_output_tokens": null,
+        "previous_response_id": null,
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 61,
+          "input_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "cached_tokens_details": null,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_30m_tokens": 0,
+              "ttl_12h_tokens": 0
+            },
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          },
+          "output_tokens": 18,
+          "output_tokens_details": {
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "text_tokens": null
+          },
+          "total_tokens": 79,
+          "cost": null
+        },
+        "user": null,
+        "store": false,
+        "access_programs": null,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1796341238,
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "max_tool_calls": null,
+        "moderation": null,
+        "presence_penalty": 0,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": "24h",
+        "safety_identifier": null,
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_37220a8091424afbb5184fd9b9dd365e",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 680,
+      "body": {
+        "id": "resp_Vpiy4F85UZMw6ex4qECmDJ3qfK-Kl1Rb1z3ID8IMoYcfuOjdHcZVZgKAAfbqQm2eN0kh0GPKY5JrGxMsZn906cnFHURtmSrZd4YiuvRlu7XAC-jg_wvEu06NPX4ggZgCZbE6it_diM_NVlymfP6t9lUgnv830mR54xR81L6wCYOM_SAB6NbJCfRm8Hh3ejjNkYD2600O6Dwr1RBr4EyuFXtsERAcY1eUD4SjPl1-BHj7Oe6J_0XV8eS5gjEGWirGUd_h9FW429BfytQHBcCxM8D0yyTxoJGuLLFgUT-AlqKgONc6TC7-wqbGofalPis5vO-1mp8HClkcDuHxlP_pn7CXBzVq19d6lxldp1ODhS6gYneYf8GCbjjXJCIv3eJVxRvBVFkQyl70c8Kqb71HoAezm_EIm_Bn3a1b_GVzcoLDbgycjuSfPBZfPJbmpkupkMeHVbYbniKq-na-vo1ofEIk",
+        "created_at": 1796341238,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "metadata": {},
+        "model": "openai/gpt-5.4-mini",
+        "object": "response",
+        "output": [
+          {
+            "id": "msg_04b534f39ecf66f1016b11fdf6c53887d084d079abc464d9d7",
+            "content": [
+              {
+                "annotations": [],
+                "text": "Paris is rainy and 14°C, so yes, you should bring an umbrella.",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ],
+            "role": "assistant",
+            "status": "completed",
+            "type": "message",
+            "phase": "final_answer"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "name": "get_weather",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "type": "object"
+            },
+            "strict": true,
+            "type": "function",
+            "defer_loading": null,
+            "description": "Get the current weather for a city",
+            "output_schema": null
+          }
+        ],
+        "top_p": 0.98,
+        "max_output_tokens": null,
+        "previous_response_id": null,
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 95,
+          "input_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "cached_tokens_details": null,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_30m_tokens": 0,
+              "ttl_12h_tokens": 0
+            },
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          },
+          "output_tokens": 21,
+          "output_tokens_details": {
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "text_tokens": null
+          },
+          "total_tokens": 116,
+          "cost": null
+        },
+        "user": null,
+        "store": false,
+        "access_programs": null,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1796341239,
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "max_tool_calls": null,
+        "moderation": null,
+        "presence_penalty": 0,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": "24h",
+        "safety_identifier": null,
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: output[].namespace",
+      "turn 1: extra field: tools[].defer_loading",
+      "turn 1: extra field: usage.input_tokens_details.audio_tokens",
+      "turn 1: extra field: usage.input_tokens_details.cached_tokens_details",
+      "turn 1: extra field: usage.input_tokens_details.image_tokens",
+      "turn 1: extra field: usage.input_tokens_details.text_tokens",
+      "turn 1: extra field: usage.input_tokens_details.video_tokens",
+      "turn 1: extra field: usage.output_tokens_details.audio_tokens",
+      "turn 1: extra field: usage.output_tokens_details.text_tokens",
+      "turn 1: extra field: usage.cost",
+      "turn 2: extra field: tools[].defer_loading",
+      "turn 2: extra field: usage.input_tokens_details.audio_tokens",
+      "turn 2: extra field: usage.input_tokens_details.cached_tokens_details",
+      "turn 2: extra field: usage.input_tokens_details.image_tokens",
+      "turn 2: extra field: usage.input_tokens_details.text_tokens",
+      "turn 2: extra field: usage.input_tokens_details.video_tokens",
+      "turn 2: extra field: usage.output_tokens_details.audio_tokens",
+      "turn 2: extra field: usage.output_tokens_details.text_tokens",
+      "turn 2: extra field: usage.cost"
+    ],
+    "minor": []
+  }
+}

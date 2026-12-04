@@ -1,0 +1,65 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with the word OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 631,
+      "body": {
+        "id": "igcEa6ihEqDS0_gPhrLdsAM",
+        "object": "chat.completion",
+        "created": 1795426186,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "Eo4BCosBAWkUfRND4kkqvKFYDXjH7AMdJMHrKO+46/FfvzB3DXLbfadJOBOwx2vNi6kU47iUKhxtkrOUcbCx5K/XSmoEUMuAPzmsjN/pchzDGFTVV3WecdoptOvPIcV4jNMnJ+GS/QSVt4CTtcafPMOGzvKx1ce3LCaKgD6LdLg4nBFNnvH+A98Hkm5BMNB18g=="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 7,
+          "completion_tokens": 1,
+          "total_tokens": 8
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": []
+  }
+}

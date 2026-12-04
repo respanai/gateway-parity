@@ -1,0 +1,123 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 256,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Weather in Paris?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_1",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1",
+            "content": "17C, fog"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 500,
+      "body": {
+        "id": "uP4Ra8aEAoGEytMPtZeNuQ4",
+        "object": "chat.completion",
+        "created": 1796341432,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The current weather in Paris is 17°C with fog.",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "EqMBCqABAVjVB3vRNQ3qQ8vIBbcXqS+CVvNmC/M7mfpx4zNQTOYjwj8YfxTj+vdxqROYjQp2Rcp9xht7KfG+d9NJCS7app2RZNGYIGekLx+E03BVCzDCwrNavRAhk+qzOawptIc+mQX40JhgLVOKr6ga9wZ92lA8Wd2hOjeVwYF9xWRavWzgeOP9ewHnBi186muu7Ob8n2hDv89+uwIgI82QQusZkw=="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 83,
+          "completion_tokens": 14,
+          "total_tokens": 97
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: [].error.code",
+      "missing field: [].error.message",
+      "missing field: [].error.status"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: object",
+      "extra field: created",
+      "extra field: model",
+      "extra field: choices[].index",
+      "extra field: choices[].message.role",
+      "extra field: choices[].message.content",
+      "extra field: choices[].message.extra_content.google.thought_signature",
+      "extra field: choices[].finish_reason",
+      "extra field: usage.prompt_tokens",
+      "extra field: usage.completion_tokens",
+      "extra field: usage.total_tokens"
+    ],
+    "minor": []
+  }
+}

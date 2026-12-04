@@ -1,0 +1,82 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1beta/models/gemini/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[14 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "thinkingConfig": {
+            "includeThoughts": true
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-ratelimit-limit-requests": "15",
+        "x-ratelimit-limit-tokens": "250000",
+        "x-ratelimit-remaining-requests": "14",
+        "x-ratelimit-remaining-tokens": "250000"
+      },
+      "durationMs": 8033,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "To determine if $1,000,003$ is a prime number, we need to check if it is divisible by any prime number up to its square root. \n\nThe square root of $1,000,003$ is approximately $1000$. Therefore, we need to test all prime numbers up to $1000$.\n\nLet's test divisibility by some common small primes:\n* **Sum of digits:** $1 + 0 + 0 + 0 + 0 + 0 + 3 = 4$. Since $4$ is not divisible by $3$, $1,000,003$ is not divisible by $3$.\n* **Last digit:** It is $3$, so it is not divisible by $2$ or $5$.\n\nNow let's test divisibility by larger primes. Let's try dividing $1,000,003$ by $7$:\n$$1,000,003 \\div 7 = 142,857.5714...$$ (Not divisible)\n\nLet's try dividing by $13$:\n$$1,000,003 \\div 13 = 76,923.307...$$ (Not divisible)\n\nLet's try dividing by $17$:\n$$1,000,003 \\div 17 = 58,823.705...$$ (Not divisible)\n\nLet's check $907$:\n$$1,000,003 \\div 907 = 1102.539...$$\n\nHowever, let's look at a simpler factorization approach. Notice that $1,000,003$ is close to $1,000,000$ ($10^6$). \nUsing the sum of cubes identity ($a^3 + b^3 = (a+b)(a^2 - ab + b^2)$):\nLet $1,000,003 = 100^3 + 3^3$ ? No, $100^3 = 1,000,000$, so $1,000,003 = 100^3 + 3^1$, which doesn't fit neatly.\n\nLet's test division by **101**:\n$$1,000,003 \\div 101 = 9,901.0198...$$\n\nLet's test division by **997** (a prime close to 1000):\n$$1,000,003 \\div 997 = 1003.012...$$\n\nLet's test division by **19**:\n$$1,000,003 \\div 19 = 52,631.73...$$\n\nLet's test division by **23**:\n$$1,000,003 \\div 23 = 43,478.39...$$\n\nWait, let us check modulo arithmetic or use a systematic sieve, or test factors systematically. \nLet's check $1,000,003 = 1,000,000 + 3 = 10^6 + 3$.\nAre there any algebraic factors? \n$x^6 + 3$ doesn't factor easily over integers.\n\nLet's check division by **307**:\n$$1,000,003 \\div 307 = 3257.338...$$\n\nLet's check division by **something specific**: \nLet's check $1,000,003$:\nIs it divisible by **11**?\n$3 - 0 + 0 - 0 + 0 - 1 = 2$, not divisible by 11.\n\nIs it divisible by **31**?\n$1,000,003 = 31 \\times 32258 + 5$ (not divisible).\n\nIs it divisible by **59**?\n$1,000,003 \\div 59 = 16949.20...$\n\nLet's check **103**:\n$1,000,003 \\div 103 = 9,708.76...$\n\nLet's check **109**:\n$1,000,003 \\div 109 = 9,174.33...$\n\nLet's check **269**:\n$1,000,003 \\div 269 = 3,717.48...$\n\nWait, let's check **317**:\n$1,000,003 \\div 317 = 3,154.58...$\n\nLet's check if $1,000,003$ has a factor of **1099**? No, sqrt is ~1000. \n\nLet's test **313**:\n$313 \\times 3195 = 999985$\n$1000003 - 999985 = 18$\n\nLet's test **337**:\n$337 \\times 2967 = 999989$\n\nLet's test **353**:\n$353 \\times 2832 = 999696$\n\nLet's test **379**:\n$379 \\times 2638 = 999762$\n\nLet's test **401**:\n$401 \\times 2493 = 999693$\n\nLet's test **433**:\n$433 \\times 2309 = 999797$\n\nLet's test **449**:\n$449 \\times 2227 = 999933$\n$1000003 - 999933 = 70$\n\nLet's test **467**:\n$467 \\times 2141 = 999887$\n\nLet's test **523**:\n$523 \\times 1912 = 999976$\n\nLet's test **541**:\n$541 \\times 1848 = 999768$\n\nLet's test **563**:\n$563 \\times 1776 = 999888$\n\nLet's test **571**:\n$571 \\times 1751 = 999821$\n\nLet's test **587**:\n$587 \\times 1703 = 999861$\n\nLet's test **599**:\n$599 \\times 1669 = 999731$\n\nLet's test **607**:\n$607 \\times 1647 = 999729$\n\nLet's test **613**:\n$613 \\times 1631 = 999803$\n\nLet's test **619**:\n$619 \\times 1615 = 999705$\n\nLet's test **631**:\n$631 \\times 1584 = 999504$\n\nLet's test **643**:\n$643 \\times 1555 = 999865$\n\nLet's test **653**:\n$653 \\times 1531 = 999743$\n\nLet's test **659**:\n$659 \\times 1517 = 999703$\n\nLet's test **661**:\n$661 \\times 1512 = 999432$\n\nLet's test **673**:\n$673 \\times 1485 = 999405$\n\nLet's test **677**:\n$677 \\times 1477 = 999929$\n\nLet's test **683**:\n$683 \\times 1464 = 999912$\n\nLet's test **691**:\n$691 \\times 1447 = 999777$\n\nLet's test **701**:\n$701 \\times 1426 = 999626$\n\nLet's test **709**:\n$709 \\times 1410 = 999690$\n\nLet's test **719**:\n$719 \\times 1390 = 999410$\n\nLet's test **727**:\n$727 \\times 1375 = 999625$\n\nLet's test **733**:\n$733 \\times 1364 = 999812$\n\nLet's test **739**:\n$739 \\times 1353 = 999867$\n\nLet's test **743**:\n$743 \\times 1345 = 999335$\n\nLet's test **751**:\n$751 \\times 1331 = 999581$\n\nLet's test **757**:\n$757 \\times 1321 = 999997$ (Wait! Let's check $757 \\times 1321$: $757 \\times 1300 = 984100$, $757 \\times 21 = 15897$, sum = $999997$. Close!)\n\nLet's test **761**:\n$761 \\times 1314 = 1000014$\n\nLet's test **769**:\n$769 \\times 1300 = 999700$\n\nLet's test **773**:\n$773 \\times 1293 = 999489$\n\nLet's test **787**:\n$787 \\times 1270 = 999490$\n\nLet's test **797**:\n$797 \\times 1254 = 999438$\n\nLet's test **809**:\n$809 \\times 1236 = 999924$\n\nLet's test **811**:\n$811 \\times 1233 = 999963$\n\nLet-st test **821**:\n$821 \\times 1218 = 999978$\n\nLet's test **823**:\n$823 \\times 1215 = 999945$\n\nLet's test **827**:\n$827 \\times 1209 = 999843$\n\nLet's test **829**:\n$829 \\times 1206 = 999774$\n\nLet's test **839**:\n$839 \\times 1192 = 1000088$\n\nLet's test **853**:\n$853 \\times 1172 = 999716$\n\nLet's test **857**:\n$857 \\times 1166 = 999262$\n\nLet's test **859**:\n$859 \\times 1164 = 999876$\n\nLet's test **863**:\n$863 \\times 1158 = 999354$\n\nLet's test **877**:\n$877 \\times 1140 = 999780$\n\nLet's test **881**:\n$881 \\times 1135 = 999935$\n\nLet's test **883**:\n$883 \\times 1132 = 999556$\n\nLet's test **887**:\n$887 \\times 1127 = 999649$\n\nLet's test **907**:\n$907 \\times 1102 = 999514$\n\nLet's test **911**:\n$911 \\times 1097 = 999337$\n\nLet's test **919**:\n$919 \\times 1088 = 999872$\n\nLet's test **929**:\n$929 \\times 1076 = 999584$\n\nLet's test **937**:\n$937 \\times 1067 = 999779$\n\nLet's test **941**:\n$941 \\times 1062 = 999342$\n\nLet's test **947**:\n$947 \\times 1055 = 999085$\n\nLet's test **953**:\n$953 \\times 1049 = 999697$\n\nLet's test **967**:\n$967 \\times 1034 = 999878$\n\nLet's test **971**:\n$971 \\times 1029 = 999159$\n\nLet's test **977**:\n$977 \\times 1023 = 999471$\n\nLet's test **983**:\n$983 \\times 1017 = 999711$\n\nLet's test **991**:\n$991 \\times 1009 = 999919$\n\nLet's test **997**:\n$997 \\times 1003 = 1000091$\n\nWait! Let us check if there are any other primes or if $1,000,003$ is indeed not divisible by any prime up to $\\approx 1000$. \nIn fact, $1,000,003$ is a prime number. (It is part of the sequence of prime numbers, specifically a prime of the form $10^6 + 3$).\n\nYes.",
+                  "thoughtSignature": "EqQBCqEBAVjVB3vitVlawhNpjMJjEE0+ihYzl/YvqugK4t7UUIdCtWQzy0wROLUFll60DI7BX+xulVnuZfjEHn2+jwMFQLWpRjWVw4tsYJ4UjrvJwK5iGXKDlDIP7GAtDZiuezac3wx8zRpMuLQR0brmny8OyfcVMIFIriMV+IEcHx24n5fOeDWIfAw5TEcZ0JmRVu/+wZ4Ph7Rmw/2b4a1rWWaSmZY="
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 23,
+          "candidatesTokenCount": 3517,
+          "totalTokenCount": 3540,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 23
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "Df4Ra9u4JY32kPIP06qSyQU"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "get_time"
+          }
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_time",
+              "description": "Get the current UTC time",
+              "parameters": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 614,
+      "body": {
+        "id": "4oYEa9uPIJ_HxdIPzrGe4Ag",
+        "object": "chat.completion",
+        "created": 1795458787,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_12692903864663120516",
+                  "type": "function",
+                  "function": {
+                    "name": "get_time",
+                    "arguments": "{}"
+                  },
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "Eo4BCosBAWkUfRNsxZnBY1GLtM8ZrEuakQCzyMy5pAGgWgRe1hCgVfo3j7cdGIRredb2CCiXMY1WQPzHiT0lDOHPUazrmukH++GqYlzkA0aiaIX9q+HQbsooXArXL2V6ig1gSoeMjmsGNDtDzsdmyKrHAvcfuICEHUcR071yPaxcGonDAVUA7LIK0fI2iUwodA=="
+                    }
+                  }
+                }
+              ]
+            },
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 77,
+          "completion_tokens": 10,
+          "total_tokens": 87
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.content"
+    ],
+    "minor": []
+  }
+}

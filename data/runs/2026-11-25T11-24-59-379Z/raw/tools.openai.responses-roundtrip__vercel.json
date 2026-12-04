@@ -1,0 +1,490 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris, then say in one sentence if I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris, then say in one sentence if I need an umbrella."
+          },
+          {
+            "type": "function_call",
+            "id": "fc_1795606758799_3q5y7a1ck8",
+            "call_id": "call_940fe07a742e460d89e2ed5fb7ecbe98",
+            "name": "get_weather",
+            "arguments": "{\"city\":\"Paris\"}",
+            "status": "completed"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_940fe07a742e460d89e2ed5fb7ecbe98",
+            "output": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 977,
+      "body": {
+        "id": "gen_01M8981GP99V4QD0PY0FMV9D4F",
+        "object": "response",
+        "created_at": 1795606758,
+        "status": "completed",
+        "completed_at": 1795606758,
+        "incomplete_details": null,
+        "error": null,
+        "output": [
+          {
+            "type": "function_call",
+            "id": "fc_1795606758799_3q5y7a1ck8",
+            "call_id": "call_940fe07a742e460d89e2ed5fb7ecbe98",
+            "name": "get_weather",
+            "arguments": "{\"city\":\"Paris\"}",
+            "status": "completed"
+          }
+        ],
+        "usage": {
+          "input_tokens": 61,
+          "output_tokens": 18,
+          "total_tokens": 79,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "model": "openai/gpt-5.4-mini",
+        "instructions": null,
+        "previous_response_id": null,
+        "temperature": 1,
+        "top_p": 1,
+        "max_output_tokens": null,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ],
+        "tool_choice": "required",
+        "parallel_tool_calls": true,
+        "max_tool_calls": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "truncation": "disabled",
+        "reasoning": null,
+        "store": false,
+        "background": false,
+        "service_tier": "default",
+        "metadata": {},
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": null,
+        "provider_metadata": {
+          "openai": {
+            "responseId": "resp_05c0bffcab6d050f016b06c8e636e487d1a3d6bd7a71e9e396",
+            "serviceTier": "default",
+            "reasoningContext": "current_turn"
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "openai/gpt-5.4-mini",
+              "resolvedProvider": "openai",
+              "fallbacksAvailable": [
+                "azure"
+              ],
+              "canonicalSlug": "openai/gpt-5.4-mini",
+              "finalProvider": "openai",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "openai/gpt-5.4-mini",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "openai",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1795606758150,
+                      "endTime": 1795606758798,
+                      "providerRequestId": "req_daf2097507b34c4c96622280c2bf5be6",
+                      "statusCode": 200,
+                      "providerResponseId": "resp_05c0bffcab6d050f016b06c8e636e487d1a3d6bd7a71e9e396"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "95579b9f72fceb9dc4ad1d6767283d44",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.00012675",
+            "marketCost": "0.00012675",
+            "surchargeCost": "0",
+            "gatewayCost": "0.00012675",
+            "inferenceCost": "0.00012675",
+            "inputInferenceCost": "0.00004575",
+            "outputInferenceCost": "0.000081",
+            "generationId": "gen_01M8981GP99V4QD0PY0FMV9D4F"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1099,
+      "body": {
+        "id": "gen_01M8981HGBP20FY1XTZ4D9TEG5",
+        "object": "response",
+        "created_at": 1795606759,
+        "status": "completed",
+        "completed_at": 1795606759,
+        "incomplete_details": null,
+        "error": null,
+        "output": [
+          {
+            "type": "message",
+            "id": "msg_1795606759942_1scqf9muibv",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Paris is rainy and 14°C, so yes, you should bring an umbrella.",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "usage": {
+          "input_tokens": 95,
+          "output_tokens": 21,
+          "total_tokens": 116,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "model": "openai/gpt-5.4-mini",
+        "instructions": null,
+        "previous_response_id": null,
+        "temperature": 1,
+        "top_p": 1,
+        "max_output_tokens": null,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ],
+        "tool_choice": "auto",
+        "parallel_tool_calls": true,
+        "max_tool_calls": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "truncation": "disabled",
+        "reasoning": null,
+        "store": false,
+        "background": false,
+        "service_tier": "default",
+        "metadata": {},
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": null,
+        "provider_metadata": {
+          "openai": {
+            "responseId": "resp_0887ced61227389c016b06c8e70c5487d1aaaa67a6827f47d3",
+            "serviceTier": "default",
+            "reasoningContext": "current_turn"
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "openai/gpt-5.4-mini",
+              "resolvedProvider": "openai",
+              "fallbacksAvailable": [
+                "azure"
+              ],
+              "canonicalSlug": "openai/gpt-5.4-mini",
+              "finalProvider": "openai",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "openai/gpt-5.4-mini",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "openai",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1795606758969,
+                      "endTime": 1795606759940,
+                      "providerRequestId": "req_b025517aa602454bbf9ee4af8d2fbeaf",
+                      "statusCode": 200,
+                      "providerResponseId": "resp_0887ced61227389c016b06c8e70c5487d1aaaa67a6827f47d3"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "95579b9f72fceb9dc4ad1d6767283d44",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.00016575",
+            "marketCost": "0.00016575",
+            "surchargeCost": "0",
+            "gatewayCost": "0.00016575",
+            "inferenceCost": "0.00016575",
+            "inputInferenceCost": "0.00007125",
+            "outputInferenceCost": "0.0000945",
+            "generationId": "gen_01M8981HGBP20FY1XTZ4D9TEG5"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: billing.payer",
+      "turn 1: missing field: image.context_compression",
+      "turn 1: missing field: reasoning.context",
+      "turn 1: missing field: reasoning.effort",
+      "turn 1: missing field: reasoning.mode",
+      "turn 1: missing field: text.verbosity",
+      "turn 2: missing field: billing.payer",
+      "turn 2: missing field: image.context_compression",
+      "turn 2: missing field: reasoning.context",
+      "turn 2: missing field: reasoning.effort",
+      "turn 2: missing field: reasoning.mode",
+      "turn 2: missing field: text.verbosity"
+    ],
+    "info": [
+      "turn 1: extra field: provider_metadata.openai.responseId",
+      "turn 1: extra field: provider_metadata.openai.serviceTier",
+      "turn 1: extra field: provider_metadata.openai.reasoningContext",
+      "turn 1: extra field: provider_metadata.gateway.routing.originalModelId",
+      "turn 1: extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "turn 1: extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 1: extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "turn 1: extra field: provider_metadata.gateway.routing.finalProvider",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 1: extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.clientSessionId",
+      "turn 1: extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 1: extra field: provider_metadata.gateway.cost",
+      "turn 1: extra field: provider_metadata.gateway.marketCost",
+      "turn 1: extra field: provider_metadata.gateway.surchargeCost",
+      "turn 1: extra field: provider_metadata.gateway.gatewayCost",
+      "turn 1: extra field: provider_metadata.gateway.inferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.inputInferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.outputInferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.generationId",
+      "turn 2: extra field: provider_metadata.openai.responseId",
+      "turn 2: extra field: provider_metadata.openai.serviceTier",
+      "turn 2: extra field: provider_metadata.openai.reasoningContext",
+      "turn 2: extra field: provider_metadata.gateway.routing.originalModelId",
+      "turn 2: extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "turn 2: extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 2: extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "turn 2: extra field: provider_metadata.gateway.routing.finalProvider",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 2: extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 2: extra field: provider_metadata.gateway.routing.clientSessionId",
+      "turn 2: extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 2: extra field: provider_metadata.gateway.cost",
+      "turn 2: extra field: provider_metadata.gateway.marketCost",
+      "turn 2: extra field: provider_metadata.gateway.surchargeCost",
+      "turn 2: extra field: provider_metadata.gateway.gatewayCost",
+      "turn 2: extra field: provider_metadata.gateway.inferenceCost",
+      "turn 2: extra field: provider_metadata.gateway.inputInferenceCost",
+      "turn 2: extra field: provider_metadata.gateway.outputInferenceCost",
+      "turn 2: extra field: provider_metadata.gateway.generationId"
+    ],
+    "minor": [
+      "turn 1: missing empty field: access_programs",
+      "turn 1: missing empty field: input_transformations[]",
+      "turn 1: missing empty field: moderation",
+      "turn 1: missing empty field: reasoning.summary",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.total_tokens",
+      "turn 1: missing empty field: tool_usage.web_search.num_requests",
+      "turn 1: missing empty field: tools[].output_schema",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 1: missing empty field: user",
+      "turn 2: missing empty field: access_programs",
+      "turn 2: missing empty field: input_transformations[]",
+      "turn 2: missing empty field: moderation",
+      "turn 2: missing empty field: reasoning.summary",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.total_tokens",
+      "turn 2: missing empty field: tool_usage.web_search.num_requests",
+      "turn 2: missing empty field: tools[].output_schema",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 2: missing empty field: user"
+    ]
+  }
+}

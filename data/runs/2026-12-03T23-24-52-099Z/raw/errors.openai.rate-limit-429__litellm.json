@@ -1,0 +1,44 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": "[12583012 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 429,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_33de173c92434bd2b21b9a25acd54571",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "1999999"
+      },
+      "durationMs": 8013,
+      "body": {
+        "error": {
+          "message": "litellm.RateLimitError: RateLimitError: OpenAIException - Request too large for gpt-5.4-mini in organization org-REDACTED on tokens per min (TPM): Limit 2000000, Requested 3145730. The input or output tokens must be reduced in order to run successfully. Visit https://platform.openai.com/account/rate-limits to learn more.\n\nLiteLLM: model group 'openai/gpt-5.4-mini' failed with the error above. No fallback was attempted.",
+          "type": "throttling_error",
+          "param": null,
+          "code": "429"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

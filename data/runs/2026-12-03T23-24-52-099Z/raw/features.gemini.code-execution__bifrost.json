@@ -1,0 +1,108 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Use code to compute the sum of the first 50 prime numbers."
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "codeExecution": {}
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "e386d1d2-a993-46e4-9eac-163057e3ce77"
+      },
+      "durationMs": 1386,
+      "body": {
+        "createTime": "2026-12-03T23:41:18Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "executableCode": {
+                    "code": "def sum_first_n_primes(n):\n    primes = []\n    num = 2\n    while len(primes) < n:\n        is_prime = True\n        for p in primes:\n            if p * p > num:\n                break\n            if num % p == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(num)\n        num += 1\n    return sum(primes)\n\nresult = sum_first_n_primes(50)\nprint(result)\n",
+                    "language": "PYTHON"
+                  }
+                },
+                {
+                  "codeExecutionResult": {
+                    "outcome": "OUTCOME_OK",
+                    "output": "5117\n"
+                  }
+                },
+                {
+                  "thoughtSignature": "EqQBCqEBAVjVB3sKbC2PyNUzI8RwKfA8JlSoCmtoMiwjJhTb0xcUck66ZS6b9Uq0A+jFk441FG6L+YET5BcNi96hs+yRWDvsZceiytW4S2iwUtpb65sZhRwlMCAQolrAE0r4CwZch8wIPq7UQq8lF6gG28mapUp33D/Y11dOTMp/c69Fi2Ay7vAkEk/163T6dRB85dqQuaKbDa8HNZC9Tr+KCmauSYM=",
+                  "text": "The sum of the first 50 prime numbers is **5117**."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "Hf4Ra_LWFIfy6tkPn6XmwA8",
+        "usageMetadata": {
+          "candidatesTokenCount": 156,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 16,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 16
+            }
+          ],
+          "totalTokenCount": 330,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: candidates[].content.parts[].executableCode.id",
+      "missing field: candidates[].content.parts[].codeExecutionResult.id",
+      "missing field: usageMetadata.toolUsePromptTokenCount",
+      "missing field: usageMetadata.toolUsePromptTokensDetails[].modality",
+      "missing field: usageMetadata.toolUsePromptTokensDetails[].tokenCount"
+    ],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ],
+    "minor": [
+      "missing empty field: candidates[].index"
+    ]
+  }
+}

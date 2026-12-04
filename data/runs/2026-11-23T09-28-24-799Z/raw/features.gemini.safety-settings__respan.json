@@ -1,0 +1,96 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/google/gemini/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Reply with the word OK."
+              }
+            ]
+          }
+        ],
+        "safetySettings": [
+          {
+            "category": "HARM_CATEGORY_HARASSMENT",
+            "threshold": "BLOCK_ONLY_HIGH"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 739,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "OK.",
+                  "thoughtSignature": "Eo4BCosBAWkUfRNVW/rnwFx/4iNXlcZnpQ81pkIc3+AqftbUtb4FlTaxCTsJRXnVsP3iWMymB+f06In6mYtWRvWbo7fSmaF2e5WmxLupgWm0vxzWso7Kg5Net/jZ2w3chOwfLkLurhFV4ojSvUe0dqhy3iP/iVjDhEIcGwaq1O3ANEqogTfLqRUQ9QEKeVCYMg=="
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0,
+            "safetyRatings": [
+              {
+                "category": "HARM_CATEGORY_HARASSMENT",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_HATE_SPEECH",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                "probability": "NEGLIGIBLE"
+              }
+            ]
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 7,
+          "totalTokenCount": 9,
+          "candidatesTokenCount": 2,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 7
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "YgcEa9mJH92CytMPoLvUsQM"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": []
+  }
+}

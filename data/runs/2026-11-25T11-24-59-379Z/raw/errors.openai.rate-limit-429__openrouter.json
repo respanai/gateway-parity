@@ -1,0 +1,47 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": "[12583012 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 4390,
+      "body": {
+        "error": {
+          "message": "The total text input size exceeds 8 MB",
+          "code": 400
+        },
+        "user_id": "user_37aipENdDpz78W1UsueZltgUQXx"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "status 429 became 400",
+      "missing field: error.type",
+      "type of error.code: string became number",
+      "response header x-ratelimit-*: provider sent it, gateway did not"
+    ],
+    "info": [
+      "extra field: user_id"
+    ],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

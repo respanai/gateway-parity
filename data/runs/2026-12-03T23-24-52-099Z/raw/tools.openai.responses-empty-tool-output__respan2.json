@@ -1,0 +1,181 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gpt-5.4-mini",
+        "store": false,
+        "max_output_tokens": 256,
+        "tools": [
+          {
+            "type": "function",
+            "name": "run",
+            "description": "Run the job",
+            "parameters": {
+              "type": "object",
+              "properties": {}
+            }
+          }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Run it, then say done."
+          },
+          {
+            "type": "function_call",
+            "call_id": "call_1",
+            "name": "run",
+            "arguments": "{}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_1",
+            "output": ""
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 522,
+      "body": {
+        "created_at": 1796341306,
+        "instructions": null,
+        "max_output_tokens": 256,
+        "metadata": {},
+        "parallel_tool_calls": true,
+        "previous_response_id": null,
+        "temperature": 1,
+        "tool_choice": "auto",
+        "tools": [
+          {
+            "description": "Run the job",
+            "name": "run",
+            "output_schema": null,
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "strict": true,
+            "type": "function"
+          }
+        ],
+        "top_p": 0.98,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "presence_penalty": 0,
+        "prompt_cache_retention": "24h",
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "safety_identifier": "36253bba-bb22-40f9-9f83-c87baac9a833",
+        "service_tier": "default",
+        "store": false,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0,
+        "truncation": "disabled",
+        "id": "resp_0958bd755b675894016b11fe3ab30c87d1849179a65e4b1fbf",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "completed_at": null,
+        "error": null,
+        "incomplete_details": null,
+        "output": [
+          {
+            "id": "msg_0958bd755b675894016b11fe3af6f087d1ab2983bb38c22d26",
+            "type": "message",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Done.",
+                "annotations": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "usage": {
+          "input_tokens": 63,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 6,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 69
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing empty field: access_programs",
+      "missing empty field: input_transformations[]",
+      "missing empty field: max_tool_calls",
+      "missing empty field: moderation",
+      "missing empty field: output[].content[].logprobs[]",
+      "missing empty field: prompt_cache_key",
+      "missing empty field: user"
+    ]
+  }
+}

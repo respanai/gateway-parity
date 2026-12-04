@@ -1,0 +1,67 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": "[1048687 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 2563,
+      "body": {
+        "id": "chatcmpl-EnT4WRa7JNXmcFSkobDOhEs2WDzgY",
+        "object": "chat.completion",
+        "created": 1795458532,
+        "model": "gpt-5.4-mini",
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 174775,
+          "completion_tokens": 4,
+          "total_tokens": 174779,
+          "prompt_tokens_details": {
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing empty field: choices[].message.refusal",
+      "missing empty field: choices[].message.annotations[]",
+      "missing empty field: usage.prompt_tokens_details.cached_tokens",
+      "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+      "missing empty field: system_fingerprint"
+    ]
+  }
+}

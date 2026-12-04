@@ -1,0 +1,168 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "reasoning_effort": "high",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Return greeting hello and score 1."
+            }
+          ],
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "r",
+              "strict": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "greeting": {
+                    "type": "string"
+                  },
+                  "score": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "greeting",
+                  "score"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 1246,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "{\"greeting\":\"hello\",\"score\":1}",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EvYHCvMHAVjVB3tGRI0HkTmGHGY/eXgtwGeRsod03J2K5oS2DpKwoNyJFDvF4229eeFgqp1kwvRxa1pjFt/UHXA8mktNvw7IVZP3aZ+rcyuBuFRKNRkmcLWTpvrB/bDD7jNIbCN2usapu5Nh0mgjryh+kxNyUHF7z12Q/datrF1MqZqzPixg7sbt1sc+DfxCR/E2zw5VsCdFYus12jtCQpHq9HNXDbggF4e1vplTcBZ/yaMYvV5eKV3XQN4TpOcpixjjoQX5zvqAnIdyB8M10viPzQLcd6LR3tr9kQ24ZjUuLO9iv251Uf3/+xmN9Rue2fGiK4VacNYYuBZnXxX3x2GFqxSUZbcw9KO4JYmJbgyUF2GbdEcxxepd0CoVtbJNx1696wIJHTeD1yuUov3BVT3fC618JCHyYy62QkPusCj/RpVZ9I4+eUfjMcs6lICf4+/phVaNPyUa4knZINsAUdLAhlzPb42/SmamtkZcejC6fMThPLNMpaG44wTFfdBOIyy3S6nqDJflmw6SD0t6/ZpWD0WAt5hO9Ve/KxzFsoAjj90SiPvFLqkSnoGLoM1m8V3uDsfDAjDVcFoA9LyUR768MKierB5KdDu/BHkNzMfuuNPtjWazSGbXecISndjcsPFHeu5ztK9CcS9eW+8Vksd7S69n7gwEVmdaKSc1/fr6yuQEUrVc8g8xciC4pFZW1aZx/4sJ+amkODYdOw866baDKEXDLjd3vgRGLKFb8IH9x4Pm5kWJzKbmFmi+s83wGIQndAFj1fATVCnnurASQgZr5RdmboBIXKY7Y/ztVL+sPksER+vdDpT+sTija8TUJ0yrAIt8xZxWEsQWIPdfwiGpniGtyDCwFh7Bsy1jmMuSb+eQ3cZDGiRgQtCwbrlLCnPGd6cd1jsdfWJuSjxfVbwfrXwBbA8Dy0nqrUkppJetqf+hjfTylZF7PBRkmtUhRQ/uduc9oIxR7tVuNd0VKlijfxBPf2f5thW5c3i9GE7gDsNDjPPBN7ttGYdaGqaF7BDUOQX9GW2dhzkFblJdFoCEOEnLn66EdFb/23MqdTYEEUOgXOCdvbECQXSwdI4nEaNtJRDK+0/fv+lqKObVL0buQi+HatECcxynAQ+8fosD0weu78b6Hc5OUQW+FgkgfYO4B99qOnv55550azvH40dUMjBAclidkoQV6pYkEcXzfaw9/bqF5xY01rRuvBu44wamGbMDWVLu+jEEqh+UrpHl2NpbN769S+Zpcl4HdJDsf5qNoFkijq9EI3MVVzP8qOuWFV3BElnRGuftMrK9YDF03lUYnu4dr62jDckEUrZ67l+gJDUcG3/hG+/1SS7hPtHFQV5k6ZeA"
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341522,
+          "id": "Ef8Ra9ClHLOYzLEPtOqpiQk",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 9,
+            "total_tokens": 267
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "reasoning_effort": "high",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Return greeting hello and score 1."
+            }
+          ],
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "r",
+              "strict": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "greeting": {
+                    "type": "string"
+                  },
+                  "score": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "greeting",
+                  "score"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 1368,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "{\"greeting\":\"hello\",\"score\":1}",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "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"
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341523,
+          "id": "Ev8Ra5qNKIfy6tkPn6XmwA8",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 9,
+            "total_tokens": 384
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,185 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "get_time"
+          }
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_time",
+              "description": "Get the current UTC time",
+              "parameters": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "ff80d4d2-9d5b-42fa-8796-5ced7de1055b"
+      },
+      "durationMs": 865,
+      "body": {
+        "id": "4ggEa4aUIK6IzLEPvZGg0As",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning_details": [
+                {
+                  "id": "tool_call_call_3510412775608124184",
+                  "index": 0,
+                  "type": "reasoning.encrypted",
+                  "signature": "Eo4BCosBAWkUfROzRRjUbM0E+cW7CY/B6qBUQEsPCEFNMQsLH4ccWGehQ/bzIc6nfbo3t0jmI9pB8e3LLX9ZCNPagh0nyXkUGvSCncKDHZp2BrmHyxj02fJofnUGmdRz8hOtIHPBNsFHtuvcZcmB3e5joRLDaDYzOZQ7oXK9DDebmP8KdwZ5Dt6N4ufzRWvIRA=="
+                }
+              ],
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "type": "function",
+                  "id": "call_3510412775608124184_ts_Eo4BCosBAWkUfROzRRjUbM0E-cW7CY_B6qBUQEsPCEFNMQsLH4ccWGehQ_bzIc6nfbo3t0jmI9pB8e3LLX9ZCNPagh0nyXkUGvSCncKDHZp2BrmHyxj02fJofnUGmdRz8hOtIHPBNsFHtuvcZcmB3e5joRLDaDYzOZQ7oXK9DDebmP8KdwZ5Dt6N4ufzRWvIRA",
+                  "function": {
+                    "name": "get_time",
+                    "arguments": "{}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1795426531,
+        "model": "gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 77,
+          "prompt_tokens_details": {
+            "text_tokens": 77,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 10,
+          "total_tokens": 87
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "key": "gemini",
+            "requested_provider": "gemini",
+            "requested_model": "gemini-3.5-flash-lite"
+          },
+          "provider": "gemini",
+          "original_model_requested": "gemini-3.5-flash-lite",
+          "resolved_model_used": "gemini-3.5-flash-lite",
+          "latency": 861,
+          "upstream_latency": 861,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Accept-Ranges": "none",
+            "Server-Timing": "gfet4t7; dur=851",
+            "Vary": "X-Origin, Referer, Origin,Accept-Encoding",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "SAMEORIGIN",
+            "X-Gemini-Service-Tier": "standard",
+            "X-Xss-Protection": "0"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].logprobs",
+      "extra field: choices[].message.content",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.reasoning_details[].id",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].signature",
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: service_tier",
+      "extra field: system_fingerprint",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.latency",
+      "extra field: extra_fields.upstream_latency",
+      "extra field: extra_fields.chunk_index",
+      "extra field: extra_fields.provider_response_headers.Accept-Ranges",
+      "extra field: extra_fields.provider_response_headers.Server-Timing",
+      "extra field: extra_fields.provider_response_headers.Vary",
+      "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "extra field: extra_fields.provider_response_headers.X-Frame-Options",
+      "extra field: extra_fields.provider_response_headers.X-Gemini-Service-Tier",
+      "extra field: extra_fields.provider_response_headers.X-Xss-Protection"
+    ]
+  }
+}

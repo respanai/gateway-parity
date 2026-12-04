@@ -1,0 +1,422 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Get the current weather for a city",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "city": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "ANY"
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      },
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+                }
+              ]
+            },
+            {
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "get_weather",
+                    "args": {
+                      "city": "Paris"
+                    },
+                    "id": "call_15845174050642739582"
+                  },
+                  "thoughtSignature": "Eo4BCosBAWkUfRNLOrCJFf1AZCNMM+sE4RVGBy6jIUDljG9cYRYVtN5utk58TSgGatgFuhtWb117HNLMjvnMNYpwhJkVSAO6Lmc8QfQ+spIRQo2X3iWoQKvzljFVU5PP2h06ru1xhWuREdXYqV/P9VcweYoEjVfAPH71uWRpPQdrg4LNtaoUbh8UD6zhb/RELA=="
+                }
+              ],
+              "role": "model"
+            },
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "functionResponse": {
+                    "name": "get_weather",
+                    "response": {
+                      "weather": "Rain, 14C"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Get the current weather for a city",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "city": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 685,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "functionCall": {
+                      "name": "get_weather",
+                      "args": {
+                        "city": "Paris"
+                      },
+                      "id": "call_15845174050642739582"
+                    },
+                    "thoughtSignature": "Eo4BCosBAWkUfRNLOrCJFf1AZCNMM+sE4RVGBy6jIUDljG9cYRYVtN5utk58TSgGatgFuhtWb117HNLMjvnMNYpwhJkVSAO6Lmc8QfQ+spIRQo2X3iWoQKvzljFVU5PP2h06ru1xhWuREdXYqV/P9VcweYoEjVfAPH71uWRpPQdrg4LNtaoUbh8UD6zhb/RELA=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "finishMessage": "Model generated function call(s)."
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 67,
+            "candidatesTokenCount": 16,
+            "totalTokenCount": 83,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 67
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "dYYEa57oJ9yLzLEPl7b2yAo"
+        }
+      },
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 2700,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "Based on the current rainy conditions in Paris with a temperature of 14°C, you will definitely need an umbrella.",
+                    "thoughtSignature": "EpYBCpMBAWkUfRMwXfCO07p31A7uOuPRNHouUA5rQ5xNvfYWcJPZKYWuDKt7lfBBTBoarIouTXpFxbX907jcljogAE9Vi8B0bB6j9XSw0mbkEHMa8J0Dsreso7TyagA8GG3KnadI8NhO1eivnk3BFcY7uk788RGAQ0TsddQBRIWPjqI4W8GQ+QZEKLwdrPoD4SXFIgeYqW58"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 102,
+            "candidatesTokenCount": 25,
+            "totalTokenCount": 127,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 102
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "doYEa9T2EPGNur8P5N7MKQ"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Get the current weather for a city",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "city": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "ANY"
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      },
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+                }
+              ]
+            },
+            {
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "get_weather",
+                    "args": {
+                      "city": "Paris"
+                    },
+                    "id": "call_3006797922628753017"
+                  },
+                  "thoughtSignature": "Eo4BCosBAWkUfRNUmnrtlXcldM7imXjg8HcPYf9/flfwZu+gjjpSxBkrWTHn8Z5qGjpz/1B7KXZnwDTEeTKgiSkrGjLXU9+lIsLQiKIqcplpB0WjRxFnqOdgmafgiqIO6oeKip2a1+U8Hu4C9P8EVb/P6Klub4mKySAGeROyYEQAU4JyXAFCo/9e9H+oQnqnzQ=="
+                }
+              ],
+              "role": "model"
+            },
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "functionResponse": {
+                    "name": "get_weather",
+                    "response": {
+                      "weather": "Rain, 14C"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Get the current weather for a city",
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "city": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 2889,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "functionCall": {
+                      "name": "get_weather",
+                      "args": {
+                        "city": "Paris"
+                      },
+                      "id": "call_3006797922628753017"
+                    },
+                    "thoughtSignature": "Eo4BCosBAWkUfRNUmnrtlXcldM7imXjg8HcPYf9/flfwZu+gjjpSxBkrWTHn8Z5qGjpz/1B7KXZnwDTEeTKgiSkrGjLXU9+lIsLQiKIqcplpB0WjRxFnqOdgmafgiqIO6oeKip2a1+U8Hu4C9P8EVb/P6Klub4mKySAGeROyYEQAU4JyXAFCo/9e9H+oQnqnzQ=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "finishMessage": "Model generated function call(s)."
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 67,
+            "candidatesTokenCount": 16,
+            "totalTokenCount": 83,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 67
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "eYYEa4aWAc-FzLEPluOTmA0"
+        }
+      },
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 732,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "Yes, you should definitely bring an umbrella since it is currently raining in Paris at 14°C.",
+                    "thoughtSignature": "Eo4BCosBAWkUfRPw5IcjyG7TeL6QJcNSTMnZe2dhRU+qGg92CUkVn6neQHMTGns1N+hqBDAUQELMffaJdJSnH/zK4aRJUirUEw2GQ441gIUK7L2poZHKLoyAqzdqoDuW0kceW/wBu8dUM5I1XKk5E2hQUX0dfaMm/R3wF+9GMM8KyFuSCUb/0GefV4tUJYoG3Q=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 102,
+            "candidatesTokenCount": 22,
+            "totalTokenCount": 124,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 102
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "e4YEa-TQN_PFodAPkL6bgAw"
+        }
+      }
+    ]
+  }
+]

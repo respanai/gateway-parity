@@ -1,0 +1,138 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gpt-5.4-mini",
+        "max_output_tokens": 32,
+        "input": "Reply with the word OK."
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 851,
+      "body": {
+        "created_at": 1795426119,
+        "instructions": null,
+        "max_output_tokens": 32,
+        "metadata": {},
+        "parallel_tool_calls": true,
+        "previous_response_id": null,
+        "temperature": 1,
+        "tool_choice": "auto",
+        "tools": [],
+        "top_p": 0.98,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "presence_penalty": 0,
+        "prompt_cache_retention": "24h",
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "service_tier": "default",
+        "store": true,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0,
+        "truncation": "disabled",
+        "id": "resp_03ef9f2e78e95a5a006b040747582087d28c137ef4400d683c",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "completed_at": null,
+        "error": null,
+        "incomplete_details": null,
+        "output": [
+          {
+            "id": "msg_03ef9f2e78e95a5a006b040747ac5087d2bde1beca03d6e2da",
+            "type": "message",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "OK",
+                "annotations": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "usage": {
+          "input_tokens": 12,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 5,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 17
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: access_programs",
+      "missing field: input_transformations[]",
+      "missing field: max_tool_calls",
+      "missing field: moderation",
+      "missing field: output[].content[].logprobs[]",
+      "missing field: prompt_cache_key",
+      "missing field: safety_identifier",
+      "missing field: usage.input_tokens_details.cache_write_tokens",
+      "missing field: user"
+    ],
+    "info": []
+  }
+}

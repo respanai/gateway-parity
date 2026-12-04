@@ -1,0 +1,99 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gpt-5.4-mini",
+        "max_completion_tokens": 512,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Fill both fields with the word x."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "o",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "zebra": {
+                  "type": "string"
+                },
+                "apple": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "zebra",
+                "apple"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 725,
+      "body": {
+        "id": "chatcmpl-ErAizXxAvNZ1rMRn2eWyFDUgphOUV",
+        "object": "chat.completion",
+        "created": 1796341317,
+        "model": "gpt-5.4-mini",
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"zebra\":\"x\",\"apple\":\"x\"}"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 47,
+          "completion_tokens": 16,
+          "total_tokens": 63,
+          "prompt_tokens_details": {
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing empty field: choices[].message.refusal",
+      "missing empty field: choices[].message.annotations[]",
+      "missing empty field: usage.prompt_tokens_details.cached_tokens",
+      "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+      "missing empty field: system_fingerprint"
+    ]
+  }
+}

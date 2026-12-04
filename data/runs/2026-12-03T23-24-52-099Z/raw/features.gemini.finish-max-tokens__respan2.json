@@ -1,0 +1,76 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Write a 300-word story about a lighthouse."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 16
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 533,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "For over a century, the salt-crusted stone of",
+                  "thoughtSignature": "EqQBCqEBAVjVB3t3pmRwrX6I2pqO95a2v2CZ9VrHlPbwEh5bTToZHdHfZilsMZltgtFH677DExHS2q82C7mbDx/YmHlSYbL0oCH3RCAIy9tdFCjw/fpJKbh5ZD45G5Q6Sg3BusI1goBRGuTdfAvq4a0YdrWiWx21wS+OA2Asu9ohSsIvzbsQJP1EVO9b94QZaerbEbWiBzyYD4fDHo0FZYiI2tKDbsU="
+                }
+              ]
+            },
+            "finishReason": "MAX_TOKENS",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 14,
+          "totalTokenCount": 26,
+          "candidatesTokenCount": 12,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 14
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "ofsRa4vhNdejo_UPlbbKiAM"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

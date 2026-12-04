@@ -1,0 +1,196 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 1024,
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "city",
+              "strict": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "population_millions": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "city",
+                  "country",
+                  "population_millions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Describe Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_cf6f0dbd8f654346981e4be01e60f356"
+        },
+        "durationMs": 510,
+        "body": {
+          "id": "chatcmpl-EnKgYPIsFH4qy9iEsJuvvawf7p7MY",
+          "object": "chat.completion",
+          "created": 1795426294,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\"city\":\"Paris\",\"country\":\"France\",\"population_millions\":2.1}",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 51,
+            "completion_tokens": 24,
+            "total_tokens": 75,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 1024,
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "city",
+              "strict": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "population_millions": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "city",
+                  "country",
+                  "population_millions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Describe Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_721094875ee5429db97980d4104a8785"
+        },
+        "durationMs": 788,
+        "body": {
+          "id": "chatcmpl-EnKgY5BfmCiKCmTiVxnsM7ZnAzfTF",
+          "object": "chat.completion",
+          "created": 1795426294,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\"city\":\"Paris\",\"country\":\"France\",\"population_millions\":2.1}",
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 51,
+            "completion_tokens": 24,
+            "total_tokens": 75,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  }
+]

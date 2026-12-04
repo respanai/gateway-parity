@@ -1,0 +1,145 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 819,
+      "body": {
+        "id": "6AgEa9wkm4zMsQ_627vBAg",
+        "created": 1795426535,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "provider_specific_fields": {
+                    "thought_signature": "Eo4BCosBAWkUfRPOKgQnoyZ/6I9/MZBdMivefht5j8PjAv7UXiWFmyEKBSdGzX3ZbQp+gCDX5s6ZNpBAXJlNnR9VZ4FwnZdeWiieNr9u8944OpeXBip5UjrxqZfZGt4lHE84rfE6fLyLmZddCAOVteR5X8zzD7M83xjx0gRgyfV8XAuY89ae6/QfAeWB6NURhQ=="
+                  },
+                  "function": {
+                    "arguments": "{\"city\": \"Paris\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_7411719048908645137__thought__Eo4BCosBAWkUfRPOKgQnoyZ/6I9/MZBdMivefht5j8PjAv7UXiWFmyEKBSdGzX3ZbQp+gCDX5s6ZNpBAXJlNnR9VZ4FwnZdeWiieNr9u8944OpeXBip5UjrxqZfZGt4lHE84rfE6fLyLmZddCAOVteR5X8zzD7M83xjx0gRgyfV8XAuY89ae6/QfAeWB6NURhQ==",
+                  "type": "function"
+                },
+                {
+                  "index": 1,
+                  "function": {
+                    "arguments": "{\"city\": \"Tokyo\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_7411719048908645942",
+                  "type": "function"
+                }
+              ],
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "Eo4BCosBAWkUfRPOKgQnoyZ/6I9/MZBdMivefht5j8PjAv7UXiWFmyEKBSdGzX3ZbQp+gCDX5s6ZNpBAXJlNnR9VZ4FwnZdeWiieNr9u8944OpeXBip5UjrxqZfZGt4lHE84rfE6fLyLmZddCAOVteR5X8zzD7M83xjx0gRgyfV8XAuY89ae6/QfAeWB6NURhQ=="
+                ]
+              },
+              "content": null
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 54,
+          "total_tokens": 86,
+          "completion_tokens_details": {
+            "text_tokens": 32
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 54
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature",
+      "choices[0].message.tool_calls.length: expected 1 (parallel_tool_calls is false), got 2"
+    ],
+    "info": [
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].provider_specific_fields.thought_signature",
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.thinking_blocks[]",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].message.content",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier",
+      "provider's own endpoint misses the spec: choices[0].message.tool_calls.length: expected 1 (parallel_tool_calls is false), got 2"
+    ]
+  }
+}

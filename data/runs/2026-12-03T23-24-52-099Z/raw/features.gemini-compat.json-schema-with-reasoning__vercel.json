@@ -1,0 +1,258 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "google/gemini-3.5-flash-lite",
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return greeting hello and score 1."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "r",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "greeting": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "greeting",
+                "score"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 3484,
+      "body": {
+        "id": "gen_01M8Z4RYDY3C24XVPS87XEZQ8K",
+        "object": "chat.completion",
+        "created": 1796341532,
+        "model": "google/gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"greeting\":\"hello\",\"score\":1}",
+              "reasoning": "**My Internal Monologue on Processing Your Request**\n\nAh, an interesting task. The user wants me to take their input, \"Return greeting hello and score 1,\" and translate it into a structured JSON output that conforms to a specific schema. This schema, as I understand it, requires two fields: a `greeting` which should be a string, and a `score` which should be an integer. Both fields are mandatory.\n\nMy first step, naturally, is to parse the user's intent. \"Return greeting hello\" clearly maps to the `greeting` field with the value \"hello\". Similarly, \"and score 1\" directly translates to the `score` field with the integer value 1.\n\nNow, I need to construct the JSON object. Based on the identified fields and values, it will look like this:\n\n{\n  \"greeting\": \"hello\",\n  \"score\": 1\n}\n\nHowever, the request comes with some very specific formatting constraints. I must ensure the output is *only* valid, parseable JSON. No comments are allowed, which is standard practice anyway for machine-readable data. More critically, I am instructed to avoid any control tokens, specifically mentioning `\\n` and `\\t`. This means I can't have line breaks or tabs within my JSON. The output must be a single JSON object or array (in this case, an object matching the schema), and absolutely no extraneous text should surround the JSON string itself.\n\nSo, I'll take my carefully constructed JSON object and flatten it into a single line to eliminate any potential `\\n` characters. This gives me:\n\n{\"greeting\":\"hello\",\"score\":1}\n\nFinally, I'll run through a mental checklist to ensure full compliance:\n*   Is it valid JSON? Yes.\n*   Does it adhere to the target schema (string `greeting`, integer `score`, both present)? Yes.\n*   Are there any comments? No.\n*   Are there any control tokens like `\\n` or `\\t`? No, it's a single line.\n*   Is it a single JSON structure without extra text? Yes.\n\nEverything seems to be in order. I am ready to output the result.\n\n",
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "text": "**My Internal Monologue on Processing Your Request**\n\nAh, an interesting task. The user wants me to take their input, \"Return greeting hello and score 1,\" and translate it into a structured JSON output that conforms to a specific schema. This schema, as I understand it, requires two fields: a `greeting` which should be a string, and a `score` which should be an integer. Both fields are mandatory.\n\nMy first step, naturally, is to parse the user's intent. \"Return greeting hello\" clearly maps to the `greeting` field with the value \"hello\". Similarly, \"and score 1\" directly translates to the `score` field with the integer value 1.\n\nNow, I need to construct the JSON object. Based on the identified fields and values, it will look like this:\n\n{\n  \"greeting\": \"hello\",\n  \"score\": 1\n}\n\nHowever, the request comes with some very specific formatting constraints. I must ensure the output is *only* valid, parseable JSON. No comments are allowed, which is standard practice anyway for machine-readable data. More critically, I am instructed to avoid any control tokens, specifically mentioning `\\n` and `\\t`. This means I can't have line breaks or tabs within my JSON. The output must be a single JSON object or array (in this case, an object matching the schema), and absolutely no extraneous text should surround the JSON string itself.\n\nSo, I'll take my carefully constructed JSON object and flatten it into a single line to eliminate any potential `\\n` characters. This gives me:\n\n{\"greeting\":\"hello\",\"score\":1}\n\nFinally, I'll run through a mental checklist to ensure full compliance:\n*   Is it valid JSON? Yes.\n*   Does it adhere to the target schema (string `greeting`, integer `score`, both present)? Yes.\n*   Are there any comments? No.\n*   Are there any control tokens like `\\n` or `\\t`? No, it's a single line.\n*   Is it a single JSON structure without extra text? Yes.\n\nEverything seems to be in order. I am ready to output the result.\n\n",
+                  "format": "google-gemini-v1",
+                  "index": 0
+                },
+                {
+                  "type": "reasoning.encrypted",
+                  "data": "AY89a1+4yWAdMY12E6VBVWK0603a+w+FBEfP9dG7n1kBnOG4TTEM1tcZxDNdwmiT4uIpevre3Y/ybBr4I3qa54eVy4xS4BKFVVeqpFQZvkZze9zMECNK7NbAikehMiEGj6Un/fuUKNigcjGy4/RPCCwsOxaOSlz4EzRr3oNzrIYidDrJzx5mOqeTjMVMgMjzWdAX528T3Y40NNZW2L1r3Ep50GFFk+vVDEf4anREZLZQ3uylJuu1sBHsLz7LaLdQvGW/9278/k++lPDRm6sx5M7ks5R+PGF/dgcWYgzuGGPEDW0gvutgMyiLp9v71lGevybrstJIXnjNSHEI7V9VgDp/5ZkLqdwvhut2sQmSg8TkPHcf+2BHZ02+N3RIPYPHhR817ymkmbea48FnfwLV2gVieS9dz77EdgtWvfrl56UA4WyymPwTpdVYaaCVPHPEiQiGGrNc9Q1UMfQVaO0OwZG2FtENMWpxqGDLdKBIgzbn3xz1OB19YcS8TlRIzMpcVSB+8HINt+/j0FtO/tooD015gPGxAsHOt1KqIzidpOf2qkxRpwQfL5TeG3sWmwbrQQXIAs3Wd6hh9WEiJ/ZgGeZXjVx5r1yVyJrD2NuJRQ/U9Xif1toptr91U/27vBs6wjpfFQbKizRLL7YgWjiV7LB8FWL2F4yV3wzvdhdd4TO/4Ip7d10NRDSn9zXrizLGyVRZvOXdlNmX0nVv1tVJ8EEvr0lb27I4W7r+Sc59HVbFPX7iHfZX3l5hPzThfTGeP9JNJUCXGiEFY+YM8hGHIPFwlpkdSqoQRYbdOrItY5uHZI6KoXcFz9dF0svQAd/49Z8DpbNdGQyvYFQixqF/ZhzbL5SKuQHPLBkUDlxSu2YfIBn9AGnpQpodb94gdTriT9+0NQ+iexbgHadu8Tg0uXo1x4KzswISB0eIw9Rc9lUkooensEIGbJz19n7NnHUrY1YzH5MNOzUkg4d7Uh8VZJU+diDROyCNzYGJczbPLhQLiTV9SkokJxUni6Td88LvxeSPKAFiHSYP8ZF8dCh2c3aCwsqGgnIgURfhPqX74V8fxKVMvYuRCuGfXJm30rr1EdJIYj2wnlX/TIzIMR1spJUUmsMETYjukghAyLZtGetiivsmL7iA2OtcyQ686fQItODqCl12oEi9kzFmX2ja8T4XZyTtZ0CfWb358psdbVAPiMA14poUyv7VWxWPODAEJi4DLlit8rpGPLSAH9D7+HL82Eldro5XiC+NXF4iITZ1N4/Bpp8q28mmS9xx2nxMVqEcRdC4In+Df3bWuWf0LfptCueoYQ829pUr/JgNjIttrjIQrGVmgFw+hQMReBlXAUWW4nLL8LdFhUYgF9RqShmHKz/Vn+roZDYieCLWNjwIveGhLd2Spz7zGiTrCstF966ersr/p+ZSr6BpCGqdCGf3uXn7ZN9P2P2k0XFwl1A5URfuf+98b32VLRFIPgJT2sSgNvUq/lulQhpF56B1VyXabQEbaPhFdagTjw7BCP7nhihKc6oRKaah1wtalwzAEPQqdS7RdbtVp2j3bFnXnRFrAzKYKe5ku+yo2A7qJfdYhEB81wzKTGEepEGyv4fFu17bOWrECNR3Er6gEC/CA1HfE3bYIoP4dgiIZeLfcz7vFSbjcwCbqhjQhkYRuYhBmBX1BQpNShF59A==",
+                  "format": "google-gemini-v1",
+                  "index": 0
+                }
+              ],
+              "provider_metadata": {
+                "vertex": {
+                  "promptFeedback": null,
+                  "groundingMetadata": null,
+                  "urlContextMetadata": null,
+                  "safetyRatings": null,
+                  "usageMetadata": {
+                    "thoughtsTokenCount": 332,
+                    "promptTokenCount": 73,
+                    "candidatesTokenCount": 9,
+                    "totalTokenCount": 414,
+                    "trafficType": "ON_DEMAND",
+                    "promptTokensDetails": [
+                      {
+                        "modality": "TEXT",
+                        "tokenCount": 73
+                      }
+                    ],
+                    "candidatesTokensDetails": [
+                      {
+                        "modality": "TEXT",
+                        "tokenCount": 9
+                      }
+                    ]
+                  },
+                  "finishMessage": null,
+                  "serviceTier": null
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "google/gemini-3.5-flash-lite",
+                    "resolvedProvider": "vertex",
+                    "fallbacksAvailable": [
+                      "google"
+                    ],
+                    "canonicalSlug": "google/gemini-3.5-flash-lite",
+                    "finalProvider": "vertex",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "google/gemini-3.5-flash-lite",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "vertex",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1796341529055,
+                            "endTime": 1796341532296,
+                            "statusCode": 200,
+                            "providerResponseId": "Gf8Ra-fICsnu0MMPuuba8Ak"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "clientSessionId": "af1054a8fd31298fc0e61305740fcd9b",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.0008744",
+                  "marketCost": "0.0008744",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.0008744",
+                  "inferenceCost": "0.0008744",
+                  "inputInferenceCost": "0.0000219",
+                  "outputInferenceCost": "0.0008525",
+                  "generationId": "gen_01M8Z4RYDY3C24XVPS87XEZQ8K"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 73,
+          "completion_tokens": 341,
+          "total_tokens": 414,
+          "cost": 0.0008744,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 332,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0008744,
+          "gateway_cost": 0.0008744
+        },
+        "system_fingerprint": "fp_r5t44xm9ay",
+        "generationId": "gen_01M8Z4RYDY3C24XVPS87XEZQ8K"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.reasoning",
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].text",
+      "extra field: choices[].message.reasoning_details[].format",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: choices[].message.reasoning_details[].data",
+      "extra field: choices[].message.provider_metadata.vertex.promptFeedback",
+      "extra field: choices[].message.provider_metadata.vertex.groundingMetadata",
+      "extra field: choices[].message.provider_metadata.vertex.urlContextMetadata",
+      "extra field: choices[].message.provider_metadata.vertex.safetyRatings",
+      "extra field: choices[].message.provider_metadata.vertex.usageMetadata.thoughtsTokenCount",
+      "extra field: choices[].message.provider_metadata.vertex.usageMetadata.promptTokenCount",
+      "extra field: choices[].message.provider_metadata.vertex.usageMetadata.candidatesTokenCount",
+      "extra field: choices[].message.provider_metadata.vertex.usageMetadata.totalTokenCount",
+      "extra field: choices[].message.provider_metadata.vertex.usageMetadata.trafficType",
+      "extra field: choices[].message.provider_metadata.vertex.usageMetadata.promptTokensDetails[].modality",
+      "extra field: choices[].message.provider_metadata.vertex.usageMetadata.promptTokensDetails[].tokenCount",
+      "extra field: choices[].message.provider_metadata.vertex.usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: choices[].message.provider_metadata.vertex.usageMetadata.candidatesTokensDetails[].tokenCount",
+      "extra field: choices[].message.provider_metadata.vertex.finishMessage",
+      "extra field: choices[].message.provider_metadata.vertex.serviceTier",
+      "extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+      "extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+      "extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+      "extra field: choices[].message.provider_metadata.gateway.cost",
+      "extra field: choices[].message.provider_metadata.gateway.marketCost",
+      "extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+      "extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+      "extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+      "extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+      "extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+      "extra field: choices[].message.provider_metadata.gateway.generationId",
+      "extra field: choices[].logprobs",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.audio_tokens",
+      "extra field: usage.prompt_tokens_details.video_tokens",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.image_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.market_cost",
+      "extra field: usage.gateway_cost",
+      "extra field: system_fingerprint",
+      "extra field: generationId"
+    ],
+    "minor": []
+  }
+}

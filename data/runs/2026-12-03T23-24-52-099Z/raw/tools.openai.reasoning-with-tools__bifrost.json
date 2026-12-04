@@ -1,0 +1,219 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 1024,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Weather in Paris?"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "req_6fdca0957c944c7f9fdb89cc01580ba9",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 769,
+      "body": {
+        "id": "resp_0ba094c9fa2e10eb006b11ff109f0c87d0baa4d10c793a9d8a",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning_details": [
+                {
+                  "id": "rs_0ba094c9fa2e10eb006b11ff1112f887d0838fc7c482108420",
+                  "index": 0,
+                  "type": "reasoning.encrypted",
+                  "data": "gAAAAABrEf8RQ-oFaBd1L4CrrbolSaigD15FSBQbyuuli4Yimytgx7f8KPJ0MILTZtjJjYtoVDMOH1PRzdu7hF_SUyB4CCOEVRZMqD-phpgwWBSJnEI28oKU6KM9He5_46RKB2zrGJAz5Ax_gz8K39oB96nW7QpoHcMogfdZ7bkfQt_-9Y0zpPbW-8LNOSOf-w7D0G-9IrghO0Q5ONCtbPWiJHSH61S43xR9G9C38jAPHmBixkH6damhRSNHwEWAi7wgaXZU2ijOEDVgRx8CAGr1i6GgzT276pEpmwzEnP3GlzwNunl2OeirF7NpPK8aKwkVSqt_D2U3JhxtFvo17jf0BGhK8Hp5kNNdfK0xY5glBHrcUdTKfHNiiQNylBKyViMlJZAMExMR7HxqCt3xa8AcmbPTM5FcQbXvQSGz2qklmljPbU21WYq42CyAFjonm6q5FSXss3cREg8KfIBZ-jtE0ajl_7g7O6I4Bul6pcaD4giGs0vgAi38CkaydRwWktifoI9cidO7j771pAL92emPWLqAPTp-mOPtWu9FRnD61YZ8iG1dpwZInmWT3_fv6jqMinwn_WVONeFQWmn0LxsjVoiajqqeT1BVLiku7cY-u0wEaSVP63JCw4K9870_WXb5zwn4-eXYrbjHaMSdtL3_83apTRsgFL8Vjk0KCZ5SaJe7fo1hpt2hpXNn4FkCpgiw3uZKhRypMUEsF-_x5y285R_h3glQUoKFRmrPqWZdUlcsoOUPjatxXabuJTkcEUBfBu8GeyoyCf7-nthmJITNkQidS41rE0Ttp8m1gmVoO8c-Uh3aZwJvsQ-Ln04x-0JymOaoBgXaYR8w8_L8O_2L5upcGASuq0_w-Uge21nZHb1GZZKPgBrF49Hn67lqHcJTWMMzFx-ArCedr8Et5kuZuLL-LXs10G8C2u-MG6DWSOp-f3-5hJRQk12smPsXZG068bXwNfWtMeOFb54x_w9-4QdFUh1BeaClCcmxfju1lPGypi3R6vVcCgHMDKgg2S6vCF5O8eELr2wkVPJ1qtd8au6vH0zCn0qOUGOCAq7bcbTbVIxB6BeGEXeZbu9EqmVIZFHUyh7OX_n1FKdp5oGUFM-bjkxC0Z71nGDFBcC73MevaWRbxrIIje6F6hRiaXbYUYTfpCnv9_9oIeT36QY6UMPN9rizhNyRDmmyWL8BWodks8FJdN3Jb9ASAI2ZyVnQmhz0C-5pkkgvUp89vncQZ54UBdH_zut0dnQH5A2xYLEDhxFRvhktcbVScItylWYSIoDTu15YEwd7jOgR2ZlMffRBEx_Bnm9g3O9-cj9LZ6_GLNMBmCC4iEuin3kjsrO7JJ4dzK8uKA5J0YANMdRCFIATVV5uABQTqmEuMOvTVv1ReyYu8VRs0oKoCIBrT3ZxzeTSAvGjr7FjIABNvmJYjiKEi-o7H7-8u6yU0z-kVl3kOsLbq73jwl9JMDRr9UdPJk94QRnkkuCndbGL5c0_hoGrtzGUFTRrIuWeTcSh7EVLqbbnKNYbqce4n6ukUOOPORtzhGWNUg_L0p-Gxr97BdZjP6040oxg_CU5N7Rz9Q8Rvg7HSAxNgH42lRvvTzksiMTPO9L-Hno-xW91cQ3DrSltpuV8RfHyoxvHlmwU3T1q03ASHBzuUJaBaat5M7DQsYEcs1HRix9EV6j8GvgEtsK_JPi2yPDZj2KVojjssn53Ml5J6LE1wYVeOEpUyWBPwPGXGSVGNpHcsuTdfCeF0KOVxonyg0c4m256pSNONT4CutJJR7sUGI44pZkuR52QETTi8gy_apW2tOWIIlRqXpvAgyAlcjz11N7Yj4eU0BlAq7WkKD_dbeFsn-9aaR1KmdI687jpjdv1XGWSQFcaXnayeO7M8CwWW9tODelvZuwdYLDuqEMWU_k6olfMiY6HMHyZdFim0iQLBb4vL-9_7qwf-e_NkPq0Bs1WI1otEvkss1RlqG-5Q6JOgMr8FYShPdMFCfP9K_7EmDSj84biivIOg3SuFp3Y7q8Eba2m_3jFB0z78yX66EoHcvX-9nnQ6Nwrxzj2ytPV69v8q_FCa1-WzdzFev3nTTfgyBPoSFyQLLt78QGeRB8hkcglW8KjZfMMuyg5FoRTNjgckihoMle-0vRKwnhYcykLJC77RBTx-bf5-1cTKEenWA8kbuqmzog6bSOgwp3GsAGbc9GShnTTPhzA9CyP0707HOTeldSj5jX-kWP93AjBE_2_UGXA40B8ueMrJjAZoEQXKyn46PaJ_CXUaTQ4FqY4ho0FwAZ9B51zFhILa8lmL3RQD-t5nkZYN5DoOexiMtzApQd6N2M4KD2CzXEf7QIkgRsOAij0nEdG8Vp6__aOztzSqW6MzlX8KolxNIolvdR3ymDt9KLtbq1VEtUN90aOoWj0XTsWOlb59MglsJY_qUCT9KR68m9f6ywi3m_oX25s7ggQ-iXOZ-25G2wROHk8Yn0dUk_1SJnMZx82p8dS2Zk0W-Mr8J1LIwbhkdrSzGCzS9ymYqgB4dRL-umu-Xv8O4ku2GfFmpJDv4g="
+                }
+              ],
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "type": "function",
+                  "id": "call_eb4b1fa4603e479997bf0543c3669a10",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796341520,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 48,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 28,
+          "completion_tokens_details": {
+            "reasoning_tokens": 8
+          },
+          "total_tokens": 76,
+          "tool_usage": {
+            "web_search": {
+              "num_requests": 0
+            }
+          }
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "key": "openai",
+            "requested_provider": "openai",
+            "requested_model": "gpt-5.4-mini"
+          },
+          "provider": "openai",
+          "original_model_requested": "gpt-5.4-mini",
+          "resolved_model_used": "gpt-5.4-mini",
+          "latency": 763,
+          "upstream_latency": 763,
+          "chunk_index": 0,
+          "converted_request_type": "responses",
+          "provider_response_headers": {
+            "Cf-Cache-Status": "DYNAMIC",
+            "Cf-Ray": "a64671c78b258904-LAX",
+            "Openai-Organization": "user-REDACTED",
+            "Openai-Processing-Ms": "691",
+            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Version": "2020-10-01",
+            "X-Content-Type-Options": "nosniff",
+            "X-Ratelimit-Limit-Requests": "5000",
+            "X-Ratelimit-Limit-Tokens": "2000000",
+            "X-Ratelimit-Remaining-Requests": "4999",
+            "X-Ratelimit-Remaining-Tokens": "2000000",
+            "X-Ratelimit-Reset-Requests": "12ms",
+            "X-Ratelimit-Reset-Tokens": "0s",
+            "X-Request-Id": "req_6fdca0957c944c7f9fdb89cc01580ba9"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.message",
+      "missing field: error.type",
+      "missing field: error.param"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: choices[].index",
+      "extra field: choices[].finish_reason",
+      "extra field: choices[].logprobs",
+      "extra field: choices[].message.role",
+      "extra field: choices[].message.content",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.reasoning_details[].id",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].data",
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].type",
+      "extra field: choices[].message.tool_calls[].id",
+      "extra field: choices[].message.tool_calls[].function.name",
+      "extra field: choices[].message.tool_calls[].function.arguments",
+      "extra field: created",
+      "extra field: model",
+      "extra field: object",
+      "extra field: service_tier",
+      "extra field: system_fingerprint",
+      "extra field: usage.prompt_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.completion_tokens",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.total_tokens",
+      "extra field: usage.tool_usage.web_search.num_requests",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.latency",
+      "extra field: extra_fields.upstream_latency",
+      "extra field: extra_fields.chunk_index",
+      "extra field: extra_fields.converted_request_type",
+      "extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "extra field: extra_fields.provider_response_headers.Openai-Organization",
+      "extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+      "extra field: extra_fields.provider_response_headers.Openai-Project",
+      "extra field: extra_fields.provider_response_headers.Openai-Version",
+      "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+      "extra field: extra_fields.provider_response_headers.X-Request-Id"
+    ],
+    "minor": [
+      "missing empty field: error.code"
+    ]
+  }
+}

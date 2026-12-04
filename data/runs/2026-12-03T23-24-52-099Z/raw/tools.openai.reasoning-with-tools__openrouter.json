@@ -1,0 +1,175 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 1024,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Weather in Paris?"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1009,
+      "body": {
+        "id": "gen-1796341517-sRzAxKoaxgRjEuyk5I5I",
+        "object": "chat.completion",
+        "created": 1796341517,
+        "model": "openai/gpt-5.4-mini",
+        "provider": "OpenAI",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "completed",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_e25846530c224b87bf3285b63700db47",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  }
+                }
+              ],
+              "reasoning_details": [
+                {
+                  "type": "reasoning.encrypted",
+                  "data": "gAAAAABrEf8OpbNgaXIGHRuIX3HKQPcEYg3wo2Ip3obfYWPYTioT8gV_cpRIame5H1iMM1lakUgKMFZuMpHr-29o8c_JooM5mS6DdeEedNSEnbDaL-EdtqoUU_CFedU_ludKvjOHwyOPe5zr8ga8JXyK9stFLBZXBCU_FBHO5ku4-U-K55EhwLN0YWrcYXwHDi55s0DQWbyNLoFh-pqP3hMYSnJxVrYT8xzO3JuGssBfYh07wMMqfOjouZSXFOIA7PQAorwSb8UO0dfumr9DDiUvswovx2wyJ1yApwrv_9DKBXalJB0knjh-32nwLVJIwJE06hbKo4JOKtrrmpP1ifZL4GM74ADmcWaeXALQzrvMiOHpBPQWbcnKJIHBlnKMaf8kQHfLKI_JRzPRWRYV0V6A8uEEZX3Xr7K3Nhlx3Pl9GuiQZ_jRtDBM3i5JdKgxpwHGJXNbQHWgvV792YCszzpIMcgv6k2CNOG9ep6Kodf81DbNfPdoRV-bAK_GynNTue4R3RWt_VWELHyVjFfX4qzivA-S3Y_Bkmmp9c8Oe-vNozeBWF5-G1n-UH4WRcopRuuhvk5lr-S_e59-VaEhvoBdk2z5IpkBBK5FmUWO1UKT6ztopyGjZ2OWxVXrydJnrWddtsOM0znkj_12eedY0tc5tomI9VYKisi-IZNRMyQWyLg79_2FBs2JW6kffLvXomFB3zL2u5fO-VTevxWsQFVMaQJKT6c3Ywb-n_iqTEnvW1eNLx6re6R9SQMhnvX664Y3iztVSUTEncRZryVBEkcg60hwrCwGbbQoa3zYM_-RoA7rHrpjOeG5PWTJn-rIlwHdqfKi7smp8E7fErfYd5ElSypZcJIaE9mSXrlYjAuJu98wnem4WodUKnh5kJuL1Q-wZ5OrWNAQ_8J6heufCOdcWWuBWQq2idGwXPLLUkaErxhZcfatJo_SEKw9j9WwgnrvDJHUDRKjQNSHDgVtBo4XSjL29omNmuqOanm4WC9PSRr9oZidPjZA14E-wB3dkQh635bfJmiKdcjRIaF1I1qUuf3jYZUObbo_odGlOopVLYfluxdrdUXXtYys-5nZ38P1U6FDGKIM05s2W0_D2BwdRoyN3slMam2Rs97WhPxEPgY9uHDFLhVx7NmtkZ4xTpEWRaleVN51bC3ip5y16OKGL2-a2SNy-wgYnvY0likiQSrUcYF8XYUvOobAPo0Ma0FT4GpuHL4u-jDt0qFEqs1WpD4uC3RbzljPcfnak02IvN-GLA3ye3imOeYCVZofUFOD9xJmbfax20maab7XXSlqtajUm0KNQ2i0YIFel4LvVXlB12Nf2Z4BYB97hrty8iY93OlSuUtD8pIdyvNFTCpJPXCRPQq675OAu-1WjGWWuWoLxwiubQo6-Dtndtj9nhNsdwKDMsJ22jJiDsFwhinWXQK8BH8EbHy42TCylTzywyPiVgWV3nBJ_EFFunEwoeLQ2Fdw9G0USWlg-Y-2ljvof3iIBG1Wrft29X-CNiOTIVtnRjT2iF0jCtLBh3L21yUPNAI5jsUnArX9zaXxx0lU0OcL4pm8KoBBKofqP6PjOGExAYsSRCM6JxoZZmkDpL9MeYgIStIxbeh701cy5p1ynbJ0UbpbWDL9MZPdUk6_zZ08Ktwdfb0sBMJztNQatOnAmhPbIQv_K1HCO8Sls7F-VtsfKT9EMUdhIoWb4NV4PDIFxu1xf3ph2w3TViaoNUlv0X3zwYelvrxoIxrEd_iAR6hQuDjEaU4u-Xf6jBCGeGaSwiZnY55Z_DVCKo-xLdx1iSZ0nSj19S66Uz0yKXZKb2KU2ToOicmDLUMS2TYALKez3YFvnQ6AIxgnTon5RDFrzksy7pQJ_GxqxLm3dTr-dvSrVJjHbIyDJvxYPk_MLcKE76jfaWs5V1kh9mb1LfbWREelb2-irraOVFyB5eoLA1UKbt5bjkDEkuexviSq4OSR9UlM1aUSMeLKRgrijHb9nCjDH9ZYAYkUwXhafL3RY9WDjW2-UzWtfbpDKQbgVybHgfFQQdQ5Km8LteWE3G7mbifv3h5vKoiSQhAlY1x-aka7gWzMxJ3edtvbRT1JlLoyeR45nTUcL2cIc7WLHFxhqgV6Xxk-Z9ATryok7oWRBO9gYP4FTlDodelRi0c4Q06VAanx9WTHHtR5lwkwvtgJvB3Phajop1kuDaEzZSKKjTejwf75PW7srffQIs2Et7iJEHzP_xSMFo2k7JpCLuTsj5EFByD6Dk3R0BW8Isa-AaqBLJlJO1bSNhcW1WZo5li9tHlc9IFCu9H2c1oZPvLEcSUbyZ1D6NbYodRmRRACpc88gj2_dXsNMRViJL5X3-Ma1lWTQWtuAsKr5utnL4S-ncMZzmt-Q18NfPHUGa24eRITzyW9cKhzKgLIdR73El5X1Mwjhii6P8CL3pvAlQwoltzz3HaffrPp83K5wj-WrhIB_pEFWfti8nPcUN7u5r1Ny0hIotsdpjHW5255z9fczbTz8twW1HKVleHzfTlwhPE5fwZqrgQoIwcV5GjFAl2-QUjOL7TO_Z-txxy-fwN18rFdjOnjDWoTCWh-eTDmUmfEyJzFiPAEz_fsMAbDnHCBnCI-3fQRm7PFlvWFLhhS_D2OuqoRKqhJBMamTnOlCwqrhRrxtLt-nUnQmxn0cT95WlgomWsfoZ33jnfzt8P9K2MUVsuMCi9skEw-LW3wy6jxMRy4sQ==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjQtbWluaS0yMDI2MDMxN3xvcGVuYWkifQ",
+                  "format": "openai-responses-v1",
+                  "id": "rs_0300c3acf3c7460b016b11ff0e92dc87d1a346826a7e98db8d",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 48,
+          "completion_tokens": 28,
+          "total_tokens": 76,
+          "cost": 0.000162,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.000162,
+            "upstream_inference_prompt_cost": 0.000036,
+            "upstream_inference_completions_cost": 0.000126
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 8,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.message",
+      "missing field: error.type",
+      "missing field: error.param"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: object",
+      "extra field: created",
+      "extra field: model",
+      "extra field: provider",
+      "extra field: system_fingerprint",
+      "extra field: service_tier",
+      "extra field: choices[].index",
+      "extra field: choices[].logprobs",
+      "extra field: choices[].finish_reason",
+      "extra field: choices[].native_finish_reason",
+      "extra field: choices[].message.role",
+      "extra field: choices[].message.content",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.reasoning",
+      "extra field: choices[].message.tool_calls[].type",
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].id",
+      "extra field: choices[].message.tool_calls[].function.name",
+      "extra field: choices[].message.tool_calls[].function.arguments",
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].data",
+      "extra field: choices[].message.reasoning_details[].format",
+      "extra field: choices[].message.reasoning_details[].id",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: usage.prompt_tokens",
+      "extra field: usage.completion_tokens",
+      "extra field: usage.total_tokens",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.audio_tokens",
+      "extra field: usage.prompt_tokens_details.video_tokens",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.image_tokens",
+      "extra field: usage.completion_tokens_details.audio_tokens"
+    ],
+    "minor": [
+      "missing empty field: error.code"
+    ]
+  }
+}

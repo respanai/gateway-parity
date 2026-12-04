@@ -1,0 +1,43 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "input": 123
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 103,
+      "body": {
+        "error": {
+          "type": "invalid_request_error",
+          "message": "input: Invalid input"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: error.param",
+      "missing field: error.code"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

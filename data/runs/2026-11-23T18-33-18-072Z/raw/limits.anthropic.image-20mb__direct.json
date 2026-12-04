@@ -1,0 +1,72 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "[27949877 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 300000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChLLz2uHnKe5AxSpTen35"
+        },
+        "durationMs": 1707,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 27949664 bytes > 10485760 bytes"
+          },
+          "request_id": "req_011ChLLz2uHnKe5AxSpTen35"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "[27949877 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 300000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChLLz9qko87JkEfC7eQth"
+        },
+        "durationMs": 1618,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 27949664 bytes > 10485760 bytes"
+          },
+          "request_id": "req_011ChLLz9qko87JkEfC7eQth"
+        }
+      }
+    ]
+  }
+]

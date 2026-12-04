@@ -1,0 +1,68 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "[42887 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "1e76d759-f567-4aed-a724-1f0e0457a955"
+      },
+      "durationMs": 1244,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "Tone."
+                }
+              ],
+              "role": "model"
+            }
+          }
+        ],
+        "usageMetadata": {
+          "candidatesTokenCount": 2,
+          "promptTokenCount": 39,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 14
+            },
+            {
+              "modality": "AUDIO",
+              "tokenCount": 25
+            }
+          ],
+          "totalTokenCount": 41
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: candidates[].content.parts[].thoughtSignature",
+      "missing field: candidates[].finishReason",
+      "missing field: usageMetadata.serviceTier",
+      "missing field: modelVersion",
+      "missing field: responseId"
+    ],
+    "info": [],
+    "minor": [
+      "missing empty field: candidates[].index"
+    ]
+  }
+}

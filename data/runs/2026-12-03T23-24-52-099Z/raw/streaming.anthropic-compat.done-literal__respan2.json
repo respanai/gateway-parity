@@ -1,0 +1,57 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "stream": true,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with exactly this and nothing else: start [DONE] end"
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 524,
+      "events": [
+        {
+          "data": "{\"id\":\"msg_011ChfgUghCkMpUkaw2Twn5z\",\"object\":\"chat.completion.chunk\",\"created\":1796341477,\"model\":\"claude-haiku-5-5\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"msg_011ChfgUghCkMpUkaw2Twn5z\",\"object\":\"chat.completion.chunk\",\"created\":1796341477,\"model\":\"claude-haiku-5-5\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"start [DONE] end\"},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"msg_011ChfgUghCkMpUkaw2Twn5z\",\"object\":\"chat.completion.chunk\",\"created\":1796341477,\"model\":\"claude-haiku-5-5\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}]}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

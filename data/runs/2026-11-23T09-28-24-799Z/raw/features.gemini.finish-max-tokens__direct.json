@@ -1,0 +1,142 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Write a 300-word story about a lighthouse."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 16
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 738,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "For over a century, the granite skeleton of Cape Sorrow Lighthouse",
+                    "thoughtSignature": "Eo4BCosBAWkUfROsjtxjAgf/edFow4qmaTbNmujYEAVZCzWF/C/uHP31tcjRDc513r5Y4H9Da/lOp1hjW3IIvI3j+WmxZKv7Y32BYTMKNSholHEK/xDL50zJxdr/ZhyMEjNqi0gI15s11zkWUh4NaKwtdhhMVuE1iPjWusdfd5pFmHsq6ZoHntORYf2aBr8NhA=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "MAX_TOKENS",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 14,
+            "candidatesTokenCount": 12,
+            "totalTokenCount": 26,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 14
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "GwgEa8f8HLiIzLEPl8f2wQM"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Write a 300-word story about a lighthouse."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 16
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 899,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "For a century, the salt-weathered tower of Cape",
+                    "thoughtSignature": "Eo4BCosBAWkUfROC7aMSh2L+D+gLlEE7VIZoil5aQBnnoBsK8vUfy2heMieSYb2gJWdSt6epMZfypwJectHtXvZThRAPr4LG+o6w41XSb02RHxIsKVXdQni7MIl1uxuPEvX7UhUPv2f1q26bd8z+GvlOKmqnoVKnu40Zlhx2Lv8DNYyx/TXEn3PqgdgIfDmwcg=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "MAX_TOKENS",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 14,
+            "candidatesTokenCount": 12,
+            "totalTokenCount": 26,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 14
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "HAgEa72JCtLFodAPqqLDmA0"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,333 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ],
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 1024,
+        "input": [
+          {
+            "role": "user",
+            "content": "What is 17*23? Answer with the number only."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://openrouter.ai/api/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ],
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 1024,
+        "input": [
+          {
+            "role": "user",
+            "content": "What is 17*23? Answer with the number only."
+          },
+          {
+            "id": "rs_08f4a01cacd26390016b11fe87f5f487d1b1d1d5613525e757",
+            "type": "reasoning",
+            "status": "completed",
+            "summary": [],
+            "encrypted_content": "gAAAAABrEf6H1CSrPDFZnQFNKX6oP4Ad7QEuoWNGhyGxV1bbkdLrL1ehfWa8Tjqr1DS7dVRoclb1nOJXPHpTrz8mJ8rjmnH7eb1fn3QqkIFN1SdRKCqI-kt9atjrnVPLU1PK4DA1Cuavwt0ZxeJRYxCoFjtr-dG2QYm7nMY6Dmf8No70zjRwxxL-aDEwqbin2nfH6P3DXG17KQj5STssdaGV4dN_eX-I6S5zB5Z5jWPMD2t43UkVPh8cyFkfog2hoJywNPNUuPOHTEY_jYWE7AGVoDgDOKOx1eD3AN0iOX4G2Zg8fwkH9GVo6rjIswL0rEeN0OU670oDm6RIoDw_Q903VozoLD38vFIoWAHAzKzfd0gYttnU6C7eSHiLnjugyFp352nkfmKozG3UGxbNDXlwhVmy5KUv53mx7FlH5ou2IIJnnOnDvJ4OfaiCOOzG7-F_T3UnAvKH_LWuvFZQXk1lXQww_pcCoufZ15-biETJZPPto4vQzQJqsHKjY2B0K99DQJCKaL3SgHmi-U5nnOPkDHsPHZ_YWh-hmr_ZwthcimGKY3OHrIYlDpKB4JeAQFYesDIl5iJww647BxKNqTbs5aZFVsdOCFUDFM55MGJp71KZMBN5kMxYvylPFe6l_jpxKKBLZJyngyyRu6ZR8f4kx1KZYaJAud7v1P1Awws02i0l_0aiK2im6g_ZAGAsdRslXhZNtGGx-Eh487t_YJKgFFXhPYmpp6yXXGE3e5EiMjBjVqZawJHer7TfXTsQeQp2lnnFe_lGhi25s89ps47FB_Mz94KIqvS7Lk5ELfVVtlAtNjXW0Qmnu3p4sLjLsgmcoPOo5kwTxPKL53eQwWyW5fDKc5S8vBSet40GN48sh1CSMGm-llhkfRibXKn7dk4voALLI-9fh5RxZBhAERiEJ2A7XFhCdCVdji4YzMe-AiLihSpR9nyaanZs8TvH6SgfBge2PS1658pkNHNeDf-SZH41J26Uk8s0cUObex7-q1L_KPuCmjEor4cPyod8MaQQTjhyO1LQBcSSEjQvqS7e0FY3YC-fllsIcImUKzza21YDezLVGHewaq7R2w7Oka5Nn9j0AfsHV-r81XmvRYX5dZ6Cq2KrCGlxTsUskknZAGEqjsRU4_m_sq87g5p2r-kp5kcVcizY0asKbTtY0vXjxAXwE-83Lr6OXiCJYuBPoentQ2heHl5xHyxhtxYPNLPg9yeWNrc1M0vONlEAVTpYYqofphZjdT06lGu0Y5ozXeWZXnVjWsi96X2oCfiWWTZp1-p7EUPqURByWjEWuMujjF8JUUv1XvSXJNGp9dhhkTxap1_Zblx73-YRHJjg-9W2-tOlxAoyqV7-EzHYZfBL1aG3P5wzkkcxugdESKMSTfOG-PsdTQVONC7_XBL1zIb61e_VnQRPlbU33F1FjSm0HFr0FS3BQyIf5E9CtqjSdQ7EOhDXljh9S-yYuq8pCRx_MA6qI4rI_pqgxA7_mex0Jzwoaq62ULgfClNhbXFj_9wSFccZZgGDXy46eZbF51ta9EWe1CDd8IcT_7UgeZCHvi1XcAf7qUpfuXmKncA8DlNElIcbLbE_ciie_3sEBSPNv2XokaKrF_-qZsqFslGntVSggJcFgy7-I4xz5_DZDybIxqyrocTn8O9hLR2_X02e0pVrVdM-Qn-0zOOA8MKcrVqCE4Rmoq0nisLh1QSGzTZH2q1ki006-xJcEtYWL-ZfPqIPa4lVbGYM1aidiPAYOqhq4DuKNKpQAewRXcZsZ9PpHbdfgrPvCC6_lEiuH_AeF1jJXaWfK52s6yw73SbToQ53TU-QifwJsNOBLxU22deCBj1pPVvdQovBbtFCxWJmQhtC7o1DwsbYdHSVPZSstL5e5Z7Mruf0gzGW2bw0XSto0uIxNaHdfGrUgMy5tIiZvwhczcXGoJBVGDbNjP-nWvx1FbEjaeWgpsSK2rW2YjS9eM_UbE8BmmJx6ga5Vt8QK6jcFq2V90pvNh-WIMAzHB6jcuK1Jp1Isdj4OGPFb4Q9qUK_h6fWG8KUsm8sh9vuTT-RDGUQ6Kv62_mPCLyth2G1s2XD5aCO0YUpZ3py28r1nNF96QuHZjXBaWz-h-vTQCEQTYT23qB7naZquwAz7ZhgT3oZmcQ3CkXdDXs5d9ZmoCMpvOowY89n6wel-ErnGkEkiwTytMT4savEYyhmAcrxivwROyMV9DExEmXmexlNuSp4lzNjtnef4KkRQa_6q0Hc013oqp312gXAPwp-RTmiyQz4kz_1kP5LvrQ-ipgctn-fNOp-G18DRFuwAeDDjQ3jTA94I2WSKCK91F5G2gTq6TQRnBtblwFcMIcOtyp30BpJMqez9UleWIESHst4Yec72OK6cMeF17912wyu_6UCeZ43eSTn2TsoqU-5CxXiOXS2cFqAaKN1oRqEKmOuOVaus6rBtzjEBqJ2byvj8_SQ_TOLC1dkUlJhKXGrPtULmBwu8yp7K9pBOdHB4NXYAzifdpOBk7QH4zv_5CIbOd1c9cnArBlc8_NlsPuxiSQo7X9HzvKO1JXKE3j3tDpIQxVWY4Lqkihft5l0ahLc_bw52v-kQVzM3qmGUZTpq2GImGJS-_eem7H7BdbD_szX0_n87ggpotvb6m1hKXDGCvfvHZMIlil5WvlrFha6YwxhueNSjrQyTUwOYGwpIJMBNzLzAvhoM4HXpyH9UWJRlHJSxhuHS7g8IMq8ms59FNvXEh7saBVsQkNmjHjg0pkZeAoFdJGT.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjQtbWluaS0yMDI2MDMxN3xvcGVuYWkifQ"
+          },
+          {
+            "id": "msg_tmp_v25esdbi1fp",
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "391",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          },
+          {
+            "role": "user",
+            "content": "Add 1. Answer with the number only."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 761,
+      "body": {
+        "id": "gen-1796341383-0DehKe0ghhM36UKnzUpK",
+        "object": "response",
+        "created_at": 1796341383,
+        "model": "openai/gpt-5.4-mini",
+        "status": "completed",
+        "completed_at": 1796341384,
+        "output": [
+          {
+            "id": "rs_08f4a01cacd26390016b11fe87f5f487d1b1d1d5613525e757",
+            "type": "reasoning",
+            "status": "completed",
+            "summary": [],
+            "encrypted_content": "gAAAAABrEf6H1CSrPDFZnQFNKX6oP4Ad7QEuoWNGhyGxV1bbkdLrL1ehfWa8Tjqr1DS7dVRoclb1nOJXPHpTrz8mJ8rjmnH7eb1fn3QqkIFN1SdRKCqI-kt9atjrnVPLU1PK4DA1Cuavwt0ZxeJRYxCoFjtr-dG2QYm7nMY6Dmf8No70zjRwxxL-aDEwqbin2nfH6P3DXG17KQj5STssdaGV4dN_eX-I6S5zB5Z5jWPMD2t43UkVPh8cyFkfog2hoJywNPNUuPOHTEY_jYWE7AGVoDgDOKOx1eD3AN0iOX4G2Zg8fwkH9GVo6rjIswL0rEeN0OU670oDm6RIoDw_Q903VozoLD38vFIoWAHAzKzfd0gYttnU6C7eSHiLnjugyFp352nkfmKozG3UGxbNDXlwhVmy5KUv53mx7FlH5ou2IIJnnOnDvJ4OfaiCOOzG7-F_T3UnAvKH_LWuvFZQXk1lXQww_pcCoufZ15-biETJZPPto4vQzQJqsHKjY2B0K99DQJCKaL3SgHmi-U5nnOPkDHsPHZ_YWh-hmr_ZwthcimGKY3OHrIYlDpKB4JeAQFYesDIl5iJww647BxKNqTbs5aZFVsdOCFUDFM55MGJp71KZMBN5kMxYvylPFe6l_jpxKKBLZJyngyyRu6ZR8f4kx1KZYaJAud7v1P1Awws02i0l_0aiK2im6g_ZAGAsdRslXhZNtGGx-Eh487t_YJKgFFXhPYmpp6yXXGE3e5EiMjBjVqZawJHer7TfXTsQeQp2lnnFe_lGhi25s89ps47FB_Mz94KIqvS7Lk5ELfVVtlAtNjXW0Qmnu3p4sLjLsgmcoPOo5kwTxPKL53eQwWyW5fDKc5S8vBSet40GN48sh1CSMGm-llhkfRibXKn7dk4voALLI-9fh5RxZBhAERiEJ2A7XFhCdCVdji4YzMe-AiLihSpR9nyaanZs8TvH6SgfBge2PS1658pkNHNeDf-SZH41J26Uk8s0cUObex7-q1L_KPuCmjEor4cPyod8MaQQTjhyO1LQBcSSEjQvqS7e0FY3YC-fllsIcImUKzza21YDezLVGHewaq7R2w7Oka5Nn9j0AfsHV-r81XmvRYX5dZ6Cq2KrCGlxTsUskknZAGEqjsRU4_m_sq87g5p2r-kp5kcVcizY0asKbTtY0vXjxAXwE-83Lr6OXiCJYuBPoentQ2heHl5xHyxhtxYPNLPg9yeWNrc1M0vONlEAVTpYYqofphZjdT06lGu0Y5ozXeWZXnVjWsi96X2oCfiWWTZp1-p7EUPqURByWjEWuMujjF8JUUv1XvSXJNGp9dhhkTxap1_Zblx73-YRHJjg-9W2-tOlxAoyqV7-EzHYZfBL1aG3P5wzkkcxugdESKMSTfOG-PsdTQVONC7_XBL1zIb61e_VnQRPlbU33F1FjSm0HFr0FS3BQyIf5E9CtqjSdQ7EOhDXljh9S-yYuq8pCRx_MA6qI4rI_pqgxA7_mex0Jzwoaq62ULgfClNhbXFj_9wSFccZZgGDXy46eZbF51ta9EWe1CDd8IcT_7UgeZCHvi1XcAf7qUpfuXmKncA8DlNElIcbLbE_ciie_3sEBSPNv2XokaKrF_-qZsqFslGntVSggJcFgy7-I4xz5_DZDybIxqyrocTn8O9hLR2_X02e0pVrVdM-Qn-0zOOA8MKcrVqCE4Rmoq0nisLh1QSGzTZH2q1ki006-xJcEtYWL-ZfPqIPa4lVbGYM1aidiPAYOqhq4DuKNKpQAewRXcZsZ9PpHbdfgrPvCC6_lEiuH_AeF1jJXaWfK52s6yw73SbToQ53TU-QifwJsNOBLxU22deCBj1pPVvdQovBbtFCxWJmQhtC7o1DwsbYdHSVPZSstL5e5Z7Mruf0gzGW2bw0XSto0uIxNaHdfGrUgMy5tIiZvwhczcXGoJBVGDbNjP-nWvx1FbEjaeWgpsSK2rW2YjS9eM_UbE8BmmJx6ga5Vt8QK6jcFq2V90pvNh-WIMAzHB6jcuK1Jp1Isdj4OGPFb4Q9qUK_h6fWG8KUsm8sh9vuTT-RDGUQ6Kv62_mPCLyth2G1s2XD5aCO0YUpZ3py28r1nNF96QuHZjXBaWz-h-vTQCEQTYT23qB7naZquwAz7ZhgT3oZmcQ3CkXdDXs5d9ZmoCMpvOowY89n6wel-ErnGkEkiwTytMT4savEYyhmAcrxivwROyMV9DExEmXmexlNuSp4lzNjtnef4KkRQa_6q0Hc013oqp312gXAPwp-RTmiyQz4kz_1kP5LvrQ-ipgctn-fNOp-G18DRFuwAeDDjQ3jTA94I2WSKCK91F5G2gTq6TQRnBtblwFcMIcOtyp30BpJMqez9UleWIESHst4Yec72OK6cMeF17912wyu_6UCeZ43eSTn2TsoqU-5CxXiOXS2cFqAaKN1oRqEKmOuOVaus6rBtzjEBqJ2byvj8_SQ_TOLC1dkUlJhKXGrPtULmBwu8yp7K9pBOdHB4NXYAzifdpOBk7QH4zv_5CIbOd1c9cnArBlc8_NlsPuxiSQo7X9HzvKO1JXKE3j3tDpIQxVWY4Lqkihft5l0ahLc_bw52v-kQVzM3qmGUZTpq2GImGJS-_eem7H7BdbD_szX0_n87ggpotvb6m1hKXDGCvfvHZMIlil5WvlrFha6YwxhueNSjrQyTUwOYGwpIJMBNzLzAvhoM4HXpyH9UWJRlHJSxhuHS7g8IMq8ms59FNvXEh7saBVsQkNmjHjg0pkZeAoFdJGT.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjQtbWluaS0yMDI2MDMxN3xvcGVuYWkifQ"
+          },
+          {
+            "id": "msg_tmp_v25esdbi1fp",
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "391",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "error": null,
+        "incomplete_details": null,
+        "access_programs": {
+          "cyber": "standard"
+        },
+        "input_transformations": [],
+        "tools": [],
+        "tool_choice": "auto",
+        "parallel_tool_calls": true,
+        "max_output_tokens": 1024,
+        "temperature": 1,
+        "top_p": 1,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "max_tool_calls": null,
+        "metadata": {},
+        "background": false,
+        "previous_response_id": null,
+        "service_tier": "default",
+        "truncation": "disabled",
+        "store": false,
+        "instructions": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "reasoning": {
+          "effort": "low",
+          "context": "current_turn",
+          "summary": null,
+          "mode": "standard"
+        },
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "usage": {
+          "input_tokens": 19,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 19,
+          "output_tokens_details": {
+            "reasoning_tokens": 12
+          },
+          "total_tokens": 38,
+          "cost": 0.00009975,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.00009975,
+            "upstream_inference_input_cost": 0.00001425,
+            "upstream_inference_output_cost": 0.0000855
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 880,
+      "body": {
+        "id": "gen-1796341384-bCO16szHPmH8nZ2Nf6VP",
+        "object": "response",
+        "created_at": 1796341384,
+        "model": "openai/gpt-5.4-mini",
+        "status": "completed",
+        "completed_at": 1796341384,
+        "output": [
+          {
+            "id": "msg_tmp_0yidtl6svkf",
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "392",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "error": null,
+        "incomplete_details": null,
+        "access_programs": {
+          "cyber": "standard"
+        },
+        "input_transformations": [
+          {
+            "type": "reasoning",
+            "id": "rs_08f4a01cacd26390016b11fe87f5f487d1b1d1d5613525e757",
+            "action": "removed",
+            "reason": "turn_boundary"
+          }
+        ],
+        "tools": [],
+        "tool_choice": "auto",
+        "parallel_tool_calls": true,
+        "max_output_tokens": 1024,
+        "temperature": 1,
+        "top_p": 1,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "max_tool_calls": null,
+        "metadata": {},
+        "background": false,
+        "previous_response_id": null,
+        "service_tier": "default",
+        "truncation": "disabled",
+        "store": false,
+        "instructions": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "reasoning": {
+          "effort": "low",
+          "context": "current_turn",
+          "summary": null,
+          "mode": "standard"
+        },
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "usage": {
+          "input_tokens": 40,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 5,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 45,
+          "cost": 0.0000525,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0000525,
+            "upstream_inference_input_cost": 0.00003,
+            "upstream_inference_output_cost": 0.0000225
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: image.context_compression",
+      "turn 1: missing field: prompt_cache_retention",
+      "turn 1: missing field: text.verbosity",
+      "turn 2: missing field: image.context_compression",
+      "turn 2: missing field: prompt_cache_retention",
+      "turn 2: missing field: text.verbosity"
+    ],
+    "info": [
+      "turn 1: extra field: access_programs.cyber",
+      "turn 1: extra field: prompt_cache_options",
+      "turn 1: extra field: usage.cost",
+      "turn 1: extra field: usage.is_byok",
+      "turn 1: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_input_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_output_cost",
+      "turn 2: extra field: access_programs.cyber",
+      "turn 2: extra field: prompt_cache_options",
+      "turn 2: extra field: usage.cost",
+      "turn 2: extra field: usage.is_byok",
+      "turn 2: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_input_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_output_cost"
+    ],
+    "minor": [
+      "turn 1: missing metadata: billing.payer",
+      "turn 1: missing empty field: moderation",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.total_tokens",
+      "turn 1: missing empty field: tool_usage.web_search.num_requests",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 1: missing empty field: user",
+      "turn 2: missing metadata: billing.payer",
+      "turn 2: missing empty field: moderation",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.total_tokens",
+      "turn 2: missing empty field: tool_usage.web_search.num_requests",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 2: missing empty field: user"
+    ]
+  }
+}

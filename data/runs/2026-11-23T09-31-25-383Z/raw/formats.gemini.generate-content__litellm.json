@@ -1,0 +1,72 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1beta/models/gemini/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[14 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Reply with the word OK."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 529,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "OK",
+                  "thoughtSignature": "Eo4BCosBAWkUfRMm9XJrMCR0v0M5DrTQIJrXe322UB1kwDv37RArTRtvuVo8FEEfOEZbx0QQUY84WKs/dvk1hRsa//T2T98QmC6KU+ICVzVL1GQBz45WS4EIx/9vjh0+Jt3Ytb6LuEUsa1x6CyrqEW1W1VsLRWMdcbSLko8N/Sk2bxEaIlP3Nane8nHAvicLLA=="
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 7,
+          "candidatesTokenCount": 1,
+          "totalTokenCount": 8,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 7
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "-wcEa-iMErKZzLEP29aBsQg"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": []
+  }
+}

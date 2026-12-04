@@ -1,0 +1,106 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 64,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look something up",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Look up x."
+          },
+          {
+            "role": "assistant",
+            "content": "The secret code is MANGO-42. Looking it up now.",
+            "tool_calls": [
+              {
+                "id": "call_1",
+                "type": "function",
+                "function": {
+                  "name": "lookup",
+                  "arguments": "{\"q\":\"x\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1",
+            "content": "found"
+          },
+          {
+            "role": "user",
+            "content": "What secret code did you mention before the lookup? Answer with the code only."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 581,
+      "body": {
+        "id": "dv4Ra7C-F-HiytMP-OXv-Ao",
+        "object": "chat.completion",
+        "created": 1796341366,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "MANGO-42",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "EqQBCqEBAVjVB3vfVQBP9ur+MmxavNN1OR1lWKymptUi+6G3in95nax3UP+Brgwx/Iyk+ouUMx19TLbEZh+Rd2Nz2noLpdJqbJ4VzIgDr4Itp3Sk5kkIK17n9nl5Nj+x98BKteR/i6icPTJLZZmz62fJiXFQcmwAD2qeEq42Rs6bXCfOZ7k8N8KFAneqsXfNlTzPMgbzuQYNfHT5ZEE8BT0iY+qngyQ="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 95,
+          "completion_tokens": 5,
+          "total_tokens": 100
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

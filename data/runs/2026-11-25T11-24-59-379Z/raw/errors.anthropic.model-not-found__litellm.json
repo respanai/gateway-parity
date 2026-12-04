@@ -1,0 +1,50 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[14 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-does-not-exist-9",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 182,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "not_found_error",
+          "message": "litellm.NotFoundError: AnthropicException - {\"type\":\"error\",\"error\":{\"type\":\"not_found_error\",\"message\":\"model: claude-does-not-exist-9\"},\"request_id\":\"req_011ChPaDJJdaJgpNCnU4MbhD\"}\n\nLiteLLM: model group 'anthropic/claude-does-not-exist-9' failed with the error above. No fallback was attempted."
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing metadata: request_id"
+    ]
+  }
+}

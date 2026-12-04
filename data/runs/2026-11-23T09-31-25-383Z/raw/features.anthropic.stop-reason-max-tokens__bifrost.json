@@ -1,0 +1,73 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "ea83f405-9609-4098-9245-92edfbcf96a1",
+        "request-id": "req_011ChKdZfiNcpG7pdfFjbfVR"
+      },
+      "durationMs": 639,
+      "body": {
+        "id": "msg_011ChKdZfzzmwihmVZCQWK8t",
+        "type": "message",
+        "role": "assistant",
+        "content": [],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "max_tokens",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 24,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 16,
+          "output_tokens_details": {
+            "thinking_tokens": 16
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: content[].type",
+      "missing field: content[].thinking",
+      "missing field: content[].signature",
+      "missing field: container",
+      "missing field: stop_details",
+      "missing field: usage.inference_geo",
+      "missing field: diagnostics"
+    ],
+    "info": []
+  }
+}

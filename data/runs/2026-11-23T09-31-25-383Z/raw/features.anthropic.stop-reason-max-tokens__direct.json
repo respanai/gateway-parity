@@ -1,0 +1,142 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 300-word story about a lighthouse."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChKdZXeSsYXsZmtoKDTTt"
+        },
+        "durationMs": 585,
+        "body": {
+          "model": "claude-haiku-5-5",
+          "id": "msg_011ChKdZXwK11Yghnuu7MuRb",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQSoAUKEAgUGAI4AUIIdGhpbmtpbmcSDKu0ixRlnmkIIv699BoMsDT/nWF7S4UUUr69IjBg3gHLh0OEypt+SWSc96sFB02v30pm5Cd5YcWns10MGBpu2/xsR29lTDMF4WKsOE4qvQRKYL9U8RSZllbXtXh14bHkVWa41ADKYWZ75epHkHSojY/TXonjw2nxrh6As8lcipR/2eZGWIi5oCwwfTfdtWtt6Y+1BCOYc2fibdhqAYW/lMKV4trvgmf3HsXgHWohbkFtFlCiXA2yogh+uxLsbxZzgSfPJ3JHr/2EJGSsiFYZVZFGfaYuYQfJqU288jecmutESmMbS7DVxmQ/u59otJICD7iLPjHHHnefAveDYgjTdYxY6hvOdFBlNjWwXZe9jXzzMJZpD/tmlpCTiyAg27dcabqaRa1oJ1h/mVhXFHvZgOBNBPNy6HSIMzi6ngigRHbiOZRNSd2i5pe3Vo+BgJMd1CBuVLzff8c/jaHvfx0k8amX8K8haj4UXlyNgv7dfXFF68PvqnkpUMGsJ0IHUzucs/Qq1tIbOEX/L33VAoteoszq+Vg+qON32KAF1aOMaq0EELVrj84nHu9AdwszEcEjvNEjT/yo/OOnZ7puu/0nXlNV23u65EKqYdzBBOnwsIS0aPE3lC0deZXWmSQHrYy7aGPnd9nT8Od/Nyf0YoISU+cIY9WgeBmjQRD+DMdCXEtiL/+5Be9Sp1X7nBI7jnraiqBybpYzY2oOd44VxgJ32psshObkS7tze1v3EtRSa/EJYHXgh9eHkFNC1LktQPH3UHGrPyBYFJyLrbomdR3mLhqtU6g6zLnDyEeVMDTvwEYfwbWIuxnK5HZyaWKL1usPp9krT8qLRfv4ekLW7GnwssqL25fdlKfbOBKH98gYAQ=="
+            }
+          ],
+          "container": null,
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 24,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 16,
+            "output_tokens_details": {
+              "thinking_tokens": 16
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 300-word story about a lighthouse."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChKdZa9G8jzn7kqcyhhD3"
+        },
+        "durationMs": 611,
+        "body": {
+          "model": "claude-haiku-5-5",
+          "id": "msg_011ChKdZaTsPnuKUqrfPZUfu",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQSnwUKEAgUGAI4AUIIdGhpbmtpbmcSDKr2qIr3vnVREEPUVRoMe+2TjUNbeQ+3xYVnIjB0RMBvhmSRR0Qe683BvhOBGa1ZQvE+QSNf6aTmUZ0X5uDUuXvXVLB77PgQkByh+zgqvAQKiaByQwtzChbx3lYbSfEN49SpUtb40rlX1H0wL8vFlxSrBTStiWIW+O4MKuiAqJFl+7Hre1EnP97+m2WyoXi/K3ui+kzMz+qKlxDTjOEE8uVMwwjsSokncLFPR3dWGbuumWnx1oKl6BFroQILodDmDFMD75Z1A4j/d8xmNqliPPrkgv8rxHD+J1BGitOnSnFypbKmTY9JfrvdzXMgff9r3OPVdE9gw7ubsMkgaNdO9GSYvqETWYF7HrVBd6NxP0EXDPj5jPw4AagRQW+tf1vRKJwc3yvB/Q1GGsKjvv+X8B5YbEGjg/lrW02XLv0tmW7yRbyDhkrrcx7UUzy9JbRI9AySosIkwkNBLQWZn58GFfxCGCC7tg3ySKERX8wzVGNbKiB3V3dQNY0xbJT1D2hHQYan70B0NpIPUw5sR0xDSscnX+MIWRJR6C4ovIl0722Rkdsp8HJk1lklXuegMP7nbDNMsqhP0l4csAFh7Q5BdGQI2HhAqHbPxTqnB65Z2aHv1AavyGPVwH5tLiywAr3g8LW34BABKXgYTIVKAuLewUsUvB0eV45jr36Cl7SvUdoP6LmvbZLJ5En4UvheUASvQiidThwpJFGLNOTciuvqTfK4oYpxt5e2l7j5xS059+HSFXcUEEiVGlUSANdR+67CJWa/oXmRRPOiGr4lAB+UWrbUX7JX200rpcohpqDZXQivlgcRdP3AE4/NBgETiKA1ytlYIpUN5JLDB9Jv+FTazYuu+zPnuqxVws8EnxgB"
+            }
+          ],
+          "container": null,
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 24,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 16,
+            "output_tokens_details": {
+              "thinking_tokens": 16
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    ]
+  }
+]

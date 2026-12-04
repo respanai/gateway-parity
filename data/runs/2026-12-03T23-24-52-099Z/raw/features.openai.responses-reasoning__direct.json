@@ -1,0 +1,302 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          },
+          "max_output_tokens": 4096,
+          "input": "What is 17 * 23? Answer with the number."
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 300000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_f441e7fede6a44eab356a4cfe8e21c44",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "2000000",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 1260,
+        "body": {
+          "access_programs": null,
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1796341220,
+          "created_at": 1796341219,
+          "error": null,
+          "frequency_penalty": 0,
+          "id": "resp_0fe9bdec31b6cc89006b11fde35dc887d09b2fa0aa331554cb",
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": 4096,
+          "max_tool_calls": null,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "moderation": null,
+          "object": "response",
+          "output": [
+            {
+              "content": [],
+              "encrypted_content": "gAAAAABrEf3kOAPX0ZRuTxqvaeinNrZ1thj-ZknXzeJkwIVusgDA4VEns7FV1rm-57GlMEjGMqh1QXLS4btgq-ld8qBrAAu-HVOflFLZ-fgwmctQw7PSXxvWAjVvOGS-d74epyrfnphW9sPGTVZESFGh6Ho-7G0HuimaaF8SwUwKnNLEN0KG-jnJs5aIzHyaEF5fOaFMer6D9u6UaBkdhPvEk0nHA1jfMAkFb7SUErV7aAlUa_NqMu9p87D_T0U6JI1o-khL-AEW74cB5xxLUXkHa8BULrkpbFBh-bBu6lxmGqg4T_lbfmC7rl3beyOLWFCcylI50eklcTU8XgHsMPLHYnH8dEmgvRb-S3oji0Q6HWXuu9CmzR2wBfSGikA0tx1vUM0elelAKw1hIvXnqPNQdOPcSB4qYJ5cpZxu_uPl58iHnVWhX17mwSyvPuLTpI-7oWRJ52y01mgAvybyLojGRWvGIKDlSKc_XRb-rTsSgEDOJcBiLgpjBg3Zm1ZuQC1EpnjVRiPGhRAgZyjKWKIGpoCbAwoVw8tYihRAyyCJ0GW6QSAYMGU24UlPm8Lj1FNh4aD23N0gMiNAV81aJI6pv7aZiT2C_RGHmVn9xGvP_CVlQgZUzX2RuC-U7DuGMDDt1MlSQBiWf0b-JHtH33OZ94yzLKc3MhfRq_wAg_7jB_wKsF_EBrtLabrAm48Ry2kpJyx8CbFiC6e6Sfoi3zc05YGjftD3lWdBX80sWs5LxE8QpLONsbsuE9YuklllCUnPqik60FfuwCzES4QrKi0DvFlx2jFLatIRUdMqzcFFJ48yNkqzSZntVkqCFr66IIwAac15JCMM1OBtvTOL3EVbvU8pASoN_VZykcBIeL2BELeyFa11ecgdkhKWaP4xDNbXeiK83aNxZICmKKXmvL5MxCkBxyf9NXbYXc_ZJf7FmT4DLqhwH5iMJFDgRgrpk_As37FZURTiUIzdllJHSTbhCybMrIaIqNuCAqhifOuk6yztIBSxQ0-_ydvtqxBowGdhzBxh5c_8g0mNE7W0YdyKJmzCQ3526bwPywzOBrKBiXMTr8fqF1PiL4Znd3emPJkthJLbtXfb_7UtoXvncahuaaY5RGno2Loup5IekykqOCj_k-R0Hwj97_ve_54lk-6X9z_mUrZ3I6506vRn5PUWTDhstSbPwmhCVJYtz--b0ddM_AlgG8na9Uy2XJ9jYbcuHNRMB1tiRoV0r5LdtrZ-9_qLzB__Xa-RlNfIu4nFCeDFO0cII1HIgb8rklsknHuYdncf88B5dH-IHC7C753J2iUH69B-HHH0Zgd3Iudc9ez4CNtnEAXnRYhHQQEu-7smPnDK900nm5U51XV8o8pcczt1DYk8SAKTZCtTaJFPBcCsvR0ujLJoTHDysLeeRMjkRm9YFeeFDPTP4m-x4dybN9dXVdSaeq-GorNDBxNe5mkumMCeBajEPKMge4jM5y2baTYLPZgcSGm4hyHPavewltsk9gjWcOgX2o0YHEWCZqAdu66J9IMRgosuy4Jso5a7ZC7uQ2VAQWnAT9fzseddeug28jG3GehzSCE7JJsbyGSWUBufQrgcTK1szsYL7Bmq_QNTiYnVwGSBDwsPgNPMVtyG7-jUcUl4li0RHocY6bRODzNlhVJa9RxKq2HlrFp3gNIDgw2ynT4wHFA_0Wexfc9tSiwsRx5PkBT_BC2a_Oi21WlBWRzTR6CHJpTEQCI9N77S6-nWZVU0sMnLPjdenQ9i3jA5rQ_sA1-ospLEYtWrH1tA55Z50_drPh0H0x-YYgUmmDx4VzF9pfQz5Xwldsnf-mZGDA7dcBhJT6i16HKTqY-tsG2J8Hg-2ohDVfdHpDML9D4HQrKPn6yW50rg88yjqZkE5Y9tQ38raZ1zaqmctWG2QUNtFwyPk_ytqYJjyfD1zAMaGFIKewH88Zux4-10XXEo_ys5apGr4B7Z7-ztoV9wIEJnXzzadP6gjidnZjocgKjCfLhxxrSphlhUAB93YW4jbkQdb6rykQwPzC2Ki4KN3c5qYBwYY443W4h_XwuBhaf7le4e2dopZSJeEflhO1LYFI_LfFmceY3daLEGVdT6LAjgo1tBPWEG-w1YI9t56uIVK6cO-0j3euVWemrxMOg0kCw_xWC1qzRPZ-vlmpscj6i6W3m9W57J_IFWcJoQobDtTdK7007TsDTDsEyewnbSHyx3e_IJc99_iE8X7mESxrfW6myUIsglWPOpOE7-A2W8Wr00pHyvWFfKoUZQ3aQPTiUdmD15HHXikFxY0jkOIxVLGtSD4dWlBI5fq-5b601gXc5Dw-ZZnuEFBBLPDumE9f3zWaYazhaJU8IIiA9FPyXDJ-66EWi8a34FEvE3fQBuPYBTMOqgGXRAkI5GarbQ_kleS7B0P-Fe8o-URGQjvvEFzHb7WzYrjXyNVbt8wsbhB8aYR7HAeSDP438RmAaqprh95ltrT-qmQonJau2sUYtKXH2PeBM4bfdcpvCCMCnsIYnOkhP44yMXP8FoDp47njixjFdhKnszh5ov45HQVCHGl8UJKjJuDbh4tXHKMIGX9bZQ9uRtsYW6Z_TjeTnNZHUGzser4VY9YQpGeFCat98=",
+              "id": "rs_0fe9bdec31b6cc89006b11fde3bd7c87d090d94229c04bbde9",
+              "summary": [],
+              "type": "reasoning"
+            },
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "logprobs": [],
+                  "text": "391",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_0fe9bdec31b6cc89006b11fde4285487d08e1b5d90bd29b646",
+              "phase": "final_answer",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "current_turn",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": "detailed"
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "status": "completed",
+          "store": true,
+          "temperature": 1,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 0.98,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 19,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 23,
+            "output_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "total_tokens": 42
+          },
+          "user": null,
+          "metadata": {}
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "reasoning": {
+            "effort": "medium",
+            "summary": "auto"
+          },
+          "max_output_tokens": 4096,
+          "input": "What is 17 * 23? Answer with the number."
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 300000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_f78cce79fedf4bcba2595b4568f65a80",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "2000000",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 1132,
+        "body": {
+          "access_programs": null,
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": 1796341221,
+          "created_at": 1796341220,
+          "error": null,
+          "frequency_penalty": 0,
+          "id": "resp_09f93dfb93d52c49006b11fde46d0c87d082df49ca89b070cf",
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": null,
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": 4096,
+          "max_tool_calls": null,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "moderation": null,
+          "object": "response",
+          "output": [
+            {
+              "content": [],
+              "encrypted_content": "gAAAAABrEf3lI8syQC1q7_Zu8cNcbEqzgEN4Ps7tVDga8CuE5HxMk-rWeyMJ2cJBlsQmymcL5Tr9ax7JiCh4UUUCVjguMGHrPDazuiSsQZEoj-XGoVjEA_-bgp-pS4z_NeE7N9ZMZJpOEt5VUbL4Rnz9XsH3Ra45FY9JPUMD8eZT5hnrysn-PIJL-4eFW7GNxHfEA_i0gs6dc2GJrUVwX3mP4cgKZpGTRHqQFd17URsXcpapvPzJLqfaESHYrKQyx0fAzbfIlg3ZweV7QmbrPc8AOnAb97_p8NvjIQYjRg6AiwTo_z0vANSGEVc7REsPlWO2kLQzWRjm-tczJ1Wz7scDuTdsIrv-N_ivbbt_XVeexS2tSu2FIBcQ885W_SnxcykHTsbxwBbv0KZnVVTJeN8LHdMjtCFiv19RpVRQlUmzEW-GfNulq3OqPR6BA4L36Bcj8MOrk7HIOArKuA4CeAv5rfwZOGFJ4IZ73XM6rbRUb0Xd_rENH1svwBp7CGt-mXxTJ1H_WNh7prNK0IdgFrml_vKyzb3cXTkKVzrk9ta672ZbSg6lx2pvRkaHR8Bhjy6Os8oa83TiocNooL1v2p2PqyfE7ZtUEhGiJNE1nTLaVUFaSiGqotJjZOFD6cnFRyma80B5XjqKSeXS_25B7yf0V7HXggTLFLoKi7KbffabM2ugg0JpBG0zWz00CTpU4IA8VhJynSRowopjnj_pKH30i8zjk7A4heZMv3A1Qc9pyN-qMOFgdmrkTi_sPH4n3pXXf6BtcZoGVHQ2iR7bCkf6RXFy5izbSQOOC6GqTiLuMpAYB3y-Ld3EmuMgRFL9LtsAg1lcRaZheC5HFhAzrliaA7sOfscG_30YULpAeioK7QK0lEy02k3vadhR01yloZQHQUc7KnVd3FkB8lorbu2AeMwgd4lbIoYVyOILjHmiRf3hcCWq-_Sa4RFhKfC_FmZnDjdpRreRq3ms44x8O3O9o8Om8oydQSD5kEklMMLryzPM-Ax6s1VUAjFQIoE3_ASgrq8ST2f_4_0fmoQL7M-COcVyAQH15mE5nZYk8ZGJPAcXuUaCeSWUmvKMRfOkMIje3bcEONvNE0vmlJxSb_8VLx5knLHCew3JeHD26Bq0nQH9VWa42zJ8Mx_ZzcuGRkOqIbCDevQUhm3b0KZhvlmh_IZVoksUE5x1D2-r3HNXfgLrZg3Vl0eKXrgoSzv3V1z1SiMiBZ9i9fMRmKcUh4Uq4-zzL_tnAVi9ZYNzejJDlXdnhLsjj6rQvwUaVP9Vq0p-mNhBhNsJAfjSnVll4GcmKrzHz6u3HLAeEWSnl1EJeqb9jlJSE5QhF1mcdraDLq5mR4ZaTne7ujyYZY5KW6F2vMFr2IGR_-L1xCT2VtLpOflVqnRjY9-GpdSphhRpVsgFE79lPslMfbDB0gJltTiarGzccOlC84EmzkCPPjnefMT-w0DeUrgiVGF_ZUv7b0SoOrdEpwbRxYhNtv6mB1UEAuoBXrtjAW30w8FwQ305FHwPUawALeeQ70gz710dG-hKIQb3ZKBhxuNGuvly5K0jYxPoEPVqnBaq6B0IWE_04CdGpDzSpr2k1Rvw1TOU_jbKYtml0JGaB0x92jkMv_4NIL-5tMEc5Lq_AopFAr06Jny4qwkNtyF0D2OQVWE4m4Gkh-CMPTvv7VBZbRBSKf71q9-qlzsfeYHHB9b4sPSosrPmItntK7Dkd-TBEkUKsPX3mnCSK5RHtVaoHW73rLgCCs0ESEp4smWeikIuYr2Z4g7UUaiX8-0C0vQuiND1afx7evv1I0Ti62NJE2_z-KTJaycrkxnV9Nd42t6AJlRiJEje307I455fJ2ZKZkrQMhVqsNUZtuAl0nZGOfXobYWSi_SQvaovgLmSHqW8FJLFy2pstxJ7WIYo-ZSRMbPGEowy139NgqwgSeHEfolYOLNR85SeoDV8DgBwVsxU0s8_y6P4KL0qAONnR299N93-ym0WPXGK17HjY8cE27ZEHKxcc-Lmgu2eRy9_Czw5OgXVFT9puL4n72avLV3iHBxQr9ygEMmQc9n3iBrKn3S_wyCoE58pG6HxXnG6g3eP8N5N4VbnzWNOSiN8eJwT9crp2za1L63b90_mkpcg4E2062bx1_jOCPsUvkv84KhxUc0j3b6w6_b6gfGUyKIlmK02jNMMmj1YuyY9j-IgZUDidaAOeVvUUl5RvEkOqadFbggVgJn77kQ74-LVDte1Kpotald7IQa5qJ_fdnxCmMP9Clieyhqtu2zWwn0NxQ1yfKfJQJJgk4VIQlgzm4kDd2W8W-nFgtUc18TR49J9GeXIkUdq4L25LHvUVktNnPGM0GnULR-NXACjIXWiRieriS1pPYa2fFPHBXN4UntbPx262VCH_IhrVsHGoLGR9ie1AKLU3fi56HOlUNKGzs3EdVVL4sW9NQri1fQs9gHK3oxtUWhbOrxXxVOmspIbKAKwg6oVIGepaJs21Bw13q8iMiQ2NgDYUH38vXao4sBZFE3RTAkgLzL5vHv_Kb22Sp3fSxRFx5wa_CgjXvaQvtNHQ3ryUuL2SRGEc-PKbyCzf4mjWEyfcFoTnLZ02tA4brSUV2yWndtilg9hOHMJ0pP8QcBeRPQgUXGlitHw",
+              "id": "rs_09f93dfb93d52c49006b11fde4c9c887d0adbbe8661c8abc77",
+              "summary": [],
+              "type": "reasoning"
+            },
+            {
+              "content": [
+                {
+                  "annotations": [],
+                  "logprobs": [],
+                  "text": "391",
+                  "type": "output_text"
+                }
+              ],
+              "id": "msg_09f93dfb93d52c49006b11fde52e7487d0807f5278d5fe7063",
+              "phase": "final_answer",
+              "role": "assistant",
+              "status": "completed",
+              "type": "message"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "current_turn",
+            "effort": "medium",
+            "mode": "standard",
+            "summary": "detailed"
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "status": "completed",
+          "store": true,
+          "temperature": 1,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 0.98,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 19,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 23,
+            "output_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "total_tokens": 42
+          },
+          "user": null,
+          "metadata": {}
+        }
+      }
+    ]
+  }
+]

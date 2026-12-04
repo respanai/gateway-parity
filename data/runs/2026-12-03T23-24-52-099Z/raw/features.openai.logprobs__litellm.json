@@ -1,0 +1,109 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 8,
+        "logprobs": true,
+        "top_logprobs": 2,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_7c74dc024f64430c89e8ebce0930ec81",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "1999994"
+      },
+      "durationMs": 799,
+      "body": {
+        "id": "chatcmpl-ErAUqueieSGbcKL99sBdzGvnqXDeD",
+        "created": 1796340440,
+        "model": "openai/gpt-5.4-mini",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "OK",
+              "role": "assistant",
+              "annotations": [],
+              "refusal": null
+            },
+            "logprobs": {
+              "content": [
+                {
+                  "token": "OK",
+                  "bytes": [
+                    79,
+                    75
+                  ],
+                  "logprob": -0.00000762939453125,
+                  "top_logprobs": [
+                    {
+                      "token": "OK",
+                      "bytes": [
+                        79,
+                        75
+                      ],
+                      "logprob": -0.00000762939453125
+                    }
+                  ]
+                }
+              ]
+            },
+            "provider_specific_fields": {}
+          }
+        ],
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 10,
+          "total_tokens": 14,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": 0,
+            "cached_tokens": 0
+          }
+        },
+        "service_tier": "default",
+        "system_fingerprint": null
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].provider_specific_fields"
+    ],
+    "minor": [
+      "missing empty field: choices[].logprobs.refusal"
+    ]
+  }
+}

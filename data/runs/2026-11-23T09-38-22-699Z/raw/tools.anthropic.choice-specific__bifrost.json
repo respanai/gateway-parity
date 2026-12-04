@@ -1,0 +1,114 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "tool",
+          "name": "get_time"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          },
+          {
+            "name": "get_time",
+            "description": "Get the current UTC time",
+            "input_schema": {
+              "type": "object",
+              "properties": {}
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "f2210943-4f96-428f-b406-5038e179f8bf",
+        "request-id": "req_011ChKdsA2SRZA6WpaFRfxjz"
+      },
+      "durationMs": 835,
+      "body": {
+        "id": "msg_011ChKdsAJ4eK3YHH6KLhJ6M",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01Rm7r3fFvSYHMsCvZWcqyRD",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            }
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 550,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 58,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: content[].caller.type",
+      "content[0].name: expected \"get_time\" (tool_choice names get_time), got \"get_weather\""
+    ],
+    "info": [
+      "provider's own endpoint misses the spec: content[0].name: expected \"get_time\" (tool_choice names get_time), got \"get_weather\""
+    ],
+    "minor": [
+      "missing empty field: container",
+      "missing empty field: stop_details",
+      "missing metadata: usage.inference_geo",
+      "missing empty field: diagnostics"
+    ]
+  }
+}

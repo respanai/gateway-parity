@@ -1,0 +1,116 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1beta/models/gemini/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[14 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Read files a and b, then tell me both contents."
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "read_file",
+                  "args": {
+                    "path": "a"
+                  }
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "read_file",
+                  "args": {
+                    "path": "b"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "read_file",
+                  "response": {
+                    "content": "ALPHA"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "read_file",
+                  "response": {
+                    "content": "BRAVO"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "read_file",
+                "description": "Read a file",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 278,
+      "body": {
+        "error": {
+          "message": "litellm.BadRequestError: GeminiException BadRequestError - {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:read_file` , position 2. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n\n\nLiteLLM: model group 'gemini/gemini-3.5-flash-lite' failed with the error above. No fallback was attempted.",
+          "type": "invalid_request_error",
+          "param": null,
+          "code": "400"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "type of error.code: number became string",
+      "missing field: error.status"
+    ],
+    "info": [
+      "extra field: error.type",
+      "extra field: error.param"
+    ],
+    "minor": []
+  }
+}

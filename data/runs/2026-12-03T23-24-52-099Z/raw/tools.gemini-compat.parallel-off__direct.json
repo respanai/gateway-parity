@@ -1,0 +1,200 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tool_choice": "required",
+          "parallel_tool_calls": false,
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris and in Tokyo."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 814,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "EqQBCqEBAVjVB3sDq2RHCl6HdpmZhltITkUrVFfVwMPYnwoYNq3KyxDTYMENdJiqKTnhC1C71F2jWNZ0p8Ei9JTUtNOqLICJT+mcI0IhyzjENpEMvRSSSrgv7hMiUbSGwLaBrZxv5mUnFz/9ovFuiCHMYDLuk/PcGvXkJxtIhGrx1Xij2PtySAcZTc9d9HUW/2kDiiQFHzzyHGXEJWzazMFUl6I0bHE="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{\"city\":\"Paris\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_17859423142684552898",
+                    "type": "function"
+                  },
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"Tokyo\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_17859423142684550627",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796340729,
+          "id": "-PsRa-mDKYXokPIPp5iFsAk",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 54,
+            "total_tokens": 86
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tool_choice": "required",
+          "parallel_tool_calls": false,
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris and in Tokyo."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 689,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "EqQBCqEBAVjVB3uCH/8kjUY74cftF96navrz0zFqQ5firj8BrJwCgA2pzCLpP70ZzfP/yB8JXxWX75X1evQRNJgZF4pLCAi/TsOBaBuDQ4celCiqopGghakWL0SlzP+WiEvdepwlDrtnMGRJdYqdFO08scDwNTD6SkOrlpr2V4Qrttnc6ccJ824eUh4yziyMINnoJc7FfviX296SSXEcjMjUVRRAO58="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{\"city\":\"Paris\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_895221667754103730",
+                    "type": "function"
+                  },
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"Tokyo\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_895221667754106105",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796340729,
+          "id": "-fsRa4HMG8-PkPIPtI64uA4",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 54,
+            "total_tokens": 86
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,224 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "book_trip",
+              "description": "Book a trip",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "traveler": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "seat": {
+                        "type": "string",
+                        "enum": [
+                          "window",
+                          "aisle"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "seat"
+                    ]
+                  },
+                  "legs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to"
+                      ]
+                    }
+                  },
+                  "budget": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "traveler",
+                  "legs"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_e01bb37f69744505b312cc69c0aa0b22"
+      },
+      "durationMs": 923,
+      "body": {
+        "id": "resp_00016613334aac14006b0408b896b487d0a0f4dd0d04b67b32",
+        "created": 1795426488,
+        "model": "openai/gpt-5.4-mini",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"traveler\":{\"name\":\"Ana\",\"seat\":\"window\"},\"legs\":[{\"from\":\"Paris\",\"to\":\"Rome\",\"date\":\"2026-12-01\"}],\"budget\":300}",
+                    "name": "book_trip"
+                  },
+                  "id": "call_c4d8a96711684cde9127b9fb9210d0d6",
+                  "type": "function"
+                }
+              ],
+              "provider_specific_fields": {
+                "openai_responses_replay": {
+                  "version": 1,
+                  "items": [
+                    {
+                      "type": "function_call",
+                      "index": 0
+                    }
+                  ],
+                  "checksum": "7b900050eddf2bd5f2ef8ec691d40221e9783411671161a1efb2b604459daaf9"
+                }
+              },
+              "content": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 51,
+          "prompt_tokens": 98,
+          "total_tokens": 149,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_30m_input_tokens": 0,
+              "ephemeral_12h_input_tokens": 0
+            }
+          }
+        },
+        "billing": {
+          "payer": "developer"
+        },
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "presence_penalty": 0,
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.refusal",
+      "missing field: choices[].message.annotations[]",
+      "missing field: usage.prompt_tokens_details.audio_tokens",
+      "missing field: usage.completion_tokens_details.audio_tokens",
+      "missing field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "missing field: usage.completion_tokens_details.rejected_prediction_tokens",
+      "missing field: system_fingerprint"
+    ],
+    "info": [
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.version",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].type",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].index",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.checksum",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_30m_input_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_12h_input_tokens",
+      "extra field: billing.payer",
+      "extra field: frequency_penalty",
+      "extra field: image.context_compression",
+      "extra field: input_transformations[]",
+      "extra field: presence_penalty",
+      "extra field: tool_usage.image_gen.input_tokens",
+      "extra field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "extra field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "extra field: tool_usage.image_gen.output_tokens",
+      "extra field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "extra field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "extra field: tool_usage.image_gen.total_tokens",
+      "extra field: tool_usage.web_search.num_requests"
+    ]
+  }
+}

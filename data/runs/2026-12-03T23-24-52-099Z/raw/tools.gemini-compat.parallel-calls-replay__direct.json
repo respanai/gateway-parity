@@ -1,0 +1,418 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris and in Tokyo. Call the tool for both in parallel."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      },
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris and in Tokyo. Call the tool for both in parallel."
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "EqMBCqABAVjVB3tXNR9MMxBpzYhOMYgjXitJ2VvDqYqdSvrZgMjFZwc/g3zFVq1so+7zIIE/rsMNhRSKPVBfZEkAi+K4KrESAK8EilCk7PWwzurAiTjAPy9Y+0ImoNWTTvqbhxOgT5M8NpgHfhEElMb2P2e0rgDpI+OJY4DtmjZkyHmPmF/Q8XDI9qn6TZ29pfnWdMCJjg7FyVrYbC6DaFza9bvKfg=="
+                    }
+                  },
+                  "function": {
+                    "arguments": "{\"city\":\"Paris\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_9172377223703379692",
+                  "type": "function"
+                },
+                {
+                  "function": {
+                    "arguments": "{\"city\":\"Tokyo\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_9172377223703376611",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_9172377223703379692",
+              "content": "Rain, 14C"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_9172377223703376611",
+              "content": "Rain, 14C"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 669,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "EqMBCqABAVjVB3tXNR9MMxBpzYhOMYgjXitJ2VvDqYqdSvrZgMjFZwc/g3zFVq1so+7zIIE/rsMNhRSKPVBfZEkAi+K4KrESAK8EilCk7PWwzurAiTjAPy9Y+0ImoNWTTvqbhxOgT5M8NpgHfhEElMb2P2e0rgDpI+OJY4DtmjZkyHmPmF/Q8XDI9qn6TZ29pfnWdMCJjg7FyVrYbC6DaFza9bvKfg=="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{\"city\":\"Paris\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_9172377223703379692",
+                    "type": "function"
+                  },
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"Tokyo\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_9172377223703376611",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796341389,
+          "id": "jf4Ra7WNB7-Tur8Pv4nleQ",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 62,
+            "total_tokens": 94
+          }
+        }
+      },
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 576,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "The weather in Paris is Rain, 14°C, and the weather in Tokyo is also Rain, 14°C.",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqMBCqABAVjVB3tez5Nx0HKemYE4cyLN8hp8eBG7Diu52dF6ZoVsFCHTS+PO2qi2xTVuKz19gBVFeETRgAhzYc9yoWrtoy67MdT5BZXS15DcHQttKEq8gR4YDuBaowkXz8gX111zi74Iw6DFsy7T5Ri+1cCRVFRjLNGzh9rmCFY/MR/fL+xF2O6DE6gErOoRVFnZYAZE2P2EANdiDThlIdLX042EWg=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341390,
+          "id": "jf4Ra4z7LYqsodAPt4PcaQ",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 131,
+            "total_tokens": 159
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris and in Tokyo. Call the tool for both in parallel."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      },
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris and in Tokyo. Call the tool for both in parallel."
+            },
+            {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "EqQBCqEBAVjVB3s/g+J4kC5sJJaDazmf3sUX8Uz5WDRU6l/KwoAjxd0dljYAT+LW0QKYkIUW7u+zjK+pPQscqKCzQRsh+FcFN9F3aU3yOVkvZVqhZUXiQqOlEswYnf5/FlHVVLNQy98Lgl+eyc+sTLLuVNIy7EPaIFwOmzaHeIW57gfi7yaPlrUg6nE2wBTj2bAgVBDRoJGnam7nsXpMU4nrjHXlaYA="
+                    }
+                  },
+                  "function": {
+                    "arguments": "{\"city\":\"Paris\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_16405577652722162065",
+                  "type": "function"
+                },
+                {
+                  "function": {
+                    "arguments": "{\"city\":\"Tokyo\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_16405577652722163076",
+                  "type": "function"
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_16405577652722162065",
+              "content": "Rain, 14C"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_16405577652722163076",
+              "content": "Rain, 14C"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 672,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "EqQBCqEBAVjVB3s/g+J4kC5sJJaDazmf3sUX8Uz5WDRU6l/KwoAjxd0dljYAT+LW0QKYkIUW7u+zjK+pPQscqKCzQRsh+FcFN9F3aU3yOVkvZVqhZUXiQqOlEswYnf5/FlHVVLNQy98Lgl+eyc+sTLLuVNIy7EPaIFwOmzaHeIW57gfi7yaPlrUg6nE2wBTj2bAgVBDRoJGnam7nsXpMU4nrjHXlaYA="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{\"city\":\"Paris\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_16405577652722162065",
+                    "type": "function"
+                  },
+                  {
+                    "function": {
+                      "arguments": "{\"city\":\"Tokyo\"}",
+                      "name": "get_weather"
+                    },
+                    "id": "call_16405577652722163076",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796341390,
+          "id": "jv4Ra4CbFPOXvMcPxOvekAo",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 62,
+            "total_tokens": 94
+          }
+        }
+      },
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 704,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "The weather in Paris is Rain, 14C, and in Tokyo it is also Rain, 14C.",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3uOb6sE8okD9rKu1ORPQaocjwxP3HmeIa8NNGOTd6ACz+w72jKFIOK8Tc4gakVbQHNR9ZNeFa44H+a8Ki6AKhMDvhCJ9Vle4XJBzw1OURO4t59X5yBFH03DYFu/Drva9okkZG/SkqDOdA+dmVPeOkxAH7C5x2HBIqLJvdi96KIB21ZgM7Mkc4DwxQuMnANZlCdxz2wObzjHcaCFwVg="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341391,
+          "id": "jv4Ra5P1PPSv6tkPgvaioAE",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 25,
+            "prompt_tokens": 131,
+            "total_tokens": 156
+          }
+        }
+      }
+    ]
+  }
+]

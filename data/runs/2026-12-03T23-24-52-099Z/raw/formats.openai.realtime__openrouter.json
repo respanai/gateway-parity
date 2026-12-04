@@ -1,0 +1,20 @@
+{
+  "requests": [
+    {
+      "unsupported": "OpenRouter has no route for openai.realtime"
+    }
+  ],
+  "responses": [
+    {
+      "unsupported": "OpenRouter has no route for openai.realtime"
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "unsupported: OpenRouter has no route for openai.realtime"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

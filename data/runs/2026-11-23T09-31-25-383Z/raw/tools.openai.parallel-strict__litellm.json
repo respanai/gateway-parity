@@ -1,0 +1,191 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "tool_choice": "required",
+        "parallel_tool_calls": true,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false
+              },
+              "strict": true
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_3e964713d43d461eba31b6b9db07d72d"
+      },
+      "durationMs": 1107,
+      "body": {
+        "id": "resp_0ee656537c8e88e3006b040814dc9087d0b0d315c4f033996a",
+        "created": 1795426324,
+        "model": "openai/gpt-5.4-mini",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "function": {
+                    "arguments": "{\"city\": \"Paris\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_6115ec3197704f2b9a57d18bc2e7718d",
+                  "type": "function"
+                },
+                {
+                  "index": 1,
+                  "function": {
+                    "arguments": "{\"city\": \"Tokyo\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_3a6a3e390be64c06bcebfd9f535f1b58",
+                  "type": "function"
+                }
+              ],
+              "provider_specific_fields": {
+                "openai_responses_replay": {
+                  "version": 1,
+                  "items": [
+                    {
+                      "type": "function_call",
+                      "index": 0
+                    },
+                    {
+                      "type": "function_call",
+                      "index": 1
+                    }
+                  ],
+                  "checksum": "2ee42e4d61518e0fa5ea8560b55f335f85183ccc1903669110dde1cca8fb1c23"
+                }
+              },
+              "content": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_tokens": 52,
+          "total_tokens": 100,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_30m_input_tokens": 0,
+              "ephemeral_12h_input_tokens": 0
+            }
+          }
+        },
+        "billing": {
+          "payer": "developer"
+        },
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "presence_penalty": 0,
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.refusal",
+      "missing field: choices[].message.annotations[]",
+      "missing field: usage.prompt_tokens_details.audio_tokens",
+      "missing field: usage.completion_tokens_details.audio_tokens",
+      "missing field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "missing field: usage.completion_tokens_details.rejected_prediction_tokens",
+      "missing field: system_fingerprint"
+    ],
+    "info": [
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.version",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].type",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].index",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.checksum",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_30m_input_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_12h_input_tokens",
+      "extra field: billing.payer",
+      "extra field: frequency_penalty",
+      "extra field: image.context_compression",
+      "extra field: input_transformations[]",
+      "extra field: presence_penalty",
+      "extra field: tool_usage.image_gen.input_tokens",
+      "extra field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "extra field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "extra field: tool_usage.image_gen.output_tokens",
+      "extra field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "extra field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "extra field: tool_usage.image_gen.total_tokens",
+      "extra field: tool_usage.web_search.num_requests"
+    ]
+  }
+}

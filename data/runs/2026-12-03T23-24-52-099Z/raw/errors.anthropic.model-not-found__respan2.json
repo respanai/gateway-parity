@@ -1,0 +1,55 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-does-not-exist-9",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 93,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "model_not_found",
+          "message": "Model 'claude-does-not-exist-9' is not available. See the available models at https://platform.respan.ai/platform/models.",
+          "param": "model"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "status 400 became 404"
+    ],
+    "info": [
+      "extra field: error.param"
+    ],
+    "minor": [
+      "missing metadata: request_id"
+    ]
+  }
+}

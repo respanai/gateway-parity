@@ -1,0 +1,214 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "get_time"
+            }
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "get_time",
+                "description": "Get the current UTC time",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 640,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "Eo4BCosBAWkUfRMhZOBVk65jMe+zKXI1W5rzex0+Lztg8LfUhtDmmqdrYHVUbA6x0Ou7q0HTmsm/4dBJWVn8uGEy2qLL+pZUW3i8hBk4lczQ8nuy0w5bjnpnVpCJ+ZOUR+cfgl6CnsRSOIjIxfBG0xEVmk9ccAOO4QZviFWWT58gDNGbTHskULsjFW+8nVZmXQ=="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{}",
+                      "name": "get_time"
+                    },
+                    "id": "call_3181459192958579816",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1795426397,
+          "id": "XQgEa-y8Gb2IzLEPtdnmiQc",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 77,
+            "total_tokens": 87
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tool_choice": {
+            "type": "function",
+            "function": {
+              "name": "get_time"
+            }
+          },
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "get_time",
+                "description": "Get the current UTC time",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 675,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "Eo4BCosBAWkUfRM76wjNY0ndzOXMvcfC//Z7v5kxOci4E19djzQTTPcKkAIbsgw3wusQ/AiebNhTR32hYOivJgbNVl93B57VDRZzWPsZx5N1DHGYJcVOWHTCpy/u65tIjXBFiTvx5W0CPf+MQdZiQ9LuPtu1KTDnjEfcouqQrcWp9T48kUjZ1iaYGVMAgg1qwQ=="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{}",
+                      "name": "get_time"
+                    },
+                    "id": "call_9844458257352432111",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1795426398,
+          "id": "XggEa8T3A_GEzLEPh6PcsAk",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 77,
+            "total_tokens": 87
+          }
+        }
+      }
+    ]
+  }
+]

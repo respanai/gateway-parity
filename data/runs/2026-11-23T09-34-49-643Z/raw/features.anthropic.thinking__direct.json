@@ -1,0 +1,162 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 2048,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "effort": "high"
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChKdc2JvmXK1aXspZJgc2"
+        },
+        "durationMs": 3147,
+        "body": {
+          "model": "claude-haiku-5-5",
+          "id": "msg_011ChKdc2cnHzAmBqyS1JbJ5",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQShAsKEAgUGAI4AUIIdGhpbmtpbmcSDNDvELuF+/UOxduT+BoMcK5/7uxAdnC6Ks3uIjBI06S8KVR20EhcJL9fmHaIcWZwrX8xRJjUAbSiOz0zM4zHJLwEsvMMP9rohSE2q0IqoQosnhcTMPCq7yOi4MpDYnUqhP0NQpgpCFiJDPIbqEWqcjN5zNEfCGxIXQPeoUUfmZTRT9ms7gU/3qedl/bU2Fu7WNvDK86NT+Yfo0R3GgvZPPJJbRmwCrePMDoiiRPTWrYGIgXIk/yFFGnHoOUHxVmU6OWOraSU1AcuYd7SSudV4PxWGk6CE/6EFslFnR/VLiEBztVEGZrosHwlzMt09PplvxyQ7IlNlmgyEY3L4tCvtVWAI7ujGMM1nuBsBA59jXJXW4TBI75vcfUVXnC235t1buErgLy1LkIhGeJrNtElD+2tDVsUDAlZ5a9Pu3+Bgf1wPxEu/Z8hNxYfUkYqlpNFAVTc9MpdIpnuz6KQOGLy6J5pB/hvqdkQoU+sU84iwTDV2UuGMwi4VoYPELir0kvdP7bjkCO6vcYtzun6V7s2Y8Akm26NCvFwgHQcrMM94HXLq+dUPTgPMlHEOTtFDur97wXKpgwzMTkNCchpCkSciiYvgSG+bJ4DudWz4ufi4vYJNQfmu7zuvyHxNm8lTWjAifXMvVJJrLzQvbXyC4LhKOscRbVc4wcLC1TTXg4I4vy5AE6vOL83wSkK+kmijkZbb06OrT+TCu+Oqmg2Yg5eop4up8Ri+VmP3boyBbMnWFzozg6VSc63XQEONos9Y1Xm2t6cM3Ks3gkQmp/x0xYYwga/gkBLFka+9S4QflLUjhKBRMwMN7XGMglUWXQfcagCF40mlCcLOX4WaJjRgMymSPR7I2+6UbeLBHS3T4mirzjSCiEYpxVlmpbcJrb9qqh8gyfmg7x3u8VHzHfwNsfh22MrJZTm/qL1/lqsnMzwgbuBHhI/P+WqmP5OKxuXNTVY1ol5+AsRqPvrjKY+tpujf/+5M82nKboDvmKf2PC7a2vdvBmiQ4BOuogt/IZI5t/Z0jvQT+k7LXsdF24px8xo+BEUS5JOL/4IjWbSvPLbgApXs3/qTIA90OFN4SkXIMfzoUnZsvUXlOjVWWLNX7Z6jranYjQBBt2gfkL8ihS5oGxi94AtakNw3P1a7ymDeyGToPrYn0rpPgBGBvhWr8MWjn+w/kg647tiY78WkGuprgIvJ6lvrXFSGkycLWkROAdo59Xga9382Pr0UDE9L9vM1DUE6fuFv8F3NAcoH6zTevfwUKRD2AcVd8En6Y4Ksz1aRViSre22unXKeeOB27oYg2MkPSmN7YFEnzkspRpeSHuEmYl9YHAUZriZyTQDaEyhtj+P9nJi2YiUJ+MrrOq1hLEapdXfoQwSJ13xQ+/uQZGg99zTR+psi2FTG4QCqWoX1BP2Z6nzpC06zE0XwbIc9vrLXvwhl4LDOTnMB43lFxIrlJWBnlx2dhsfwC76iAQlOiWhnkNqSxeeQavPhBZPcdH6h1ndnvoydbP56MaQEehddMAihYJvv9/zN6dLjB52a7mH/MB4x37QSgjfrt5S81Pnrcg5Vyy7U2diwoiODOg3LpES8ZK5/sMXqg7dVnUt3KVn8v7pRDGV2pJwvmibJ63azoGyDVTS0EmTnmmBhxbOktX+YrMQV8hbkjxc0Rk7wSvR4xgotgT9R0uK7h04WXE1qfoYMgrzZoc9Xx+oljLqrOM12cffeHgs7NH4oj4pgLcr4hFNIXW1dmf8Td3X3ilcWhP2br9NTDuDfDCXkvWuLix8gadUEd6ceM+iqWiIz6oZEW0R6sPkC8PIH8W1q7t6jRnION3GsiljMOuklp3icB9hP2HkqG0nR2zS0EIc6BgB"
+            },
+            {
+              "type": "text",
+              "text": "**Yes**, 1000003 is prime.\n\nSince √1000003 ≈ 1000.0015, it suffices to rule out primes up to 1000. Some checks:\n\n- **2, 5:** The number is odd and doesn't end in 0 or 5.\n- **3:** The digit sum is 1+3 = 4, not divisible by 3.\n- **7, 11, 13:** Since 10⁶ ≡ 1 (mod 7, 11, and 13), 1000003 ≡ 1 + 3 = 4 (mod each), so none divide it.\n\nChecking the remaining primes up to 1000 by hand is tedious, but 1000003 is well known as the smallest prime greater than 10⁶, so the answer is yes."
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 34,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 661,
+            "output_tokens_details": {
+              "thinking_tokens": 419
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 2048,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "effort": "high"
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChKdcFq2t4HvxPAJCqEj6"
+        },
+        "durationMs": 3189,
+        "body": {
+          "model": "claude-haiku-5-5",
+          "id": "msg_011ChKdcG7e1VU8VEbnkER3K",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQS0AsKEAgUGAI4AUIIdGhpbmtpbmcSDLvl/Z7I9BbHXTJDWRoMt5MGmmuHh0/4RKUfIjDq7zAdMiv5RYdHOKrBTAbRLWDXtx04aNNsSBe/oohs1fN1+TSYJxdz3QEUFvWKbHgq7QoiN4ouWh/EKBq5Z6dqosAl3avJ+aA81axprOtwqBQwamZ/qwNsysg+HuQ6wj+2CP3uzMWS46lAkNwPRTg5sqctJ6JZ/8jwbCksFUMVcsgGEgGYknxWIgM22QesZNd2j93lLP83f8XqcWtvA+9Zcp/RExTOnuY3IcMfgX/Mx/LetegUc1lLFMEhHQAfwKE5EM4D1ODqFrxTKAsjOkUvlK8qQVVJgxAqCzWmLf3DqQ5jr8CF8aYil3ZtR3d0eUbBkRqO2MBhUNTTdd0jSHOytTr4ybXjpYPXmpoFMBPpa+srZwwHOzVTSwcM8MudabvrhGWCj2mkTcNOIa7xdwkIWGQwPaur3S7sOX79UzAoAxm9R3e39v1mRr2XodJtkNJPzW+WnkT/VqC/kgYFG8zt49beq8HCDm8GVTr2MNgQ30QmIRCURrQBA/lwmN8xDRJ5VWWmDrUhkuB8ZQLS0GIkx/yTVmE2Th7uDSYay0LsrPzReAZwTvykITNBqGdyOsHjw6cj02DuNk+dCiK6qaMl3eequrZKfoGmiDzzP8zt0+qV9cA8Y5FFUdimCCGdmXdYdzZIJb9b1X575f53JdPKGVUkWPrJCAIqlAD1ZrhifQPX0rDKiEK9kJap3b7upJdH/0+KnkLXNZNQk/RySCplhEbvfVr4Br1RxCtfy+G0gdYCEAKekx7PnTsC6pLuYl8ERpVAmIBevaRO/KI1Z2htR/NEFRudlMFvc2BoXhiOJJplRNvKKXeGTw/tEsNEfPf7mL8g1wg+JQvlQB83RikRDiOJV39TJZyj03llzrhswMuTHG/Z5MMjlU34cxgI3Ru5Vo3kDYJjEjdvMv3Jg4w6WvpivpjEeLLbBYDxZuqzs3SDiIS1b9BVIfi/7Ae3JIKMwRgoi/BmSvB+PKZE8fKQNIUg6zRFU3tJFHXuWDv1DGtR4Opmmz+z6/Fy/FzbU3F/725Sh8WS1dahWQCMsOeRhjbmExXhaToBzU30fCNsAHW4Or7D+uWzQ0gxtQRc4DXnNBbECvTMOk7GFWo+OadQwHR0EwQX+HMEmovpazBEJ8CI9mzu3yeKjdaUt4Q7lvPGVmb2k3NsfQMhrR3RzupfYKcnBueRj505vQ3/Q+IEh649R9cSKpxFcDK8qV0NC5M5VWYAukW5vk29WDGEMIiizLQDvr5OltsqC2j3TMOMHq67pR40Xn/f6l3X6uXe7iSBxuaUggSRd5+RuiBwVSKR7m5c6CET+3tqVjzr7tTkx4+ica7oL5UL4ghk5rNWlIKJ20kznkmoxGSdo9pImXkPGNtUkU4a2v2ZFNsFYADjGQxmkybQoFC3YUYCxGHy6VR5CS7X/2cfOakBWt7sdmu4ZCEtwr3uHEvGKcEEr2zV4Y8dOudkhSsYnEP+Fs9b8BGtZrs03TKkZj2Dz2DfTxD/zknRhf4IW9+0lCtybVTo4eiUHw+qWpch/IY6aqS33fs7DWxxgo6tU5UmEjCWMJ1L3Eeplpa4xUrpSLCBY0QwU6VtOd3DAuhilMj0Y4fegH7FKhkKkEVAsLRzTL7Y7uZViZJ812d3hagZ6f2OPqQz2gcgyYt1R9XAtFzIHjgGyr4OLxcVvtpdvalKNnVJXPByGDktNYKw4LAl9Eks8r5A7+kaNNf+tzCTYMduPX58pydmbZZ6rSnmXwo2k16uJerRrcULtDLhiknY4cND+goV2RUZgkUx4hbymnVn/5sz9EGKj0Zr52v9DH9QaLg0Z826FdTCxHO3WRu6g2/hPwbNeIkXgkt1Q3wEDWN8MF72O06ZT8EuB6UKgKZaFlmjPSbH7D9bwKRl8zuzxxANLvkWpLgRifV9diZzYjtbKyVbLhUYAQ=="
+            },
+            {
+              "type": "text",
+              "text": "**Yes**, 1000003 is prime.\n\nIt is odd, and its digit sum is 4, so it isn't divisible by 2 or 3. It doesn't end in 0 or 5, so it isn't divisible by 5. Checks for 7, 11, 13, 17, 19, and 23 also give nonzero remainders. A full check requires testing every prime up to √1000003 ≈ 1000, which I didn't do by hand. However, 1000003 is well known as the smallest prime greater than 10⁶."
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 34,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 658,
+            "output_tokens_details": {
+              "thinking_tokens": 489
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    ]
+  }
+]

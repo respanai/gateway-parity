@@ -1,0 +1,85 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Describe this."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,bm90IGFuIGltYWdl"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1552,
+      "body": {
+        "error": {
+          "message": "Provider returned error",
+          "code": 400,
+          "metadata": {
+            "raw": "{\n  \"error\": {\n    \"message\": \"The image data you provided does not represent a valid image. Please check your input and try again with one of the supported image formats: ['image/jpeg', 'image/png', 'image/gif', 'image/webp'].\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"input\",\n    \"code\": \"invalid_value\"\n  }\n}",
+            "provider_name": "Azure",
+            "is_byok": false,
+            "provider_error_code": "invalid_value",
+            "previous_errors": [
+              {
+                "code": 502,
+                "message": "Provider returned an empty response",
+                "provider_name": "OpenAI"
+              }
+            ]
+          }
+        },
+        "user_id": "user_37aipENdDpz78W1UsueZltgUQXx"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: error.type",
+      "type of error.code: string became number"
+    ],
+    "info": [
+      "extra field: error.metadata.raw",
+      "extra field: error.metadata.provider_name",
+      "extra field: error.metadata.is_byok",
+      "extra field: error.metadata.provider_error_code",
+      "extra field: error.metadata.previous_errors[].code",
+      "extra field: error.metadata.previous_errors[].message",
+      "extra field: error.metadata.previous_errors[].provider_name",
+      "extra field: user_id"
+    ],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

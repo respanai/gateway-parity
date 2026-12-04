@@ -1,0 +1,184 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_output_tokens": 512,
+        "input": "Fill both fields with the word x.",
+        "text": {
+          "format": {
+            "type": "json_schema",
+            "name": "o",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "zebra": {
+                  "type": "string"
+                },
+                "apple": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "zebra",
+                "apple"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 621,
+      "body": {
+        "id": "gen-1796341312-rISkSGJnWRbVBE03mjO2",
+        "object": "response",
+        "created_at": 1796341312,
+        "model": "openai/gpt-5.4-mini",
+        "status": "completed",
+        "completed_at": 1796341313,
+        "output": [
+          {
+            "id": "msg_tmp_5y4avm62lx",
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "{\"zebra\":\"x\",\"apple\":\"x\"}",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "error": null,
+        "incomplete_details": null,
+        "access_programs": {
+          "cyber": "standard"
+        },
+        "input_transformations": [],
+        "tools": [],
+        "tool_choice": "auto",
+        "parallel_tool_calls": true,
+        "max_output_tokens": 512,
+        "temperature": 1,
+        "top_p": 1,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "max_tool_calls": null,
+        "metadata": {},
+        "background": false,
+        "previous_response_id": null,
+        "service_tier": "default",
+        "truncation": "disabled",
+        "store": false,
+        "instructions": null,
+        "text": {
+          "format": {
+            "type": "json_schema",
+            "name": "o",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "zebra": {
+                  "type": "string"
+                },
+                "apple": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "zebra",
+                "apple"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "reasoning": {
+          "effort": "none",
+          "summary": "detailed",
+          "context": "current_turn",
+          "mode": "standard"
+        },
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "usage": {
+          "input_tokens": 43,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 17,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 60,
+          "cost": 0.00010875,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.00010875,
+            "upstream_inference_input_cost": 0.00003225,
+            "upstream_inference_output_cost": 0.0000765
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: image.context_compression",
+      "missing field: prompt_cache_retention",
+      "missing field: text.verbosity"
+    ],
+    "info": [
+      "extra field: access_programs.cyber",
+      "extra field: prompt_cache_options",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_input_cost",
+      "extra field: usage.cost_details.upstream_inference_output_cost"
+    ],
+    "minor": [
+      "missing metadata: billing.payer",
+      "missing empty field: moderation",
+      "missing empty field: text.format.description",
+      "missing empty field: tool_usage.image_gen.input_tokens",
+      "missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "missing empty field: tool_usage.image_gen.output_tokens",
+      "missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "missing empty field: tool_usage.image_gen.total_tokens",
+      "missing empty field: tool_usage.web_search.num_requests",
+      "missing empty field: usage.input_tokens_details.cache_write_tokens",
+      "missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "missing empty field: user"
+    ]
+  }
+}

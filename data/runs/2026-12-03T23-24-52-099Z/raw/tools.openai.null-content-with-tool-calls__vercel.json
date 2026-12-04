@@ -1,0 +1,224 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 256,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Weather in Paris?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_1",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1",
+            "content": "17C, fog"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 698,
+      "body": {
+        "id": "gen_01M8Z4NT7SAYHW30E4K09EZW5M",
+        "object": "chat.completion",
+        "created": 1796341427,
+        "model": "openai/gpt-5.4-mini",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Paris weather: 17°C, foggy.",
+              "phase": "final_answer",
+              "provider_metadata": {
+                "openai": {
+                  "responseId": "resp_09f3c9c40625d7e0016b11feb2934487d1b992c5be7f2d39d6",
+                  "serviceTier": "default",
+                  "reasoningContext": "current_turn"
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "openai/gpt-5.4-mini",
+                    "resolvedProvider": "openai",
+                    "fallbacksAvailable": [
+                      "azure"
+                    ],
+                    "canonicalSlug": "openai/gpt-5.4-mini",
+                    "finalProvider": "openai",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "openai/gpt-5.4-mini",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "openai",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1796341426480,
+                            "endTime": 1796341427019,
+                            "providerRequestId": "req_93fd711303664aacbf98e7f78c6f4f3d",
+                            "statusCode": 200,
+                            "providerResponseId": "resp_09f3c9c40625d7e0016b11feb2934487d1b992c5be7f2d39d6"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "clientSessionId": "dfbfc1fec143111b7a59463e425f547d",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.00012375",
+                  "marketCost": "0.00012375",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.00012375",
+                  "inferenceCost": "0.00012375",
+                  "inputInferenceCost": "0.00006075",
+                  "outputInferenceCost": "0.000063",
+                  "generationId": "gen_01M8Z4NT7SAYHW30E4K09EZW5M"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 81,
+          "completion_tokens": 14,
+          "total_tokens": 95,
+          "cost": 0.00012375,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.00012375,
+          "gateway_cost": 0.00012375
+        },
+        "system_fingerprint": "fp_7w8kawk92o",
+        "service_tier": "default",
+        "generationId": "gen_01M8Z4NT7SAYHW30E4K09EZW5M"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.phase",
+      "extra field: choices[].message.provider_metadata.openai.responseId",
+      "extra field: choices[].message.provider_metadata.openai.serviceTier",
+      "extra field: choices[].message.provider_metadata.openai.reasoningContext",
+      "extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+      "extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+      "extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+      "extra field: choices[].message.provider_metadata.gateway.cost",
+      "extra field: choices[].message.provider_metadata.gateway.marketCost",
+      "extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+      "extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+      "extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+      "extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+      "extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+      "extra field: choices[].message.provider_metadata.gateway.generationId",
+      "extra field: choices[].logprobs",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.prompt_tokens_details.video_tokens",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: usage.completion_tokens_details.image_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.market_cost",
+      "extra field: usage.gateway_cost",
+      "extra field: generationId"
+    ],
+    "minor": [
+      "missing empty field: choices[].message.refusal",
+      "missing empty field: choices[].message.annotations[]",
+      "missing empty field: usage.completion_tokens_details.audio_tokens",
+      "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+    ]
+  }
+}

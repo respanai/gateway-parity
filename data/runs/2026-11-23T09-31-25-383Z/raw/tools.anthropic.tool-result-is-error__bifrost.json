@@ -1,0 +1,212 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "any"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 512,
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_01EvwDE6bURx1eyt7DcSmCbz",
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_01EvwDE6bURx1eyt7DcSmCbz",
+                "is_error": true,
+                "content": "Weather service unavailable"
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "36bf6549-66da-46cb-8749-a0f746bca963",
+        "request-id": "req_011ChKdUE4Q7FKDD75DRduXd"
+      },
+      "durationMs": 728,
+      "body": {
+        "id": "msg_011ChKdUENEof8gDAZe4sr3D",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01EvwDE6bURx1eyt7DcSmCbz",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            }
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 519,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 40,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "ae44ccf9-c8e5-46b6-b48b-7f7036fdae6f",
+        "request-id": "req_011ChKdUHBv9Qpi6V6FP88Pr"
+      },
+      "durationMs": 713,
+      "body": {
+        "id": "msg_011ChKdUHVGPP4coSZUkWP1W",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "I couldn't get the Paris weather because the weather service is unavailable right now, so I can't tell you whether you need an umbrella. You could try again in a few minutes or check a weather app or site."
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 468,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 63,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: content[].caller.type",
+      "turn 1: missing field: container",
+      "turn 1: missing field: stop_details",
+      "turn 1: missing field: usage.inference_geo",
+      "turn 1: missing field: diagnostics",
+      "turn 2: missing field: content[].thinking",
+      "turn 2: missing field: content[].signature",
+      "turn 2: missing field: content[].id",
+      "turn 2: missing field: content[].name",
+      "turn 2: missing field: content[].input.city",
+      "turn 2: missing field: content[].caller.type",
+      "turn 2: missing field: container",
+      "turn 2: missing field: stop_details",
+      "turn 2: missing field: usage.inference_geo",
+      "turn 2: missing field: diagnostics"
+    ],
+    "info": [
+      "turn 2: extra field: content[].text"
+    ]
+  }
+}

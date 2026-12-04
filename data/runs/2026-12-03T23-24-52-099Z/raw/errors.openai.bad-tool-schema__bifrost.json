@@ -1,0 +1,96 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 64,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "f",
+              "description": "x",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "banana"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "req_8c6b51d064014f2da00bbe60e5d4d0d3"
+      },
+      "durationMs": 112,
+      "body": {
+        "is_bifrost_error": false,
+        "status_code": 400,
+        "error": {
+          "type": "invalid_request_error",
+          "code": "invalid_function_parameters",
+          "message": "Invalid schema for function 'f': 'banana' is not valid under any of the given schemas.",
+          "param": "tools[0].parameters"
+        },
+        "extra_fields": {
+          "routing_info": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "key": "openai",
+            "requested_provider": "openai",
+            "requested_model": "gpt-5.4-mini"
+          },
+          "provider": "openai",
+          "original_model_requested": "gpt-5.4-mini",
+          "resolved_model_used": "gpt-5.4-mini",
+          "request_type": "chat_completion",
+          "converted_request_type": "responses",
+          "latency": 108
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: is_bifrost_error",
+      "extra field: status_code",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.converted_request_type",
+      "extra field: extra_fields.latency"
+    ],
+    "minor": []
+  }
+}

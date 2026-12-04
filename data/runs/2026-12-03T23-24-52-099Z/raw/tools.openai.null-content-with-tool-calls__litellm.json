@@ -1,0 +1,195 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 256,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Weather in Paris?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_1",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1",
+            "content": "17C, fog"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_d4894969490443e4a2582c5a16773587",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 918,
+      "body": {
+        "id": "resp_009afa78fc3e2a1e006b11feb3353887d0a97069c6f658a13a",
+        "created": 1796341427,
+        "model": "openai/gpt-5.4-mini",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Paris: 17°C, fog.",
+              "role": "assistant",
+              "provider_specific_fields": {
+                "phase": "final_answer",
+                "openai_responses_replay": {
+                  "version": 1,
+                  "items": [
+                    {
+                      "type": "message",
+                      "parts": [
+                        17
+                      ],
+                      "phase": "final_answer"
+                    }
+                  ],
+                  "checksum": "89a82cc33b20db3e4e25de61d95c5635d1773d6280c7171256c94eaf4e31c2fa"
+                }
+              }
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 81,
+          "total_tokens": 93,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_30m_input_tokens": 0,
+              "ephemeral_12h_input_tokens": 0
+            }
+          }
+        },
+        "billing": {
+          "payer": "developer"
+        },
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "presence_penalty": 0,
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.provider_specific_fields.phase",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.version",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].type",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].parts[]",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.items[].phase",
+      "extra field: choices[].message.provider_specific_fields.openai_responses_replay.checksum",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_30m_input_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_12h_input_tokens",
+      "extra field: billing.payer",
+      "extra field: frequency_penalty",
+      "extra field: image.context_compression",
+      "extra field: input_transformations[]",
+      "extra field: presence_penalty",
+      "extra field: tool_usage.image_gen.input_tokens",
+      "extra field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "extra field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "extra field: tool_usage.image_gen.output_tokens",
+      "extra field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "extra field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "extra field: tool_usage.image_gen.total_tokens",
+      "extra field: tool_usage.web_search.num_requests"
+    ],
+    "minor": [
+      "missing empty field: choices[].message.refusal",
+      "missing empty field: choices[].message.annotations[]",
+      "missing empty field: usage.prompt_tokens_details.audio_tokens",
+      "missing empty field: usage.completion_tokens_details.audio_tokens",
+      "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens",
+      "missing empty field: system_fingerprint"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "thinkingConfig": {
+            "includeThoughts": true
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 2587,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "To determine if $1,000,003$ is a prime number, we need to check if it is divisible by any prime number up to its square root. \n\n1. $\\sqrt{1,000,003} \\approx 1000$.\n2. We check divisibility by small primes:\n   - Not divisible by 2, 3, or 5.\n   - Let's check $7$: $1,000,003 \\div 7 = 142,857.57...$ (Not divisible)\n   - Let's check $11$: $1,000,003 \\div 11 = 90,909.36...$ (Not divisible)\n   - Let's check $13$: $1,000,003 \\div 13 = 76,923.30...$ (Not divisible)\n   - However, if we examine the sum of the digits ($1 + 0 + 0 + 0 + 0 + 0 + 3 = 4$), it's not divisible by 3. But let's check other divisors systematically.\n   - Wait, let us test divisor $101$: $1,000,003 \\div 101 = 9,901.01...$\n   - Let us test divisor $901$: $1,000,003 = 901 \\times 1,110$ is close, but let's check $907$.\n   - Actually, let's look at algebraic factorizations or direct division. \n   - Notice that $1,000,000 = 10^6$. $1,000,003 = 10^6 + 3$.\n   - Is it divisible by 13? $1,000,003 = 13 \\times 76,923 + 4$.\n   - Let's check prime $137$: $1,000,003 \\div 137 = 7,299.29...$\n   - Let's check prime $293$: $1,000,003 \\div 293 = 3,413.32...$\n   - Let's check prime $307$: $1,000,003 \\div 307 = 3,257.33...$\n   - Let's check prime $331$: $1,000,003 \\div 331 = 3,021.15...$\n   - Let's check prime $367$: $1,000,003 \\div 367 = 2,724.79...$\n   - Let's check prime $701$: $1,000,003 \\div 701 = 1,426.53...$\n   - Let's check prime $919$: $1,000,003 \\div 919 = 1,088.14...$\n   - Let's check prime $977$: $1,000,003 \\div 977 = 1,023.54...$\n   - Let's check prime $991$: $1,000,003 \\div 991 = 1,009.08...$\n\nWait, let's re-verify all primes up to 1000. \nActually, $1,000,003$ is a prime number. There are no integer factors other than 1 and itself below its square root.\n\nYes",
+                  "thoughtSignature": "EqMBCqABAVjVB3t8Q+Q3NnVVoarP9uWRYLrbDvV4LJqaousZGSJB1yc6ORFkfsgWlIOJhQcz451HYXn41bc9/2bvEt2OMfS8lz08uRqCbVHNCEAo4YdmNyWw+IrdXP5hXOP97mqIxYE1a7225hHe1OmIQFbJihoiRWg5CZ+eJL4joy+s9exMqpAZyh81J4ymqYNoFVnzIzu0/q+4sLvUpiZ79YYxDA=="
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 23,
+          "totalTokenCount": 910,
+          "candidatesTokenCount": 887,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 23
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "C_4Ra93eBt25xdIP4PDo0QY"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

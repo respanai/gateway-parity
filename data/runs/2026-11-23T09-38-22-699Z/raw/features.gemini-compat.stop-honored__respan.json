@@ -1,0 +1,69 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 256,
+        "stop": [
+          "6"
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 433,
+      "body": {
+        "id": "nwkEa5G_Ob_U0_gPudzF-Ac",
+        "object": "chat.completion",
+        "created": 1795426720,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "1,2,3,4,5,",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "Eo4BCosBAWkUfRMWVb6ATLeNlJPFZlTooIuejYS7X8AARFOdcAtzaW84Eq+08Lalbrhf+DRD+Mlv66kJvV+IfweoqYcL5RpNbY2b4Qkf7ZlcrbKcewGI6U67DqmKdzOZIWf8OTn3lWMx6XIf1QOqNLsCtTkvnpYwKVY/VLLxmr02z2kKVhFmIZyg6T4FpiM+Nw=="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 20,
+          "completion_tokens": 10,
+          "total_tokens": 30
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

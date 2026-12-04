@@ -1,0 +1,85 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 2048,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 3260,
+      "body": {
+        "id": "msg_011ChKd98zmXF3MpYgAQhs6r",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSnwsKEAgUGAI4AUIIdGhpbmtpbmcSDD0QQ2SsM61ko8WijBoMGfi1sybfwr+N3fZDIjBWVEkED+6bf2dlN6R+rc1Do1WBlh8hXEJjJ9e0OaG6vXDS6OsPS81VuHDHHXdjm5cqvArajexbmy6ohUyxEI6dYOV/RZWHDp0Z2t+VvZPmRGukYGykMb03qJdwfmOxR+lR0m5E4Y1xBvvvj59mMGQFPotJsuAZ8+4VZ++b39Di5cPw2iIOH0AAhXNVfMLvMXAEP4vd+dUnE/knxlAN+O/9sewUmdvXPOOLR+orOnVdYbRC2Ze9eAsrVuOP+TKOZh3rYTVcN7f0VeViAlmRMN6zuJXIxgbclhNlCU2YN0kA2Eki8X6rZoGnZM5FArxSNaFIQBVNixKeWAH4TPKmKoTUvH/CFwJnPjcAxpr5kzJuju1ntPPNmh4q0afpJcMizJA/3/wgkuzVwTgvvOJ+6o7nzFDYt+OzSY4vQk9r8tmVH44G4i5y2Qjr0vT+LTcAzNz+UvFRf5cRi/JkSB4/IW2PpKH5X/IXvYxZeSu6p4n0vYNQQgGKF4bqpeyRI+xDTclvhs3sbKblw0en9bwzDF+4YlUwT1BjHeuanrH9xNlkF7lIvQkytzlcc0KY06syIbClrqXbmFrtBBC2FNoT6QRwqnfHUQxVJCxAY45dYdLT6CWJrRPdOR8DyO1+EuRl44tTpll5GCcGCGxMhrqXRYgcYR5eC/FOleLRv/xdxjDOuSva49qbOVUMu/38xOWRZnlfCADOdk8K378KcODyHQKsvLwQnNCnXD0xlFHVYhiRQxDPv/W2O0ec+Qrig33Kn1YbOPfF7rrVji1rqdMkXb0u8uuJ479OIZDjaRmk2lbNkiu2afjYtGHeY8BbjNhXx7S/BaDF90mR6VSnNz83z9x/JntV8cGzJQlnM4FoZuaJqXww3oxUNx1eLzh8tV4T0gLq1H9psbPlVeUwYP0ZDShqgtw6ejGIQLUp0T/k2h+A3LyhgCbRDN3UT6k+rhHMqR/nCSU5FefopBpYVoqUBF+y1OPcTKGUij3/hMMLxbVMZZMJFuYr2CwphYBDUKDlNxWXc/nONXBj4bYVrkZaoCt8hMmiuuazujf/t/uNs+DRbL11ksPmRZ+jdv4RHurqLPFrWc6wsLz0VUmWWjoOwikMNgAb9v6MscubSTg0BtWq22aaALVrXKZtwbklddEOH8jNYTkr0MeKITBL6nny52ZNJIisTqW5S2lEv030nlqxR7aQu77i4lWqUhG/TevsePf9U6Tjvf0itJu+9PVfXuwhv8JOQSN9M5+HKc/JxQAs6+0WrOmUvimyVe4yibzqaSMZ08DrhJboDSeWF/NW1y5zKqfa/2fCvfSnwEn1uxIqT8lRE0xNZbSbFJ2D/B0Rqjpvye/Gy2Ik50NiGFZV/xGlLYQG8h37Zf9mPqOQlmTTuIq0AWwQEiVyZsEFke4NALGEE71HD/NRXmeT4puIBwoCFjkChzF5rieuh+CYqWhWGtv7ncdaUo0sSWt1kEZ+QAbn10CLzXnnWIOX27FGRvZmpiZZhO/r2Tn21yKyO+mJUuJDFwIChq8Z87eEq1ED79YWDYU54Wu/VRAuGeDWoRoI3RhOY8ekYbj3JryPWU1IB5lNcnwccNePVABkQC3RbFfTAxsvWnk5doRN9j1cFUUzpP/chYWFA30LHnJm6hZL+YrVnBuIJVlPVzgmArBSiCbB/SeGlSMG9EALqXMKTiDYVQ5DRXVbI36hyWuOp3r4o2cgN65HJrboW5p7zlDy4dsVkR1IXwpP/Nyfbh5hB7/CkEqPF0i+crq3HgzXrk+zKDZwkWiufLRB5NIYZ0Pf0k5bUpI49DH2Cqly8HYdZuApWf3szbk0W1Xes4NUy3LPJNpz/Ve3qJRf2xpHTX84AhgB"
+          },
+          {
+            "type": "text",
+            "text": "**Yes.** 1000003 is prime. It is the smallest prime greater than 10^6, and 999983 is the largest prime below 10^6.\n\nI checked the small primes directly. It is odd, its digit sum is 4 (not divisible by 3), it doesn't end in 0 or 5, and it leaves remainder 4 when divided by 7, 2 when divided by 11, and 4 when divided by 13. Ruling out every prime up to √1000003 ≈ 1000 by hand is tedious, so I'm relying on the known result for the full check."
+          }
+        ],
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 34,
+          "output_tokens": 615,
+          "output_tokens_details": {
+            "thinking_tokens": 432
+          },
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: container",
+      "missing field: stop_details",
+      "missing field: usage.cache_creation_input_tokens",
+      "missing field: usage.cache_read_input_tokens",
+      "missing field: diagnostics"
+    ],
+    "info": []
+  }
+}

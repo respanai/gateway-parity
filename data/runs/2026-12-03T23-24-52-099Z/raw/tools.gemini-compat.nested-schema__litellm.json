@@ -1,0 +1,186 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "book_trip",
+              "description": "Book a trip",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "traveler": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "seat": {
+                        "type": "string",
+                        "enum": [
+                          "window",
+                          "aisle"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "seat"
+                    ]
+                  },
+                  "legs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to"
+                      ]
+                    }
+                  },
+                  "budget": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "traveler",
+                  "legs"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-ratelimit-limit-requests": "15",
+        "x-ratelimit-limit-tokens": "250000",
+        "x-ratelimit-remaining-requests": "13",
+        "x-ratelimit-remaining-tokens": "249682"
+      },
+      "durationMs": 771,
+      "body": {
+        "id": "5_sRa_mxH6nzkPIP_rbMsAs",
+        "created": 1796340711,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "provider_specific_fields": {
+                    "thought_signature": "EqQBCqEBAVjVB3u37rxO6uqw37QKbKEB+NUU4xIaAwZD4QeOO+3pZ+pQgJDDIOMNl2TpxxRN+zBbOzWk88+9IOpoMTrVuTXy0iL14oe3NBQnqt/V16FpG0TImw8Vc0zZ9QU76Du7QXAooooC/yjH4WJS3LKbE1rG6bSzu9/ZqpyKP6+m7qCpZSZcR0oeW7rky87i3A7jga9mmFxb6gVZdvvGvDasH1M="
+                  },
+                  "function": {
+                    "arguments": "{\"legs\": [{\"to\": \"Rome\", \"date\": \"2026-12-01\", \"from\": \"Paris\"}], \"traveler\": {\"seat\": \"window\", \"name\": \"Ana\"}, \"budget\": 300}",
+                    "name": "book_trip"
+                  },
+                  "id": "call_4689962930296974899__thought__EqQBCqEBAVjVB3u37rxO6uqw37QKbKEB+NUU4xIaAwZD4QeOO+3pZ+pQgJDDIOMNl2TpxxRN+zBbOzWk88+9IOpoMTrVuTXy0iL14oe3NBQnqt/V16FpG0TImw8Vc0zZ9QU76Du7QXAooooC/yjH4WJS3LKbE1rG6bSzu9/ZqpyKP6+m7qCpZSZcR0oeW7rky87i3A7jga9mmFxb6gVZdvvGvDasH1M=",
+                  "type": "function"
+                }
+              ],
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "EqQBCqEBAVjVB3u37rxO6uqw37QKbKEB+NUU4xIaAwZD4QeOO+3pZ+pQgJDDIOMNl2TpxxRN+zBbOzWk88+9IOpoMTrVuTXy0iL14oe3NBQnqt/V16FpG0TImw8Vc0zZ9QU76Du7QXAooooC/yjH4WJS3LKbE1rG6bSzu9/ZqpyKP6+m7qCpZSZcR0oeW7rky87i3A7jga9mmFxb6gVZdvvGvDasH1M="
+                ]
+              },
+              "content": null
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 61,
+          "prompt_tokens": 184,
+          "total_tokens": 245,
+          "completion_tokens_details": {
+            "text_tokens": 61
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 184
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].provider_specific_fields.thought_signature",
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.thinking_blocks[]",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].message.content",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier"
+    ],
+    "minor": []
+  }
+}

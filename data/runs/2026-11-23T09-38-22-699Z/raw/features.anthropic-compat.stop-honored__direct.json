@@ -1,0 +1,120 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 256,
+          "stop": [
+            "6"
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011ChKdsaMBSnP2H9Emyhwnn"
+        },
+        "durationMs": 610,
+        "body": {
+          "id": "msg_011ChKdsaboPNawqqWB3PyQd",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "1,2,3,4,5,"
+              }
+            }
+          ],
+          "created": 1795426714,
+          "model": "claude-haiku-5-5",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 35,
+            "total_tokens": 46
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 256,
+          "stop": [
+            "6"
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011ChKdscnGmkQPLXoizP4sk"
+        },
+        "durationMs": 522,
+        "body": {
+          "id": "msg_011ChKdscwhecsDqeQvHYTMt",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "1,2,3,4,5,"
+              }
+            }
+          ],
+          "created": 1795426715,
+          "model": "claude-haiku-5-5",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 35,
+            "total_tokens": 46
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1beta/models/gemini/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[14 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "wizard",
+            "parts": [
+              {
+                "text": "Reply with OK."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 364,
+      "body": {
+        "error": {
+          "message": "litellm.BadRequestError: GeminiException BadRequestError - {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"Role 'wizard' is not supported. Please use a valid role: MODEL, USER.\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n\n\nLiteLLM: model group 'gemini/gemini-3.5-flash-lite' failed with the error above. No fallback was attempted.",
+          "type": "invalid_request_error",
+          "param": null,
+          "code": "400"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "type of error.code: number became string",
+      "missing field: error.status"
+    ],
+    "info": [
+      "extra field: error.type",
+      "extra field: error.param"
+    ],
+    "minor": []
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 4096,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella. Think it through first."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 4096,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella. Think it through first."
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "I'm going to call the get_weather tool for Paris, so I'll just make that call without spelling out much more reasoning.\n\n",
+                "signature": "CAQSmwYKEAgUGAI4AUIIdGhpbmtpbmcSDGpb7u0gAzwKudSasBoMvCDEy+ubQB3ENTFaIjBiSWMkF+0coeP/AwsYaEcwTezK+KxEOy7VCruSctNfI/T91P7uhnySdTiQHPQaxEUquAU71UON5Ujb9To1h0nIvutuCB+o7aOjH2W7gGdV1NMEo17UbHkdk5AQaLMkSf3DRtJ8BcyqtRDkwvTa24iOsxNRtRIuinIg+cHhn5priu5KYrrzjFszFf5i0AqT4MpEdqSIn1W8zSdo4b5+u0f8I7WIhNUXJRBk90ckhyRdebIFWn8YotrUkaWuY7Rl8wEr86t2ByROOPdCul7yASGauWe5tcgMt+5jJne/TJPEPO5f9rQilV3IfkShsr2z6PLUx91hSuc08LXYwQ+3lltbvzlS3EHxc/FIQHypEE22eoZww/UBB/5e19vGjdO6UVHPPBgqpC5JcSSld6gtfJpZVuY2XxyPf5aFucxRWl7cUWtKP8OAxE5WTxl0OOS3ziQING4uBodnZhB6IIqBVEGHPLWMVFB2dC3bm8wwcoNS7mjPjVO1MhOkzPItTcF7WK7f8y4/jsS7y7hTd+Z6ocDTod7IcvvooDMM3Fe1a5x5IL9MfvhkbFL6dE1JnqAloQRp/9aAsPR1HLzFYJRNgVRM+gfb/+rDp75NBDq9eLYpAYzIC0CSr11WBqfjqELnMXDdbG/jEw/rTF6NU7TPDHlIw6WY7sDGvUDNdA7Gqpb+e9J/+J0oFxd7lIv79bdNk+WGodNDWo0K1dAUdjz5h9Y9UIzlsVusB5jQs/+9UgYmiH4m3hAefRl+JqWfPfw5TpOUhgjb7/hJmnrfsD+SkZgEnQUvTtWlpSstLQ1angdGpHj/iXlKF0TR/HxzIdxjo1cwsYOh3nS1fQZZzz35a5I4VPXUn+1x2O9xPefaj2V0Ft4ANVeI9kHh/VDLOSgMJzrBNCicxqXoFYNkBPfoyleqfyzx749807R++18f64MuGcoO2owltOZNchS9hh/KP5LLzI3Fr9/uvbTS5SMEdOzPctxwN2jzKESqZucYAQ=="
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_01PZg7grcSF68EDXgNnzTwj5",
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_01PZg7grcSF68EDXgNnzTwj5",
+                "content": "Rain, 14C"
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "d0a30977-c1f5-45ea-b8f3-007ef730140e",
+        "request-id": "req_011ChKdVM2ciVC9eDkcVfXxa"
+      },
+      "durationMs": 2491,
+      "body": {
+        "id": "msg_011ChKdVMKz4AiCUCVcu9aou",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "I'm going to call the get_weather tool for Paris, so I'll just make that call without spelling out much more reasoning.\n\n",
+            "signature": "CAQSmwYKEAgUGAI4AUIIdGhpbmtpbmcSDGpb7u0gAzwKudSasBoMvCDEy+ubQB3ENTFaIjBiSWMkF+0coeP/AwsYaEcwTezK+KxEOy7VCruSctNfI/T91P7uhnySdTiQHPQaxEUquAU71UON5Ujb9To1h0nIvutuCB+o7aOjH2W7gGdV1NMEo17UbHkdk5AQaLMkSf3DRtJ8BcyqtRDkwvTa24iOsxNRtRIuinIg+cHhn5priu5KYrrzjFszFf5i0AqT4MpEdqSIn1W8zSdo4b5+u0f8I7WIhNUXJRBk90ckhyRdebIFWn8YotrUkaWuY7Rl8wEr86t2ByROOPdCul7yASGauWe5tcgMt+5jJne/TJPEPO5f9rQilV3IfkShsr2z6PLUx91hSuc08LXYwQ+3lltbvzlS3EHxc/FIQHypEE22eoZww/UBB/5e19vGjdO6UVHPPBgqpC5JcSSld6gtfJpZVuY2XxyPf5aFucxRWl7cUWtKP8OAxE5WTxl0OOS3ziQING4uBodnZhB6IIqBVEGHPLWMVFB2dC3bm8wwcoNS7mjPjVO1MhOkzPItTcF7WK7f8y4/jsS7y7hTd+Z6ocDTod7IcvvooDMM3Fe1a5x5IL9MfvhkbFL6dE1JnqAloQRp/9aAsPR1HLzFYJRNgVRM+gfb/+rDp75NBDq9eLYpAYzIC0CSr11WBqfjqELnMXDdbG/jEw/rTF6NU7TPDHlIw6WY7sDGvUDNdA7Gqpb+e9J/+J0oFxd7lIv79bdNk+WGodNDWo0K1dAUdjz5h9Y9UIzlsVusB5jQs/+9UgYmiH4m3hAefRl+JqWfPfw5TpOUhgjb7/hJmnrfsD+SkZgEnQUvTtWlpSstLQ1angdGpHj/iXlKF0TR/HxzIdxjo1cwsYOh3nS1fQZZzz35a5I4VPXUn+1x2O9xPefaj2V0Ft4ANVeI9kHh/VDLOSgMJzrBNCicxqXoFYNkBPfoyleqfyzx749807R++18f64MuGcoO2owltOZNchS9hh/KP5LLzI3Fr9/uvbTS5SMEdOzPctxwN2jzKESqZucYAQ=="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01PZg7grcSF68EDXgNnzTwj5",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            }
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 405,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 102,
+          "output_tokens_details": {
+            "thinking_tokens": 51
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "92db27ce-bd40-4f57-b171-8f76990d44be",
+        "request-id": "req_011ChKdVXgpuJLwL3kiTiXPX"
+      },
+      "durationMs": 3091,
+      "body": {
+        "id": "msg_011ChKdVXyBhpPaWt38UoNPv",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "Yes, bring an umbrella, since it's raining in Paris right now at 14°C."
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 519,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 31,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: content[].caller.type",
+      "turn 1: missing field: container",
+      "turn 1: missing field: stop_details",
+      "turn 1: missing field: usage.inference_geo",
+      "turn 1: missing field: diagnostics",
+      "turn 2: missing field: container",
+      "turn 2: missing field: stop_details",
+      "turn 2: missing field: usage.inference_geo",
+      "turn 2: missing field: diagnostics"
+    ],
+    "info": []
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "weather-lookup_v2",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 789,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "Eo4BCosBAWkUfRNB0d7puf+99DKRbrk0XlbsRg/CY8lZvsqGZyRE5JikCtDJhrCbRe9iaAsIdCgS78XVBYKX1IZTa02pTxxzlH2aTOHR50wkZp9uExGUVLb9kkiyT1hyR+H6k3RfoQOKL6AyNI6L/kasfsIZu9NzJ7LtKULA0sHYjmnr21+ATZh8SZj+Yo0MNA=="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{\"city\":\"Paris\"}",
+                      "name": "weather-lookup_v2"
+                    },
+                    "id": "call_6562757052399394575",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1795426386,
+          "id": "UQgEa_yaN_KWzLEP4IiWkA4",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 54,
+            "total_tokens": 73
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "weather-lookup_v2",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 978,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "Eo4BCosBAWkUfRNw6AtO/pjShBrvQNI/opQt8FeQGiZrpwesYQEak1nPAgyZE9PBLh3Ul6y8U/ljPDXZFHxHaIYLrw0/14sNTj6EKDHO7N6s7Xn5jAj5htsvhpABBJmk/BVfAtZJie7i8bB9d3kiFurjimzUb4dLeHCQ4XQvs1nO6l78R830HI3UBiMvZhh5tQ=="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{\"city\":\"Paris\"}",
+                      "name": "weather-lookup_v2"
+                    },
+                    "id": "call_4353733040503135709",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1795426387,
+          "id": "UggEa46OJsu4ur8PkpP8-Ag",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 54,
+            "total_tokens": 73
+          }
+        }
+      }
+    ]
+  }
+]

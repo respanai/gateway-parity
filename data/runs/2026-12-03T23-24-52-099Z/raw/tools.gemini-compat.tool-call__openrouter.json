@@ -1,0 +1,156 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "google/gemini-3.5-flash-lite",
+        "max_tokens": 256,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 797,
+      "body": {
+        "id": "gen-1796340497-uJ2I3mUs8vGlGRS9tSRQ",
+        "object": "chat.completion",
+        "created": 1796340497,
+        "model": "google/gemini-3.5-flash-lite",
+        "provider": "Google",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "native_finish_reason": "STOP",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "tool_calls": [
+                {
+                  "type": "function",
+                  "index": 0,
+                  "id": "call_2727536590795811969",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  }
+                }
+              ],
+              "reasoning_details": [
+                {
+                  "type": "reasoning.encrypted",
+                  "data": "AY89a1+tqBEKJlars8ZqWJv7bn+Ata8Ep5aeve10yliXjnUpuFcNfGAmW21AT0L6bWb7boKlIafMFOuaSvz9PhbFEVArRAYy6GN/DZchB5QhSgtHZ60VtU7dVB4BB7tG9bXVTfJhyH5WSG8MUftQAB+gzIbRvEBDOSodq5s+POEjWhLdUz7WCDGiYIQ=.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjUtZmxhc2gtbGl0ZS0yMDI2MDcyMXxnb29nbGUtdmVydGV4L2dsb2JhbCJ9",
+                  "format": "google-gemini-v1",
+                  "id": "call_2727536590795811969",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 29,
+          "completion_tokens": 16,
+          "total_tokens": 45,
+          "cost": 0.0000487,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0000487,
+            "upstream_inference_prompt_cost": 0.0000087,
+            "upstream_inference_completions_cost": 0.00004
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: provider",
+      "extra field: system_fingerprint",
+      "extra field: service_tier",
+      "extra field: choices[].logprobs",
+      "extra field: choices[].native_finish_reason",
+      "extra field: choices[].message.content",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.reasoning",
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].data",
+      "extra field: choices[].message.reasoning_details[].format",
+      "extra field: choices[].message.reasoning_details[].id",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.audio_tokens",
+      "extra field: usage.prompt_tokens_details.video_tokens",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.image_tokens",
+      "extra field: usage.completion_tokens_details.audio_tokens"
+    ],
+    "minor": []
+  }
+}

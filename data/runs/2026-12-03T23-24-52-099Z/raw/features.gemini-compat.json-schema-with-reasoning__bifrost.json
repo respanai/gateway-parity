@@ -1,0 +1,167 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return greeting hello and score 1."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "r",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "greeting": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "greeting",
+                "score"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "a02fa941-667f-4b35-a2fc-68f6553bb44c"
+      },
+      "durationMs": 2943,
+      "body": {
+        "id": "H_8Ra52oPI_CodAP_Za7iQk",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "stop",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": "{\"greeting\":\"hello\",\"score\":1}",
+              "refusal": null,
+              "reasoning_details": [
+                {
+                  "index": 0,
+                  "type": "reasoning.text",
+                  "text": "**My Thought Process: Generating the JSON Response**\n\nOkay, let's break this down. The user wants a greeting and a score, and I need to respond with valid JSON. I see the input: \"Return greeting hello and score 1.\" The key here is to map this to the given schema: `{ \"type\": \"object\", \"properties\": { \"greeting\": { \"type\": \"string\" }, \"score\": { \"type\": \"integer\" } }, \"required\": [\"greeting\", \"score\"] }`. I need to ensure the response adheres *strictly* to this format.\n\nFirst, I'll build the basic JSON structure. Based on the input and the schema, I'll create the `greeting` field and assign it the value \"hello\".  Then, the `score` field gets the value 1. This gives me `{\"greeting\":\"hello\",\"score\":1}`.\n\nNow, a crucial step: *validation*. I have constraints to satisfy. Is it valid JSON? Yes, syntactically, it is. Does it match the schema's data types? Yep, the `greeting` is a string (and double-quoted), and `score` is an integer. Are there any comments? No. Any hidden control characters, like newlines or tabs? No, it's just a flat string.  And finally, is it ONLY the JSON?  Yes, no extraneous text surrounding it.\n\nAll constraints are satisfied. Therefore, I can confidently output: `{\"greeting\":\"hello\",\"score\":1}`. That should be the correct answer.\n\n\n"
+                },
+                {
+                  "index": 1,
+                  "type": "reasoning.encrypted",
+                  "signature": "Eo4KCosKAVjVB3u13U4gufKh/jZP7Zj0FbdEpYVhbmI68GmuDwgZcq4TuX4gzQiT9Hhl/EVjZZUVyt37tD44BW7oZZvSOXGTbgNMA2L4DiP46fhIog7wlwP3sOZr98dnov20LwyEPuhBlmkGCR+79cd6h7H6biifL9WH/u2JAWlXsFiQHO7WOajy9DzYQupHAo4BqHysA5ZLxPSIF5ABubNq7OfJ6vnWTeboEd8259VBWa4+2e2JNwBmVFyPjnvIH5uVlyq8Z7KbbiB2gxvJ8YbDtnvSgbszynvyyOM5bs/zGueuLQ7UePVXIm1YkdHXpIY6osuDuXNvFpOvaoK3NdDtNEEIzBsbnbFZNfO/kbFkiHVLxcN+0S5APceNlopzX9b+Q2XNedQIYTjrFG6p/aWCoEafg089/U3KforW1MoOuBQnNmfzwrOvXqssHVY3WkuHQNTxjagjtlqBYj0V8msKBNew3bpCOSFX11m0dn37sK3cGLcZkV5ajUXlXKmohOO6i8TyplfbmpQpTCM505O7HLg570tcfLT/fluVg6Uvhns8ClPNkG/wSIYem351lhxC6ZZkpVzRJP3oLyncVswngaGZEmp3t8KBwAjswiO9vFTe4pRH57VUZ1OEWcgBtMt3Mye5ExwHdKcwuuTlWzbQoBU4rRstszMfWzvYa66/Yio3M+1UM1miB9PRL2R4nbRM2KWFp69+AZld7s8T4woSqVsmQwBgl/fI8o9Ah55Ltzq/VQQ2VrCeO6XnsN8XnlLJyL5o+VeYsC5MJIz6YhY40okPvmt0Yab9JPjov0LlaCgtcztyaWo9H4vT496SyR3XOWQTe/V06jr5ri8P5/DjRb5YKumPZlgyeJ0KSxBXv/zYL28c5LdlL9EV1F6xa8SiASq9dTQhQQruHHbULQF9tvLucQrCJ+qXD0PNiB97VwoMTrktqt1G0mpyGr70/ZmEQlv2JF12blGK80lXd7twMUPGeMTUlE9LwBjQsZK2x0TODtqsmwLpCXIgshplcwLi3JciZit7CSjZxGMVk6X2XgIkzdONWHqA2gVlUuwCFT+NaNR9KARD154bwOFQWD8jxVt4GvHULkqzuRm+P9lN0QbdeDC2+wwHN3TDmuQIUKVvmnNyF+KOu13ZYXy0Iw3+FYhzXJMZyIbTVv0CryKb9M8vTVPfoPZslIdXgrTNaz902VWGiXghrrDD7ERRz5h6+/zUUfqYRyJER/El7CPpOQB/XylO1UhXp+i1Kd6AzCapLmdwa/ofeerXRW7w0h9RyIoDairO8nLLrUFCrq376tO2HjFDv7cJwm3N4G8dkfcwW0VpvzcL8x/A2YWSYvDFr6rxH8aPJ0by3nMTdF2cAqzk+bJv8Uyx+G0aP9b6647do8493DySh3Ra5Ih8mOistVUnjs2BDiXKtW8mVnfPl0VHekRHUbuoEMWJqQfnv/30aYMi+/h+01RocFdmPoDgNCbiwNzQvn+BqjF4MvL+QVxHRHhgG21io4SMiS+mfFkLPCEMAY6U5mrRpTgBj2D2+MgMiI5Hkh1gJUbyosLL82iOlBRXKqOXZOxU89hierMADLIk5sekAiiyltBAVMRciSgve8w/b2YdrXNR/BG4Pq5+2t/J/RI54VYp2aPyYgght3mAVnmUqa3DICQmWIaj2V2VzZhZ9emvLSluaPoFnyyD/svZ/9HN1JYRBD/WxyfqQrjGq4AsIB6ddysFXQ=="
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796341538,
+        "model": "gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 9,
+          "prompt_tokens_details": {
+            "text_tokens": 9,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 335,
+          "completion_tokens_details": {
+            "reasoning_tokens": 326
+          },
+          "total_tokens": 344
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "key": "gemini",
+            "requested_provider": "gemini",
+            "requested_model": "gemini-3.5-flash-lite"
+          },
+          "provider": "gemini",
+          "original_model_requested": "gemini-3.5-flash-lite",
+          "resolved_model_used": "gemini-3.5-flash-lite",
+          "latency": 2939,
+          "upstream_latency": 2939,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Accept-Ranges": "none",
+            "Server-Timing": "gfet4t7; dur=2929",
+            "Vary": "X-Origin, Referer, Origin,Accept-Encoding",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "SAMEORIGIN",
+            "X-Gemini-Service-Tier": "standard",
+            "X-Xss-Protection": "0"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].logprobs",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].text",
+      "extra field: choices[].message.reasoning_details[].signature",
+      "extra field: service_tier",
+      "extra field: system_fingerprint",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.latency",
+      "extra field: extra_fields.upstream_latency",
+      "extra field: extra_fields.chunk_index",
+      "extra field: extra_fields.provider_response_headers.Accept-Ranges",
+      "extra field: extra_fields.provider_response_headers.Server-Timing",
+      "extra field: extra_fields.provider_response_headers.Vary",
+      "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "extra field: extra_fields.provider_response_headers.X-Frame-Options",
+      "extra field: extra_fields.provider_response_headers.X-Gemini-Service-Tier",
+      "extra field: extra_fields.provider_response_headers.X-Xss-Protection"
+    ],
+    "minor": []
+  }
+}

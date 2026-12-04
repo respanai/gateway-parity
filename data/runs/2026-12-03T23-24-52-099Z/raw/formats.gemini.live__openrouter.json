@@ -1,0 +1,20 @@
+{
+  "requests": [
+    {
+      "unsupported": "OpenRouter has no route for gemini.live"
+    }
+  ],
+  "responses": [
+    {
+      "unsupported": "OpenRouter has no route for gemini.live"
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "unsupported: OpenRouter has no route for gemini.live"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

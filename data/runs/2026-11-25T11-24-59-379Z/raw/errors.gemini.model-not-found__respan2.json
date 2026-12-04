@@ -1,0 +1,52 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1beta/models/gemini-does-not-exist-9:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Reply with OK."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 84,
+      "body": {
+        "error": {
+          "code": 404,
+          "message": "Model 'gemini-does-not-exist-9' is not available. See the available models at https://platform.respan.ai/platform/models.",
+          "status": "NOT_FOUND",
+          "param": "model"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: error.param"
+    ],
+    "minor": []
+  }
+}

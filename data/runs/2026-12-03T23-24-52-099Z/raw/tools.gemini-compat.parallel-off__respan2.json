@@ -1,0 +1,111 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 691,
+      "body": {
+        "id": "-vsRa8S2Dqzv5NoP-tjRmQk",
+        "object": "chat.completion",
+        "created": 1796340730,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_5126481108863712312",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  },
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "EqMBCqABAVjVB3tU2dyQi5BF8I4CRJDq40GmLo2JVUOVSf5lz1uqChbpc6KaiINT2M1ASgyUlVwgE78NtTcG0Qb+jHk138aY0CAuL6xA1RHScSy+FOWqOZqgmZzWy61dV6Ys1nqH/hpl3xvtI1uhFP7VX+zJk6tKfkESWLDjEEaQLDTybTst5wgTxZpkkoNgN9HpHkQH0Xmi/AMjlS17OWJLpl9K3A=="
+                    }
+                  }
+                },
+                {
+                  "id": "call_5126481108863712109",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Tokyo\"}"
+                  }
+                }
+              ]
+            },
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 54,
+          "completion_tokens": 32,
+          "total_tokens": 86
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "choices[0].message.tool_calls.length: expected 1 (parallel_tool_calls is false), got 2"
+    ],
+    "info": [
+      "extra field: choices[].message.content",
+      "provider's own endpoint misses the spec: choices[0].message.tool_calls.length: expected 1 (parallel_tool_calls is false), got 2"
+    ],
+    "minor": []
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": "[13045 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": "[13045 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 922,
+      "body": {
+        "id": "gen_01M83VXJRMF48JX2ANTX1NBPXR",
+        "object": "chat.completion",
+        "created": 1795426274,
+        "model": "openai/gpt-5.4-mini",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK",
+              "phase": "final_answer",
+              "provider_metadata": {
+                "openai": {
+                  "responseId": "resp_0cae42225dff0169016b0407e2308c87d1bccbd7cfd0059c81",
+                  "serviceTier": "default",
+                  "reasoningContext": "current_turn"
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "openai/gpt-5.4-mini",
+                    "resolvedProvider": "openai",
+                    "fallbacksAvailable": [
+                      "azure"
+                    ],
+                    "canonicalSlug": "openai/gpt-5.4-mini",
+                    "finalProvider": "openai",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "openai/gpt-5.4-mini",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "openai",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1795426274101,
+                            "endTime": 1795426274778,
+                            "providerRequestId": "req_8799ad47ffc84f30b9167e5c3cc060c3",
+                            "statusCode": 200,
+                            "providerResponseId": "resp_0cae42225dff0169016b0407e2308c87d1bccbd7cfd0059c81"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "clientSessionId": "98bc80bb32e6f5334d7fb8e39db7a3e6",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.00205875",
+                  "marketCost": "0.00205875",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.00205875",
+                  "inferenceCost": "0.00205875",
+                  "inputInferenceCost": "0.00203625",
+                  "outputInferenceCost": "0.0000225",
+                  "generationId": "gen_01M83VXJRMF48JX2ANTX1NBPXR"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2715,
+          "completion_tokens": 5,
+          "total_tokens": 2720,
+          "cost": 0.00205875,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.00205875,
+          "gateway_cost": 0.00205875
+        },
+        "system_fingerprint": "fp_2cjfco45sm",
+        "service_tier": "default",
+        "generationId": "gen_01M83VXJRMF48JX2ANTX1NBPXR"
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 642,
+      "body": {
+        "id": "gen_01M83VXKHRS87B4YR3WWHEEBZZ",
+        "object": "chat.completion",
+        "created": 1795426275,
+        "model": "openai/gpt-5.4-mini",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK",
+              "phase": "final_answer",
+              "provider_metadata": {
+                "openai": {
+                  "responseId": "resp_09ef4f7b83bf07d2016b0407e2fa7c87d18caed5be47b385df",
+                  "serviceTier": "default",
+                  "reasoningContext": "current_turn"
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "openai/gpt-5.4-mini",
+                    "resolvedProvider": "openai",
+                    "fallbacksAvailable": [
+                      "azure"
+                    ],
+                    "canonicalSlug": "openai/gpt-5.4-mini",
+                    "finalProvider": "openai",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "openai/gpt-5.4-mini",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "openai",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1795426274894,
+                            "endTime": 1795426275420,
+                            "providerRequestId": "req_68760d1a24854e0a927968863c6a837c",
+                            "statusCode": 200,
+                            "providerResponseId": "resp_09ef4f7b83bf07d2016b0407e2fa7c87d18caed5be47b385df"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "affinity": {
+                      "pinned": true,
+                      "pinnedProvider": "openai"
+                    },
+                    "clientSessionId": "98bc80bb32e6f5334d7fb8e39db7a3e6",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.00033075",
+                  "marketCost": "0.00033075",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.00033075",
+                  "inferenceCost": "0.00033075",
+                  "inputInferenceCost": "0.00030825",
+                  "outputInferenceCost": "0.0000225",
+                  "generationId": "gen_01M83VXKHRS87B4YR3WWHEEBZZ"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2715,
+          "completion_tokens": 5,
+          "total_tokens": 2720,
+          "cost": 0.00033075,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 2560,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.00033075,
+          "gateway_cost": 0.00033075
+        },
+        "system_fingerprint": "fp_05stcz2vne",
+        "service_tier": "default",
+        "generationId": "gen_01M83VXKHRS87B4YR3WWHEEBZZ"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: choices[].message.refusal",
+      "turn 1: missing field: choices[].message.annotations[]",
+      "turn 1: missing field: usage.completion_tokens_details.audio_tokens",
+      "turn 1: missing field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "turn 1: missing field: usage.completion_tokens_details.rejected_prediction_tokens",
+      "turn 2: missing field: choices[].message.refusal",
+      "turn 2: missing field: choices[].message.annotations[]",
+      "turn 2: missing field: usage.completion_tokens_details.audio_tokens",
+      "turn 2: missing field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "turn 2: missing field: usage.completion_tokens_details.rejected_prediction_tokens"
+    ],
+    "info": [
+      "turn 1: extra field: choices[].message.phase",
+      "turn 1: extra field: choices[].message.provider_metadata.openai.responseId",
+      "turn 1: extra field: choices[].message.provider_metadata.openai.serviceTier",
+      "turn 1: extra field: choices[].message.provider_metadata.openai.reasoningContext",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.cost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.marketCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+      "turn 1: extra field: choices[].message.provider_metadata.gateway.generationId",
+      "turn 1: extra field: choices[].logprobs",
+      "turn 1: extra field: usage.cost",
+      "turn 1: extra field: usage.is_byok",
+      "turn 1: extra field: usage.prompt_tokens_details.video_tokens",
+      "turn 1: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_completions_cost",
+      "turn 1: extra field: usage.completion_tokens_details.image_tokens",
+      "turn 1: extra field: usage.cache_creation_input_tokens",
+      "turn 1: extra field: usage.market_cost",
+      "turn 1: extra field: usage.gateway_cost",
+      "turn 1: extra field: generationId",
+      "turn 2: extra field: choices[].message.phase",
+      "turn 2: extra field: choices[].message.provider_metadata.openai.responseId",
+      "turn 2: extra field: choices[].message.provider_metadata.openai.serviceTier",
+      "turn 2: extra field: choices[].message.provider_metadata.openai.reasoningContext",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.affinity.pinned",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.affinity.pinnedProvider",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.cost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.marketCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+      "turn 2: extra field: choices[].message.provider_metadata.gateway.generationId",
+      "turn 2: extra field: choices[].logprobs",
+      "turn 2: extra field: usage.cost",
+      "turn 2: extra field: usage.is_byok",
+      "turn 2: extra field: usage.prompt_tokens_details.video_tokens",
+      "turn 2: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_completions_cost",
+      "turn 2: extra field: usage.completion_tokens_details.image_tokens",
+      "turn 2: extra field: usage.cache_creation_input_tokens",
+      "turn 2: extra field: usage.market_cost",
+      "turn 2: extra field: usage.gateway_cost",
+      "turn 2: extra field: generationId"
+    ]
+  }
+}

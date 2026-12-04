@@ -1,0 +1,54 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-does-not-exist-9:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Reply with OK."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "762496ac-84d2-4e4a-b4d0-9b2bdba5cdbe"
+      },
+      "durationMs": 2,
+      "body": {
+        "error": {
+          "code": 500,
+          "message": "could not auto resolve a provider for the request, please specify a provider explicitly",
+          "status": "",
+          "details": null
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "status 404 became 400"
+    ],
+    "info": [
+      "extra field: error.details"
+    ],
+    "minor": []
+  }
+}

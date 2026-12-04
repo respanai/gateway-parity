@@ -1,0 +1,108 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Reply with the word OK."
+              }
+            ]
+          }
+        ],
+        "safetySettings": [
+          {
+            "category": "HARM_CATEGORY_HARASSMENT",
+            "threshold": "BLOCK_ONLY_HIGH"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "2f599a9d-7213-4e10-a2be-ee781538fa86"
+      },
+      "durationMs": 430,
+      "body": {
+        "createTime": "2026-11-23T09:32:03Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "Eo4BCosBAWkUfRONJ4B95pvDhiwY4+6VirFfmUgfEFUSeYN4z+O5fKcqzjjksxrvuAjsIt67BUjXSuUPNY67E9RX+gnRs0SsdFEyJKnqQAoVwIQKr6bvf5QbwiQIrEzfVP6gLCUv52jh9OmSL1t30O8iXdaznyfWXwHpYWDk97KyO9CYEz9aQQevgV8uSgt4fA==",
+                  "text": "OK"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "safetyRatings": [
+              {
+                "category": "HARM_CATEGORY_HARASSMENT",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_HATE_SPEECH",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                "probability": "NEGLIGIBLE"
+              },
+              {
+                "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+                "probability": "NEGLIGIBLE"
+              }
+            ]
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "EggEa7SvLbiIzLEPl8f2wQM",
+        "usageMetadata": {
+          "candidatesTokenCount": 1,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 7,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 7
+            }
+          ],
+          "totalTokenCount": 8,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: candidates[].index"
+    ],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ]
+  }
+}

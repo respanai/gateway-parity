@@ -1,0 +1,122 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": "[42887 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 1020,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "Speech.",
+                    "thoughtSignature": "EpYBCpMBAWkUfROSJ2dhxTFjx5ZMxA7aUV8tKd77JyfLZ/5BsFo660TBpbdK53JIdbmOKITpIbqvxdUGHEY2NqtrlUqvwHCb/av2A1jnlUoPynLdASTT0obQtxcMNJ3LOeS4AZgwZzALxfbRCThvR8o29Waun7HeKHpEQTM5R+ndIMYxh0o+epa/D6CIvQtw7PGBxYGDeGHJ"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 40,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 42,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 15
+              },
+              {
+                "modality": "AUDIO",
+                "tokenCount": 25
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "f8cGa5WUJbymkPIPmZHiqQk"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": "[42887 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 824,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "Speech",
+                    "thoughtSignature": "EpYBCpMBAWkUfRNBJv3WvXV9abS2uPb2QRMx7sCzbQAr157xFSp/MU8bJsCgCtONBpqcSipI8SpXg01NEkrGye9x72HiaZUJavVm7J1ge+2P+/dAYRyU0kV1JLo5TYkQhA4t56vNTZ93TrYWe10/fGwTWKurera93tuUaz4Fc+nJLzXEl+iNMl8AcrsYFg546pqd4cv02gQx"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 40,
+            "candidatesTokenCount": 1,
+            "totalTokenCount": 41,
+            "promptTokensDetails": [
+              {
+                "modality": "AUDIO",
+                "tokenCount": 25
+              },
+              {
+                "modality": "TEXT",
+                "tokenCount": 15
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "gMcGa6_WJvjP8L0Pp_WuiAY"
+        }
+      }
+    ]
+  }
+]

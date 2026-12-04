@@ -1,0 +1,88 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "wizard",
+              "parts": [
+                {
+                  "text": "Reply with OK."
+                }
+              ]
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 527,
+        "body": {
+          "error": {
+            "code": 400,
+            "message": "Role 'wizard' is not supported. Please use a valid role: MODEL, USER.",
+            "status": "INVALID_ARGUMENT"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "wizard",
+              "parts": [
+                {
+                  "text": "Reply with OK."
+                }
+              ]
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 222,
+        "body": {
+          "error": {
+            "code": 400,
+            "message": "Role 'wizard' is not supported. Please use a valid role: MODEL, USER.",
+            "status": "INVALID_ARGUMENT"
+          }
+        }
+      }
+    ]
+  }
+]

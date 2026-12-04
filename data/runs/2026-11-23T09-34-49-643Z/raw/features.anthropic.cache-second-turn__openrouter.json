@@ -1,0 +1,164 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[13084 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[13090 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1795426554-KGfiKhKZcaknpjQqCA1U"
+      },
+      "durationMs": 914,
+      "body": {
+        "id": "msg_011ChKdfnvsmed9uUcdoYSU3",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "OK",
+            "citations": []
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "end_turn",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 13,
+          "output_tokens": 4,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "cache_creation_input_tokens": 4503,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 4503,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.000566175,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.000566175,
+            "upstream_inference_prompt_cost": 0.000564175,
+            "upstream_inference_completions_cost": 0.000002
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1795426554-f9hvA8up961sRyBZVow4"
+      },
+      "durationMs": 833,
+      "body": {
+        "id": "msg_011ChKdfroYuc4xnCi1s6fMg",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "text",
+            "text": "OK",
+            "citations": []
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "end_turn",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 14,
+          "output_tokens": 4,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 4503,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.00004843,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.00004843,
+            "upstream_inference_prompt_cost": 0.00004643,
+            "upstream_inference_completions_cost": 0.000002
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: usage.cache_read_input_tokens: provider 4503, gateway 0"
+    ],
+    "info": [
+      "turn 1: extra field: content[].citations[]",
+      "turn 1: extra field: usage.server_tool_use",
+      "turn 1: extra field: usage.cost",
+      "turn 1: extra field: usage.is_byok",
+      "turn 1: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_completions_cost",
+      "turn 1: extra field: context_management",
+      "turn 1: extra field: provider",
+      "turn 2: extra field: content[].citations[]",
+      "turn 2: extra field: usage.server_tool_use",
+      "turn 2: extra field: usage.cost",
+      "turn 2: extra field: usage.is_byok",
+      "turn 2: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_completions_cost",
+      "turn 2: extra field: context_management",
+      "turn 2: extra field: provider"
+    ],
+    "minor": [
+      "turn 1: missing empty field: diagnostics",
+      "turn 2: missing empty field: diagnostics"
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 256,
+          "tool_choice": "required",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Set task ALPHA to priority level 3."
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "set_priority",
+                "description": "Set a task priority",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "task": {
+                      "type": "string"
+                    },
+                    "level": {
+                      "type": "integer",
+                      "enum": [
+                        1,
+                        2,
+                        5
+                      ]
+                    }
+                  },
+                  "required": [
+                    "task",
+                    "level"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 658,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "EqQBCqEBAVjVB3s6fSxZtVi+RhTicaKPcbRAYOcr13Qa4OX/zQJQHupqPIV4R9ZGTNlJq7BY2uFmifecrPLk5+ER99qjTDtTKC6dSkExU+OY6+v0BHbAZvM4pa7xFTzR1E/Led4yvgL2E9ryLUd5RpC4U0eY1UahUni5Bp1og1prJb7X1SMUTloDnW8Qewg4XnG4kw1KY8risS9b8leQPx0CQcxwCJY="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{\"level\":2,\"task\":\"ALPHA\"}",
+                      "name": "set_priority"
+                    },
+                    "id": "call_13433800244367141485",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796341438,
+          "id": "vf4Ra5WoLJboodAPuJi0mQE",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 77,
+            "total_tokens": 97
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 256,
+          "tool_choice": "required",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Set task ALPHA to priority level 3."
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "set_priority",
+                "description": "Set a task priority",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "task": {
+                      "type": "string"
+                    },
+                    "level": {
+                      "type": "integer",
+                      "enum": [
+                        1,
+                        2,
+                        5
+                      ]
+                    }
+                  },
+                  "required": [
+                    "task",
+                    "level"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 723,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "EqQBCqEBAVjVB3ubmDHz93atz5iATqHldwMljERqeQNGWIhfwNoyetjvht2OmzRa+iw0/auKDIKmu5suY+Kn83IgZ6JVsqLioqJRm7pOc4f9/+0N624HdlLnbBLONBNvcsC/NAYUVGiJGelLK1Zo7tclEqDmUhf8T2gjJPaEBhylH01I0UAzM1VH+Yjc7qMxpk1uyZ/mAJSegQXwSsEFroMPdg+8EEw="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{\"task\":\"ALPHA\",\"level\":2}",
+                      "name": "set_priority"
+                    },
+                    "id": "call_14496574812537078682",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796341438,
+          "id": "vv4Ra5GlFOa-odAP5PfsuA0",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 77,
+            "total_tokens": 97
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,110 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You answer only in JSON."
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Describe Paris."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "responseMimeType": "application/json",
+          "responseSchema": {
+            "type": "OBJECT",
+            "properties": {
+              "city": {
+                "type": "STRING"
+              },
+              "country": {
+                "type": "STRING"
+              }
+            },
+            "required": [
+              "city",
+              "country"
+            ]
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "38aa071f-629c-4972-a7d9-0fa844961c0c"
+      },
+      "durationMs": 779,
+      "body": {
+        "createTime": "2026-12-03T23:40:52Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "EqQBCqEBAVjVB3s/9S6e5m47pav1OC943Qc9K9aO3LV75ha+rAhbS7JuK0/AMhg824FoXerJq1IB6NqoRFmKfEhjiLZW76prHQcGb2W/86beVqnxaLMZ6YeDV+dphw/7ahhnOvV4GFdFcdmPDt1dUO2mXI/F79kSmUtloJgO0Qlc5ZgsVeYzqdJhmMEdK9RQtBflZKy8OFZAJR9wD1dTeMYKRsr8QZE=",
+                  "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "BP4Ra5HKD6qwodAPhPTV0AU",
+        "usageMetadata": {
+          "candidatesTokenCount": 19,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 10,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 10
+            }
+          ],
+          "totalTokenCount": 29,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ],
+    "minor": [
+      "missing empty field: candidates[].index"
+    ]
+  }
+}

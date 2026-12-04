@@ -1,0 +1,100 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "inlineData": {
+                    "mimeType": "image/png",
+                    "data": "bm90IGFuIGltYWdl"
+                  }
+                },
+                {
+                  "text": "Describe this."
+                }
+              ]
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 230,
+        "body": {
+          "error": {
+            "code": 400,
+            "message": "Unable to process input image. Please retry or report in https://developers.generativeai.google/guide/troubleshooting",
+            "status": "INVALID_ARGUMENT"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "inlineData": {
+                    "mimeType": "image/png",
+                    "data": "bm90IGFuIGltYWdl"
+                  }
+                },
+                {
+                  "text": "Describe this."
+                }
+              ]
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 244,
+        "body": {
+          "error": {
+            "code": 400,
+            "message": "Unable to process input image. Please retry or report in https://developers.generativeai.google/guide/troubleshooting",
+            "status": "INVALID_ARGUMENT"
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages/count_tokens",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "system": "You are a terse assistant.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "7667c8aa-1178-424c-a127-8c37f5d76716",
+        "request-id": "req_011ChPaJA5QiSBAeJeG7Pmse"
+      },
+      "durationMs": 143,
+      "body": {
+        "input_tokens": 25
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

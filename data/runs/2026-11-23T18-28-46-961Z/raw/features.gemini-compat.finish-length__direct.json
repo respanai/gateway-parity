@@ -1,0 +1,122 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 300-word story about a lighthouse."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 2256,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "content": "For over a century, the granite bones of Cape Sorrow Lighthouse",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "Eo4BCosBAWkUfRMVqsE2usuBn8vapAvC8ymCy9i6NBzD2eKRQmx1O5wVRLUBksGMn4ss18F2JAtBFpUZMuyWgPLzFYOoRM1/ikcYhUe/tPMh3/1/UY1OvE0LUuPId9UzqClebkJwdyBs0+s2hpQEbyN8mmadRZDpSX7n9Dto6CZ8SAc5Plp0gGiDfwZReMoTWw=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1795458726,
+          "id": "pIYEa5fmF6uH6tkPuaK82Qg",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 14,
+            "total_tokens": 26
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 300-word story about a lighthouse."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 2666,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "content": "For a century, the Great Skerry Light stood defiant",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "Eo4BCosBAWkUfROphLVy/wZGLwl6bGD2Bq5AUXVDTlRG+a7AG5pKvGhIS7/aFamkzdSSP3QFBKidwzqpBdwxyur9YBh/cNMUEBOME1eUN3gx/fryhEfwVQVRRLmUO40Lujux63tnTvG+ySUbNw1iRDtIUGI2kMq2MHY6UzC4G7wpF5Ue6opkw9lyHdv7tpZxJg=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1795458729,
+          "id": "poYEa8G6LufpodAPv9Lb2Q4",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 14,
+            "total_tokens": 26
+          }
+        }
+      }
+    ]
+  }
+]

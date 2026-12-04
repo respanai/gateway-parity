@@ -1,0 +1,152 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Read files a and b, then tell me both contents."
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "read_file",
+                  "args": {
+                    "path": "a"
+                  }
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "read_file",
+                  "args": {
+                    "path": "b"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "read_file",
+                  "response": {
+                    "content": "ALPHA"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "read_file",
+                  "response": {
+                    "content": "BRAVO"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "read_file",
+                "description": "Read a file",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 826,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "The content of file **a** is:\n`ALPHA`\n\nThe content of file **b** is:\n`BRAVO`",
+                  "thoughtSignature": "EqQBCqEBAVjVB3tSTe6MLVoF41odvxG97gC7hKBVAMs4VmYgfzjTzRE0EwVFfLsfmnYod92JwFI0ptMsiY5A6Znpi54w2eRkQrYwp4suL59xp7fXiu6IBxlh269yCoIUO06RkCzEEiEclYXBIhfjPUr4/pYUys263LKqI4L06D9ykVR8UfybfPFJNySW1JT228MiLOA0uk1W9QbUH9hnpf1AZKY66Ac="
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 106,
+          "totalTokenCount": 134,
+          "candidatesTokenCount": 28,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 106
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "zP4Ra5D5Jt2uwbUPlai6gAw"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.code",
+      "missing field: error.message",
+      "missing field: error.status"
+    ],
+    "info": [
+      "extra field: candidates[].content.role",
+      "extra field: candidates[].content.parts[].text",
+      "extra field: candidates[].content.parts[].thoughtSignature",
+      "extra field: candidates[].finishReason",
+      "extra field: candidates[].index",
+      "extra field: usageMetadata.promptTokenCount",
+      "extra field: usageMetadata.totalTokenCount",
+      "extra field: usageMetadata.candidatesTokenCount",
+      "extra field: usageMetadata.promptTokensDetails[].modality",
+      "extra field: usageMetadata.promptTokensDetails[].tokenCount",
+      "extra field: usageMetadata.serviceTier",
+      "extra field: modelVersion",
+      "extra field: responseId"
+    ],
+    "minor": []
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "77e32a43-3710-41a4-988c-26d48e3ab64b"
+      },
+      "durationMs": 818,
+      "body": {
+        "id": "6AgEa-mcMqGGzLEP7o3TqA8",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning_details": [
+                {
+                  "id": "tool_call_call_1059574987513996550",
+                  "index": 0,
+                  "type": "reasoning.encrypted",
+                  "signature": "Eo4BCosBAWkUfRNQHsazAacUcQIg6WW9k49JoPz8INDZVrpr+QINXBwCHUjvpA4YjJLL/AoQwmy45QODU+sI0w3+tAR+e7RAeUHGvk+L14WUJXrq1+w7HePszg4gm2TsRWnTUFw5Y0UVWqmiyh6beR2jyswgyAU3nh4KC4UiqyH9VGDWJVh+06Drn3VSGHceDg=="
+                }
+              ],
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "type": "function",
+                  "id": "call_1059574987513996550_ts_Eo4BCosBAWkUfRNQHsazAacUcQIg6WW9k49JoPz8INDZVrpr-QINXBwCHUjvpA4YjJLL_AoQwmy45QODU-sI0w3-tAR-e7RAeUHGvk-L14WUJXrq1-w7HePszg4gm2TsRWnTUFw5Y0UVWqmiyh6beR2jyswgyAU3nh4KC4UiqyH9VGDWJVh-06Drn3VSGHceDg",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\n                \"city\": \"Paris\"\n              }"
+                  }
+                },
+                {
+                  "index": 1,
+                  "type": "function",
+                  "id": "call_1059574987513996655",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\n                \"city\": \"Tokyo\"\n              }"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1795426537,
+        "model": "gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 54,
+          "prompt_tokens_details": {
+            "text_tokens": 54,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 32,
+          "total_tokens": 86
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "key": "gemini",
+            "requested_provider": "gemini",
+            "requested_model": "gemini-3.5-flash-lite"
+          },
+          "provider": "gemini",
+          "original_model_requested": "gemini-3.5-flash-lite",
+          "resolved_model_used": "gemini-3.5-flash-lite",
+          "latency": 814,
+          "upstream_latency": 814,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Accept-Ranges": "none",
+            "Server-Timing": "gfet4t7; dur=789",
+            "Vary": "X-Origin, Referer, Origin,Accept-Encoding",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "SAMEORIGIN",
+            "X-Gemini-Service-Tier": "standard",
+            "X-Xss-Protection": "0"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature",
+      "choices[0].message.tool_calls.length: expected 1 (parallel_tool_calls is false), got 2"
+    ],
+    "info": [
+      "extra field: choices[].logprobs",
+      "extra field: choices[].message.content",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.reasoning_details[].id",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].signature",
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: service_tier",
+      "extra field: system_fingerprint",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.latency",
+      "extra field: extra_fields.upstream_latency",
+      "extra field: extra_fields.chunk_index",
+      "extra field: extra_fields.provider_response_headers.Accept-Ranges",
+      "extra field: extra_fields.provider_response_headers.Server-Timing",
+      "extra field: extra_fields.provider_response_headers.Vary",
+      "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "extra field: extra_fields.provider_response_headers.X-Frame-Options",
+      "extra field: extra_fields.provider_response_headers.X-Gemini-Service-Tier",
+      "extra field: extra_fields.provider_response_headers.X-Xss-Protection",
+      "provider's own endpoint misses the spec: choices[0].message.tool_calls.length: expected 1 (parallel_tool_calls is false), got 2"
+    ]
+  }
+}

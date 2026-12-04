@@ -1,0 +1,138 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "hi"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "user",
+              "content": "Reply with OK."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 697,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "OK.",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqMBCqABAVjVB3sbcSSHE5PRFI8nOS6bLjxk1Hjj3jSMTgFEaCF9gDeZE3CEfPzEHYWj7cNWM+XW8oKXkafJTW/3FvicAtQzX3muWLP37WzANZQAUgPBxMUKpuvJnj9p1AFi2z3KCh9IRqmbvRTWnHs0isPpVvZJHpJSJk6DBFsG4y61JdrhrNZ3IdKeQfpj7Fo4C/nlfBz3hMwCn0KWtvCJVzEpZw=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341296,
+          "id": "MP4Ra9bqBoqsodAPt4PcaQ",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 8,
+            "total_tokens": 10
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "hi"
+            },
+            {
+              "role": "assistant",
+              "content": ""
+            },
+            {
+              "role": "user",
+              "content": "Reply with OK."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 610,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "OK.",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sOZSfd316OlNxre9FGimXLOJoVtr19IQHFi2Fvg85BK354qXTqWq9OfLYNd60ekXJbCINAqRSQPC58/q7Z/d1qJZGPDhwElmltF5RzsZNpNkRksgGkC7awx46mtVRAmfGg9e4OWuSBCPtMQZI4foxICfZ6fnlXzdQ7mM8mDRel189K3kBA3weARtaeZ+VqhQriWrHpYLKQEwquS08="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341297,
+          "id": "MP4Ra56pLd_hkPIPut698Q0",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 8,
+            "total_tokens": 10
+          }
+        }
+      }
+    ]
+  }
+]

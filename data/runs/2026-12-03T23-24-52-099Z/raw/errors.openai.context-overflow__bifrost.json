@@ -1,0 +1,70 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "[1730250 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "req_acf0b6decdff40a8a7cc8a217bb9f01e"
+      },
+      "durationMs": 670,
+      "body": {
+        "is_bifrost_error": false,
+        "status_code": 400,
+        "error": {
+          "type": "invalid_request_error",
+          "code": "context_length_exceeded",
+          "message": "Your input exceeds the context window of this model. Please adjust your input and try again.",
+          "param": "input"
+        },
+        "extra_fields": {
+          "routing_info": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "key": "openai",
+            "requested_provider": "openai",
+            "requested_model": "gpt-5.4-mini"
+          },
+          "provider": "openai",
+          "original_model_requested": "gpt-5.4-mini",
+          "resolved_model_used": "gpt-5.4-mini",
+          "request_type": "chat_completion",
+          "converted_request_type": "responses",
+          "latency": 611
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: is_bifrost_error",
+      "extra field: status_code",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.converted_request_type",
+      "extra field: extra_fields.latency"
+    ],
+    "minor": []
+  }
+}

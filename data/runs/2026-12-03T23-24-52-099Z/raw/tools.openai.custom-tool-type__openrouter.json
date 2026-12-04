@@ -1,0 +1,88 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 512,
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Call probe with the raw text hello. Do not call other."
+          }
+        ],
+        "tools": [
+          {
+            "type": "custom",
+            "custom": {
+              "name": "probe",
+              "description": "Takes raw text",
+              "format": {
+                "type": "text"
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "other",
+              "description": "Unused",
+              "parameters": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 384,
+      "body": {
+        "error": {
+          "message": "Provider returned error",
+          "code": 400,
+          "metadata": {
+            "raw": "{\n  \"error\": {\n    \"message\": \"Missing required parameter: 'tools[0].name'.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].name\",\n    \"code\": \"missing_required_parameter\"\n  }\n}",
+            "provider_name": "Azure",
+            "is_byok": false,
+            "provider_error_code": "missing_required_parameter",
+            "previous_errors": [
+              {
+                "code": 400,
+                "message": "Provider returned error",
+                "provider_name": "OpenAI",
+                "raw": "{\n  \"error\": {\n    \"message\": \"Missing required parameter: 'tools[0].name'.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"tools[0].name\",\n    \"code\": \"missing_required_parameter\"\n  }\n}"
+              }
+            ]
+          }
+        },
+        "user_id": "user_37aipENdDpz78W1UsueZltgUQXx"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (400)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

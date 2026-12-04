@@ -1,0 +1,88 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Write a 300-word story about a lighthouse."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 16
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "e1d309b4-9081-4f1a-b1cb-73cacf02bb40"
+      },
+      "durationMs": 550,
+      "body": {
+        "createTime": "2026-12-03T23:30:43Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "EqMBCqABAVjVB3vYwGAHAk+yTIXCjuIsa/1H/eZ2DCQXONfRf2PJ1G3sLpFgch2hHvHakmPYNh9TV5ZOh5+asJpfxhnAX53jBK/Sp/5MQb+bJ9erGDvi6WQHA//XZx4vXeXbIV7Nj7+CnZkHM8yqa+82VK4amkuOVQolKbQh9884QM8HjIzntvEPUN0xS3d1oKynITqutufFcGXOM/c+xuBxEWTQBg==",
+                  "text": "For over a century, the granite ribs of Cape Sorrow withstood"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "MAX_TOKENS"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "ovsRa9OaPL3d6tkPwL3s8QQ",
+        "usageMetadata": {
+          "candidatesTokenCount": 12,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 14,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 14
+            }
+          ],
+          "totalTokenCount": 26,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ],
+    "minor": [
+      "missing empty field: candidates[].index"
+    ]
+  }
+}

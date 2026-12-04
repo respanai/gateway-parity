@@ -1,0 +1,152 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gpt-5.4-mini",
+        "max_output_tokens": 256,
+        "input": [
+          {
+            "role": "user",
+            "content": "2+3=?"
+          },
+          {
+            "role": "assistant",
+            "content": "5"
+          },
+          {
+            "role": "user",
+            "content": "Add 1. Answer with the number only."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 817,
+      "body": {
+        "created_at": 1796341376,
+        "instructions": null,
+        "max_output_tokens": 256,
+        "metadata": {},
+        "parallel_tool_calls": true,
+        "previous_response_id": null,
+        "temperature": 1,
+        "tool_choice": "auto",
+        "tools": [],
+        "top_p": 0.98,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "presence_penalty": 0,
+        "prompt_cache_retention": "24h",
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "safety_identifier": "36253bba-bb22-40f9-9f83-c87baac9a833",
+        "service_tier": "default",
+        "store": true,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0,
+        "truncation": "disabled",
+        "id": "resp_081893774b641d3e006b11fe80af2c87d18b81b91ddeb27a8c",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "completed_at": null,
+        "error": null,
+        "incomplete_details": null,
+        "output": [
+          {
+            "id": "msg_081893774b641d3e006b11fe81160c87d18b401c0c88e2cc9a",
+            "type": "message",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "6",
+                "annotations": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "usage": {
+          "input_tokens": 31,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 5,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 36
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing empty field: access_programs",
+      "missing empty field: input_transformations[]",
+      "missing empty field: max_tool_calls",
+      "missing empty field: moderation",
+      "missing empty field: output[].content[].logprobs[]",
+      "missing empty field: prompt_cache_key",
+      "missing empty field: user"
+    ]
+  }
+}

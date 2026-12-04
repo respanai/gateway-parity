@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "unsupported": "OpenRouter has no route for anthropic.messages"
+    }
+  ],
+  "responses": [
+    {
+      "unsupported": "OpenRouter has no route for anthropic.messages"
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "turn 1: unsupported: OpenRouter has no route for anthropic.messages"
+    ],
+    "info": []
+  }
+}

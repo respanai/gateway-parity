@@ -1,0 +1,197 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_4980361981794481003",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vqUb4vtMTHE0ty43dRodFwxVr3efr048ILqclWlcJkH6LpAZkhFfO1i4rCtxYga0TMQJVmOddIDFLN7FPnITQteIIav9jP6Wld3biMScQWE1OFnLrQwrCYTzzUQKGNYkKEsdFIy8/r1MDJHzxj9FO2H0mptGG6B/CRnncK0nGdy/MIc/+qPkZ4w0eUCicB4AE7vg3aYF0q6kxCioU="
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_4980361981794481003",
+            "content": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 596,
+      "body": {
+        "id": "MPsRa-XnIazv5NoP1LuAqAs",
+        "object": "chat.completion",
+        "created": 1796340528,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_4980361981794481003",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  },
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "EqQBCqEBAVjVB3vqUb4vtMTHE0ty43dRodFwxVr3efr048ILqclWlcJkH6LpAZkhFfO1i4rCtxYga0TMQJVmOddIDFLN7FPnITQteIIav9jP6Wld3biMScQWE1OFnLrQwrCYTzzUQKGNYkKEsdFIy8/r1MDJHzxj9FO2H0mptGG6B/CRnncK0nGdy/MIc/+qPkZ4w0eUCicB4AE7vg3aYF0q6kxCioU="
+                    }
+                  }
+                }
+              ]
+            },
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 67,
+          "completion_tokens": 16,
+          "total_tokens": 83
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 600,
+      "body": {
+        "id": "MfsRa_r_B9jCytMPrbbfiQg",
+        "object": "chat.completion",
+        "created": 1796340529,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "Since it is currently raining in Paris at 14°C, you will definitely need an umbrella when you go outside.",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "EqQBCqEBAVjVB3vb9wuPzqAYEEBmK2qM2uAgKv0TSXCikq77FdYu1Id6k9lcjsW79KQ6nHYmx2LQ/bYlAc8Mp7txZUrN+TN0+j5/ru49HJAKR1trW4IuALTbZk/sCAv3nU9QrJTXkK4G/V5ZdyfPPnXyYdd2wGvQExIPtJvzSziwX5GW7Us7BZUQKBr7EGKXg0LRHDl4YHvi1h41GpbuQuHlr96EDMA="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 102,
+          "completion_tokens": 25,
+          "total_tokens": 127
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: choices[].message.content"
+    ],
+    "minor": []
+  }
+}

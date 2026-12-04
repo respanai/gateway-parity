@@ -1,0 +1,95 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 673,
+      "body": {
+        "id": "nAgEa8fdKOrAodAPqqKo0Qk",
+        "created": 1795426460,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "content": "For a century, the Great Skerry Light stood defiant",
+              "role": "assistant",
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "Eo4BCosBAWkUfRNTyOVuWgFLwKLDDNS7wqWD1XtLRLvmkcgRFfNFAlM6kzCZoayWkaZc/RvoJYyzNeigk1nMD7e51w1chTdMfkcninYPSKnI5sb2TZjcWqwsw7ddnWDnSTnBDIcLBkouPRBWqtk293EOtnV6is1aoRRkPMpdT60JwOMZuKwAuAZpo1qeVlONkA=="
+                ]
+              }
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "MAX_TOKENS"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 14,
+          "total_tokens": 26,
+          "completion_tokens_details": {
+            "text_tokens": 12
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 14
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.thinking_blocks[]",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier"
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 256,
+        "stop": [
+          "6"
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 879,
+      "body": {
+        "id": "gen_01M83WAYBVHBAB3Q6PB4MK1KCY",
+        "object": "chat.completion",
+        "created": 1795426712,
+        "model": "openai/gpt-5.4-mini",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "1,2,3,4,5,6,7,8,9,10",
+              "phase": "final_answer",
+              "provider_metadata": {
+                "openai": {
+                  "responseId": "resp_085055a7597db861016b0409980a4c87d1908e7d9b7453688d",
+                  "serviceTier": "default",
+                  "reasoningContext": "current_turn"
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "openai/gpt-5.4-mini",
+                    "resolvedProvider": "openai",
+                    "fallbacksAvailable": [
+                      "azure"
+                    ],
+                    "canonicalSlug": "openai/gpt-5.4-mini",
+                    "finalProvider": "openai",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "openai/gpt-5.4-mini",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "openai",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1795426711962,
+                            "endTime": 1795426712700,
+                            "providerRequestId": "req_748b34d2e45343c9bfdadc112ab3abf3",
+                            "statusCode": 200,
+                            "providerResponseId": "resp_085055a7597db861016b0409980a4c87d1908e7d9b7453688d"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "clientSessionId": "2074b27ba632c5651743238d2bf665ab",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.0001215",
+                  "marketCost": "0.0001215",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.0001215",
+                  "inferenceCost": "0.0001215",
+                  "inputInferenceCost": "0.000018",
+                  "outputInferenceCost": "0.0001035",
+                  "generationId": "gen_01M83WAYBVHBAB3Q6PB4MK1KCY"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 23,
+          "total_tokens": 47,
+          "cost": 0.0001215,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0001215,
+          "gateway_cost": 0.0001215
+        },
+        "system_fingerprint": "fp_m116b7ncr1",
+        "service_tier": "default",
+        "generationId": "gen_01M83WAYBVHBAB3Q6PB4MK1KCY"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

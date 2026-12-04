@@ -1,0 +1,58 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "bm90IGFuIGltYWdl"
+                }
+              },
+              {
+                "text": "Describe this."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "484af757-ce2e-42a7-b45d-d746697b1e6d"
+      },
+      "durationMs": 169,
+      "body": {
+        "error": {
+          "code": 400,
+          "message": "Unable to process input image. Please retry or report in https://developers.generativeai.google/guide/troubleshooting",
+          "status": "INVALID_ARGUMENT",
+          "details": null
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: error.details"
+    ],
+    "minor": []
+  }
+}

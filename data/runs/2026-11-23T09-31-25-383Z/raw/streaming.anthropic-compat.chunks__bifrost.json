@@ -1,0 +1,109 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 64,
+        "stream": true,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Count from 1 to 5."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream",
+        "x-request-id": "98228839-987a-4eeb-8cd7-e6cc7bbabdda",
+        "request-id": "req_011ChKdRNcWcVJ2yCJU5HtfD"
+      },
+      "durationMs": 706,
+      "events": [
+        {
+          "data": "{\"id\":\"msg_011ChKdRNvbvMPK4WVxLibTs\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"role\":\"assistant\"}}],\"created\":0,\"model\":\"\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"anthropic\",\"model\":\"claude-haiku-5-5\",\"key\":\"anthropic\",\"requested_provider\":\"anthropic\",\"requested_model\":\"claude-haiku-5-5\"},\"provider\":\"anthropic\",\"original_model_requested\":\"claude-haiku-5-5\",\"resolved_model_used\":\"claude-haiku-5-5\",\"latency\":557,\"chunk_index\":0}}"
+        },
+        {
+          "data": "{\"id\":\"msg_011ChKdRNvbvMPK4WVxLibTs\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"content\":\"1, 2, 3,\"}}],\"created\":0,\"model\":\"\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"anthropic\",\"model\":\"claude-haiku-5-5\",\"key\":\"anthropic\",\"requested_provider\":\"anthropic\",\"requested_model\":\"claude-haiku-5-5\"},\"provider\":\"anthropic\",\"original_model_requested\":\"claude-haiku-5-5\",\"resolved_model_used\":\"claude-haiku-5-5\",\"latency\":0,\"chunk_index\":1}}"
+        },
+        {
+          "data": "{\"id\":\"msg_011ChKdRNvbvMPK4WVxLibTs\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"content\":\" 4, 5\"}}],\"created\":0,\"model\":\"\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"anthropic\",\"model\":\"claude-haiku-5-5\",\"key\":\"anthropic\",\"requested_provider\":\"anthropic\",\"requested_model\":\"claude-haiku-5-5\"},\"provider\":\"anthropic\",\"original_model_requested\":\"claude-haiku-5-5\",\"resolved_model_used\":\"claude-haiku-5-5\",\"latency\":142,\"chunk_index\":2}}"
+        },
+        {
+          "data": "{\"id\":\"msg_011ChKdRNvbvMPK4WVxLibTs\",\"choices\":[{\"index\":0,\"finish_reason\":\"stop\",\"logprobs\":null,\"delta\":{}}],\"created\":0,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"speed\":\"standard\",\"inference_geo\":\"global\",\"system_fingerprint\":\"\",\"usage\":{\"prompt_tokens\":18,\"completion_tokens\":15,\"total_tokens\":33},\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"anthropic\",\"model\":\"claude-haiku-5-5\",\"key\":\"anthropic\",\"requested_provider\":\"anthropic\",\"requested_model\":\"claude-haiku-5-5\"},\"provider\":\"anthropic\",\"original_model_requested\":\"claude-haiku-5-5\",\"resolved_model_used\":\"claude-haiku-5-5\",\"latency\":703,\"upstream_latency\":702,\"chunk_index\":4}}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: event:role.choices[].finish_reason",
+      "extra field: event:role.choices[].logprobs",
+      "extra field: event:role.system_fingerprint",
+      "extra field: event:role.usage",
+      "extra field: event:role.extra_fields.request_type",
+      "extra field: event:role.extra_fields.routing_info.provider",
+      "extra field: event:role.extra_fields.routing_info.model",
+      "extra field: event:role.extra_fields.routing_info.key",
+      "extra field: event:role.extra_fields.routing_info.requested_provider",
+      "extra field: event:role.extra_fields.routing_info.requested_model",
+      "extra field: event:role.extra_fields.provider",
+      "extra field: event:role.extra_fields.original_model_requested",
+      "extra field: event:role.extra_fields.resolved_model_used",
+      "extra field: event:role.extra_fields.latency",
+      "extra field: event:role.extra_fields.chunk_index",
+      "extra field: event:content_delta.choices[].finish_reason",
+      "extra field: event:content_delta.choices[].logprobs",
+      "extra field: event:content_delta.system_fingerprint",
+      "extra field: event:content_delta.usage",
+      "extra field: event:content_delta.extra_fields.request_type",
+      "extra field: event:content_delta.extra_fields.routing_info.provider",
+      "extra field: event:content_delta.extra_fields.routing_info.model",
+      "extra field: event:content_delta.extra_fields.routing_info.key",
+      "extra field: event:content_delta.extra_fields.routing_info.requested_provider",
+      "extra field: event:content_delta.extra_fields.routing_info.requested_model",
+      "extra field: event:content_delta.extra_fields.provider",
+      "extra field: event:content_delta.extra_fields.original_model_requested",
+      "extra field: event:content_delta.extra_fields.resolved_model_used",
+      "extra field: event:content_delta.extra_fields.latency",
+      "extra field: event:content_delta.extra_fields.chunk_index",
+      "extra field: event:finish.choices[].logprobs",
+      "extra field: event:finish.service_tier",
+      "extra field: event:finish.speed",
+      "extra field: event:finish.inference_geo",
+      "extra field: event:finish.system_fingerprint",
+      "extra field: event:finish.usage.prompt_tokens",
+      "extra field: event:finish.usage.completion_tokens",
+      "extra field: event:finish.usage.total_tokens",
+      "extra field: event:finish.extra_fields.request_type",
+      "extra field: event:finish.extra_fields.routing_info.provider",
+      "extra field: event:finish.extra_fields.routing_info.model",
+      "extra field: event:finish.extra_fields.routing_info.key",
+      "extra field: event:finish.extra_fields.routing_info.requested_provider",
+      "extra field: event:finish.extra_fields.routing_info.requested_model",
+      "extra field: event:finish.extra_fields.provider",
+      "extra field: event:finish.extra_fields.original_model_requested",
+      "extra field: event:finish.extra_fields.resolved_model_used",
+      "extra field: event:finish.extra_fields.latency",
+      "extra field: event:finish.extra_fields.upstream_latency",
+      "extra field: event:finish.extra_fields.chunk_index"
+    ]
+  }
+}

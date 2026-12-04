@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "wizard",
+            "parts": [
+              {
+                "text": "Reply with OK."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "866aceb9-c8d4-4dce-8302-0328f441fb9f"
+      },
+      "durationMs": 810,
+      "body": {
+        "createTime": "2026-11-25T11:32:59Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "EpYBCpMBAWkUfRP5ijGZnI336Ja2ZEo2wHlh2999aLOBajj4lY0UVQU0QEw1LxiGX7DEr1bWrzsz8X2rGucNCvwwyJe/sYiJcYCAY/ZCJLlTLIVSxd8G0cEAAZ5n5HAH8q9hvJV6IHEE7sqX4ki0q1XQp7z73Y0Urmn8STsN3rARJtpy7c8I4iKWLjoMHJ8c09FYgLOT90zW",
+                  "text": "OK."
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "ascGa86PNpueur8P6oq_0Ag",
+        "usageMetadata": {
+          "candidatesTokenCount": 2,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 5,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 5
+            }
+          ],
+          "totalTokenCount": 7,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.code",
+      "missing field: error.message",
+      "missing field: error.status"
+    ],
+    "info": [
+      "extra field: createTime",
+      "extra field: candidates[].content.parts[].thoughtSignature",
+      "extra field: candidates[].content.parts[].text",
+      "extra field: candidates[].content.role",
+      "extra field: candidates[].finishReason",
+      "extra field: modelVersion",
+      "extra field: responseId",
+      "extra field: usageMetadata.candidatesTokenCount",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount",
+      "extra field: usageMetadata.promptTokenCount",
+      "extra field: usageMetadata.promptTokensDetails[].modality",
+      "extra field: usageMetadata.promptTokensDetails[].tokenCount",
+      "extra field: usageMetadata.totalTokenCount",
+      "extra field: usageMetadata.serviceTier"
+    ],
+    "minor": []
+  }
+}

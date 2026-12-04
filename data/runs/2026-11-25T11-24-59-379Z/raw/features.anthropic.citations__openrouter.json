@@ -1,0 +1,127 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "document",
+                "source": {
+                  "type": "text",
+                  "media_type": "text/plain",
+                  "data": "The Aurora Bridge opened in 1932. It is 2,945 feet long. It carries State Route 99 over the west end of Lake Union."
+                },
+                "title": "Aurora Bridge",
+                "citations": {
+                  "enabled": true
+                }
+              },
+              {
+                "type": "text",
+                "text": "When did the bridge open, and how long is it? Cite the document."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1795606431-nIvG5oL36sBbyhBPrAaS"
+      },
+      "durationMs": 2137,
+      "body": {
+        "id": "msg_011ChPaHLaApcazqfne7Aows",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS/QcKEAgUGAI4AUIIdGhpbmtpbmcSDJUfx7PYI0bCMAfCjRoMr/oPsjjesozEU9xjIjATDMx37oVTikAgTGDQppaCeGYIlTfcCHhukx3MUUTsUMaY5d82J1Y2CYa0hBpNBwEqmgefV45gZ3pBnquM23dveMZh6uZSYJUQzEce7Fomy5a/xuRJbIF2KNF9Z9HQqty6LMAWfWuarXuhm2PUwHb8iN2nzvRdQA9n6+YFdgaSWdicck743gqtRhUbgKkfyKohnAZPerlyl+Ryz5Rw0uDwYwKDkNsuzgJnmCiC7z+UFTPPnNWrexBYH8V3a66A3OeAuUnwnH7uIVV3EItxOwGsZITTfc6VUvbVfemqDG67U5TxSxDDEjjoaSyZMs9ImItIR9ayVZp3hAPtKrv4hNflX4vrh/Q0SEzHTZeZhyHEDQO7Xb0vuHSkH1pSY634BBp8GQe54Ag1GtATelkptBtuB3Numw0vHB7rA3sHmGoeR5i3FlOaTlCTVDarCV/K260UFESWQ8L4pYwy92ZzexI7vbsSu2eHSbT8z7ZTEuG/Mo8wtHrnvby03ZLtBoz/6sKAYQaOVn/LiMLV6XCc9DntTixj0vtQ9w775gsKXY5GXliFYwP7SLbb5p8eE3T+6xmMO7umLLeCljDpIFQiLcfeqUEV+uYOA7j6Pa3kN1Qw+1VgEMrD+zQd2oHRZOnJPOkH6/D34+ulYZGFiq4yxHIR7i47PNMto+DqO+Fwd1TVoqGSIkNHFpbMj+rppnSKUWOHUF1bdw6qWsyc2ggJCBR0c8XKvdyndTJxrfojeMo4LwSoCAfHa18sBNVQhGqT2JtvMd9wWgSLVW/s2AB6twpa8yEGk/LfueJqYVZXDrBqsWSDKbfyN0h/hPN3G7dFMcAZELTEmY73KKDkvekrsvqCw1V02Jyy2+9zYfjbN6p59qiEtLPwdsu8jsQbnKz3SyslmXP07a2eBg2UoMCRQd2gpwEYZojbJ/hY3NL/lBJEab+qk80lztN93oMTwRKPU6LK1ZE4V4e+Fnhb3uUNspwhrgl3RwfuJFf+uHl5SPs4pk9k95b6UcybLiCGgOhtVvNVdBGjd/m6OpVIsu7ivmU1qQojbcOF44BMXAA061ynpx9OnnA5Hux7Ioz9uvmt3Orzhg93SMI9lWWOEam+pNYrdHMswBMnc+FOzPYjH7JCsw4y2+85YQu+xR91lSWyDCKXD/zJPAGmS97g+k+4FvyuQ3pjQCdmg2Bbo3OT+5HIC03aQiIeDUIQUBYOmfT2L+bNLX48I6JJFE0mCk+Xzp68Af+WWV2Pd6pQeMdexIdHTdhJ4qJpFjcmyBj9wgufDVAMS6ly/H5Zw8SaQZh2GAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9"
+          },
+          {
+            "type": "text",
+            "text": "The Aurora Bridge opened in **1932** and is **2,945 feet** long.\n\nSource: the passage you provided, which states, \"The Aurora Bridge opened in 1932. It is 2,945 feet long.\"",
+            "citations": []
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "end_turn",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 75,
+          "output_tokens": 199,
+          "output_tokens_details": {
+            "thinking_tokens": 127
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.000107,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.000107,
+            "upstream_inference_prompt_cost": 0.0000075,
+            "upstream_inference_completions_cost": 0.0000995
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: content[].citations[].type",
+      "missing field: content[].citations[].cited_text",
+      "missing field: content[].citations[].document_title",
+      "missing field: content[].citations[].start_char_index",
+      "missing field: content[].citations[].end_char_index"
+    ],
+    "info": [
+      "extra field: content[].thinking",
+      "extra field: content[].signature",
+      "extra field: usage.server_tool_use",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: context_management",
+      "extra field: provider"
+    ],
+    "minor": [
+      "missing empty field: content[].citations[].document_index",
+      "missing empty field: diagnostics"
+    ]
+  }
+}

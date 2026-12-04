@@ -1,0 +1,274 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "[13045 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "[13045 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "req_3efd593a2bc544af9169c35e9b3e3577",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 826,
+      "body": {
+        "id": "resp_0464e2197cf53643006b11fb62661887d0b49d1a354d0a5b86",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "stop",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": "OK"
+            }
+          }
+        ],
+        "created": 1796340578,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 2715,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 5,
+          "completion_tokens_details": {},
+          "total_tokens": 2720,
+          "tool_usage": {
+            "web_search": {
+              "num_requests": 0
+            }
+          }
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "key": "openai",
+            "requested_provider": "openai",
+            "requested_model": "gpt-5.4-mini"
+          },
+          "provider": "openai",
+          "original_model_requested": "gpt-5.4-mini",
+          "resolved_model_used": "gpt-5.4-mini",
+          "latency": 818,
+          "upstream_latency": 818,
+          "chunk_index": 0,
+          "converted_request_type": "responses",
+          "provider_response_headers": {
+            "Cf-Cache-Status": "DYNAMIC",
+            "Cf-Ray": "a6465ac5c93e8904-LAX",
+            "Openai-Organization": "user-REDACTED",
+            "Openai-Processing-Ms": "544",
+            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Version": "2020-10-01",
+            "X-Content-Type-Options": "nosniff",
+            "X-Ratelimit-Limit-Requests": "5000",
+            "X-Ratelimit-Limit-Tokens": "2000000",
+            "X-Ratelimit-Remaining-Requests": "4999",
+            "X-Ratelimit-Remaining-Tokens": "2000000",
+            "X-Ratelimit-Reset-Requests": "12ms",
+            "X-Ratelimit-Reset-Tokens": "0s",
+            "X-Request-Id": "req_3efd593a2bc544af9169c35e9b3e3577"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "req_8221027de01f49a19dccb35e5e3cee2e",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 484,
+      "body": {
+        "id": "resp_0bae6659c0a6d3be006b11fb630dec87d092876c677768b044",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "stop",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": "OK"
+            }
+          }
+        ],
+        "created": 1796340579,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 2715,
+          "prompt_tokens_details": {
+            "cached_read_tokens": 2560,
+            "cached_tokens": 2560,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 5,
+          "completion_tokens_details": {},
+          "total_tokens": 2720,
+          "tool_usage": {
+            "web_search": {
+              "num_requests": 0
+            }
+          }
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "key": "openai",
+            "requested_provider": "openai",
+            "requested_model": "gpt-5.4-mini"
+          },
+          "provider": "openai",
+          "original_model_requested": "gpt-5.4-mini",
+          "resolved_model_used": "gpt-5.4-mini",
+          "latency": 472,
+          "upstream_latency": 472,
+          "chunk_index": 0,
+          "converted_request_type": "responses",
+          "provider_response_headers": {
+            "Cf-Cache-Status": "DYNAMIC",
+            "Cf-Ray": "a6465aca98828904-LAX",
+            "Openai-Organization": "user-REDACTED",
+            "Openai-Processing-Ms": "393",
+            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Version": "2020-10-01",
+            "X-Content-Type-Options": "nosniff",
+            "X-Ratelimit-Limit-Requests": "5000",
+            "X-Ratelimit-Limit-Tokens": "2000000",
+            "X-Ratelimit-Remaining-Requests": "4999",
+            "X-Ratelimit-Remaining-Tokens": "2000000",
+            "X-Ratelimit-Reset-Requests": "12ms",
+            "X-Ratelimit-Reset-Tokens": "0s",
+            "X-Request-Id": "req_8221027de01f49a19dccb35e5e3cee2e"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: choices[].logprobs",
+      "turn 1: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 1: extra field: usage.tool_usage.web_search.num_requests",
+      "turn 1: extra field: extra_fields.request_type",
+      "turn 1: extra field: extra_fields.routing_info.provider",
+      "turn 1: extra field: extra_fields.routing_info.model",
+      "turn 1: extra field: extra_fields.routing_info.key",
+      "turn 1: extra field: extra_fields.routing_info.requested_provider",
+      "turn 1: extra field: extra_fields.routing_info.requested_model",
+      "turn 1: extra field: extra_fields.provider",
+      "turn 1: extra field: extra_fields.original_model_requested",
+      "turn 1: extra field: extra_fields.resolved_model_used",
+      "turn 1: extra field: extra_fields.latency",
+      "turn 1: extra field: extra_fields.upstream_latency",
+      "turn 1: extra field: extra_fields.chunk_index",
+      "turn 1: extra field: extra_fields.converted_request_type",
+      "turn 1: extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "turn 1: extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "turn 1: extra field: extra_fields.provider_response_headers.Openai-Organization",
+      "turn 1: extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+      "turn 1: extra field: extra_fields.provider_response_headers.Openai-Project",
+      "turn 1: extra field: extra_fields.provider_response_headers.Openai-Version",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Request-Id",
+      "turn 2: extra field: choices[].logprobs",
+      "turn 2: extra field: usage.prompt_tokens_details.cached_read_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 2: extra field: usage.tool_usage.web_search.num_requests",
+      "turn 2: extra field: extra_fields.request_type",
+      "turn 2: extra field: extra_fields.routing_info.provider",
+      "turn 2: extra field: extra_fields.routing_info.model",
+      "turn 2: extra field: extra_fields.routing_info.key",
+      "turn 2: extra field: extra_fields.routing_info.requested_provider",
+      "turn 2: extra field: extra_fields.routing_info.requested_model",
+      "turn 2: extra field: extra_fields.provider",
+      "turn 2: extra field: extra_fields.original_model_requested",
+      "turn 2: extra field: extra_fields.resolved_model_used",
+      "turn 2: extra field: extra_fields.latency",
+      "turn 2: extra field: extra_fields.upstream_latency",
+      "turn 2: extra field: extra_fields.chunk_index",
+      "turn 2: extra field: extra_fields.converted_request_type",
+      "turn 2: extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "turn 2: extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "turn 2: extra field: extra_fields.provider_response_headers.Openai-Organization",
+      "turn 2: extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+      "turn 2: extra field: extra_fields.provider_response_headers.Openai-Project",
+      "turn 2: extra field: extra_fields.provider_response_headers.Openai-Version",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Request-Id"
+    ],
+    "minor": [
+      "turn 1: missing empty field: choices[].message.refusal",
+      "turn 1: missing empty field: choices[].message.annotations[]",
+      "turn 1: missing empty field: usage.prompt_tokens_details.audio_tokens",
+      "turn 1: missing empty field: usage.completion_tokens_details.reasoning_tokens",
+      "turn 1: missing empty field: usage.completion_tokens_details.audio_tokens",
+      "turn 1: missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "turn 1: missing empty field: usage.completion_tokens_details.rejected_prediction_tokens",
+      "turn 2: missing empty field: choices[].message.refusal",
+      "turn 2: missing empty field: choices[].message.annotations[]",
+      "turn 2: missing empty field: usage.prompt_tokens_details.audio_tokens",
+      "turn 2: missing empty field: usage.completion_tokens_details.reasoning_tokens",
+      "turn 2: missing empty field: usage.completion_tokens_details.audio_tokens",
+      "turn 2: missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+      "turn 2: missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+    ]
+  }
+}

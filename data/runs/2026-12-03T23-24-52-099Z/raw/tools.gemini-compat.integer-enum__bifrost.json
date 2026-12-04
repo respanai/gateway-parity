@@ -1,0 +1,179 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 256,
+        "tool_choice": "required",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Set task ALPHA to priority level 3."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "set_priority",
+              "description": "Set a task priority",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "task": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      5
+                    ]
+                  }
+                },
+                "required": [
+                  "task",
+                  "level"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "6191066a-9e53-423f-b6ba-53749e355a85"
+      },
+      "durationMs": 648,
+      "body": {
+        "id": "wv4Ra9SmCemMkPIPkKXLgQg",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning_details": [
+                {
+                  "id": "tool_call_call_3116327670984369196",
+                  "index": 0,
+                  "type": "reasoning.encrypted",
+                  "signature": "EqMBCqABAVjVB3vXSZZsIjZpBCzp4BrwjJEWDjXyJuSDxg1ZxonUVhzWnUrgAzjP5DM00i0BNR4L41sgEk6WoZLWHYoqfkaKseOi/iqdXNFabUt8nAD8lIqVfyv7pnaqe6oh3Rx6AVK/IGs4a0IcVodhETKEyIJjCDKkKrz1l9WC8o/qdjV43DKqQfIxqABmdxyZhNL/RpfiD7pxYQRc4Db3B0e2qQ=="
+                }
+              ],
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "type": "function",
+                  "id": "call_3116327670984369196_ts_EqMBCqABAVjVB3vXSZZsIjZpBCzp4BrwjJEWDjXyJuSDxg1ZxonUVhzWnUrgAzjP5DM00i0BNR4L41sgEk6WoZLWHYoqfkaKseOi_iqdXNFabUt8nAD8lIqVfyv7pnaqe6oh3Rx6AVK_IGs4a0IcVodhETKEyIJjCDKkKrz1l9WC8o_qdjV43DKqQfIxqABmdxyZhNL_RpfiD7pxYQRc4Db3B0e2qQ",
+                  "function": {
+                    "name": "set_priority",
+                    "arguments": "{\n                \"level\": 2,\n                \"task\": \"ALPHA\"\n              }"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796341442,
+        "model": "gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 77,
+          "prompt_tokens_details": {
+            "text_tokens": 77,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 20,
+          "total_tokens": 97
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "key": "gemini",
+            "requested_provider": "gemini",
+            "requested_model": "gemini-3.5-flash-lite"
+          },
+          "provider": "gemini",
+          "original_model_requested": "gemini-3.5-flash-lite",
+          "resolved_model_used": "gemini-3.5-flash-lite",
+          "latency": 644,
+          "upstream_latency": 644,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Accept-Ranges": "none",
+            "Server-Timing": "gfet4t7; dur=606",
+            "Vary": "X-Origin, Referer, Origin,Accept-Encoding",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "SAMEORIGIN",
+            "X-Gemini-Service-Tier": "standard",
+            "X-Xss-Protection": "0"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].logprobs",
+      "extra field: choices[].message.content",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.reasoning_details[].id",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].signature",
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: service_tier",
+      "extra field: system_fingerprint",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.latency",
+      "extra field: extra_fields.upstream_latency",
+      "extra field: extra_fields.chunk_index",
+      "extra field: extra_fields.provider_response_headers.Accept-Ranges",
+      "extra field: extra_fields.provider_response_headers.Server-Timing",
+      "extra field: extra_fields.provider_response_headers.Vary",
+      "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "extra field: extra_fields.provider_response_headers.X-Frame-Options",
+      "extra field: extra_fields.provider_response_headers.X-Gemini-Service-Tier",
+      "extra field: extra_fields.provider_response_headers.X-Xss-Protection"
+    ],
+    "minor": []
+  }
+}

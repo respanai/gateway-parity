@@ -1,0 +1,215 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/google/gemini/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY"
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://api.respan.ai/api/google/gemini/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "get_weather",
+                  "args": {
+                    "city": "Paris"
+                  },
+                  "id": "call_13973217532085417118"
+                },
+                "thoughtSignature": "Eo4BCosBAWkUfRN8LeWWlxuSXYOotdAlHrOMCjEHxHfsXWwn1iShCosL3MIBSb6WdivWZJQR+Vhx5W8DlkKXhT5UiZ5zh6onmOOiliY8SaSMq9zJuonnw1mj05ysE3pcP15fRoUzwq/WjaIinvceDy5Y8BDY8g8og57n5NuPNTLEaDiT8Q3uVqmz1i5OfTXweQ=="
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "get_weather",
+                  "response": {
+                    "weather": "Rain, 14C"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 760,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "get_weather",
+                    "args": {
+                      "city": "Paris"
+                    },
+                    "id": "call_13973217532085417118"
+                  },
+                  "thoughtSignature": "Eo4BCosBAWkUfRN8LeWWlxuSXYOotdAlHrOMCjEHxHfsXWwn1iShCosL3MIBSb6WdivWZJQR+Vhx5W8DlkKXhT5UiZ5zh6onmOOiliY8SaSMq9zJuonnw1mj05ysE3pcP15fRoUzwq/WjaIinvceDy5Y8BDY8g8og57n5NuPNTLEaDiT8Q3uVqmz1i5OfTXweQ=="
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0,
+            "finishMessage": "Model generated function call(s)."
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 67,
+          "totalTokenCount": 83,
+          "candidatesTokenCount": 16,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 67
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "1wcEa-WQBamq5NoP2NTKuQc"
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 613,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "Yes, you will need an umbrella because it is currently raining in Paris.",
+                  "thoughtSignature": "Eo4BCosBAWkUfRMblamrkOyiZiMHG6EaXDW86Tk3e5O8seg9uE9Ww36B7ajVvBWSKSMvdGYKK/cGPIC5Phzaap4/Cfw32+p4D8sCa5h2UGGDtEokbufVcDNO5A/G97Ge7vWapHb04KPlcXq6PRjZL4E6JAW6DtDXTrQPtZ7qwWyzaGs5MEPAtMDqp8iJrdtjjw=="
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 102,
+          "totalTokenCount": 117,
+          "candidatesTokenCount": 15,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 102
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "1wcEa9L4K8uho_UPxJOuuQs"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": []
+  }
+}

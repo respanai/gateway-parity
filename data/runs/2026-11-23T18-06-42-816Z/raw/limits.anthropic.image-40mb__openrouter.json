@@ -1,0 +1,50 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[55934311 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 413,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1795458273-58l2zAUqrhtGUQC6Pmvb"
+      },
+      "durationMs": 20821,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "Downloaded image content cannot exceed 30MB",
+          "error_type": "payload_too_large"
+        },
+        "request_id": "gen-1795458273-58l2zAUqrhtGUQC6Pmvb",
+        "metadata": {
+          "provider_name": null
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "status 400 became 413"
+    ],
+    "info": [
+      "extra field: error.error_type",
+      "extra field: metadata.provider_name"
+    ],
+    "minor": []
+  }
+}

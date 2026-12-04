@@ -1,0 +1,122 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?model=gemini-3.8-live",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "ws": {
+        "script": [
+          {
+            "send": {
+              "setup": {
+                "model": "models/gemini-3.8-live",
+                "generationConfig": {
+                  "responseModalities": [
+                    "AUDIO"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "wait": "setupComplete"
+          },
+          {
+            "send": {
+              "clientContent": {
+                "turns": [
+                  {
+                    "role": "user",
+                    "parts": [
+                      {
+                        "text": "Say the word OK."
+                      }
+                    ]
+                  }
+                ],
+                "turnComplete": true
+              }
+            }
+          }
+        ],
+        "doneOn": [
+          "turnComplete",
+          "error"
+        ]
+      },
+      "stream": false,
+      "transport": "websocket",
+      "timeoutMs": 45000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "events": [
+        {
+          "data": "{\"setupComplete\":{}}"
+        },
+        {
+          "data": "{\"sessionResumptionUpdate\":{\"newHandle\":\"9ff2071e-315e-486f-935b-5d7929256ca0\",\"resumable\":true}}"
+        },
+        {
+          "data": "{}"
+        },
+        {
+          "data": "{\"serverContent\":{}}"
+        },
+        {
+          "data": "{}"
+        },
+        {
+          "data": "{\"serverContent\":{\"modelTurn\":{\"parts\":[{\"inlineData\":{\"mimeType\":\"audio/pcm;rate=24000\",\"data\":\"AAA=\"}}],\"role\":\"model\"},\"outputTranscription\":{\"text\":\"Okay.\"}}}"
+        },
+        {
+          "data": "{}"
+        },
+        {
+          "data": "{}"
+        },
+        {
+          "data": "{\"serverContent\":{\"modelTurn\":{\"parts\":[{\"inlineData\":{\"mimeType\":\"audio/pcm;rate=24000\",\"data\":\"[14080 chars]\"}}],\"role\":\"model\"}}}"
+        },
+        {
+          "data": "{\"serverContent\":{\"modelTurn\":{\"parts\":[{\"inlineData\":{\"mimeType\":\"audio/pcm;rate=24000\",\"data\":\"[10240 chars]\"}}],\"role\":\"model\"}}}"
+        },
+        {
+          "data": "{}"
+        },
+        {
+          "data": "{\"serverContent\":{\"modelTurn\":{\"parts\":[{\"inlineData\":{\"mimeType\":\"audio/pcm;rate=24000\",\"data\":\"[15360 chars]\"}}],\"role\":\"model\"}}}"
+        },
+        {
+          "data": "{}"
+        },
+        {
+          "data": "{\"serverContent\":{\"modelTurn\":{\"parts\":[{\"inlineData\":{\"mimeType\":\"audio/pcm;rate=24000\",\"data\":\"[10240 chars]\"}}],\"role\":\"model\"}}}"
+        },
+        {
+          "data": "{}"
+        },
+        {
+          "data": "{\"serverContent\":{\"modelTurn\":{\"parts\":[{\"inlineData\":{\"mimeType\":\"audio/pcm;rate=24000\",\"data\":\"[10240 chars]\"}}],\"role\":\"model\"}}}"
+        },
+        {
+          "data": "{\"serverContent\":{\"generationComplete\":true}}"
+        },
+        {
+          "data": "{\"serverContent\":{\"turnComplete\":true},\"usageMetadata\":{\"promptTokenCount\":547,\"responseTokenCount\":30,\"totalTokenCount\":577,\"promptTokensDetails\":[{\"modality\":\"TEXT\",\"tokenCount\":305},{\"modality\":\"AUDIO\",\"tokenCount\":222}],\"responseTokensDetails\":[{\"modality\":\"AUDIO\",\"tokenCount\":30}],\"thoughtsTokenCount\":40}}"
+        }
+      ],
+      "durationMs": 2049
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

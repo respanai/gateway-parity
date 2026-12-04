@@ -1,0 +1,163 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 687,
+      "body": {
+        "id": "gen_01M8Z3WSJ40977HHNXAB0GRD7A",
+        "object": "chat.completion",
+        "created": 1796340607,
+        "model": "anthropic/claude-haiku-5.5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "text": "",
+                  "signature": "CAQSvQUKEAgUGAI4AUIIdGhpbmtpbmcSDJEa3U69EKGxnaruXBoMmyY+D+NbvRKkQlmdIjAXx2xBAbBmwQHFmuULu7WUpGAe7OgwSiTivaAo7FIEYgwvtFtlplegvWWWMFwS9Ywq2gSD4vkk26DmnlCpDjo3KOzBKmUg+ARHAgatTO4sm3mGfEcpHTwsgOe73BSlGdzWhsDxLxZrwkIyiNRH+SKmHAWSq8uLGskZiNNL8jCp4xDrjC0MBkVhHvbcYYUh8tWWKH351XMTlLi3uIPguYWmfIGGyICI2Yt4dbf6kUDnuG/S0bwTAQsxnojS16znaT92xa7V0EpkxNNmXQdgrkJ/AQ+Oeh8y1Rl1rP5WG2GDjua5ZKWHLQhs4nBpBqURmReJ5ZFIoozdcRHs7429wE3EvcLYkSYyeJ5Lz1f+ad22bkCPQWvabCKoYrvPywDgBA9NMNQ/bcxmuFAcrcIROAfpBgv3PwpTVlraaZjAWfqZllvBO2vODIXLEHyc0rrtm4nkZf2FfV76n6chb9VdIPNbn5e7garxYA1Iz9yaBtK8PRS1bUqpuwfpxlFe4Mvtq/DPL/XS3oq/J63C8jaiyyBYIYWW1CeOZymx0Gn5oOyg5ja2yYS0OgzV5nv+syuJRBJqMOldQ2pFiSER6hdDB9iZcUtLIzhM8CvH+vwMTsV3SdLhb0QPuKUH01ot+j7pofpBUO1EUcxC+bzwI16doywIvVYfLEz0Fe7nHX4lHRgG1DyfMLiNjH1p5jpkjf8KDE1YwZqmlWlsxUJbrgQeVR7dMeyQszLJqNv+7fwL2EAAed5NPkFmJ7cEaY+Ru2YjLzUnq/f2PtBy3BvFDlWc9DN5rk++Qd/uha5TrylGhXZsXzG/jUKOCUlm62DcKibo6HK/WhEktFv6YkBfEVFCZTTo+lJ38NrSh7ktIPtFdxgB",
+                  "format": "anthropic-claude-v1",
+                  "index": 0
+                }
+              ],
+              "provider_metadata": {
+                "anthropic": {
+                  "usage": {
+                    "input_tokens": 24,
+                    "output_tokens": 16,
+                    "output_tokens_details": {
+                      "thinking_tokens": 16
+                    },
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 0
+                    },
+                    "service_tier": "standard",
+                    "inference_geo": "global",
+                    "speed": "standard"
+                  },
+                  "cacheCreationInputTokens": 0,
+                  "stopSequence": null,
+                  "iterations": null,
+                  "container": null,
+                  "contextManagement": null
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "anthropic/claude-haiku-5-5",
+                    "resolvedProvider": "anthropic",
+                    "fallbacksAvailable": [
+                      "bedrock",
+                      "claudeaws",
+                      "vertexAnthropic"
+                    ],
+                    "canonicalSlug": "anthropic/claude-haiku-5.5",
+                    "finalProvider": "anthropic",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "anthropic/claude-haiku-5.5",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "anthropic",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1796340606561,
+                            "endTime": 1796340607122,
+                            "providerRequestId": "req_011ChffNXhgUEFCddMH6aA5K",
+                            "statusCode": 200,
+                            "providerResponseId": "msg_011ChffNXy42wMf5haL8tyjB"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "clientSessionId": "74a5f37fe05cf33b4065e9b1e1281b4f",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.0000104",
+                  "marketCost": "0.0000104",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.0000104",
+                  "inferenceCost": "0.0000104",
+                  "inputInferenceCost": "0.0000024",
+                  "outputInferenceCost": "0.000008",
+                  "generationId": "gen_01M8Z3WSJ40977HHNXAB0GRD7A"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 24,
+          "completion_tokens": 16,
+          "total_tokens": 40,
+          "cost": 0.0000104,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 16,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0000104,
+          "gateway_cost": 0.0000104
+        },
+        "system_fingerprint": "fp_m0jwzw0lt5",
+        "generationId": "gen_01M8Z3WSJ40977HHNXAB0GRD7A"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

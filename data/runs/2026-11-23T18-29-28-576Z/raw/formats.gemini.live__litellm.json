@@ -1,0 +1,73 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?model=gemini/gemini-3.8-live",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[14 chars]"
+      },
+      "ws": {
+        "script": [
+          {
+            "send": {
+              "setup": {
+                "model": "models/gemini/gemini-3.8-live",
+                "generationConfig": {
+                  "responseModalities": [
+                    "AUDIO"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "wait": "setupComplete"
+          },
+          {
+            "send": {
+              "clientContent": {
+                "turns": [
+                  {
+                    "role": "user",
+                    "parts": [
+                      {
+                        "text": "Say the word OK."
+                      }
+                    ]
+                  }
+                ],
+                "turnComplete": true
+              }
+            }
+          }
+        ],
+        "doneOn": [
+          "turnComplete",
+          "error"
+        ]
+      },
+      "stream": false,
+      "transport": "websocket",
+      "timeoutMs": 45000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "body": {
+        "detail": "Not Found"
+      },
+      "wsError": "handshake refused",
+      "durationMs": 16
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (404)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

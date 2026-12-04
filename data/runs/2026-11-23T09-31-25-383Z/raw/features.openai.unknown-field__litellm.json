@@ -1,0 +1,49 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 64,
+        "x_bench_unknown_field": true,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_fdef786aeb9c4b31b1184642f41094e9"
+      },
+      "durationMs": 208,
+      "body": {
+        "error": {
+          "message": "litellm.BadRequestError: OpenAIException - Unknown parameter: 'x_bench_unknown_field'.\n\nLiteLLM: model group 'openai/gpt-5.4-mini' failed with the error above. No fallback was attempted.",
+          "type": "invalid_request_error",
+          "param": "x_bench_unknown_field",
+          "code": "400"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": []
+  }
+}

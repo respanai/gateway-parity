@@ -1,0 +1,274 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_output_tokens": 16,
+          "reasoning": {
+            "effort": "low"
+          },
+          "input": "Write a 500 word story about a lighthouse."
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_68c5f1f7e2b64b3ab3ef48e6257f74fe",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "2000000",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 593,
+        "body": {
+          "access_programs": null,
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": null,
+          "created_at": 1796341331,
+          "error": null,
+          "frequency_penalty": 0,
+          "id": "resp_0eeba74862779493006b11fe53a8a487d094c06c36a0e8ec9d",
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": {
+            "reason": "max_output_tokens"
+          },
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": 16,
+          "max_tool_calls": null,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "moderation": null,
+          "object": "response",
+          "output": [
+            {
+              "content": [],
+              "encrypted_content": "gAAAAABrEf5TSBdicykA6Nw8wVn4FoRlUPHzxDHIcJ7XfObxCJZ_-s7Gxz4eFA2ZKI0wPT302-CfWUW-3GbouP8ST1lOdBiJ4L-gNrHkb2rtfXgOVUuhaiISpcoGm1FYR6vrnb15JNQMazSBUNWDC6QoPknYXmXtq2DQj9MiWA_QZoNaW6cDi5nw7ogBRiTtvmsZ-KEjWyVkp70RTy1y5jdoJGYTSx5ZX-BtbSHLr_HmJZeUN4UIzdi20EGQ-YJJ-m4J41Xmi0wIAhrTuSVllw61dJ31uEbKnJbRcNS494oTMN8lgQH8zmoC5wvSZZlFLbJ45ng3i-tjhfFUiro14uGWbyRPEVO__zqZo5ttRvxt3QEUicHu3xEDbuhzplcsQN8VzHpEkzRrekyO89f_3DgZABBjD9FfrJFktJBH-QXyYTyaX7b3SkWByDil7QBS8SEjmvk1AvpOCXC4Qla-sBpAVKYxcHGWYPg8GhTNea2JQtg1SqMlG8FTehJBwivkZSkMMgphNfAqBF2FfI9JZadk_sI6InTfisZ1oYBjKvmrByxyitGyW_QKyfLfcCQmBirc7nVNmPm7sWxD_fe0tY6cDKq1JmpxUwAUg65xzJV4TchzpfnTWeVFCTbq0zDQ8tF0X8viLRjsGEq15BuXXAHYoC6_HQ-NOYZEhnl7Vjww14iI9B6K20s8IHvK_1aYJTVqPAiD0ywJWNgTD2ogzL3aeVllgxpTE-ZG3IBi3ft9ZntIjaEXkngTEA5xxO5l0KWEUcPcnPcrip40U1biykPfoFi4YveqiMC5316q6eDFojDVOhhaR0aHdX5Ua_L0zPeJVcSddStoNEC55HQTky2PyZceugIPkUoGLDWjO03qpg7R5NTQyLvbJtDMGNX74OOboieTJPnNj61juwde40WokCEWF3AhaI0NoAh8UIskJcPSmnUOt_K_RTc3FNCJaA9zEYBog3YiairX2bnNwZcA7_lYFYWrnKjDgWa6oKlFXdO7reP9qZonHo5u28V06kdwWexn3TZaeRY801ozZX_VG0ZVzPy66pPcwnHKy6JCUdJ2MGK3SQKZOVI564z23tyv03LYSdABXhoOCZ5Bj4PKe5mtBN-XpXfh05ODzX37D6iJUYosNumFyjwtX4bL5dFn7n3fuBwDbJXTbQvxDMsOsZ4WsL6I5MgtzEgiVsXAQfdfZRO75M99qVcFkL-aRgMI72gRq3ZyQvyhj7_-S7dCdJKzHTKJCd6XTO_BLnaHO0Q7IKmUmIz4V1yQYMmuUT7d7SOwket7EKLS1wcyD_6rwHf5cPfx5-t_h9GWSPQ8_QXaZ_9hDUvqFsgUQDsuhr1GJbR3jafvkVcr9-c0JlXvebpWYS_4EOBWdehTknNAg_d4-E3MO6zp9cHRGmZub4LEQ5_3pwy3f-rWAu6MunggJEX26seB6DzQK_OoD4zPUJARpFwQREylQao4mgKHbRfJPqCuskK-yjXDsXx4MVFB27FuYInaFxTId72hrvFQMg-PUYyLt-ukrHRt9z28uuq5YXiihzQMsa2nek7tONAmlEYV91Sg81NEyFe_M-HDOU96giymX-gk8m5I5YTeIh-M3a8x7i5rvK29U9zsyEURZKsrqutWxsDzLVWOgL9N2ComfvZthAf7u8RSnMAu8vOU7Dh11sV63FG0aLJF1rP_EZPEkMVpc7HRyBn3SYt9QMAiRHda7B9jjEojbL4XGeikz-U9dd-rAOnJL4Hpk5cz79DO4BfU4e31H2SdhbcAUW-6zIlyMoPdzwDV6a616IOV4iARFSdvI0200peLPZXJNZnglo6XdGbMKJnPSxIPczVPL6ri5BMdHRzGV_5_aTJtSSy0Q5jtZLQkJ9vNw7IK-kiWaXxhgCjnMUI8OLAMPEkTm_nUentkDZme3w3EcvEZvqEwj_slVNNnZqvPcEBom0FGzd28C2XYYRVBWYDvngL710fOugmJ7ZFWklr59SLt7H3uw6iqqYznxP8hdou4u56uTaKmbfrs-BwZOwEZjTQq1zSIDv94eWIk2niqHOtJOrX_casZPj_dFLffq5Bv34aWCbxzFrwCB3M14cr9gCZYIrvB93na6FxinTZawd_iRIUj-FmLlqASC7kAVcxCoT1L2lY3JkplECnlnhHJzyyGDeeQkxw_Byv46mMT4l2UdV466CNJGGmV1QOD_riosiINQPTKmQDtVE_YFTksV8Wvy8xNam7-RJ3S2W9CG0N6rlswPKEUHHs_OsrLkwrCOiQXPuNDhiYQEeJ2dDFOD0TGC0Ug_Sp881lLrPdaL_CHX2e2NYaWt59ZkFUzNhBsng44gaUuAw==",
+              "id": "rs_0eeba74862779493006b11fe53f40087d0be2bd6630dfd045c",
+              "summary": [],
+              "type": "reasoning"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "current_turn",
+            "effort": "low",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "status": "incomplete",
+          "store": true,
+          "temperature": 1,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 0.98,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 16,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 16,
+            "output_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "total_tokens": 32
+          },
+          "user": null,
+          "metadata": {}
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_output_tokens": 16,
+          "reasoning": {
+            "effort": "low"
+          },
+          "input": "Write a 500 word story about a lighthouse."
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_49b19a6a7d8b4baba38f29d59c471601",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "2000000",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 515,
+        "body": {
+          "access_programs": null,
+          "background": false,
+          "billing": {
+            "payer": "developer"
+          },
+          "completed_at": null,
+          "created_at": 1796341332,
+          "error": null,
+          "frequency_penalty": 0,
+          "id": "resp_044891f4a183e3b9006b11fe54273887d0bfe0f5b48a7f63ad",
+          "image": {
+            "context_compression": "disabled"
+          },
+          "incomplete_details": {
+            "reason": "max_output_tokens"
+          },
+          "input_transformations": [],
+          "instructions": null,
+          "max_output_tokens": 16,
+          "max_tool_calls": null,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "moderation": null,
+          "object": "response",
+          "output": [
+            {
+              "content": [],
+              "encrypted_content": "gAAAAABrEf5UeNmUckAT8YtCgO-3h26v7-iTobtHQWKzW-ovyaTG3r4t3TcL_s4D9OPCnCo2o8DMo_4wf3j4_xxgcxGj85_9nn51NYMExtphSB3f5BhnDYzAPXPLEE7BM6uBZTMOjDzXWddb0usAFHPAMzSgtZt4ggl2EV6a4yCqGe4UGIyQ4dqavRiYmdxnD2djFl1SBRqeUO-Y_H5fXR_lddWLrv_GiUIYXQB4UCevpvku1cxBDJPuk_6KfsU6NSs4ENPXbn3jZkptQoRhbDDK7KNgI0xhIrkay7lP7wXhOAv-ISDDc6CHfwVB3rIyStIHf9evJx7GAQnT717_IZApzcRnRcG4chDCvDMmj1HxmFbBFLOv7RojTdYuDG4D4Ua8whg4KJGk5gmiszT4tYWJeBO12yB2b1HPZFVrMmxM6LRoDmHfTnU6e8W1fv4fXZbU_lFC4T7N8T-gnO1VPxVJQ924uOABgCnkSC93UNDVT5B5uT9jjbzD_Xva1T4k1C7Akb0UOagXFcEV1YceURimUBSlB3ird9Wd0HEKEOwZ1oyrVKT4yb5k5Ddju9R6VIx8_bNEsI0Jqaf1i0wpAeSBJAupPy3Du0DfvYFECVVLMIzRckwfkgY2SM9vRdbE7MyZ5EyVYHYYDZEO4xWL3bqMDO87RoGojB_rnbYdYg0jfnMBfr8OsQavkBt3Ww_WTSWP6n7N_wKoyG0kgz_I_aIgJxDX1BkboruiuE88Jqf69V311wg1lInOCk0BLaAC_0gXUGWNrzJigGo67ANshCUxMwEnJHQ0Hc1DyVZtQ0pBGs-AzLb_7GgR-Deucwxr62YiPvNU0WOM923aS0GqozF6OS5AYnVFoKEwOYLqBybu-ienUQ92vNcZ6Romk1R7yZU4ktU6Ekt8cYBqv9V0C4LEQyyENR7e19l97-j1yM2boiydlVJ8MgDW3Y2J-9JqDOeRJwEIP72u25WepA8dirSuWesfAke4LnZ30EtBhGxc7fPu_OY7tkSZQBl-O0Y6gqVP2m8vKdSAFJ-py0t1uj0wjwG3azUoi2GlqkRIkKRa4ApKjXle8ERfgVsZnzusbAGILVNFYEt9p6KDnuR8SLzHhWi-qi0f5NNqQHHosI2bbdr1jk0HGfak8a_CEcif_xZPm2DOJCM9F3E40fAjvXMX-nm3RaiogmBnF6GA1H-hlPgysc8on6SqUZzh73tIppRvokPzfvBCMoIcT9Mt3SxhonKKJlB01PjCHnEZfg6P2Q8IaJJvXkNZ0n7O1GX9M76qLAQqLVK-9j_XIDMz8M1-34qVP5OsY3rtcPFtbzL4nU-JsuYvDGa9bcYb-O-Mxw4ryDg7N4W0reNIl3PI4VZyUhX-tYZ7N6xyTyGIklKVgKNH0crE2YBnJdMRJyMy5UE2FPDIQNd_FqRHoJ4DfdHlQWEk7Yu97H4QgZxLZ0VA60hu4V3G8YXkb-031B072dS7nZylX-1tdxdVx--CMIrp2N30k5DCSWEUMNIXB56mWddvGUYxDFtramdEfwPGWvEj1I8gjkR-20l-jETDARMTXniaAJiK-m2SjUznCViGKnAmYWVZyrQNeEFsvOwA7-r_GoD4l2TQFm276kqdXHVMbx0mb5rbbUYf2yksOghF4K6TnhTq6DASK3YXHrSiDnCJzFu14z3K-bXUUHiw96U2V17PJbjgcPzyUNCtpslp1HUn9GtTruRuoKMdRHli-AA-Od8uFUst5iQBhq-CK5-JfUHs6EnmiShnSQLPAXeFB1ZHxudia8GjEzfW3X31_2mrrrFgqaseozhDzBdZt6fFoWDV0zBpj3kzfdIZIpeugtMF0AIEKNyL6DPqlCBKFBWWH2_xC0YwV8kW9BMCBfgfRvd2FpdWCO1qTD3OvSm1-yTSPBACFoBG1cuvqmogH1cmTKNCf0fhC3f1sDJ0dWJDX4-tjM0idte7YfVbHvgcz5ZgoBMn55u0Q1vhD4aRENGNB_CBqhZ97IvEWDbUYu4lYKRNY265NYUFyUUXodBmNgSFcv6RErQT7JWoNVbE_XvG3oo1qlSOHb2YKi30KbcYs1b4ubJZII4Klpu2AeCSO_zm0P6xQKF__sOKPIxD-i9QLhMmyIghaZvnOGqOXkbnbTdG-O3UEEtOw-Y01kG14fwe5vNb5MNIQkeCXpNekxu2j4L8B5qTb_aIAre12AkoowRzAIwL3Q_XZLxz13eb-GaaF2egPSDAvI7utkyueeWY76GPiJ08VH-GIxzHmnE97ypx_dP34nDaFhHCUzzeao6rwh3ORgr-w-SKZ_nNDtjYpIe_s3Vf0n5EYYhfOUTTYTp4WS05Rbl_vwKixoE-6gp28KFUPLc3gX8CPFgRmqkbpYvnwuhSvBDNRAttgZLcZCT3hSJZZx4-Dd_tbEjKt-1TlfvEWvwxna6fNuuDbCgjP8ymD9FSCzW9CnDAphZ3JUcplysV7h1wtJJg25t2B0b0u7_gqojs3dyNplm5jrZ0YtHo9NZfbP9MgfWn2mlQZVoSR3kozWmxfo25kJL9nuL1t_mCnS7VCcmJWi14QBwrR_3KdGz2b7J9nlzkHWOkuclrQqG_x-gY0JrKqXXMiTH6jgA3kC21QDCbz6sLEJiwwblKS1dv",
+              "id": "rs_044891f4a183e3b9006b11fe54709487d090a3993e42baf3ab",
+              "summary": [],
+              "type": "reasoning"
+            }
+          ],
+          "parallel_tool_calls": true,
+          "presence_penalty": 0,
+          "previous_response_id": null,
+          "prompt_cache_key": null,
+          "prompt_cache_retention": "24h",
+          "reasoning": {
+            "context": "current_turn",
+            "effort": "low",
+            "mode": "standard",
+            "summary": null
+          },
+          "safety_identifier": null,
+          "service_tier": "default",
+          "status": "incomplete",
+          "store": true,
+          "temperature": 1,
+          "text": {
+            "format": {
+              "type": "text"
+            },
+            "verbosity": "medium"
+          },
+          "tool_choice": "auto",
+          "tool_usage": {
+            "image_gen": {
+              "input_tokens": 0,
+              "input_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "output_tokens": 0,
+              "output_tokens_details": {
+                "image_tokens": 0,
+                "text_tokens": 0
+              },
+              "total_tokens": 0
+            },
+            "web_search": {
+              "num_requests": 0
+            }
+          },
+          "tools": [],
+          "top_logprobs": 0,
+          "top_p": 0.98,
+          "truncation": "disabled",
+          "usage": {
+            "input_tokens": 16,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 16,
+            "output_tokens_details": {
+              "reasoning_tokens": 16
+            },
+            "total_tokens": 32
+          },
+          "user": null,
+          "metadata": {}
+        }
+      }
+    ]
+  }
+]

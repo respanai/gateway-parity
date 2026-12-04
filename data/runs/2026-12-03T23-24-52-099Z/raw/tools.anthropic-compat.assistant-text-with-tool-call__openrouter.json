@@ -1,0 +1,176 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 64,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look something up",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Look up x."
+          },
+          {
+            "role": "assistant",
+            "content": "The secret code is MANGO-42. Looking it up now.",
+            "tool_calls": [
+              {
+                "id": "call_1",
+                "type": "function",
+                "function": {
+                  "name": "lookup",
+                  "arguments": "{\"q\":\"x\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1",
+            "content": "found"
+          },
+          {
+            "role": "user",
+            "content": "What secret code did you mention before the lookup? Answer with the code only."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 2820,
+      "body": {
+        "id": "gen-1796341372-x4ocka6JD6EnwZ84WAWK",
+        "object": "chat.completion",
+        "created": 1796341372,
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Claude Platform on AWS",
+        "system_fingerprint": null,
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "logprobs": null,
+            "finish_reason": "length",
+            "native_finish_reason": "max_tokens",
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": null,
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "signature": "CAQSuQYKEAgUGAI4AUIIdGhpbmtpbmcSDIeZFK3lNMovNWBf3hoMWI/n4DQ/69F2F7JNIjAdo/NclsFvnUvD1bzECNn5l/2aWZGF/BoHK9svjoLIRzzVl62UaN3YDofJeAHnQ3Aq1gV7eaKXQ2MKMucBt0r7TdbPWDhCOo+IU9ls3Utd51tvzOnS3KEg6z5JyjpIvWFXsca3F9ARTb0KRceUNOsKgv8ySiBniQWgHPtQgIVPywCT/L++KibXZvkECI9XXHA1pF8raBm/Fq4owLTUUFAc8eImSBxf5Yp0Uy6Y/FUgmWcaY+oAzixdtWUt0/6jMhov9GVMMH9+l6MR4jpSvCuehlsZ8W8TOPGS4o5ZMJx/GEWW6NT2eFFniV5MvdaT/FYj51LN/Xs3g9xeYB7BBsFiXY9//YftxiUL/zZJwwk4fOIXqH15XkZLQ5s+tF4GdElT/hNS4cioL22bjaWbmBgo92ytDtICyEp9lIl6QtqtU1M+sQU0VZKwnK76ALzrlQAiqZJX9B1CXdr91ex7vKu4QkGwJabeAxBVPMxA1y+/6IdeWVEfhCAafuIF7YOi949aTkxDgYRkWf8EXi37Gl6PVXZTgoq2iczl41sv5v1Z/bCfG8Wx08DIpYSymKDbVxGZOf/zOfP2hX20qMRrXL7ECTGOpNoAwQHeEJLmNOyRjsHAsVVnV3Vp0t4Z62XPXc+B+T+npHcSFXPZkZ3ilo+49q/PgVSktlfbjXZGdimZK+n9/VaqKdEsEFqg4QEERTl1ZA71XsNwEOMzQSInI0Vvqx4XyycklDECi4yltZ0XLImTAOpJ2AI1qZ43wBqRIeWWPQ733pX3WhY9W48sqm6yY2HiDVR676HkDtOZNzsZvxSoFH6+IOXnprdj5xR+YgEjvTCQcI66YJuitBmyK3gZPiukWq1j/nnD4SGeyCt9DZqv/j8YYW28ufCRi3KsLnFlNTBJCs44P85Q11Y/PcRklcaN5ig6JU0ggU9rzs8fYutGGcuc6PygHWxztMY46PPDibYBsfg1TusObJjHqclZxP5rjgqSUfuD3ZRKmFFakUzXmWEJpY470Ia0vlY1lC1eRVlPYR8Y9IIYAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9",
+                  "format": "anthropic-claude-v1",
+                  "index": 0
+                }
+              ]
+            }
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 455,
+          "completion_tokens": 64,
+          "total_tokens": 519,
+          "cost": 0.0000775,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0000775,
+            "upstream_inference_prompt_cost": 0.0000455,
+            "upstream_inference_completions_cost": 0.000032
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 64,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.code",
+      "missing field: error.message",
+      "missing field: error.type"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: object",
+      "extra field: created",
+      "extra field: model",
+      "extra field: provider",
+      "extra field: system_fingerprint",
+      "extra field: service_tier",
+      "extra field: choices[].index",
+      "extra field: choices[].logprobs",
+      "extra field: choices[].finish_reason",
+      "extra field: choices[].native_finish_reason",
+      "extra field: choices[].message.role",
+      "extra field: choices[].message.content",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.reasoning",
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].signature",
+      "extra field: choices[].message.reasoning_details[].format",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: usage.prompt_tokens",
+      "extra field: usage.completion_tokens",
+      "extra field: usage.total_tokens",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.audio_tokens",
+      "extra field: usage.prompt_tokens_details.video_tokens",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.image_tokens",
+      "extra field: usage.completion_tokens_details.audio_tokens"
+    ],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

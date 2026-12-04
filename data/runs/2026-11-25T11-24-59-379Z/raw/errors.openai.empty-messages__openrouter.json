@@ -1,0 +1,47 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "messages": []
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 158,
+      "body": {
+        "error": {
+          "message": "Input required: specify \"prompt\" or \"messages\"",
+          "code": 400
+        },
+        "user_id": "user_37aipENdDpz78W1UsueZltgUQXx"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: error.type",
+      "missing field: error.param",
+      "type of error.code: string became number"
+    ],
+    "info": [
+      "extra field: user_id"
+    ],
+    "minor": []
+  }
+}

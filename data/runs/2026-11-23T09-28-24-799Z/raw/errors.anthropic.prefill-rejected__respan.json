@@ -1,0 +1,53 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Give me a JSON object with a key \"city\" set to Paris."
+          },
+          {
+            "role": "assistant",
+            "content": "{"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 8231,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_messages",
+          "message": "The messages in the request are not valid for this model. Check that there is at least one, that none is empty, and the roles and their order."
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: request_id"
+    ],
+    "info": []
+  }
+}

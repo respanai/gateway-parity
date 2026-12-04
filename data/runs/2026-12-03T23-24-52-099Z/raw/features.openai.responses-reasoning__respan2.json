@@ -1,0 +1,150 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gpt-5.4-mini",
+        "reasoning": {
+          "effort": "medium",
+          "summary": "auto"
+        },
+        "max_output_tokens": 4096,
+        "input": "What is 17 * 23? Answer with the number."
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1538,
+      "body": {
+        "created_at": 1796341222,
+        "instructions": null,
+        "max_output_tokens": 4096,
+        "metadata": {},
+        "parallel_tool_calls": true,
+        "previous_response_id": null,
+        "temperature": 1,
+        "tool_choice": "auto",
+        "tools": [],
+        "top_p": 0.98,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "presence_penalty": 0,
+        "prompt_cache_retention": "24h",
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "medium",
+          "mode": "standard",
+          "summary": "detailed"
+        },
+        "safety_identifier": "36253bba-bb22-40f9-9f83-c87baac9a833",
+        "service_tier": "default",
+        "store": true,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0,
+        "truncation": "disabled",
+        "id": "resp_02c7c5e9c063a87f006b11fde5c0e087d1afdfd29b248b28de",
+        "object": "response",
+        "model": "gpt-5.4-mini",
+        "status": "completed",
+        "completed_at": null,
+        "error": null,
+        "incomplete_details": null,
+        "output": [
+          {
+            "id": "rs_02c7c5e9c063a87f006b11fde610d487d18d8995695bde2480",
+            "type": "reasoning",
+            "summary": [],
+            "content": [],
+            "encrypted_content": "gAAAAABrEf3mMtiiWqUTS9XM76RRntCK9nzE_H6Vqpo3bIenQaeJlCNMn59MlI8Mbi9i9e8GVNsxz_qGS4PriL0Aw24uD2TJVXj2v4m-a8ZEM6pyzt4M8T-nuT6YXAXX7B8iGdELxjSrKYiq59C1aEP7lqZab_X4BNBnf7wnUGaxgs7gusli8FyR6YbKhhh1pAU4f34tYFmgbRnHSmT5kgNhTx5GY1LxE5PALL_piZUZHiQbDc-jo0okSueP6EvUJ0IlnHULnxeE3Xefbv786PTbRNY_oypnBgFHlMrbLVxa5iMN2_3dhf1tCyVZGjHBTxpPgykmc5FJ24hpzfDzLSBv6xYzzW9L0QYMdR0BWOVaK3VKs8JnylOxPjil9JEHzKSz6KeFrfuxom4n6lZbYYpIU4wd_dikmChzNOXBa4rrJC4R4_EeXt7zaEI9fKNhanufgyVtsWviBdUab8CCdqZUeG7IOxxjlHq5XNCpslpSJFT0yek9dPIMVDu-ztNjMOhf2iaRA0v5ePeke7JEAD_rKwQjNFg_NI1eIFcSPhoOqXzNwzEhhZXpdPEiG0EXP2U0UV5o-q_yOxVx3gHhLQLTwwX4Rcr1Id5y1XDbJ7gQoQn46wMMFwUXrBjtoo61HRD3qfvmIL3OZS-jS5P_wg4uyAucD5Q5kjrHtBe5y7bZx-SvKLKS0ZzpduRjFD15w2t7TsojQtCsEoFbdzVr2R7haA7lyP9WGwb2kjiZXAVMyvhiI4_hmWtC9uxzv-cZilvonmaYueDJOoGBQjCXT0NQ2Wb751ybFCLG1qB2MNJpJJGDL12O-rS3yAC13hubalOHf5FPA3Myblxnj2nwDDrfhCfTPv2nwUAZLeQiecQsAZ_t9X6OvZQF4wTfbyo3pGU5IZplm6yPYgaVYH057UN9iHIJ_515w_4P7x2FHCMA882qXNxswA3ccyRmerVt9Bq4_12K6xZrffd_7ylaqMsz_LxmGKdNoo5v-lETptx27yMlEoMqnjbTQbXHTq3zXLm03BtjHfCnoQvfWr7bkvd6SG_J5L1LTNcqaub2d1NAzdiA1B69MqbCtPbRqZvG0BYptxn6w9lFKwh4Hrwtg4LPQedBayBV-npYio9Jk3EtSuKRlNfaM3BAdh1Ptuzvs6PDYhtiFA2trQDg7vTF3BF_Vb39U8dH0RrsYFwqHGIXbU1lIdW6e386BlRAlq1I1C5SDetc2dETTZuOwDGLDL4_hyZQXw-mmvqxEbxo6Q1_GaqALxdPRy97gfYymWBz54MiXogYjJUgslhH-1Sf6TA1tJdEJZVfKTFC20bWjNzzN-SmurrEe9ZOxC8DCY-DWy0WL978wME_M33sTKCtmTg2Cqjgcnj178Hp_xqjd2oLy3b1R6V56cweL8buGOXkwfheudS3VGVQ3ly-ud8roUyfgcNDWLE-FZwh-1VVkg7G2Ba0lxW9jLemu5x2xXEpdBJVTvm3XZK5m5K6Zp1emnPuzBoxP5wiy8KBrQMY8SOWYf8fFAekz3MjEa_cfFuy5PMLQGC6TUgxHOWDmrOMHQV9uYvAbTEyKQKDn3KSCue5loZtbLLt56MwL57E3XBYd_8aVmRGIPIrWCmVgSyUql_RuldMWpwJd1hK_LUMIo7pnaFHLjl2dK7-8nku10FGHv43L3dBhOdxWQYry_c8nWSGXIiCxR4teOA1PpqttALXAkMFCpUMwJmRSYOKnToHqozS2YiF4Oib6IuwR8lztVe7sgfF1ok1OemqdfM8Ma9nm9G0VJ7x8UurnG5iO2zU3fFB80p7JX9WgTNBM8ZlHEIfXqOMentzth6o09wPVpe5qeA750wiYKiONEKV2jt5tNJMJVXDo1RBsh2tQ0lsqO0vzGxFeEVJ542JN6Gq8rh6qrDK-uH2CDqakPYBdTKKyZMvvmXjnp0taUa4XMuEBWvYbktNVxEHpNiMkb1a3OKqKt6FOrCfns8tkoQ-6dGPw8IV49MQhOLdFGPsQG9isK19tHRfQK_3vMz_CZA8GEe1b02htQZW87LwjRmjkYw7hMkGDtr0DC44SyBaOXXt3NJW0IHn5icKBFpQc2Ncv3HQGhfw-kx7zP7q758KU_IujN1yzqjJQw57TeOfzunG28X2jp6LFjYS34xtEdKXRXL3Mr25RpLGtnpdYCrfKJ5aUeNKLDZZJu5u1kzu7O35nSEiX8HDzFvv-0b2_ELLAXlKf0Pt423f91agDSVTei3G_Q0mlDBfbaY0a6AjYlXvrbJmlCv1inQMqr8uHcPwI_aYxVvOWcBATCSwkn9mp9Wkqn6LiCAEvsBYSa0fOBabamtXkXra6NnW3jsoFZYPhSK-8heiix5yKCsdk_DrFG63QhlHf1PN3J-9DY1l65Z2AeXdNc_TOwRqlEZ5A7LjAp3rkhp-Hq5LTt9dU2mCzdQIFB7wc9N5Hh3RvcDxx3dC-yKD8v1QvzGZBUpuqsnwo0oM4PwJ_qZ3rJnfqDWue0-YHjVVY0J-pSQnVRGx6I-VkhBeRCnos8ab6kfBp-JC0V-JJHYQGGYBdpoPUOSwpzcUufcG2Wfjsfh5CkkQMrgDecehQ8Gvp8QnsM4rZKRXzbvDftlnfaqopTX06lvx1pg7xEQIy99MC2BC1Ia0i8r3t-Ov1ijg67ZlqxyNWnvR_UWGZGioEkWK__8="
+          },
+          {
+            "id": "msg_02c7c5e9c063a87f006b11fde6b8ac87d1aa1454a8698c8cd4",
+            "type": "message",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "391",
+                "annotations": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "usage": {
+          "input_tokens": 19,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            }
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 16
+          },
+          "total_tokens": 42
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing empty field: access_programs",
+      "missing empty field: input_transformations[]",
+      "missing empty field: max_tool_calls",
+      "missing empty field: moderation",
+      "missing empty field: output[].content[].logprobs[]",
+      "missing empty field: prompt_cache_key",
+      "missing empty field: user"
+    ]
+  }
+}

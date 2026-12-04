@@ -1,0 +1,290 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": true,
+        "max_output_tokens": 256,
+        "input": "Remember the code word \"aurora\". Reply with OK."
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "previous_response_id": "gen_01M83W6CBT17NMTX31A34134J4",
+        "max_output_tokens": 256,
+        "input": "What was the code word? One word."
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1324,
+      "body": {
+        "id": "gen_01M83W6CBT17NMTX31A34134J4",
+        "object": "response",
+        "created_at": 1795426563,
+        "status": "completed",
+        "completed_at": 1795426563,
+        "incomplete_details": null,
+        "error": null,
+        "output": [
+          {
+            "type": "message",
+            "id": "msg_1795426563116_aruhzpgy4lt",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "OK",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "usage": {
+          "input_tokens": 18,
+          "output_tokens": 5,
+          "total_tokens": 23,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "model": "openai/gpt-5.4-mini",
+        "instructions": null,
+        "previous_response_id": null,
+        "temperature": 1,
+        "top_p": 1,
+        "max_output_tokens": 256,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "tools": [],
+        "tool_choice": "auto",
+        "parallel_tool_calls": true,
+        "max_tool_calls": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "truncation": "disabled",
+        "reasoning": null,
+        "store": false,
+        "background": false,
+        "service_tier": "default",
+        "metadata": {},
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": null,
+        "provider_metadata": {
+          "openai": {
+            "responseId": "resp_0da2c313fd11055b016b0409029a2487d1902539359c9f2bba",
+            "serviceTier": "default",
+            "reasoningContext": "current_turn"
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "openai/gpt-5.4-mini",
+              "resolvedProvider": "openai",
+              "fallbacksAvailable": [
+                "azure"
+              ],
+              "canonicalSlug": "openai/gpt-5.4-mini",
+              "finalProvider": "openai",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "openai/gpt-5.4-mini",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "openai",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1795426562519,
+                      "endTime": 1795426563115,
+                      "providerRequestId": "req_6d5ee65e422d4e10a6c59347d905f483",
+                      "statusCode": 200,
+                      "providerResponseId": "resp_0da2c313fd11055b016b0409029a2487d1902539359c9f2bba"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "cd5992645b574dbf8a6986333ba95f71",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.000036",
+            "marketCost": "0.000036",
+            "surchargeCost": "0",
+            "gatewayCost": "0.000036",
+            "inferenceCost": "0.000036",
+            "inputInferenceCost": "0.0000135",
+            "outputInferenceCost": "0.0000225",
+            "generationId": "gen_01M83W6CBT17NMTX31A34134J4"
+          }
+        }
+      }
+    },
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1718,
+      "body": {
+        "error": {
+          "message": "Invalid 'previous_response_id': 'gen_01M83W6CBT17NMTX31A34134J4'. Expected an ID that begins with 'resp'.",
+          "type": "AI_APICallError",
+          "param": {
+            "error": "Invalid 'previous_response_id': 'gen_01M83W6CBT17NMTX31A34134J4'. Expected an ID that begins with 'resp'.",
+            "statusCode": 400,
+            "name": "AI_APICallError",
+            "message": "Invalid 'previous_response_id': 'gen_01M83W6CBT17NMTX31A34134J4'. Expected an ID that begins with 'resp'.",
+            "isRetryable": false,
+            "type": "AI_APICallError"
+          }
+        },
+        "providerMetadata": {
+          "gateway": {
+            "routing": {
+              "originalModelId": "openai/gpt-5.4-mini",
+              "resolvedProvider": "openai",
+              "fallbacksAvailable": [
+                "azure"
+              ],
+              "canonicalSlug": "openai/gpt-5.4-mini",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "openai/gpt-5.4-mini",
+                  "success": false,
+                  "providerAttemptCount": 2,
+                  "providerAttempts": [
+                    {
+                      "provider": "openai",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "Invalid 'previous_response_id': 'gen_01M83W6CBT17NMTX31A34134J4'. Expected an ID that begins with 'resp'.",
+                      "startTime": 1795426563729,
+                      "endTime": 1795426564052,
+                      "providerRequestId": "req_90f11e6ed32b46d0a098d468c4f71158",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "azure",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "Invalid 'previous_response_id': 'gen_01M83W6CBT17NMTX31A34134J4'. Expected an ID that begins with 'resp'.",
+                      "startTime": 1795426564163,
+                      "endTime": 1795426564825,
+                      "providerRequestId": "e4cb0cbc-6c6d-4d3f-b475-42f44a5dc888",
+                      "statusCode": 400
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 2,
+              "clientSessionId": "8341a1fe0d49fc7c9ce7174dc37e5da4",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "generationId": "gen_01M83W6D6HH3HVN9CA25R93JNV"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "turn 1: missing field: billing.payer",
+      "turn 1: missing field: image.context_compression",
+      "turn 1: missing field: reasoning.context",
+      "turn 1: missing field: reasoning.effort",
+      "turn 1: missing field: reasoning.mode",
+      "turn 1: missing field: text.verbosity",
+      "turn 1: missing field: tool_usage.image_gen.input_tokens",
+      "turn 1: missing field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 1: missing field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 1: missing field: tool_usage.image_gen.output_tokens",
+      "turn 1: missing field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 1: missing field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 1: missing field: tool_usage.image_gen.total_tokens",
+      "turn 1: missing field: tool_usage.web_search.num_requests",
+      "turn 1: missing field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 1: missing field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 2: provider accepted (200), gateway rejected (400)"
+    ],
+    "info": [
+      "turn 1: extra field: provider_metadata.openai.responseId",
+      "turn 1: extra field: provider_metadata.openai.serviceTier",
+      "turn 1: extra field: provider_metadata.openai.reasoningContext",
+      "turn 1: extra field: provider_metadata.gateway.routing.originalModelId",
+      "turn 1: extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "turn 1: extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 1: extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "turn 1: extra field: provider_metadata.gateway.routing.finalProvider",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 1: extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.clientSessionId",
+      "turn 1: extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 1: extra field: provider_metadata.gateway.cost",
+      "turn 1: extra field: provider_metadata.gateway.marketCost",
+      "turn 1: extra field: provider_metadata.gateway.surchargeCost",
+      "turn 1: extra field: provider_metadata.gateway.gatewayCost",
+      "turn 1: extra field: provider_metadata.gateway.inferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.inputInferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.outputInferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.generationId"
+    ],
+    "minor": [
+      "turn 1: missing empty field: access_programs",
+      "turn 1: missing empty field: input_transformations[]",
+      "turn 1: missing empty field: moderation",
+      "turn 1: missing empty field: reasoning.summary",
+      "turn 1: missing empty field: user"
+    ]
+  }
+}

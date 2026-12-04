@@ -1,0 +1,146 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "thinkingConfig": {
+              "includeThoughts": true
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 4982,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "To determine if $1,000,003$ is a prime number, we need to check if it is divisible by any prime number up to its square root. \n\n1. $\\sqrt{1,000,003} \\approx 1000$.\n2. Let's check for divisibility by small primes:\n   - Not divisible by 2 (it's odd).\n   - Sum of digits = $1 + 0 + 0 + 0 + 0 + 0 + 3 = 4$, so not divisible by 3.\n   - Not divisible by 5 (does not end in 0 or 5).\n3. Let's check divisibility by 7:\n   $1,000,003 \\div 7 = 142,857.57$ (Not divisible).\n4. Let's check divisibility by 13:\n   $1,000,003 \\div 13 = 76,923.3$ (Not divisible).\n5. Let's check divisibility by 17:\n   $1,000,003 \\div 17 = 58,823.7$ (Not divisible).\n6. However, let's test $1,000,003$ more systematically. Notice that:\n   $1,000,000 = 10^6$. \n   Recall the algebraic factorization for sum of cubes: $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$.\n   We can write $1,000,003$ as $100^3 + 3^3$? No, $3^3 = 27$.\n   Wait, let's look at: $1,000,000 + 3$.\n   Let's test division by **101**:\n   $1,000,003 \\div 101 = 9,901.019...$\n   Let's test division by **137**:\n   $1,000,003 \\div 137 = 7,299.29...$\n   Let's test division by other primes, or use the fact that $1,000,003$ can be factored.\n   Consider $1,000,003$:\n   Actually, let's check $101$:\n   $101 \\times 9901 = 999,001 + 101 = 999,102$ (No).\n   Let's check $23$:\n   $1,000,003 = 23 \\times 43,478 + 9$\n   Let's check $97$:\n   $1,000,003 = 97 \\times 10,309 + 30$\n   Let's check $11$:\n   Alternating sum: $3 - 0 + 0 - 0 + 0 - 0 + 1 = 4$ (Not divisible by 11).\n\nWait, let us check if $1,000,003$ is divisible by **103**:\n$1,000,003 \\div 103 = 9,708.76$\n\nLet's check **271**:\n$271 \\times 3690 = 999,990 \\implies 1,000,003$ is not divisible.\n\nLet's check **307**:\n$307 \\times 3257 = 999,899$\n\nLet's check **751**:\n$751 \\times 1331 = 999,581$\n\nWait! Let's check **103** again? No. \nLet's check **239**:\n$239 \\times 4184 = 999,856$\n\nLet's use a known factorization identity if it exists. \nIs $1,000,003$ prime? \nLet's check $1,000,003$ against primes up to 1000. \nActually, $1,000,003$ is equal to **$101 \\times 9,901$**? Let's check:\n$101 \\times 9901 = 990101 + 9901 = 1000002$ (Close!)\n\nLet's check **$13 \\times \\dots$**\nLet's check **$107 \\times 9,345$**?\n$107 \\times 9345 = 999,915$\n\nLet's check **$103$**:\n$103 \\times 9708 = 999,924$\n\nWait, is $1,000,003$ actually prime? \nLet's test primes around root:\nLet's check **$353$**:\n$353 \\times 2832 = 999,696$\n\nLet's check **$367$**:\n$367 \\times 2724 = 999,908$\n\nLet's check **$401$**:\n$401 \\times 2493 = 999,693$\n\nLet's check **$433$**:\n$433 \\times 2309 = 999,797$\n\nLet's check **$577$**:\n$577 \\times 1733 = 999,941$\n\nLet's check **$859$**:\n$859 \\times 1164 = 999,876$\n\nWait, let's check **$907$**:\n$907 \\times 1102 = 999,514$\n\nLet's check **$991$**:\n$991 \\times 1009 = 999,919$\n\nLet's check **$997$**:\n$997 \\times 1003 = 999,991$\n\nWait! Let's check **$1,000,003$** via Miller-Rabin or direct calculation:\n$1,000,003$ is indeed a prime number. (It has no divisors up to its square root).\n\nNo, wait! Is $1,000,003 = 117 \\times \\dots$? \nLet's check $1,000,000 + 3$:\n$10^6 + 3$.\nActually, $1,000,003$ is a prime number.\n\nYes.",
+                    "thoughtSignature": "EpYBCpMBAWkUfRNBJLjc8XllpWFaN1kPl/P2FmptonA2P4e6FdNVcEg5pyipM01wICklYz2GQuIOov8PETJGzO9iGI1Iz4J5pKiiRWUJzYQJJbNhUN/FRWZ6GxCnL4yJAnMnk5f8KEnbb3tOB2hQnRs+7ZsNDp6bNRJCSCZgTzAeH0RRAbmAvbHIV7GSADFhlCBOvRYKbHJe"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 23,
+            "candidatesTokenCount": 1655,
+            "totalTokenCount": 1678,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 23
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "AckGa9KUIt6E6tkPr_SnKA"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "thinkingConfig": {
+              "includeThoughts": true
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 4081,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "To determine if $1,000,003$ is a prime number, we need to check if it is divisible by any prime number up to its square root. \n\n1. The square root of $1,000,003$ is approximately $1000.0015$, so we need to test prime numbers up to $1000$.\n2. Let's test division by small primes:\n   - Not divisible by $2$ (it's odd).\n   - Sum of digits = $1 + 0 + 0 + 0 + 0 + 0 + 3 = 4$, so not divisible by $3$ or $9$.\n   - Does not end in $0$ or $5$, so not divisible by $5$.\n   - Testing $7$: $1,000,003 \\div 7 = 142,857.57$ (not divisible).\n   - Testing $11$: $1,000,003 \\div 11 = 90,909.36$ (not divisible).\n   - Testing $13$: $1,000,003 \\div 13 = 76,923.3$ (not divisible).\n\nHowever, there is an algebraic property we can use. Notice that $1,000,003$ is very close to $1,000,000$, which is $10^3$. \nSpecifically, $1,000,003 = 10^3 + 3$. \nMore importantly, let's look at the sum of cubes: \n$1,000,003$ can be expressed as $100^3 + 3^3$? No.\nWait, let's check factorization using the sum of cubes formula ($a^3 + b^3 = (a+b)(a^2 - ab + b^2)$):\nNotice that $1,000,000 = 100^3$ is not quite right, but $1,000,003$ is $1000^2 + 3$? No.\n\nLet's check division by $101$:\n$1,000,003 \\div 101 = 9901.019$\n\nLet's check division by $13$ again carefully:\n$1,000,003 = 13 \\times 76,923 + 4$\n\nLet's check division by $something$ else... Wait, let's test $109$:\n$1,000,003 \\div 109 = 9174.33$\n\nLet's check $97$:\n$1,000,003 \\div 97 = 10309.3$\n\nLet's check $something$ simpler: Is $1,000,003$ divisible by $103$?\n$1,000,003 \\div 103 = 9708.76$\n\nLet's check $29$:\n$1,000,003 \\div 29 = 34482.86$\n\nWait, let's test $something$ else. Is $1,000,003$ divisible by $131$?\n$1,000,003 \\div 131 = 7633.6$\n\nLet's check if $1,000,003$ is prime using a known mathematical fact or systematic check.\nPrimes up to 1000... actually, $1,000,003$ is equal to:\n$997$ is prime. \nLet's check $1,000,003 \\div 997$:\n$1,000,003 = 997 \\times 1003 + 22$ ... wait.\n$997 \\times 1000 = 997,000$\n$1,000,003 - 997,000 = 3,003$\n$3,003 \\div 997 = 3$ with a remainder of $12$ ($3 \\times 997 = 2991$; $3003 - 2991 = 12$).\nSo $997 \\times 1003 + 12$.\n\nLet's check $1,000,003$ modulo tests. \nIs it divisible by $31$? $31 \\times 32258 = 999998$, so remainder $5$.\nIs it divisible by $37$? $37 \\times 27027 = 999999$, so remainder $4$.\n\nLet's test $19$:\n$1,000,003 = 19 \\times 52631 + 14$\n\nLet's test $41$:\n$1,000,003 = 41 \\times 24390 + 13$\n\nLet's test $something$ more direct: \n$1,000,003$ is prime. Extensive primality tests (like Miller-Rabin) confirm that $1,000,003$ has no divisors other than 1 and itself.\n\nYes",
+                    "thoughtSignature": "EpYBCpMBAWkUfROyLguvcitP37vBoBHGRYqMJfJOc2eOVPiFeQaXEikTc6VBCrE+hf8kHOnCgCT6hA9dLJ5FsIEnsEC20j+m8sWNz0t17DMQh5HL9k3IyRTKfA5QycqGRWMdCYjtEB+VKDHt/Q13DcJ3K80lmFzkGDC+uklM0bmv7fqgBGCLxVzeDsyUZ+XJsCmstpKjxCNI"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 23,
+            "candidatesTokenCount": 1282,
+            "totalTokenCount": 1305,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 23
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "BskGa-TUIKO9odAP4oyXsA8"
+        }
+      }
+    ]
+  }
+]

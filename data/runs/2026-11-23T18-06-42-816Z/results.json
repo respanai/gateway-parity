@@ -1,0 +1,1806 @@
+{
+  "runId": "2026-11-23T18-06-42-816Z",
+  "cases": [
+    "limits.openai.image-1mb",
+    "limits.openai.image-4mb",
+    "limits.openai.image-10mb",
+    "limits.openai.image-20mb",
+    "limits.openai.image-40mb",
+    "limits.anthropic.image-1mb",
+    "limits.anthropic.image-4mb",
+    "limits.anthropic.image-10mb",
+    "limits.anthropic.image-20mb",
+    "limits.anthropic.image-40mb",
+    "limits.gemini.image-1mb",
+    "limits.gemini.image-4mb",
+    "limits.gemini.image-10mb",
+    "limits.gemini.image-20mb",
+    "limits.gemini.image-40mb"
+  ],
+  "results": [
+    {
+      "gateway": "respan",
+      "case": "limits.openai.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.openai.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider",
+        "extra field: choices[].logprobs",
+        "extra field: choices[].native_finish_reason",
+        "extra field: choices[].message.reasoning",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.openai.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].message.phase",
+        "extra field: choices[].message.provider_metadata.openai.responseId",
+        "extra field: choices[].message.provider_metadata.openai.serviceTier",
+        "extra field: choices[].message.provider_metadata.openai.reasoningContext",
+        "extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+        "extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+        "extra field: choices[].message.provider_metadata.gateway.cost",
+        "extra field: choices[].message.provider_metadata.gateway.marketCost",
+        "extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+        "extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+        "extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.generationId",
+        "extra field: choices[].logprobs",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens",
+        "extra field: usage.cache_creation_input_tokens",
+        "extra field: usage.market_cost",
+        "extra field: usage.gateway_cost",
+        "extra field: generationId"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.openai.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].provider_specific_fields"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.openai.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].logprobs",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.tool_usage.web_search.num_requests",
+        "extra field: extra_fields.request_type",
+        "extra field: extra_fields.routing_info.provider",
+        "extra field: extra_fields.routing_info.model",
+        "extra field: extra_fields.routing_info.key",
+        "extra field: extra_fields.routing_info.requested_provider",
+        "extra field: extra_fields.routing_info.requested_model",
+        "extra field: extra_fields.provider",
+        "extra field: extra_fields.original_model_requested",
+        "extra field: extra_fields.resolved_model_used",
+        "extra field: extra_fields.latency",
+        "extra field: extra_fields.upstream_latency",
+        "extra field: extra_fields.chunk_index",
+        "extra field: extra_fields.converted_request_type",
+        "extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+        "extra field: extra_fields.provider_response_headers.Cf-Ray",
+        "extra field: extra_fields.provider_response_headers.Openai-Organization",
+        "extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+        "extra field: extra_fields.provider_response_headers.Openai-Project",
+        "extra field: extra_fields.provider_response_headers.Openai-Version",
+        "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Request-Id"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: usage.completion_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.openai.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.openai.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider",
+        "extra field: choices[].logprobs",
+        "extra field: choices[].native_finish_reason",
+        "extra field: choices[].message.reasoning",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.openai.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].message.phase",
+        "extra field: choices[].message.provider_metadata.openai.responseId",
+        "extra field: choices[].message.provider_metadata.openai.serviceTier",
+        "extra field: choices[].message.provider_metadata.openai.reasoningContext",
+        "extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+        "extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+        "extra field: choices[].message.provider_metadata.gateway.cost",
+        "extra field: choices[].message.provider_metadata.gateway.marketCost",
+        "extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+        "extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+        "extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.generationId",
+        "extra field: choices[].logprobs",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens",
+        "extra field: usage.cache_creation_input_tokens",
+        "extra field: usage.market_cost",
+        "extra field: usage.gateway_cost",
+        "extra field: generationId"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.openai.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].provider_specific_fields"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.openai.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].logprobs",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.tool_usage.web_search.num_requests",
+        "extra field: extra_fields.request_type",
+        "extra field: extra_fields.routing_info.provider",
+        "extra field: extra_fields.routing_info.model",
+        "extra field: extra_fields.routing_info.key",
+        "extra field: extra_fields.routing_info.requested_provider",
+        "extra field: extra_fields.routing_info.requested_model",
+        "extra field: extra_fields.provider",
+        "extra field: extra_fields.original_model_requested",
+        "extra field: extra_fields.resolved_model_used",
+        "extra field: extra_fields.latency",
+        "extra field: extra_fields.upstream_latency",
+        "extra field: extra_fields.chunk_index",
+        "extra field: extra_fields.converted_request_type",
+        "extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+        "extra field: extra_fields.provider_response_headers.Cf-Ray",
+        "extra field: extra_fields.provider_response_headers.Openai-Organization",
+        "extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+        "extra field: extra_fields.provider_response_headers.Openai-Project",
+        "extra field: extra_fields.provider_response_headers.Openai-Version",
+        "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Request-Id"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: usage.completion_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.openai.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.openai.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider",
+        "extra field: choices[].logprobs",
+        "extra field: choices[].native_finish_reason",
+        "extra field: choices[].message.reasoning",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.openai.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].message.phase",
+        "extra field: choices[].message.provider_metadata.openai.responseId",
+        "extra field: choices[].message.provider_metadata.openai.serviceTier",
+        "extra field: choices[].message.provider_metadata.openai.reasoningContext",
+        "extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+        "extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+        "extra field: choices[].message.provider_metadata.gateway.cost",
+        "extra field: choices[].message.provider_metadata.gateway.marketCost",
+        "extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+        "extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+        "extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.generationId",
+        "extra field: choices[].logprobs",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens",
+        "extra field: usage.cache_creation_input_tokens",
+        "extra field: usage.market_cost",
+        "extra field: usage.gateway_cost",
+        "extra field: generationId"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.openai.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].provider_specific_fields"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.openai.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].logprobs",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.tool_usage.web_search.num_requests",
+        "extra field: extra_fields.request_type",
+        "extra field: extra_fields.routing_info.provider",
+        "extra field: extra_fields.routing_info.model",
+        "extra field: extra_fields.routing_info.key",
+        "extra field: extra_fields.routing_info.requested_provider",
+        "extra field: extra_fields.routing_info.requested_model",
+        "extra field: extra_fields.provider",
+        "extra field: extra_fields.original_model_requested",
+        "extra field: extra_fields.resolved_model_used",
+        "extra field: extra_fields.latency",
+        "extra field: extra_fields.upstream_latency",
+        "extra field: extra_fields.chunk_index",
+        "extra field: extra_fields.converted_request_type",
+        "extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+        "extra field: extra_fields.provider_response_headers.Cf-Ray",
+        "extra field: extra_fields.provider_response_headers.Openai-Organization",
+        "extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+        "extra field: extra_fields.provider_response_headers.Openai-Project",
+        "extra field: extra_fields.provider_response_headers.Openai-Version",
+        "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Request-Id"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: usage.completion_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.openai.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.openai.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider",
+        "extra field: choices[].logprobs",
+        "extra field: choices[].native_finish_reason",
+        "extra field: choices[].message.reasoning",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.openai.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].message.phase",
+        "extra field: choices[].message.provider_metadata.openai.responseId",
+        "extra field: choices[].message.provider_metadata.openai.serviceTier",
+        "extra field: choices[].message.provider_metadata.openai.reasoningContext",
+        "extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+        "extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+        "extra field: choices[].message.provider_metadata.gateway.cost",
+        "extra field: choices[].message.provider_metadata.gateway.marketCost",
+        "extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+        "extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+        "extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.generationId",
+        "extra field: choices[].logprobs",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens",
+        "extra field: usage.cache_creation_input_tokens",
+        "extra field: usage.market_cost",
+        "extra field: usage.gateway_cost",
+        "extra field: generationId"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.openai.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].provider_specific_fields"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.openai.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].logprobs",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.tool_usage.web_search.num_requests",
+        "extra field: extra_fields.request_type",
+        "extra field: extra_fields.routing_info.provider",
+        "extra field: extra_fields.routing_info.model",
+        "extra field: extra_fields.routing_info.key",
+        "extra field: extra_fields.routing_info.requested_provider",
+        "extra field: extra_fields.routing_info.requested_model",
+        "extra field: extra_fields.provider",
+        "extra field: extra_fields.original_model_requested",
+        "extra field: extra_fields.resolved_model_used",
+        "extra field: extra_fields.latency",
+        "extra field: extra_fields.upstream_latency",
+        "extra field: extra_fields.chunk_index",
+        "extra field: extra_fields.converted_request_type",
+        "extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+        "extra field: extra_fields.provider_response_headers.Cf-Ray",
+        "extra field: extra_fields.provider_response_headers.Openai-Organization",
+        "extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+        "extra field: extra_fields.provider_response_headers.Openai-Project",
+        "extra field: extra_fields.provider_response_headers.Openai-Version",
+        "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Request-Id"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: usage.completion_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.openai.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.openai.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider",
+        "extra field: choices[].logprobs",
+        "extra field: choices[].native_finish_reason",
+        "extra field: choices[].message.reasoning",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.openai.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].message.phase",
+        "extra field: choices[].message.provider_metadata.openai.responseId",
+        "extra field: choices[].message.provider_metadata.openai.serviceTier",
+        "extra field: choices[].message.provider_metadata.openai.reasoningContext",
+        "extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+        "extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+        "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+        "extra field: choices[].message.provider_metadata.gateway.cost",
+        "extra field: choices[].message.provider_metadata.gateway.marketCost",
+        "extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+        "extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+        "extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+        "extra field: choices[].message.provider_metadata.gateway.generationId",
+        "extra field: choices[].logprobs",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens",
+        "extra field: usage.cache_creation_input_tokens",
+        "extra field: usage.market_cost",
+        "extra field: usage.gateway_cost",
+        "extra field: generationId"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.openai.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].provider_specific_fields"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.openai.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].logprobs",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.tool_usage.web_search.num_requests",
+        "extra field: extra_fields.request_type",
+        "extra field: extra_fields.routing_info.provider",
+        "extra field: extra_fields.routing_info.model",
+        "extra field: extra_fields.routing_info.key",
+        "extra field: extra_fields.routing_info.requested_provider",
+        "extra field: extra_fields.routing_info.requested_model",
+        "extra field: extra_fields.provider",
+        "extra field: extra_fields.original_model_requested",
+        "extra field: extra_fields.resolved_model_used",
+        "extra field: extra_fields.latency",
+        "extra field: extra_fields.upstream_latency",
+        "extra field: extra_fields.chunk_index",
+        "extra field: extra_fields.converted_request_type",
+        "extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+        "extra field: extra_fields.provider_response_headers.Cf-Ray",
+        "extra field: extra_fields.provider_response_headers.Openai-Organization",
+        "extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+        "extra field: extra_fields.provider_response_headers.Openai-Project",
+        "extra field: extra_fields.provider_response_headers.Openai-Version",
+        "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Input-Images",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+        "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+        "extra field: extra_fields.provider_response_headers.X-Request-Id"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: usage.completion_tokens_details.audio_tokens",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing empty field: usage.cache_creation_input_tokens",
+        "missing empty field: usage.cache_read_input_tokens",
+        "missing empty field: usage.output_tokens_details.thinking_tokens",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: content[].citations[]",
+        "extra field: usage.server_tool_use",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: context_management",
+        "extra field: provider"
+      ],
+      "minor": [
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider_metadata.anthropic.usage.input_tokens",
+        "extra field: provider_metadata.anthropic.usage.output_tokens",
+        "extra field: provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_read_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.service_tier",
+        "extra field: provider_metadata.anthropic.usage.inference_geo",
+        "extra field: provider_metadata.anthropic.usage.speed",
+        "extra field: provider_metadata.anthropic.cacheCreationInputTokens",
+        "extra field: provider_metadata.anthropic.stopSequence",
+        "extra field: provider_metadata.anthropic.iterations",
+        "extra field: provider_metadata.anthropic.container",
+        "extra field: provider_metadata.anthropic.contextManagement",
+        "extra field: provider_metadata.gateway.routing.originalModelId",
+        "extra field: provider_metadata.gateway.routing.resolvedProvider",
+        "extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: provider_metadata.gateway.routing.canonicalSlug",
+        "extra field: provider_metadata.gateway.routing.finalProvider",
+        "extra field: provider_metadata.gateway.routing.modelAttemptCount",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+        "extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: provider_metadata.gateway.routing.clientSessionId",
+        "extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+        "extra field: provider_metadata.gateway.cost",
+        "extra field: provider_metadata.gateway.marketCost",
+        "extra field: provider_metadata.gateway.surchargeCost",
+        "extra field: provider_metadata.gateway.gatewayCost",
+        "extra field: provider_metadata.gateway.inferenceCost",
+        "extra field: provider_metadata.gateway.inputInferenceCost",
+        "extra field: provider_metadata.gateway.outputInferenceCost",
+        "extra field: provider_metadata.gateway.generationId"
+      ],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing metadata: usage.inference_geo",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing metadata: usage.inference_geo",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing empty field: usage.cache_creation_input_tokens",
+        "missing empty field: usage.cache_read_input_tokens",
+        "missing empty field: usage.output_tokens_details.thinking_tokens",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: content[].citations[]",
+        "extra field: usage.server_tool_use",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: context_management",
+        "extra field: provider"
+      ],
+      "minor": [
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider_metadata.anthropic.usage.input_tokens",
+        "extra field: provider_metadata.anthropic.usage.output_tokens",
+        "extra field: provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_read_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.service_tier",
+        "extra field: provider_metadata.anthropic.usage.inference_geo",
+        "extra field: provider_metadata.anthropic.usage.speed",
+        "extra field: provider_metadata.anthropic.cacheCreationInputTokens",
+        "extra field: provider_metadata.anthropic.stopSequence",
+        "extra field: provider_metadata.anthropic.iterations",
+        "extra field: provider_metadata.anthropic.container",
+        "extra field: provider_metadata.anthropic.contextManagement",
+        "extra field: provider_metadata.gateway.routing.originalModelId",
+        "extra field: provider_metadata.gateway.routing.resolvedProvider",
+        "extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: provider_metadata.gateway.routing.canonicalSlug",
+        "extra field: provider_metadata.gateway.routing.finalProvider",
+        "extra field: provider_metadata.gateway.routing.modelAttemptCount",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+        "extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: provider_metadata.gateway.routing.affinity.pinned",
+        "extra field: provider_metadata.gateway.routing.affinity.pinnedProvider",
+        "extra field: provider_metadata.gateway.routing.clientSessionId",
+        "extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+        "extra field: provider_metadata.gateway.cost",
+        "extra field: provider_metadata.gateway.marketCost",
+        "extra field: provider_metadata.gateway.surchargeCost",
+        "extra field: provider_metadata.gateway.gatewayCost",
+        "extra field: provider_metadata.gateway.inferenceCost",
+        "extra field: provider_metadata.gateway.inputInferenceCost",
+        "extra field: provider_metadata.gateway.outputInferenceCost",
+        "extra field: provider_metadata.gateway.generationId"
+      ],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing metadata: usage.inference_geo",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing metadata: usage.inference_geo",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "transport error: timeout"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: error.error_type",
+        "extra field: metadata.raw",
+        "extra field: metadata.provider_name",
+        "extra field: metadata.is_byok",
+        "extra field: metadata.previous_errors[].code",
+        "extra field: metadata.previous_errors[].message",
+        "extra field: metadata.previous_errors[].provider_name",
+        "extra field: metadata.previous_errors[].raw"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "changed",
+      "diffs": [
+        "missing field: type"
+      ],
+      "info": [
+        "extra field: error.param.error",
+        "extra field: error.param.statusCode",
+        "extra field: error.param.name",
+        "extra field: error.param.message",
+        "extra field: error.param.isRetryable",
+        "extra field: error.param.type",
+        "extra field: providerMetadata.gateway.routing.originalModelId",
+        "extra field: providerMetadata.gateway.routing.resolvedProvider",
+        "extra field: providerMetadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: providerMetadata.gateway.routing.canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].error",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: providerMetadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: providerMetadata.gateway.routing.clientSessionId",
+        "extra field: providerMetadata.gateway.routing.clientSessionIdSource",
+        "extra field: providerMetadata.gateway.generationId"
+      ],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "transport error: timeout"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: error.error_type",
+        "extra field: metadata.raw",
+        "extra field: metadata.provider_name",
+        "extra field: metadata.is_byok",
+        "extra field: metadata.previous_errors[].code",
+        "extra field: metadata.previous_errors[].message",
+        "extra field: metadata.previous_errors[].provider_name",
+        "extra field: metadata.previous_errors[].raw"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "changed",
+      "diffs": [
+        "missing field: type"
+      ],
+      "info": [
+        "extra field: error.param.error",
+        "extra field: error.param.statusCode",
+        "extra field: error.param.name",
+        "extra field: error.param.message",
+        "extra field: error.param.isRetryable",
+        "extra field: error.param.type",
+        "extra field: providerMetadata.gateway.routing.originalModelId",
+        "extra field: providerMetadata.gateway.routing.resolvedProvider",
+        "extra field: providerMetadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: providerMetadata.gateway.routing.canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].error",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: providerMetadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: providerMetadata.gateway.routing.clientSessionId",
+        "extra field: providerMetadata.gateway.routing.clientSessionIdSource",
+        "extra field: providerMetadata.gateway.generationId"
+      ],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "changed",
+      "diffs": [
+        "status 400 became 413"
+      ],
+      "info": [
+        "extra field: error.error_type",
+        "extra field: metadata.provider_name"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "changed",
+      "diffs": [
+        "missing field: type"
+      ],
+      "info": [
+        "extra field: error.param.error",
+        "extra field: error.param.statusCode",
+        "extra field: error.param.name",
+        "extra field: error.param.message",
+        "extra field: error.param.isRetryable",
+        "extra field: error.param.type",
+        "extra field: providerMetadata.gateway.routing.originalModelId",
+        "extra field: providerMetadata.gateway.routing.resolvedProvider",
+        "extra field: providerMetadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: providerMetadata.gateway.routing.canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].error",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: providerMetadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: providerMetadata.gateway.routing.clientSessionId",
+        "extra field: providerMetadata.gateway.routing.clientSessionIdSource",
+        "extra field: providerMetadata.gateway.generationId"
+      ],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.gemini.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.gemini.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: OpenRouter has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.gemini.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: Vercel AI Gateway has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.gemini.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.gemini.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: createTime",
+        "extra field: usageMetadata.candidatesTokensDetails[].modality",
+        "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+      ],
+      "minor": [
+        "missing empty field: candidates[].index"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.gemini.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.gemini.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: OpenRouter has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.gemini.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: Vercel AI Gateway has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.gemini.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.gemini.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: createTime",
+        "extra field: usageMetadata.candidatesTokensDetails[].modality",
+        "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+      ],
+      "minor": [
+        "missing empty field: candidates[].index"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.gemini.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.gemini.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: OpenRouter has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.gemini.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: Vercel AI Gateway has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.gemini.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.gemini.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: createTime",
+        "extra field: usageMetadata.candidatesTokensDetails[].modality",
+        "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+      ],
+      "minor": [
+        "missing empty field: candidates[].index"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.gemini.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.gemini.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: OpenRouter has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.gemini.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: Vercel AI Gateway has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.gemini.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.gemini.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: createTime",
+        "extra field: usageMetadata.candidatesTokensDetails[].modality",
+        "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+      ],
+      "minor": [
+        "missing empty field: candidates[].index"
+      ]
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.gemini.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.gemini.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: OpenRouter has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.gemini.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: Vercel AI Gateway has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.gemini.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.gemini.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: createTime",
+        "extra field: usageMetadata.candidatesTokensDetails[].modality",
+        "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+      ],
+      "minor": [
+        "missing empty field: candidates[].index"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "gateway": "litellm",
+      "overall": 1,
+      "categories": {
+        "limits": 1,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 12,
+        "minor": 3,
+        "changed": 0,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "bifrost",
+      "overall": 1,
+      "categories": {
+        "limits": 1,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 15,
+        "changed": 0,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "respan",
+      "overall": 0.8666666666666667,
+      "categories": {
+        "limits": 0.8666666666666667,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 5,
+        "minor": 8,
+        "changed": 0,
+        "fail": 2,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "openrouter",
+      "overall": 0.6,
+      "categories": {
+        "limits": 0.6,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 2,
+        "minor": 7,
+        "changed": 1,
+        "fail": 5,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "vercel",
+      "overall": 0.4666666666666667,
+      "categories": {
+        "limits": 0.4666666666666667,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 7,
+        "changed": 3,
+        "fail": 5,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Reply with OK."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 8
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 3003,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "OK.",
+                    "thoughtSignature": "EpYBCpMBAWkUfRN/9mZ4I17Kv4LyPMhwvhgsowRHFvNJp/dOxoWE+FU19YtIxz8kp5h0IoIaZiwnYiNDLRbqi5WclIH3z1ARZcF3k6GjcFpxtuhLHk3Df3kRP0q44fo1/+XUbBqrZ3V0bNn1TyvNQ3mj9RC9eX8iwqLvkg29P+hbHGBiDuP+pPViOjwlSgwMC/zCGVgENKIc"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 5,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 7,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 5
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "K4YEa7P7E8CWvMcP9LGAoQg"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Reply with OK."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 8
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 1074,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "OK.",
+                    "thoughtSignature": "EpYBCpMBAWkUfRNVzX4QF2+MyoLBiaXT7v/fNFbkNEkVVEltCHsYofQXOBU8XId+j1l7jbS0TZgIrsKEGwvTC9BIfvNAXV00wr07XbCvPr1/IN+5L302P2NI1F7thdTtF+9gs0pqCM/Ac2klOOJDbe4OHQV5NFvkEXHQXQ3RRaiyg3VDwEtJONsNuEjiPDT2moE5qTIMJj7q"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 5,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 7,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 5
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "LoYEa-_KC4-m8L0P2um-iAw"
+        }
+      }
+    ]
+  }
+]

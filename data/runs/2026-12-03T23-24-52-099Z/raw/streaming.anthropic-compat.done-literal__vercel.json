@@ -1,0 +1,57 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "stream": true,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with exactly this and nothing else: start [DONE] end"
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 630,
+      "events": [
+        {
+          "data": "{\"id\":\"gen_01M8Z4QCJRSF38RFYY07MWE47N\",\"object\":\"chat.completion.chunk\",\"created\":1796341478,\"model\":\"anthropic/claude-haiku-5.5\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_iff0o1ohqo\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M8Z4QCJRSF38RFYY07MWE47N\",\"object\":\"chat.completion.chunk\",\"created\":1796341478,\"model\":\"anthropic/claude-haiku-5.5\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"start [DONE] end\"},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_iff0o1ohqo\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M8Z4QCJRSF38RFYY07MWE47N\",\"object\":\"chat.completion.chunk\",\"created\":1796341478,\"model\":\"anthropic/claude-haiku-5.5\",\"choices\":[{\"index\":0,\"delta\":{\"provider_metadata\":{\"anthropic\":{\"usage\":{\"input_tokens\":29,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":9,\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\",\"output_tokens_details\":{\"thinking_tokens\":0}},\"cacheCreationInputTokens\":0,\"stopSequence\":null,\"iterations\":null,\"container\":null,\"contextManagement\":null},\"gateway\":{\"routing\":{\"originalModelId\":\"anthropic/claude-haiku-5-5\",\"resolvedProvider\":\"anthropic\",\"fallbacksAvailable\":[\"bedrock\",\"claudeaws\",\"vertexAnthropic\"],\"canonicalSlug\":\"anthropic/claude-haiku-5.5\",\"finalProvider\":\"anthropic\",\"modelAttemptCount\":1,\"modelAttempts\":[{\"canonicalSlug\":\"anthropic/claude-haiku-5.5\",\"success\":true,\"providerAttemptCount\":1,\"providerAttempts\":[{\"provider\":\"anthropic\",\"credentialType\":\"system\",\"success\":true,\"startTime\":1796341478060,\"endTime\":1796341478508,\"providerRequestId\":\"req_011ChfgUmhLTAynU4s8dHvuL\",\"statusCode\":200,\"providerResponseId\":\"msg_011ChfgUmyD1RuoTWHLM45EW\"}]}],\"totalProviderAttemptCount\":1,\"clientSessionId\":\"bc3972cbe1fe4746ef4bc4e19c008b5e\",\"clientSessionIdSource\":\"fingerprint\"},\"cost\":\"0.0000074\",\"marketCost\":\"0.0000074\",\"surchargeCost\":\"0\",\"gatewayCost\":\"0.0000074\",\"inferenceCost\":\"0.0000074\",\"inputInferenceCost\":\"0.0000029\",\"outputInferenceCost\":\"0.0000045\",\"generationId\":\"gen_01M8Z4QCJRSF38RFYY07MWE47N\"}}},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":29,\"completion_tokens\":9,\"total_tokens\":38,\"cost\":0.0000074,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":null,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0},\"cache_creation_input_tokens\":0,\"market_cost\":0.0000074,\"gateway_cost\":0.0000074},\"system_fingerprint\":\"fp_iff0o1ohqo\",\"generationId\":\"gen_01M8Z4QCJRSF38RFYY07MWE47N\"}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

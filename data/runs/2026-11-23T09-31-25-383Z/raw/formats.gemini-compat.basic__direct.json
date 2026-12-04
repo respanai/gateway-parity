@@ -1,0 +1,122 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with the word OK."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 734,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "OK",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "Eo4BCosBAWkUfRPECqIyufu8CX5OcXc82z0/glj8lEMKifOnkS1c0GqfpxNm7NKYjysgZzRu2+RzCbnFT0yijumKHaEodvOfEtZhJzdB3cY8XvmKDGWArPgUIJjFoOnZMEevE4IOnXTS1qCshSgrq56+CiNkzqRtDZb7rIawq+uXo7IebJbivu3BSfCC7ljhMg=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1795426362,
+          "id": "OQgEa4KbIOnYur8PzOzduAc",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 1,
+            "prompt_tokens": 7,
+            "total_tokens": 8
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with the word OK."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 725,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "OK",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "Eo4BCosBAWkUfROGu+LH+B9alhB6YivQ1sqCK5LI69zvX6II0qpCq2IbVjIITMCn6wBamcZAI7z9jCDUgVmAXSO8f6N5nlkeQZLsZfA+U8Gb/9U1TW4f14UUB8pNoJdSRiarJ72sjC40rTpmlUT1Fc4cBy0/OHFy4HzAvminR3bn2lzgeb9KWKullFgxNq55WQ=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1795426362,
+          "id": "OggEa43OCt34kPIP8YuNiAg",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 1,
+            "prompt_tokens": 7,
+            "total_tokens": 8
+          }
+        }
+      }
+    ]
+  }
+]

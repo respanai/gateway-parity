@@ -1,0 +1,219 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[14 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 4096,
+        "stream": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream; charset=utf-8",
+        "request-id": "req_011ChPaKzU285Vxc6d9K8YQt"
+      },
+      "durationMs": 3660,
+      "events": [
+        {
+          "event": "message_start",
+          "data": "{\"type\":\"message_start\",\"message\":{\"model\":\"anthropic/claude-haiku-5-5\",\"id\":\"msg_011ChPaKzkdWPgMHHwSX6PtD\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":34,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":2,\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}     }"
+        },
+        {
+          "event": "ping",
+          "data": "{\"type\": \"ping\"}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\"}   }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"CAQS5QoKEAgUGAI4AUIIdGhpbmtpbmcSDLlJWxj2YowUDdVcSBoMZwhk9h/PbJAirS/gIjBCYV09wOzMpbN1i5+sRUaycNuj9V78zSkcX4ljtRvH9WXDUzMTS8dD6f8RfihgI5Iqggoy8gLXLa6uqHL2lwgkyTzcwvlF5rgRIQKImbGQUsKDzRKZKrz6mkdjJZWWrF5TNRBKIHT5gbGcDq3zb+6yo517zIjB+ePuHk9DXHzyXBTYTlnXpcA3CkRXAgd0mHjX0QMOtR/vqPcI1FYoV1qA/Nh3WbqYbGIuR9R+gMAutmUjyFbFUpMFbk2DKHIbtTZfKtJuAyZH8+ldNGKWqPyc3doci9xkBDl366XFgYPlnzbBgnbAf9JphCePiw+yg/4N29zOn+cf434uJvfK1cCl65bggcK9IF+6tYY4p2AbgyySCpYuR/WLlXOpwOMI4O7mZyt0VqGhupCACfe+Tw2lbVnzEKyMFAYqGiukfiOq4ZOrhH//13C90CXXfD1G6T9ayHf+RpL6T9Q0iJOQXc1/WINrKECejThV7IOPOFEThG4DOKe/oAybCXoQtsu7K5uF/HhgjEvlA75cq4nZT3lrg/OOPSugdwchMXB0gBNAVpSkkE4LW5U7x19Iw6ACZupi5uyu77Q9i6kvW7m8W+urJvEXxBpgHmwLqDDI7Pf1s9WGhOzzVXh5WyzMkdxjYxZ14+Yj9th/V7xTkPmGlCXq8KLezNcKx3E8aWtQkYPy1FROkLuZV/Ga4Y3o2hO1qscORA4czN5KIuGihvLUlBqkq0/D2PwL1FYBu0PkQh1KypdGlBMobxX7Qw01zbLcJxTLZ3vEa6trndYaHnG5qdTrfLktga6RjdSvcke466DnE3PJDXZlOjhbWKosQ2UKKuH4hNWMiDY1bkhapvZrf/YB5OIXvFnaOrCYBpvtgnU3XSYsB/xhxAy4TQBEMLm47og99P34ngSmF7qBuHho8c6CuX+uYBG6mKlnVcW7UR9dRHu7HG4Ur9gR+RMgOqSRb/fZy0eTxkUYzlhrQf5Xz9Hheu4J9C8vLoJRWAkuUHXjkiN6KPINedHYfS6NBVYhWsJwt0MO0jWG5ZMItSuWCmQjkXtOyX7AkVtrQ/qemGCq3CNpb7Pns+dO/22m3DdRNV4oSNxKDcjmakZaU1vNbndoatdTzjJuJTkVcDNWC9uIZzEzRVc9bUKUvlHCgR8QXqj+oej7TaWge3HGnFdI6M6m3L85iNqiibSKOqHTycHvnkvIQ1yDX4nfh/0CPD0Tamw86gunArgwQBIYZLJxtbHjxvqK6SLOEMF1y750tuxtLShM8i7Z79x7eti2b1zrT6+L4iGh0GGrpc8rweq2qIHEZymM9ahq8/9wQi1amgAfkHGsisYU6o9LO83H1cQrIdW9NFne8e8t23mHHuByWiiIAHRYY4jz9q/CBYGTz0XUfeWJYYpn/yhNXfi9+S/zy9W634duT60TN82ACtDWRnEd2gUC+4UtrlctJdD5wysWu1t/CXxd1BvU4K9QJzjMHU8UwD9xmjpprI6LNEnU+INl7Z4ywSTM9IoZ/p/+gzZFO9oAT/Iqp8QbSfpI4qqIjbcqT81AcA6qSEnZGbdmwpHd/4+jh9htHpM2ai61WvOOsfbWdtN0g3GD5A5epjfZ8jTGg9mBcnzIolLnbEqdToLvADNahePUQ8TyGVcmZrD5NyCW0MvhO38hbBWoml3RqMsPz8VwzMU5Ml+JR6P0MYBiAFOW1wsT3QDReW3EH5+IEpCfbjxBi4Ksy2ggKL5xSnQsMem9TLaN82b4seREJbJtBSfZSfbKgWX+TPEH6LTNwxTRccKLGAE=\"}     }"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":0   }"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}          }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"**\"}               }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"Yes**\"}        }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\", 1000003 is pr\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ime.\\n\\nI checked the small\"}               }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" prime div\"}     }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"isors:\"}    }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" it is od\"}      }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"d,\"}  }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" its digit sum is 4\"}      }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" \"} }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"so\"}          }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" it isn't divisible by\"}   }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 3, it doesn't\"}       }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" end in 0\"}       }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" or 5, and it\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" le\"}             }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"aves rem\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ainder\"}         }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 4 when\"}        }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" divided by 7, 11\"}     }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\", and 13. Checking\"}      }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" every\"}       }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" prime up to √\"}    }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1000003 (about 1\"}  }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"000) by hand is\"}   }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" imp\"} }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ractical, but 1000003\"}  }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" is the well\"}    }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"-known smallest prime above\"}            }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 10\"} }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"⁶, following\"}            }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 999983.\"}      }"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":1    }"
+        },
+        {
+          "event": "message_delta",
+          "data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"container\":null},\"usage\":{\"input_tokens\":34,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":525,\"output_tokens_details\":{\"thinking_tokens\":376}}   }"
+        },
+        {
+          "event": "message_stop",
+          "data": "{\"type\":\"message_stop\"      }"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

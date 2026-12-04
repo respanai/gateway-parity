@@ -1,0 +1,20 @@
+{
+  "requests": [
+    {
+      "unsupported": "Vercel AI Gateway has no route for gemini.live"
+    }
+  ],
+  "responses": [
+    {
+      "unsupported": "Vercel AI Gateway has no route for gemini.live"
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "unsupported: Vercel AI Gateway has no route for gemini.live"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

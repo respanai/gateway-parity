@@ -1,0 +1,362 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo. Call the tool for both in parallel."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo. Call the tool for both in parallel."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "refusal": null,
+            "reasoning_details": [
+              {
+                "id": "tool_call_call_455115306512659745",
+                "index": 0,
+                "type": "reasoning.encrypted",
+                "signature": "EqQBCqEBAVjVB3sCLuODVThAzTvLiv17yP34x1oqK4ZQ2Opeu9N4G6a/9yTSzgr7wijOG/J7DoKCWh9DU+BEUge6RLKHTeFftTqQY2JMWTwXFrMSGlHJTkb22VLl5vv7IBNL/tjuGg3RRFTGTqlQ/Bu1e5Vk78UMFpp4z2g4EEHtk72YzXuvG77ozYRqTfqvWcxchECL1rqaFidCdRzhL4LJXYzsaxw="
+              }
+            ],
+            "tool_calls": [
+              {
+                "index": 0,
+                "type": "function",
+                "id": "call_455115306512659745_ts_EqQBCqEBAVjVB3sCLuODVThAzTvLiv17yP34x1oqK4ZQ2Opeu9N4G6a_9yTSzgr7wijOG_J7DoKCWh9DU-BEUge6RLKHTeFftTqQY2JMWTwXFrMSGlHJTkb22VLl5vv7IBNL_tjuGg3RRFTGTqlQ_Bu1e5Vk78UMFpp4z2g4EEHtk72YzXuvG77ozYRqTfqvWcxchECL1rqaFidCdRzhL4LJXYzsaxw",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\n                \"city\": \"Paris\"\n              }"
+                }
+              },
+              {
+                "index": 1,
+                "type": "function",
+                "id": "call_455115306512662228",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\n                \"city\": \"Tokyo\"\n              }"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_455115306512659745_ts_EqQBCqEBAVjVB3sCLuODVThAzTvLiv17yP34x1oqK4ZQ2Opeu9N4G6a_9yTSzgr7wijOG_J7DoKCWh9DU-BEUge6RLKHTeFftTqQY2JMWTwXFrMSGlHJTkb22VLl5vv7IBNL_tjuGg3RRFTGTqlQ_Bu1e5Vk78UMFpp4z2g4EEHtk72YzXuvG77ozYRqTfqvWcxchECL1rqaFidCdRzhL4LJXYzsaxw",
+            "content": "Rain, 14C"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_455115306512662228",
+            "content": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "4ccd57a2-39d4-4f36-b177-6abcbe151ace"
+      },
+      "durationMs": 721,
+      "body": {
+        "id": "lv4Ra7-zE4msodAP1PbguAw",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning_details": [
+                {
+                  "id": "tool_call_call_455115306512659745",
+                  "index": 0,
+                  "type": "reasoning.encrypted",
+                  "signature": "EqQBCqEBAVjVB3sCLuODVThAzTvLiv17yP34x1oqK4ZQ2Opeu9N4G6a/9yTSzgr7wijOG/J7DoKCWh9DU+BEUge6RLKHTeFftTqQY2JMWTwXFrMSGlHJTkb22VLl5vv7IBNL/tjuGg3RRFTGTqlQ/Bu1e5Vk78UMFpp4z2g4EEHtk72YzXuvG77ozYRqTfqvWcxchECL1rqaFidCdRzhL4LJXYzsaxw="
+                }
+              ],
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "type": "function",
+                  "id": "call_455115306512659745_ts_EqQBCqEBAVjVB3sCLuODVThAzTvLiv17yP34x1oqK4ZQ2Opeu9N4G6a_9yTSzgr7wijOG_J7DoKCWh9DU-BEUge6RLKHTeFftTqQY2JMWTwXFrMSGlHJTkb22VLl5vv7IBNL_tjuGg3RRFTGTqlQ_Bu1e5Vk78UMFpp4z2g4EEHtk72YzXuvG77ozYRqTfqvWcxchECL1rqaFidCdRzhL4LJXYzsaxw",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\n                \"city\": \"Paris\"\n              }"
+                  }
+                },
+                {
+                  "index": 1,
+                  "type": "function",
+                  "id": "call_455115306512662228",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\n                \"city\": \"Tokyo\"\n              }"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796341398,
+        "model": "gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 62,
+          "prompt_tokens_details": {
+            "text_tokens": 62,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 32,
+          "total_tokens": 94
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "key": "gemini",
+            "requested_provider": "gemini",
+            "requested_model": "gemini-3.5-flash-lite"
+          },
+          "provider": "gemini",
+          "original_model_requested": "gemini-3.5-flash-lite",
+          "resolved_model_used": "gemini-3.5-flash-lite",
+          "latency": 715,
+          "upstream_latency": 715,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Accept-Ranges": "none",
+            "Server-Timing": "gfet4t7; dur=604",
+            "Vary": "X-Origin, Referer, Origin,Accept-Encoding",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "SAMEORIGIN",
+            "X-Gemini-Service-Tier": "standard",
+            "X-Xss-Protection": "0"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "b6f55d94-1c1f-418b-a34a-ff4fa16d3209"
+      },
+      "durationMs": 683,
+      "body": {
+        "id": "lv4Ra4bfOt-Zur8PxNaH0AU",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "stop",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": "The weather in Paris is Rain, 14°C, and the weather in Tokyo is also Rain, 14°C.",
+              "refusal": null,
+              "reasoning_details": [
+                {
+                  "index": 0,
+                  "type": "reasoning.encrypted",
+                  "signature": "EqQBCqEBAVjVB3t9OlHo/JbIhA05zdhpVf0FCsNEj2nlTwkFLOF/Du0HDBz/BoS60AyFKKCbN3jmmFIsVDuqtaX7E/vxXkog4mn5N8Ua95nzYHWr0WkgkG+4dlH1po+hyYD5qrDg8qDwMh/JWLpKvkcrIC2JPxYq5i7ggQYB7Widso4W6IkDs3LIT+ylN7BUQXzVb3NiBOV5IBZ3Mae89dHBxkj+RFs="
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1796341399,
+        "model": "gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 130,
+          "prompt_tokens_details": {
+            "text_tokens": 130,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 28,
+          "total_tokens": 158
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "key": "gemini",
+            "requested_provider": "gemini",
+            "requested_model": "gemini-3.5-flash-lite"
+          },
+          "provider": "gemini",
+          "original_model_requested": "gemini-3.5-flash-lite",
+          "resolved_model_used": "gemini-3.5-flash-lite",
+          "latency": 677,
+          "upstream_latency": 677,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Accept-Ranges": "none",
+            "Server-Timing": "gfet4t7; dur=646",
+            "Vary": "X-Origin, Referer, Origin,Accept-Encoding",
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "SAMEORIGIN",
+            "X-Gemini-Service-Tier": "standard",
+            "X-Xss-Protection": "0"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: choices[].message.tool_calls[].extra_content.google.thought_signature",
+      "turn 2: missing field: choices[].message.extra_content.google.thought_signature"
+    ],
+    "info": [
+      "turn 1: extra field: choices[].logprobs",
+      "turn 1: extra field: choices[].message.content",
+      "turn 1: extra field: choices[].message.refusal",
+      "turn 1: extra field: choices[].message.reasoning_details[].id",
+      "turn 1: extra field: choices[].message.reasoning_details[].index",
+      "turn 1: extra field: choices[].message.reasoning_details[].type",
+      "turn 1: extra field: choices[].message.reasoning_details[].signature",
+      "turn 1: extra field: choices[].message.tool_calls[].index",
+      "turn 1: extra field: service_tier",
+      "turn 1: extra field: system_fingerprint",
+      "turn 1: extra field: usage.prompt_tokens_details.text_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.cached_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 1: extra field: extra_fields.request_type",
+      "turn 1: extra field: extra_fields.routing_info.provider",
+      "turn 1: extra field: extra_fields.routing_info.model",
+      "turn 1: extra field: extra_fields.routing_info.key",
+      "turn 1: extra field: extra_fields.routing_info.requested_provider",
+      "turn 1: extra field: extra_fields.routing_info.requested_model",
+      "turn 1: extra field: extra_fields.provider",
+      "turn 1: extra field: extra_fields.original_model_requested",
+      "turn 1: extra field: extra_fields.resolved_model_used",
+      "turn 1: extra field: extra_fields.latency",
+      "turn 1: extra field: extra_fields.upstream_latency",
+      "turn 1: extra field: extra_fields.chunk_index",
+      "turn 1: extra field: extra_fields.provider_response_headers.Accept-Ranges",
+      "turn 1: extra field: extra_fields.provider_response_headers.Server-Timing",
+      "turn 1: extra field: extra_fields.provider_response_headers.Vary",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Frame-Options",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Gemini-Service-Tier",
+      "turn 1: extra field: extra_fields.provider_response_headers.X-Xss-Protection",
+      "turn 2: extra field: choices[].logprobs",
+      "turn 2: extra field: choices[].message.refusal",
+      "turn 2: extra field: choices[].message.reasoning_details[].index",
+      "turn 2: extra field: choices[].message.reasoning_details[].type",
+      "turn 2: extra field: choices[].message.reasoning_details[].signature",
+      "turn 2: extra field: service_tier",
+      "turn 2: extra field: system_fingerprint",
+      "turn 2: extra field: usage.prompt_tokens_details.text_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.cached_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 2: extra field: extra_fields.request_type",
+      "turn 2: extra field: extra_fields.routing_info.provider",
+      "turn 2: extra field: extra_fields.routing_info.model",
+      "turn 2: extra field: extra_fields.routing_info.key",
+      "turn 2: extra field: extra_fields.routing_info.requested_provider",
+      "turn 2: extra field: extra_fields.routing_info.requested_model",
+      "turn 2: extra field: extra_fields.provider",
+      "turn 2: extra field: extra_fields.original_model_requested",
+      "turn 2: extra field: extra_fields.resolved_model_used",
+      "turn 2: extra field: extra_fields.latency",
+      "turn 2: extra field: extra_fields.upstream_latency",
+      "turn 2: extra field: extra_fields.chunk_index",
+      "turn 2: extra field: extra_fields.provider_response_headers.Accept-Ranges",
+      "turn 2: extra field: extra_fields.provider_response_headers.Server-Timing",
+      "turn 2: extra field: extra_fields.provider_response_headers.Vary",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Frame-Options",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Gemini-Service-Tier",
+      "turn 2: extra field: extra_fields.provider_response_headers.X-Xss-Protection"
+    ],
+    "minor": []
+  }
+}

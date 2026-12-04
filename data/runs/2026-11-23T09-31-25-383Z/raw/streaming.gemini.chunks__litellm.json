@@ -1,0 +1,52 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1beta/models/gemini/gemini-3.5-flash-lite:streamGenerateContent?alt=sse",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[14 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Count from 1 to 5."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream; charset=utf-8"
+      },
+      "durationMs": 512,
+      "events": [
+        {
+          "data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"1,\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 9,\"candidatesTokenCount\": 2,\"totalTokenCount\": 11,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 9}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"KggEa97mMsG0vMcPhtrQmAU\"}"
+        },
+        {
+          "data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \" 2, 3, 4, 5\"}],\"role\": \"model\"},\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 9,\"candidatesTokenCount\": 13,\"totalTokenCount\": 22,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 9}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"KggEa97mMsG0vMcPhtrQmAU\"}"
+        },
+        {
+          "data": "{\"candidates\": [{\"content\": {\"parts\": [{\"text\": \"\",\"thoughtSignature\": \"Eo4BCosBAWkUfRNqsxaetTajTrD61HxMIzGUPMy7kp1ELKHSilAYU8gO9qJbWunLZz9vny7rNujLNXet67DpKO7XYk7c2Lcg0nDl4EdqrpAKbp71Df/bVbX8BY8tc4Jsh8iiQYylKLM9Rfeu0eIR7gnuQiMCKb8lXOxFGXSmQqYlNLHfKTq3oK9firDK16sPPA==\"}],\"role\": \"model\"},\"finishReason\": \"STOP\",\"index\": 0}],\"usageMetadata\": {\"promptTokenCount\": 9,\"candidatesTokenCount\": 13,\"totalTokenCount\": 22,\"promptTokensDetails\": [{\"modality\": \"TEXT\",\"tokenCount\": 9}],\"serviceTier\": \"standard\"},\"modelVersion\": \"gemini-3.5-flash-lite\",\"responseId\": \"KggEa97mMsG0vMcPhtrQmAU\"}"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": []
+  }
+}

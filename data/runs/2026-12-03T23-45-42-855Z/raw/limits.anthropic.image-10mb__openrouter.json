@@ -1,0 +1,82 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[13977571 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796341849-JorORH9rbUZo7PqRjmiq"
+      },
+      "durationMs": 20116,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 13977348 bytes > 10485760 bytes",
+          "error_type": "invalid_request"
+        },
+        "request_id": "gen-1796341849-JorORH9rbUZo7PqRjmiq",
+        "metadata": {
+          "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 13977348 bytes > 10485760 bytes\"},\"request_id\":\"req_vrtx_011ChfgyU5EtW2KsSbJqbbrU\"}",
+          "provider_name": "Google",
+          "is_byok": false,
+          "previous_errors": [
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Claude Platform on AWS",
+              "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 13977348 bytes > 10485760 bytes\"},\"request_id\":\"req_011ChfgxFb8B1qpRSX8mRmxj\"}"
+            },
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Azure",
+              "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 13977348 bytes > 10485760 bytes\"},\"request_id\":\"req_011ChfgxTRGHK48dwX3oNazs\"}"
+            },
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Amazon Bedrock",
+              "raw": "{\"message\":\"messages.0.content.0.image.source.base64: image exceeds 5 MB maximum: 13977348 bytes > 5242880 bytes\"}"
+            },
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Anthropic",
+              "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 13977348 bytes > 10485760 bytes\"},\"request_id\":\"req_011ChfgyM8mZYoqdCrmPKfez\"}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: error.error_type",
+      "extra field: metadata.raw",
+      "extra field: metadata.provider_name",
+      "extra field: metadata.is_byok",
+      "extra field: metadata.previous_errors[].code",
+      "extra field: metadata.previous_errors[].message",
+      "extra field: metadata.previous_errors[].provider_name",
+      "extra field: metadata.previous_errors[].raw"
+    ],
+    "minor": []
+  }
+}

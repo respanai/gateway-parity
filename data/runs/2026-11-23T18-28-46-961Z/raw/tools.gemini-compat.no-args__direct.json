@@ -1,0 +1,168 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_time",
+                "description": "Get the current UTC time",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "What time is it?"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 1356,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "Eo4BCosBAWkUfRNiZBDyuWvSrURqysr6YZ8v/hUnutJs70advSLSST37lZcwCyc2qYmqaUw26v9tJpZVfXFNp/w1t7tLUqNiOAr0SGJR9vjRmGpy8EnyNtQR5bILXXU+CfKCFVvFwsz4pbN4cC4lonHkMtTPsphKbVuNCjI4njkkFZh2eYonsgCwMlK3gkxjAw=="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{}",
+                      "name": "get_time"
+                    },
+                    "id": "call_9726010571889499133",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1795458780,
+          "id": "24YEa__4H7mIzLEP8cPLwQs",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 32,
+            "total_tokens": 42
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 512,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_time",
+                "description": "Get the current UTC time",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "What time is it?"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 1603,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "Eo4BCosBAWkUfRNXMTt7lHXcop92DM2LYKR09TjwO0PHCpBRz7kaIEiwT9vGab+yvD6BVxD0rhSSexoo3M4d8KBs/inuY2ufwu2zOa8gK1e48DhaROB/jA64H1pKmERjSFfb8R88kCUBmWsAkWsodZippcr2+mUGxSCy8F2G/K4lGOKfJ+CGO1s0UJmOGTNLXg=="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{}",
+                      "name": "get_time"
+                    },
+                    "id": "call_10828412573297704195",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1795458782,
+          "id": "3IYEa_-1NuuczLEPn5ODYA",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 32,
+            "total_tokens": 42
+          }
+        }
+      }
+    ]
+  }
+]

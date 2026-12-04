@@ -1,0 +1,149 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "get_time"
+          }
+        },
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_time",
+              "description": "Get the current UTC time",
+              "parameters": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 756,
+      "body": {
+        "id": "4QgEa5fdLa6E6tkPp7b2iAI",
+        "created": 1795426529,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "provider_specific_fields": {
+                    "thought_signature": "Eo4BCosBAWkUfRMJTfzdcSxBKpM122LuM7+ztiH1X4LXkoVIYU/NxuEMdu9rlHTBGkbjL2WBjedl+1G5C9V6dXFJA8o+DI8gDZovIOJOdwXdJOL9fcpEBr4C5ZM5gCMK9DcaUNcbw1aWfB6r28tw15vDNOi71vWgQWgaMYux4Dl0zQV0IJJw7ylWmUdA2x2wCw=="
+                  },
+                  "function": {
+                    "arguments": "{}",
+                    "name": "get_time"
+                  },
+                  "id": "call_11950022889003060267__thought__Eo4BCosBAWkUfRMJTfzdcSxBKpM122LuM7+ztiH1X4LXkoVIYU/NxuEMdu9rlHTBGkbjL2WBjedl+1G5C9V6dXFJA8o+DI8gDZovIOJOdwXdJOL9fcpEBr4C5ZM5gCMK9DcaUNcbw1aWfB6r28tw15vDNOi71vWgQWgaMYux4Dl0zQV0IJJw7ylWmUdA2x2wCw==",
+                  "type": "function"
+                }
+              ],
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "Eo4BCosBAWkUfRMJTfzdcSxBKpM122LuM7+ztiH1X4LXkoVIYU/NxuEMdu9rlHTBGkbjL2WBjedl+1G5C9V6dXFJA8o+DI8gDZovIOJOdwXdJOL9fcpEBr4C5ZM5gCMK9DcaUNcbw1aWfB6r28tw15vDNOi71vWgQWgaMYux4Dl0zQV0IJJw7ylWmUdA2x2wCw=="
+                ]
+              },
+              "content": null
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 77,
+          "total_tokens": 87,
+          "completion_tokens_details": {
+            "text_tokens": 10
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 77
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].provider_specific_fields.thought_signature",
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.thinking_blocks[]",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].message.content",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier"
+    ]
+  }
+}

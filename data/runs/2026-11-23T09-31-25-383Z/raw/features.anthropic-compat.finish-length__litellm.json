@@ -1,0 +1,120 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_011ChKdYGEUYchXxb1nwAdSy"
+      },
+      "durationMs": 602,
+      "body": {
+        "id": "chatcmpl-4b8171f0-a487-4aae-84bd-a89ae6559e24",
+        "created": 1795426452,
+        "model": "anthropic/claude-haiku-5-5",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "reasoning_content": "",
+              "thinking_blocks": [
+                {
+                  "type": "thinking",
+                  "thinking": "",
+                  "signature": "CAQSpQUKEAgUGAI4AUIIdGhpbmtpbmcSDMcX3X5Z/jl5/iHq+RoMu/ZgehSw6oYyEHyeIjAw8MVoiHH/NYoVKGknReo62nTyfd8bcT4UBwK6xeABhxguRnv7fGuztKP9yP2KKqQqwgQgd/zFGVOpVHH+ErGLzQrhAVnkI7XZwMg74ekUIWZDiL/5mD88u8OhxlrxOnhGNNl/Uchr7t9EG3JkjYZHgcUqBzqq41tbmqCRX4KUmBUlIdxe2AuPzuOlWU6gB5bAUUqZBt3Dw/rVrN6JSRzfRbqjNuFAC2QKnGvDGhrk1n1rW4j6oadPBp0x4tMZeGW9X5cniG1qWwnxYtJIwqNCNpDZLNsxQaksoCKbitc2cQrl+pk6UVnrbZdszdHm36Ei/dNWK8E9tqXYFX/o8fkAywJr0AIYwn1amB2GXnxmD8+7/tC0kE2ksAcyMUa5xFlTiF0WQVC3VOeRBKtrO0JpdSG2Q7n6vzsaqOoaVKZi+zEaUg3iCqoj1HwNPMxJtaBd6oAY7YgBY3COzpYHfJAjgO6yyWe+yuNfEMJPVa/PNffhl+CQ7MOp+8Hb8GeSrG+8u7eUNRZLv0xgt8/95mJaRRC4UJpy7oLB+UZdlNYi51xsAVXXP5ZYNvx61xmCWC1PfaNZioxZwxf+KjkPibo2hEOFAPEh3xOZuhOFugcIVRgG5gKAKqzyGLCT2wBfg8xAdTJD+6se0S/qxvfC6lZllHT9vvXP+MkGgf/lezCr+pger91I6eJfcaVtWvrICcYGhEHjD1wbWzQ187UGwmwA7Wm3nWxxKCkXIp+AH/hFROAJyoNb/0L8/+Qet6zJmR/bjX13h65/ZQM3fiC6xZM/Tw66SZOpo6lTTxdgyNl6b6fPtTOlUGs1Q7f19yTtxiIuZ5rCmBgB"
+                }
+              ],
+              "provider_specific_fields": {
+                "citations": null,
+                "thinking_blocks": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSpQUKEAgUGAI4AUIIdGhpbmtpbmcSDMcX3X5Z/jl5/iHq+RoMu/ZgehSw6oYyEHyeIjAw8MVoiHH/NYoVKGknReo62nTyfd8bcT4UBwK6xeABhxguRnv7fGuztKP9yP2KKqQqwgQgd/zFGVOpVHH+ErGLzQrhAVnkI7XZwMg74ekUIWZDiL/5mD88u8OhxlrxOnhGNNl/Uchr7t9EG3JkjYZHgcUqBzqq41tbmqCRX4KUmBUlIdxe2AuPzuOlWU6gB5bAUUqZBt3Dw/rVrN6JSRzfRbqjNuFAC2QKnGvDGhrk1n1rW4j6oadPBp0x4tMZeGW9X5cniG1qWwnxYtJIwqNCNpDZLNsxQaksoCKbitc2cQrl+pk6UVnrbZdszdHm36Ei/dNWK8E9tqXYFX/o8fkAywJr0AIYwn1amB2GXnxmD8+7/tC0kE2ksAcyMUa5xFlTiF0WQVC3VOeRBKtrO0JpdSG2Q7n6vzsaqOoaVKZi+zEaUg3iCqoj1HwNPMxJtaBd6oAY7YgBY3COzpYHfJAjgO6yyWe+yuNfEMJPVa/PNffhl+CQ7MOp+8Hb8GeSrG+8u7eUNRZLv0xgt8/95mJaRRC4UJpy7oLB+UZdlNYi51xsAVXXP5ZYNvx61xmCWC1PfaNZioxZwxf+KjkPibo2hEOFAPEh3xOZuhOFugcIVRgG5gKAKqzyGLCT2wBfg8xAdTJD+6se0S/qxvfC6lZllHT9vvXP+MkGgf/lezCr+pger91I6eJfcaVtWvrICcYGhEHjD1wbWzQ187UGwmwA7Wm3nWxxKCkXIp+AH/hFROAJyoNb/0L8/+Qet6zJmR/bjX13h65/ZQM3fiC6xZM/Tw66SZOpo6lTTxdgyNl6b6fPtTOlUGs1Q7f19yTtxiIuZ5rCmBgB"
+                  }
+                ]
+              },
+              "content": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 24,
+          "total_tokens": 40,
+          "completion_tokens_details": {
+            "reasoning_tokens": 16,
+            "text_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 24,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "speed": "standard",
+          "service_tier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.reasoning_content",
+      "extra field: choices[].message.thinking_blocks[].type",
+      "extra field: choices[].message.thinking_blocks[].thinking",
+      "extra field: choices[].message.thinking_blocks[].signature",
+      "extra field: choices[].message.provider_specific_fields.citations",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].type",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].thinking",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].signature",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_5m_input_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_1h_input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.inference_geo",
+      "extra field: usage.speed",
+      "extra field: usage.service_tier"
+    ]
+  }
+}

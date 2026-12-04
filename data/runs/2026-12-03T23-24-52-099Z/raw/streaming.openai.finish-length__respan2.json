@@ -1,0 +1,59 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gpt-5.4-mini",
+        "stream": true,
+        "max_completion_tokens": 16,
+        "reasoning_effort": "low",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 673,
+      "events": [
+        {
+          "data": "{\"id\":\"chatcmpl-ErAhmHuqnLus2SYgVr6rXSpLmzXyH\",\"object\":\"chat.completion.chunk\",\"created\":1796341242,\"model\":\"gpt-5.4-mini\",\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ErAhmHuqnLus2SYgVr6rXSpLmzXyH\",\"object\":\"chat.completion.chunk\",\"created\":1796341242,\"model\":\"gpt-5.4-mini\",\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"length\"}]}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing empty field: event:delta.system_fingerprint",
+      "missing empty field: event:delta.choices[].delta.refusal",
+      "missing empty field: event:delta.obfuscation",
+      "missing empty field: event:finish.system_fingerprint",
+      "missing metadata: event:finish.obfuscation"
+    ]
+  }
+}

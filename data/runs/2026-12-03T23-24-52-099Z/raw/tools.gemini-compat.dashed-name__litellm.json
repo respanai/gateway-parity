@@ -1,0 +1,138 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather-lookup_v2",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-ratelimit-limit-requests": "15",
+        "x-ratelimit-limit-tokens": "250000",
+        "x-ratelimit-remaining-requests": "14",
+        "x-ratelimit-remaining-tokens": "249927"
+      },
+      "durationMs": 802,
+      "body": {
+        "id": "4fsRa_foJ4Ch6tkPrtjx6A0",
+        "created": 1796340705,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "provider_specific_fields": {
+                    "thought_signature": "EqQBCqEBAVjVB3vsEDkalVo4vDWIpWahSjh7qbCgaCmQH3hLqEMQuVr43S5664Top3gHRXTG3GUgmWacXPDnG5LIU7QpXXj6HiU6Cq0+5MLJtCEhrPJ0aa1Meim6DarrLjfrO4GcrAl4z0+CF5DD6pvhLo49vUId7IrmIXMTZcAu0ZO46y1JLwLQFckP9lmah95hjBxHFdMr7vI8aLnc60reHVpoeGk="
+                  },
+                  "function": {
+                    "arguments": "{\"city\": \"Paris\"}",
+                    "name": "weather-lookup_v2"
+                  },
+                  "id": "call_18139349943191120877__thought__EqQBCqEBAVjVB3vsEDkalVo4vDWIpWahSjh7qbCgaCmQH3hLqEMQuVr43S5664Top3gHRXTG3GUgmWacXPDnG5LIU7QpXXj6HiU6Cq0+5MLJtCEhrPJ0aa1Meim6DarrLjfrO4GcrAl4z0+CF5DD6pvhLo49vUId7IrmIXMTZcAu0ZO46y1JLwLQFckP9lmah95hjBxHFdMr7vI8aLnc60reHVpoeGk=",
+                  "type": "function"
+                }
+              ],
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "EqQBCqEBAVjVB3vsEDkalVo4vDWIpWahSjh7qbCgaCmQH3hLqEMQuVr43S5664Top3gHRXTG3GUgmWacXPDnG5LIU7QpXXj6HiU6Cq0+5MLJtCEhrPJ0aa1Meim6DarrLjfrO4GcrAl4z0+CF5DD6pvhLo49vUId7IrmIXMTZcAu0ZO46y1JLwLQFckP9lmah95hjBxHFdMr7vI8aLnc60reHVpoeGk="
+                ]
+              },
+              "content": null
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 19,
+          "prompt_tokens": 54,
+          "total_tokens": 73,
+          "completion_tokens_details": {
+            "text_tokens": 19
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 54
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].provider_specific_fields.thought_signature",
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.thinking_blocks[]",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].message.content",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier"
+    ],
+    "minor": []
+  }
+}

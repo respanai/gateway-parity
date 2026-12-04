@@ -1,0 +1,176 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 1024,
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "city",
+              "strict": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "population_millions": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "city",
+                  "country",
+                  "population_millions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Describe Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 793,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\",\n  \"population_millions\": 2.16\n}",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "Eo4BCosBAWkUfRM3q1Si9yA+LdUHn4TTVupHHklfDMpbGVHApWQ6aeRv/gcDcokNp3cD2imFdE4TSP3MCpakN0x40AoNaojJKIJA7QaTD33Rvi1YoVPnjMUmhw6zqf/MyNZN1kgzSXsw5vG6i2p+ZgB0wveI5mS7CeXZm/lUf3xNpp3URJDO3DPQOgHp1/sD7w=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1795426320,
+          "id": "EAgEa7eMA-y0ur8P64rfsQg",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 4,
+            "total_tokens": 36
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 1024,
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "city",
+              "strict": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "population_millions": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "city",
+                  "country",
+                  "population_millions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Describe Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 963,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\",\n  \"population_millions\": 2.14\n}",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "Eo4BCosBAWkUfROHmz4TsVYVsmp9e4rBMKQSnynXLEl1Z1gn5dqx/BPAU+GeZfVH0EJ1KQgnvP2dGSHY6A1M1hCyTNXhEaETvg3unzIPMCoHiQMPiZMUXj5srHdk7gJhVmOo9gNuoKEZBDUcUlWltfLbtBXjYHoNv3Czpvz81ZDpQphft0hTGBFQ3baK2AoG3Q=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1795426321,
+          "id": "EAgEa9PhNPO8odAPmI-66A8",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 4,
+            "total_tokens": 36
+          }
+        }
+      }
+    ]
+  }
+]

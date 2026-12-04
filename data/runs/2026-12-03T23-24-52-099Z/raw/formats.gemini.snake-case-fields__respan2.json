@@ -1,0 +1,83 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "system_instruction": {
+          "parts": [
+            {
+              "text": "Always reply with exactly the word PINEAPPLE."
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "hi"
+              }
+            ]
+          }
+        ],
+        "generation_config": {
+          "max_output_tokens": 200
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 558,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "PINEAPPLE",
+                  "thoughtSignature": "EqQBCqEBAVjVB3vzWhoEK0/VEziJxLBhLFMLDAVmqCqAkOBRHMfPYBhTEUdPDHHId0hgYoSS5cRx4mxHsQqMebq/EstshJBKe1K+QXK33HA/ST0jElUV415aNbkfLB6gD0iLjpFV1Pw0SiXy4zvmZn9XqJ9cUxMPX3QZp65ih28S3uU47vNgsuTftj4OgVGPb2TAkFpmkLH6LHnx1vCNCZ2I3m0u/lU="
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 12,
+          "totalTokenCount": 15,
+          "candidatesTokenCount": 3,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 12
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "Cv8Ra-W_Nduio_UP1ZnH2QU"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

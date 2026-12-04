@@ -1,0 +1,335 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 1024,
+        "stream": true,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "book_trip",
+              "description": "Book a trip",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "traveler": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "seat": {
+                        "type": "string",
+                        "enum": [
+                          "window",
+                          "aisle"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "seat"
+                    ]
+                  },
+                  "legs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to"
+                      ]
+                    }
+                  },
+                  "budget": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "traveler",
+                  "legs"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream",
+        "x-request-id": "req_20e3230d5bda4ea4b741dbde6ea9820e"
+      },
+      "durationMs": 705,
+      "events": [
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"role\":\"assistant\"}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"auto\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":271,\"chunk_index\":0,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"auto\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":1,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"type\":\"function\",\"id\":\"call_24cd32fae3124681bec6a7985934e62e\",\"function\":{\"name\":\"book_trip\",\"arguments\":\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":167,\"chunk_index\":2,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":3,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"trav\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":43,\"chunk_index\":4,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"eler\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":5,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":{\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":6,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"name\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":7,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":8,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"Ana\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":9,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\",\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":10,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"seat\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":11,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":12,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"window\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":13,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"}\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":14,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\",\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":15,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"legs\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":16,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":[\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":17,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":18,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"from\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":19,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":20,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"Paris\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":21,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\",\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":22,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"to\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":23,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":50,\"chunk_index\":24,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"Rome\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":25,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\",\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":26,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"date\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":27,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":28,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"202\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":29,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"6\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":30,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"-\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":31,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"12\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":32,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"-\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":33,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"01\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":34,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"}\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":35,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"],\\\"\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":36,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"budget\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":37,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\":\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":38,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"300\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":39,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"}\"}}]}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":40,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":48,\"chunk_index\":41,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":null,\"logprobs\":null,\"delta\":{}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"system_fingerprint\":\"\",\"usage\":null,\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":0,\"chunk_index\":42,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "{\"id\":\"resp_040975c47a27ac82006b0408c1b50887d0b4fbbccfbc6fe6b0\",\"choices\":[{\"index\":0,\"finish_reason\":\"tool_calls\",\"logprobs\":null,\"delta\":{}}],\"created\":1795426497,\"model\":\"gpt-5.4-mini-2026-03-17\",\"object\":\"chat.completion.chunk\",\"service_tier\":\"default\",\"system_fingerprint\":\"\",\"usage\":{\"prompt_tokens\":98,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0},\"completion_tokens\":51,\"completion_tokens_details\":{},\"total_tokens\":149,\"tool_usage\":{\"web_search\":{\"num_requests\":0}}},\"extra_fields\":{\"request_type\":\"chat_completion_stream\",\"routing_info\":{\"provider\":\"openai\",\"model\":\"gpt-5.4-mini\",\"key\":\"openai\",\"requested_provider\":\"openai\",\"requested_model\":\"gpt-5.4-mini\"},\"provider\":\"openai\",\"original_model_requested\":\"gpt-5.4-mini\",\"resolved_model_used\":\"gpt-5.4-mini\",\"latency\":668,\"upstream_latency\":664,\"chunk_index\":43,\"converted_request_type\":\"responses\"}}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: event:tool_call_delta.service_tier",
+      "missing field: event:tool_call_delta.choices[].delta.role",
+      "missing field: event:tool_call_delta.choices[].delta.content",
+      "missing field: event:tool_call_delta.choices[].delta.refusal",
+      "missing field: event:tool_call_delta.obfuscation",
+      "missing field: event:finish.obfuscation"
+    ],
+    "info": [
+      "extra field: event:role.id",
+      "extra field: event:role.choices[].index",
+      "extra field: event:role.choices[].finish_reason",
+      "extra field: event:role.choices[].logprobs",
+      "extra field: event:role.choices[].delta.role",
+      "extra field: event:role.created",
+      "extra field: event:role.model",
+      "extra field: event:role.object",
+      "extra field: event:role.service_tier",
+      "extra field: event:role.system_fingerprint",
+      "extra field: event:role.usage",
+      "extra field: event:role.extra_fields.request_type",
+      "extra field: event:role.extra_fields.routing_info.provider",
+      "extra field: event:role.extra_fields.routing_info.model",
+      "extra field: event:role.extra_fields.routing_info.key",
+      "extra field: event:role.extra_fields.routing_info.requested_provider",
+      "extra field: event:role.extra_fields.routing_info.requested_model",
+      "extra field: event:role.extra_fields.provider",
+      "extra field: event:role.extra_fields.original_model_requested",
+      "extra field: event:role.extra_fields.resolved_model_used",
+      "extra field: event:role.extra_fields.latency",
+      "extra field: event:role.extra_fields.chunk_index",
+      "extra field: event:role.extra_fields.converted_request_type",
+      "extra field: event:content_delta.id",
+      "extra field: event:content_delta.choices[].index",
+      "extra field: event:content_delta.choices[].finish_reason",
+      "extra field: event:content_delta.choices[].logprobs",
+      "extra field: event:content_delta.choices[].delta",
+      "extra field: event:content_delta.created",
+      "extra field: event:content_delta.model",
+      "extra field: event:content_delta.object",
+      "extra field: event:content_delta.service_tier",
+      "extra field: event:content_delta.system_fingerprint",
+      "extra field: event:content_delta.usage",
+      "extra field: event:content_delta.extra_fields.request_type",
+      "extra field: event:content_delta.extra_fields.routing_info.provider",
+      "extra field: event:content_delta.extra_fields.routing_info.model",
+      "extra field: event:content_delta.extra_fields.routing_info.key",
+      "extra field: event:content_delta.extra_fields.routing_info.requested_provider",
+      "extra field: event:content_delta.extra_fields.routing_info.requested_model",
+      "extra field: event:content_delta.extra_fields.provider",
+      "extra field: event:content_delta.extra_fields.original_model_requested",
+      "extra field: event:content_delta.extra_fields.resolved_model_used",
+      "extra field: event:content_delta.extra_fields.latency",
+      "extra field: event:content_delta.extra_fields.chunk_index",
+      "extra field: event:content_delta.extra_fields.converted_request_type",
+      "extra field: event:tool_call_delta.choices[].logprobs",
+      "extra field: event:tool_call_delta.usage",
+      "extra field: event:tool_call_delta.extra_fields.request_type",
+      "extra field: event:tool_call_delta.extra_fields.routing_info.provider",
+      "extra field: event:tool_call_delta.extra_fields.routing_info.model",
+      "extra field: event:tool_call_delta.extra_fields.routing_info.key",
+      "extra field: event:tool_call_delta.extra_fields.routing_info.requested_provider",
+      "extra field: event:tool_call_delta.extra_fields.routing_info.requested_model",
+      "extra field: event:tool_call_delta.extra_fields.provider",
+      "extra field: event:tool_call_delta.extra_fields.original_model_requested",
+      "extra field: event:tool_call_delta.extra_fields.resolved_model_used",
+      "extra field: event:tool_call_delta.extra_fields.latency",
+      "extra field: event:tool_call_delta.extra_fields.chunk_index",
+      "extra field: event:tool_call_delta.extra_fields.converted_request_type",
+      "extra field: event:finish.choices[].logprobs",
+      "extra field: event:finish.usage.prompt_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.cached_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: event:finish.usage.completion_tokens",
+      "extra field: event:finish.usage.completion_tokens_details",
+      "extra field: event:finish.usage.total_tokens",
+      "extra field: event:finish.usage.tool_usage.web_search.num_requests",
+      "extra field: event:finish.extra_fields.request_type",
+      "extra field: event:finish.extra_fields.routing_info.provider",
+      "extra field: event:finish.extra_fields.routing_info.model",
+      "extra field: event:finish.extra_fields.routing_info.key",
+      "extra field: event:finish.extra_fields.routing_info.requested_provider",
+      "extra field: event:finish.extra_fields.routing_info.requested_model",
+      "extra field: event:finish.extra_fields.provider",
+      "extra field: event:finish.extra_fields.original_model_requested",
+      "extra field: event:finish.extra_fields.resolved_model_used",
+      "extra field: event:finish.extra_fields.latency",
+      "extra field: event:finish.extra_fields.upstream_latency",
+      "extra field: event:finish.extra_fields.chunk_index",
+      "extra field: event:finish.extra_fields.converted_request_type"
+    ]
+  }
+}

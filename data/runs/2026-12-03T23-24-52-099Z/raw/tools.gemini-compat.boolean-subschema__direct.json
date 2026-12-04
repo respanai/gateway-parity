@@ -1,0 +1,158 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 64,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with OK."
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "browse",
+                "description": "Open a URL",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "evidence": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 560,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "OK.",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3t29NGlUjY5DbYnTEOPOyIYQrwrj93hF+qkZEU0/5HXS7vMssWWfyzjD0lIohQzqoraOf4MWK1tuzcCrX7A3W5MNZ914etC/QBUdnWqtEr1oB68SZs3iSAVPNakjuRYkhYuOBE21tB85sACdmjCWQiWemN+u+XZNzIGKueNI1PFsC9nP31Y2VzVqh5DlXtYkEx/pnwn9OKib999YJA="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341443,
+          "id": "wv4Ra_HZLYHR6tkP0sScQQ",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 40,
+            "total_tokens": 42
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 64,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with OK."
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "browse",
+                "description": "Open a URL",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "evidence": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 575,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "OK.",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3u9GonQO0ZLmqrASKesOFmIxm/b1WrEKoUSNtcGM1U+1j5MYDvMbe3q4sTcrX9M+yacuKAzhu24nKuqWIEcxHrRTYJy/1wYfjC97x2cq4nyraYSjsfBTr44N5MM+1fT3UWYQSvYSXGmgVbqMeD5xMzLfucOX3kHTa/QLqViES7JlQ/l014OdpHPtuby1QqibFX5qt1EV4zYiomqqPQ="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341443,
+          "id": "w_4Ra8P8E6-Mur8Pk92DoAI",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 40,
+            "total_tokens": 42
+          }
+        }
+      }
+    ]
+  }
+]

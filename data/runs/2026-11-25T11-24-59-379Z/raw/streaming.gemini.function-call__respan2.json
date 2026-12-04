@@ -1,0 +1,87 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Get the weather in Paris."
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY"
+          }
+        }
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 647,
+      "events": [
+        {
+          "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"get_weather\",\"args\":{\"city\":\"Paris\"},\"id\":\"call_9665887636711568176\"},\"thoughtSignature\":\"EpYBCpMBAWkUfRMHnc1ra8z3t8adVox/PfcNM6OMgKSW5idOWicDiwnmFKSS1IllhJIaROF478zXObPgV6jyuaRxRDJen8ij/0Vk1W49Ydr2TgKZkcfZbMZaczhAS2t6dL/wzhtA/dcgBQjwq7YX2n7Lgza/RcyT2JG4JwjNGfrlCLjt00GiDv4bMzkfiwGjY+dT/wtj6rUx\"}]},\"index\":0}],\"modelVersion\":\"gemini-3.5-flash-lite\",\"responseId\":\"JskGa568IMPvwbUP8LiW6Qg\"}"
+        },
+        {
+          "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[]},\"index\":0,\"finishReason\":\"STOP\",\"finishMessage\":\"Model generated function call(s).\"}],\"usageMetadata\":{\"promptTokenCount\":51,\"totalTokenCount\":67,\"candidatesTokenCount\":16,\"promptTokensDetails\":[{\"modality\":\"TEXT\",\"tokenCount\":51}],\"serviceTier\":\"standard\"},\"modelVersion\":\"gemini-3.5-flash-lite\",\"responseId\":\"JskGa568IMPvwbUP8LiW6Qg\"}"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: event:chunk.usageMetadata.promptTokenCount",
+      "missing field: event:chunk.usageMetadata.candidatesTokenCount",
+      "missing field: event:chunk.usageMetadata.totalTokenCount",
+      "missing field: event:chunk.usageMetadata.promptTokensDetails[].modality",
+      "missing field: event:chunk.usageMetadata.promptTokensDetails[].tokenCount",
+      "missing field: event:chunk.usageMetadata.serviceTier"
+    ],
+    "info": [
+      "extra field: event:finish.candidates[].finishMessage"
+    ],
+    "minor": [
+      "missing empty field: event:finish.candidates[].content.parts[].text"
+    ]
+  }
+}

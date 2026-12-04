@@ -1,0 +1,12 @@
+# Working output. Finished runs are copied to data/ by scripts/publish-data.mjs.
+results/
+# Local secrets
+.env
+.env.op
+node_modules/
+# Local gateway state (configs are committed, databases and logs are not)
+local/bifrost/config.db*
+local/bifrost/logs*
+# Drafts and notes that aren't part of the benchmark
+internal/
+.DS_Store

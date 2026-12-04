@@ -1,0 +1,206 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": "[1048659 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1085,
+      "body": {
+        "id": "gen_01M8Z3MC5Z8J8PRYP8RYAGBGM9",
+        "object": "response",
+        "created_at": 1796340331,
+        "status": "completed",
+        "completed_at": 1796340331,
+        "incomplete_details": null,
+        "error": null,
+        "output": [
+          {
+            "type": "message",
+            "id": "msg_1796340331559_dfq35i1d3m",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "OK",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "usage": {
+          "input_tokens": 174775,
+          "output_tokens": 5,
+          "total_tokens": 174780,
+          "input_tokens_details": {
+            "cached_tokens": 174592,
+            "cache_write_tokens": 0
+          },
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "model": "openai/gpt-5.4-mini",
+        "instructions": null,
+        "previous_response_id": null,
+        "temperature": 1,
+        "top_p": 1,
+        "max_output_tokens": 64,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "tools": [],
+        "tool_choice": "auto",
+        "parallel_tool_calls": true,
+        "max_tool_calls": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "truncation": "disabled",
+        "reasoning": null,
+        "store": false,
+        "background": false,
+        "service_tier": "default",
+        "metadata": {},
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": null,
+        "provider_metadata": {
+          "openai": {
+            "responseId": "resp_031f0864687b8b75016b11fa6b37e487d1b5afec480a17e421",
+            "serviceTier": "default",
+            "reasoningContext": "current_turn"
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "openai/gpt-5.4-mini",
+              "resolvedProvider": "openai",
+              "fallbacksAvailable": [
+                "azure"
+              ],
+              "canonicalSlug": "openai/gpt-5.4-mini",
+              "finalProvider": "openai",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "openai/gpt-5.4-mini",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "openai",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796340331087,
+                      "endTime": 1796340331558,
+                      "providerRequestId": "req_41708996f4194d75aa34a8ee2e4c72f4",
+                      "statusCode": 200,
+                      "providerResponseId": "resp_031f0864687b8b75016b11fa6b37e487d1b5afec480a17e421"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "affinity": {
+                "pinned": true,
+                "pinnedProvider": "openai"
+              },
+              "clientSessionId": "b3c3cb22feb300e20ed2d2e0e2448fec",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.01325415",
+            "marketCost": "0.01325415",
+            "surchargeCost": "0",
+            "gatewayCost": "0.01325415",
+            "inferenceCost": "0.01325415",
+            "inputInferenceCost": "0.01323165",
+            "outputInferenceCost": "0.0000225",
+            "generationId": "gen_01M8Z3MC5Z8J8PRYP8RYAGBGM9"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: image.context_compression",
+      "missing field: reasoning.context",
+      "missing field: reasoning.effort",
+      "missing field: reasoning.mode",
+      "missing field: text.verbosity"
+    ],
+    "info": [
+      "extra field: provider_metadata.openai.responseId",
+      "extra field: provider_metadata.openai.serviceTier",
+      "extra field: provider_metadata.openai.reasoningContext",
+      "extra field: provider_metadata.gateway.routing.originalModelId",
+      "extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "extra field: provider_metadata.gateway.routing.finalProvider",
+      "extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: provider_metadata.gateway.routing.affinity.pinned",
+      "extra field: provider_metadata.gateway.routing.affinity.pinnedProvider",
+      "extra field: provider_metadata.gateway.routing.clientSessionId",
+      "extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "extra field: provider_metadata.gateway.cost",
+      "extra field: provider_metadata.gateway.marketCost",
+      "extra field: provider_metadata.gateway.surchargeCost",
+      "extra field: provider_metadata.gateway.gatewayCost",
+      "extra field: provider_metadata.gateway.inferenceCost",
+      "extra field: provider_metadata.gateway.inputInferenceCost",
+      "extra field: provider_metadata.gateway.outputInferenceCost",
+      "extra field: provider_metadata.gateway.generationId"
+    ],
+    "minor": [
+      "missing empty field: access_programs",
+      "missing metadata: billing.payer",
+      "missing empty field: input_transformations[]",
+      "missing empty field: moderation",
+      "missing empty field: reasoning.summary",
+      "missing empty field: tool_usage.image_gen.input_tokens",
+      "missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "missing empty field: tool_usage.image_gen.output_tokens",
+      "missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "missing empty field: tool_usage.image_gen.total_tokens",
+      "missing empty field: tool_usage.web_search.num_requests",
+      "missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "missing empty field: user"
+    ]
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "index": 0,
+                "provider_specific_fields": {
+                  "thought_signature": "Eo4BCosBAWkUfRNQX3oO+DmSqZC1qe+g5z0zWx47nVftYUY1DTr59EwJ1TrR4LGrKDy+NuLNmckQ/M5yMCbvArZb3xcj1+IrLFRHjcJlcSTE8W9yGvV8sppjj6dCLV/85NGzUqDuOzmEA1lN0PZyUt11uRvkW3nZBj1Le3gMNkzakkiT2Jz4qVfjxavs/XBMOA=="
+                },
+                "function": {
+                  "arguments": "{\"city\": \"Paris\"}",
+                  "name": "get_weather"
+                },
+                "id": "call_13410184059689820825__thought__Eo4BCosBAWkUfRNQX3oO+DmSqZC1qe+g5z0zWx47nVftYUY1DTr59EwJ1TrR4LGrKDy+NuLNmckQ/M5yMCbvArZb3xcj1+IrLFRHjcJlcSTE8W9yGvV8sppjj6dCLV/85NGzUqDuOzmEA1lN0PZyUt11uRvkW3nZBj1Le3gMNkzakkiT2Jz4qVfjxavs/XBMOA==",
+                "type": "function"
+              }
+            ],
+            "images": [],
+            "thinking_blocks": [],
+            "provider_specific_fields": {
+              "thought_signatures": [
+                "Eo4BCosBAWkUfRNQX3oO+DmSqZC1qe+g5z0zWx47nVftYUY1DTr59EwJ1TrR4LGrKDy+NuLNmckQ/M5yMCbvArZb3xcj1+IrLFRHjcJlcSTE8W9yGvV8sppjj6dCLV/85NGzUqDuOzmEA1lN0PZyUt11uRvkW3nZBj1Le3gMNkzakkiT2Jz4qVfjxavs/XBMOA=="
+              ]
+            },
+            "content": null
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_13410184059689820825__thought__Eo4BCosBAWkUfRNQX3oO+DmSqZC1qe+g5z0zWx47nVftYUY1DTr59EwJ1TrR4LGrKDy+NuLNmckQ/M5yMCbvArZb3xcj1+IrLFRHjcJlcSTE8W9yGvV8sppjj6dCLV/85NGzUqDuOzmEA1lN0PZyUt11uRvkW3nZBj1Le3gMNkzakkiT2Jz4qVfjxavs/XBMOA==",
+            "content": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1163,
+      "body": {
+        "id": "VQgEa-TzE4u7odAP8s-U6QI",
+        "created": 1795426389,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "provider_specific_fields": {
+                    "thought_signature": "Eo4BCosBAWkUfRNQX3oO+DmSqZC1qe+g5z0zWx47nVftYUY1DTr59EwJ1TrR4LGrKDy+NuLNmckQ/M5yMCbvArZb3xcj1+IrLFRHjcJlcSTE8W9yGvV8sppjj6dCLV/85NGzUqDuOzmEA1lN0PZyUt11uRvkW3nZBj1Le3gMNkzakkiT2Jz4qVfjxavs/XBMOA=="
+                  },
+                  "function": {
+                    "arguments": "{\"city\": \"Paris\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_13410184059689820825__thought__Eo4BCosBAWkUfRNQX3oO+DmSqZC1qe+g5z0zWx47nVftYUY1DTr59EwJ1TrR4LGrKDy+NuLNmckQ/M5yMCbvArZb3xcj1+IrLFRHjcJlcSTE8W9yGvV8sppjj6dCLV/85NGzUqDuOzmEA1lN0PZyUt11uRvkW3nZBj1Le3gMNkzakkiT2Jz4qVfjxavs/XBMOA==",
+                  "type": "function"
+                }
+              ],
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "Eo4BCosBAWkUfRNQX3oO+DmSqZC1qe+g5z0zWx47nVftYUY1DTr59EwJ1TrR4LGrKDy+NuLNmckQ/M5yMCbvArZb3xcj1+IrLFRHjcJlcSTE8W9yGvV8sppjj6dCLV/85NGzUqDuOzmEA1lN0PZyUt11uRvkW3nZBj1Le3gMNkzakkiT2Jz4qVfjxavs/XBMOA=="
+                ]
+              },
+              "content": null
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 67,
+          "total_tokens": 83,
+          "completion_tokens_details": {
+            "text_tokens": 16
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 67
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 788,
+      "body": {
+        "id": "VggEa8u8GMnQ8L0Pp4n-wAk",
+        "created": 1795426390,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Yes, you will need an umbrella because it is currently raining in Paris.",
+              "role": "assistant",
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "Eo4BCosBAWkUfROtcBQE51/7E/dV3CxHQISlHLRpcN1+KT03IqfUTQvMWRoc/Q3QWX+se1y5XOzpF86QCT+ykqZCuPXtEE+pMqmDYTTU4GF50bI6WuP2fCwArRmrsI975PWs67HeJZ5AwhX95J7pO4p/uIByYcD+60dtJheuV98lIkzKjrFRp91cY70z0SYLyA=="
+                ]
+              }
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 102,
+          "total_tokens": 117,
+          "completion_tokens_details": {
+            "text_tokens": 15
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 102
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: choices[].message.tool_calls[].extra_content.google.thought_signature",
+      "turn 2: missing field: choices[].message.extra_content.google.thought_signature"
+    ],
+    "info": [
+      "turn 1: extra field: choices[].message.tool_calls[].index",
+      "turn 1: extra field: choices[].message.tool_calls[].provider_specific_fields.thought_signature",
+      "turn 1: extra field: choices[].message.images[]",
+      "turn 1: extra field: choices[].message.thinking_blocks[]",
+      "turn 1: extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "turn 1: extra field: choices[].message.content",
+      "turn 1: extra field: choices[].provider_specific_fields.native_finish_reason",
+      "turn 1: extra field: usage.completion_tokens_details.text_tokens",
+      "turn 1: extra field: usage.prompt_tokens_details.text_tokens",
+      "turn 1: extra field: vertex_ai_grounding_metadata[]",
+      "turn 1: extra field: vertex_ai_url_context_metadata[]",
+      "turn 1: extra field: vertex_ai_safety_results[]",
+      "turn 1: extra field: vertex_ai_citation_metadata[]",
+      "turn 1: extra field: service_tier",
+      "turn 2: extra field: choices[].message.images[]",
+      "turn 2: extra field: choices[].message.thinking_blocks[]",
+      "turn 2: extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "turn 2: extra field: choices[].provider_specific_fields.native_finish_reason",
+      "turn 2: extra field: usage.completion_tokens_details.text_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.text_tokens",
+      "turn 2: extra field: vertex_ai_grounding_metadata[]",
+      "turn 2: extra field: vertex_ai_url_context_metadata[]",
+      "turn 2: extra field: vertex_ai_safety_results[]",
+      "turn 2: extra field: vertex_ai_citation_metadata[]",
+      "turn 2: extra field: service_tier"
+    ]
+  }
+}

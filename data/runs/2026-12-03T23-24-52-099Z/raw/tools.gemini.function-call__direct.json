@@ -1,0 +1,202 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Get the weather in Paris."
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Get the weather for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "ANY"
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 810,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "functionCall": {
+                      "name": "get_weather",
+                      "args": {
+                        "city": "Paris"
+                      },
+                      "id": "call_4778292946332189346"
+                    },
+                    "thoughtSignature": "EqQBCqEBAVjVB3uS2dWUBJCenU/hEtFchuHwVqEK2hXvbkz+sw7LQOuVjuy3YWPkg4SgQlIObJHdkvmjrWJwYxVfzbgu3m9zDA6d/eirRh5h1nuXAwgIgTNnfo4Dz7iq3vO0MZfpHGAl6KeCr7O5WSIMzIWUZgzqgGzQuKuKuALoJxLFo7myZUES7NDgiXUCD5CpfD56LTKL/4FnFu9KyPkonXu6BJE="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "finishMessage": "Model generated function call(s)."
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 50,
+            "candidatesTokenCount": 16,
+            "totalTokenCount": 66,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 50
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "9_oRa7a-Iof1kPIP84eEwAY"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Get the weather in Paris."
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "functionDeclarations": [
+                {
+                  "name": "get_weather",
+                  "description": "Get the weather for a city",
+                  "parameters": {
+                    "type": "OBJECT",
+                    "properties": {
+                      "city": {
+                        "type": "STRING"
+                      }
+                    },
+                    "required": [
+                      "city"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "toolConfig": {
+            "functionCallingConfig": {
+              "mode": "ANY"
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 701,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "functionCall": {
+                      "name": "get_weather",
+                      "args": {
+                        "city": "Paris"
+                      },
+                      "id": "call_11763863001505090037"
+                    },
+                    "thoughtSignature": "EqQBCqEBAVjVB3tTnrJF0RrWvKbz0sKXj6gR/ON+KsGHsKmR4r2NdeklFYZUtWLdwPDeK/0wPyOylKvMuD23vXYsqhJZQKl6w4e/S+J/E5/NHJte43XFYMEUJsRAVrIgcX/Jr/QXFajPth4oUWJmhHqFYAazcwFZxj8SGHuTberh/U8DgiiXa8kBx5Dg76zA3hYzNSqFt+cKcs5rB+SQ/53ZIz2H0kM="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0,
+              "finishMessage": "Model generated function call(s)."
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 50,
+            "candidatesTokenCount": 16,
+            "totalTokenCount": 66,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 50
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "-PoRa5iXEICh6tkPrtjx6A0"
+        }
+      }
+    ]
+  }
+]

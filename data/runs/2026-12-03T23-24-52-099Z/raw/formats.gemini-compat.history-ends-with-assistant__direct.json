@@ -1,0 +1,96 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "When the next message is a single period, reply only with cobalt-17"
+            },
+            {
+              "role": "assistant",
+              "content": "Understood"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 222,
+        "body": [
+          {
+            "error": {
+              "code": 400,
+              "message": "Requests ending with a model turn are not supported.",
+              "status": "INVALID_ARGUMENT"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "When the next message is a single period, reply only with cobalt-17"
+            },
+            {
+              "role": "assistant",
+              "content": "Understood"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 194,
+        "body": [
+          {
+            "error": {
+              "code": 400,
+              "message": "Requests ending with a model turn are not supported.",
+              "status": "INVALID_ARGUMENT"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

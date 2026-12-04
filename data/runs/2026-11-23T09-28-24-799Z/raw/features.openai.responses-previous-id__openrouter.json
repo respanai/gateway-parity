@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "unsupported": "OpenRouter has no route for openai.responses"
+    }
+  ],
+  "responses": [
+    {
+      "unsupported": "OpenRouter has no route for openai.responses"
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "turn 1: unsupported: OpenRouter has no route for openai.responses"
+    ],
+    "info": []
+  }
+}

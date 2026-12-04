@@ -1,0 +1,41 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": "[1048652 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 413,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 983,
+      "body": {
+        "error": {
+          "message": "The request is larger than the model accepts. Reduce its size and retry.",
+          "type": "payload_too_large",
+          "param": null,
+          "code": "payload_too_large"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (413)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

@@ -1,0 +1,278 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 1024,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "book_trip",
+                "description": "Book a trip",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "traveler": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "seat": {
+                          "type": "string",
+                          "enum": [
+                            "window",
+                            "aisle"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "seat"
+                      ]
+                    },
+                    "legs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "from": {
+                            "type": "string"
+                          },
+                          "to": {
+                            "type": "string"
+                          },
+                          "date": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "from",
+                          "to"
+                        ]
+                      }
+                    },
+                    "budget": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "traveler",
+                    "legs"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 873,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "Eo4BCosBAWkUfRPDa+vRIiFKKbjPR3B3C4i2xMWVQ2d1gQB71G4NNo/mxuyJVd/TDJqz87CpUQ2ZNhVEiOIrkyoVor1iTx4rJkZ00WtrHpRltsTxmz81GpmOOmFN73yA2MCFmVJHlDwECjN6zvpzmKkzLU+CFNIhbDhxw7LZ3FHbF9FZU4G5MPt47oirKtwk/g=="
+                      }
+                    },
+                    "function": {
+                      "arguments": "{\"traveler\":{\"seat\":\"window\",\"name\":\"Ana\"},\"legs\":[{\"from\":\"Paris\",\"to\":\"Rome\",\"date\":\"2026-12-01\"}],\"budget\":300}",
+                      "name": "book_trip"
+                    },
+                    "id": "call_7661548265921544669",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1795458776,
+          "id": "14YEa_XIJoW-odAP__XDwQ4",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 190,
+            "total_tokens": 251
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 1024,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "book_trip",
+                "description": "Book a trip",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "traveler": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "seat": {
+                          "type": "string",
+                          "enum": [
+                            "window",
+                            "aisle"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "seat"
+                      ]
+                    },
+                    "legs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "from": {
+                            "type": "string"
+                          },
+                          "to": {
+                            "type": "string"
+                          },
+                          "date": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "from",
+                          "to"
+                        ]
+                      }
+                    },
+                    "budget": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "traveler",
+                    "legs"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 1333,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "tool_calls": [
+                  {
+                    "extra_content": {
+                      "google": {
+                        "thought_signature": "EpYBCpMBAWkUfRNo8KUXDOECoLJSaeZnPmlQ7XgfDbJuNASsc8rkIgFIOrwm8E+fsA6/VB1Ic7WpQy5chS/LX21EeCg/7W0cJAH0YRRst6OjoDqcvkL+R7uUysNWBhILqrOp5kZP9exoPCQHwXu2kq1jfEL/AbId1Uj0Q0Dl5nijBtFLhf2GxdckNIhbhHWzU8p6JuoFxgYZ"
+                      }
+                    },
+                    "function": {
+                      "arguments": "{\"budget\":300,\"traveler\":{\"seat\":\"window\",\"name\":\"Ana\"},\"legs\":[{\"date\":\"2026-12-01\",\"to\":\"Rome\",\"from\":\"Paris\"}]}",
+                      "name": "book_trip"
+                    },
+                    "id": "call_10078800103094753509",
+                    "type": "function"
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1795458777,
+          "id": "2IYEa66THv32kPIPitziwAM",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 190,
+            "total_tokens": 251
+          }
+        }
+      }
+    ]
+  }
+]

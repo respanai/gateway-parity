@@ -1,0 +1,19 @@
+{
+  "requests": [
+    {
+      "unsupported": "Respan has no route for openai.realtime"
+    }
+  ],
+  "responses": [
+    {
+      "unsupported": "Respan has no route for openai.realtime"
+    }
+  ],
+  "result": {
+    "verdict": "skipped",
+    "diffs": [
+      "transport websocket not implemented yet"
+    ],
+    "info": []
+  }
+}

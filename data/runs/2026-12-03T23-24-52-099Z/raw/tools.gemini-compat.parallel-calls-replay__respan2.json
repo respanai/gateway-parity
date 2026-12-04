@@ -1,0 +1,218 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo. Call the tool for both in parallel."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo. Call the tool for both in parallel."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_9976043417963897056",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Paris\"}"
+                },
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3vM3hKUleO7g75/qMkAbrK5P3tCWhzRKn8gw+WsZZ+JNirem8uthLRYosb7wij8Yxau99oWGjETf7vDzcBbA+aZY3vKNrmmKLvPfVjmu+4ZyYGtSqVgRLTl5i+n6Si4oHu7AGely4bzLtEzRmj4sajpw+jM4f1LwX9E/ALvKnWQppKy0nq8cAbeRzArQoSP/9LaQbyILyaOmS+yrwk="
+                  }
+                }
+              },
+              {
+                "id": "call_9976043417963900053",
+                "type": "function",
+                "function": {
+                  "name": "get_weather",
+                  "arguments": "{\"city\":\"Tokyo\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_9976043417963897056",
+            "content": "Rain, 14C"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_9976043417963900053",
+            "content": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 661,
+      "body": {
+        "id": "j_4Ra8v-L9iOytMPzYnRsAM",
+        "object": "chat.completion",
+        "created": 1796341392,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_9976043417963897056",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  },
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "EqQBCqEBAVjVB3vM3hKUleO7g75/qMkAbrK5P3tCWhzRKn8gw+WsZZ+JNirem8uthLRYosb7wij8Yxau99oWGjETf7vDzcBbA+aZY3vKNrmmKLvPfVjmu+4ZyYGtSqVgRLTl5i+n6Si4oHu7AGely4bzLtEzRmj4sajpw+jM4f1LwX9E/ALvKnWQppKy0nq8cAbeRzArQoSP/9LaQbyILyaOmS+yrwk="
+                    }
+                  }
+                },
+                {
+                  "id": "call_9976043417963900053",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Tokyo\"}"
+                  }
+                }
+              ]
+            },
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 62,
+          "completion_tokens": 32,
+          "total_tokens": 94
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 733,
+      "body": {
+        "id": "kP4Ra-7SGei4uMYPr5yzyQs",
+        "object": "chat.completion",
+        "created": 1796341392,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The weather in both Paris and Tokyo is currently Rainy with a temperature of 14°C.",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "EqQBCqEBAVjVB3tarO088prkSznkRduEb9mzVPIIeRxWaB6GhMKXjvbKjUwebhQVfif/DM1wb16qQKxNGbu1n10l4R8IP4dsO3MSW5VuLBwax/5xiX2CsZ17xs6dkvUhmN8ZKaJtXAUrS24TnPfgzpuypLqBgAqPFMDB2Uwdtf0EUKvYHvduccTK2Z4PXyMBsn1T83983a9eTF6PuYP7ZL+3bwdmEB8="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 130,
+          "completion_tokens": 20,
+          "total_tokens": 150
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: choices[].message.content"
+    ],
+    "minor": []
+  }
+}

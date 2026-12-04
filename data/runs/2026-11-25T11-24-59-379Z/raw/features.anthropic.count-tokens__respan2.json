@@ -1,0 +1,46 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages/count_tokens",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "system": "You are a terse assistant.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8"
+      },
+      "durationMs": 96,
+      "body": {
+        "_text": "no format served accepts POST /v1/messages/count_tokens"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (404)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 512,
+        "tool_choice": "required",
+        "parallel_tool_calls": false,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 839,
+      "body": {
+        "id": "gen_01M8Z3ZNDGMQGQ5QKSS11R634D",
+        "object": "chat.completion",
+        "created": 1796340701,
+        "model": "anthropic/claude-haiku-5.5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "toolu_011bAXEVBrXDcKnuYPwzBDoA",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Paris\"}"
+                  }
+                },
+                {
+                  "id": "toolu_01HEJK3NBi1UYYnuvnL9bYCX",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\":\"Tokyo\"}"
+                  }
+                }
+              ],
+              "provider_metadata": {
+                "anthropic": {
+                  "usage": {
+                    "input_tokens": 502,
+                    "output_tokens": 89,
+                    "output_tokens_details": {
+                      "thinking_tokens": 0
+                    },
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 0
+                    },
+                    "service_tier": "standard",
+                    "inference_geo": "global",
+                    "speed": "standard"
+                  },
+                  "cacheCreationInputTokens": 0,
+                  "stopSequence": null,
+                  "iterations": null,
+                  "container": null,
+                  "contextManagement": null
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "anthropic/claude-haiku-5-5",
+                    "resolvedProvider": "anthropic",
+                    "fallbacksAvailable": [
+                      "bedrock",
+                      "claudeaws",
+                      "vertexAnthropic"
+                    ],
+                    "canonicalSlug": "anthropic/claude-haiku-5.5",
+                    "finalProvider": "anthropic",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "anthropic/claude-haiku-5.5",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "anthropic",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1796340700627,
+                            "endTime": 1796340701331,
+                            "providerRequestId": "req_011ChffVTsBjgkoCqBhRdzfy",
+                            "statusCode": 200,
+                            "providerResponseId": "msg_011ChffVUDHAXoqVu7E1rhug"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "clientSessionId": "9c76a74bedd06ced83d425937fbd7de0",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.0000947",
+                  "marketCost": "0.0000947",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.0000947",
+                  "inferenceCost": "0.0000947",
+                  "inputInferenceCost": "0.0000502",
+                  "outputInferenceCost": "0.0000445",
+                  "generationId": "gen_01M8Z3ZNDGMQGQ5QKSS11R634D"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 502,
+          "completion_tokens": 89,
+          "total_tokens": 591,
+          "cost": 0.0000947,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0000947,
+          "gateway_cost": 0.0000947
+        },
+        "system_fingerprint": "fp_f19nmq32et",
+        "generationId": "gen_01M8Z3ZNDGMQGQ5QKSS11R634D"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

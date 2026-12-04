@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gateway Correctness Benchmark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one column, 1080px. The leaderboard is the page; everything under it explains or drills into it.
+   Follows the Respan landing site: monochrome, tight grotesk headings, mono labels, hairline borders. */
+:root {
+  --bg: #f8f8f7; --surface: #ffffff; --ink: #141414; --muted: #6b6b68; --line: #dcdcd8; --soft: #eeeeeb;
+  --match: #1f1f1e; --shape: #b9b9b4; --loud: #d98a1f; --silent: #d13b3b; --absent: transparent;
+  --accent: #3355d1;
+  --display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131312; --surface: #1b1b1a; --ink: #f2f2f0; --muted: #a3a39f; --line: #32322f; --soft: #232322;
+    --match: #e9e9e6; --shape: #5c5b57; --loud: #e0a04a; --silent: #ee6464; --accent: #7f9bff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131312; --surface: #1b1b1a; --ink: #f2f2f0; --muted: #a3a39f; --line: #32322f; --soft: #232322;
+  --match: #e9e9e6; --shape: #5c5b57; --loud: #e0a04a; --silent: #ee6464; --accent: #7f9bff; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1, h2 { font-family: var(--display); letter-spacing: -.03em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.02; font-weight: 700; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; font-weight: 700; }
+p { margin: 0; }
+.lede { font-size: 19px; color: var(--muted); max-width: 62ch; }
+
+nav.top { border-bottom: 1px solid var(--line); background: var(--bg); }
+nav.top .wrap { display: flex; align-items: center; gap: 20px; height: 56px; font-size: 14px; }
+nav.top .logo { font: 700 18px var(--display); letter-spacing: -.02em; }
+nav.top .crumb { color: var(--muted); }
+nav.top .spacer { flex: 1; }
+nav.top .cta { background: var(--ink); color: var(--bg); border-radius: 6px; padding: 7px 12px; font-weight: 500; font-size: 13px; text-decoration: none; }
+
+header.hero { padding: 64px 0 40px; }
+header.hero .wrap { display: grid; gap: 20px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; font: 13px var(--mono); color: var(--muted); padding-top: 4px; }
+.facts b { color: var(--ink); font-weight: 500; }
+
+section { padding: 40px 0; }
+section > .wrap { display: grid; gap: 20px; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+
+/* Leaderboard */
+.board { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.board .scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+.board th { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.board th button { background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.board th button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.board td { padding: 18px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.board tr:last-child td { border-bottom: 0; }
+.rank { font: 13px var(--mono); color: var(--muted); width: 36px; }
+.gw { font: 600 18px var(--display); letter-spacing: -.01em; white-space: nowrap; }
+.gw small { display: block; font: 12px var(--mono); color: var(--muted); letter-spacing: 0; }
+.big { font: 700 34px/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.big.bad { color: var(--silent); }
+.big small { font: 12px var(--mono); color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+.meter { display: grid; grid-template-columns: 46px 1fr; align-items: center; gap: 10px; min-width: 150px; font: 14px var(--mono); font-variant-numeric: tabular-nums; }
+.meter i { display: block; height: 6px; border-radius: 3px; background: var(--soft); position: relative; overflow: hidden; }
+.meter i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); background: var(--ink); border-radius: 3px; }
+.map { display: grid; grid-template-columns: repeat(37, 7px); gap: 2px; }
+.map b { width: 7px; height: 7px; border-radius: 1.5px; background: var(--match); }
+.map b.shape { background: var(--shape); } .map b.loud { background: var(--loud); } .map b.silent { background: var(--silent); }
+.map b.absent { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 12px var(--mono); color: var(--muted); padding: 14px 18px; border-top: 1px solid var(--line); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend b { width: 9px; height: 9px; border-radius: 2px; background: var(--match); display: inline-block; }
+.legend b.shape { background: var(--shape); } .legend b.loud { background: var(--loud); } .legend b.silent { background: var(--silent); }
+.legend b.absent { background: transparent; box-shadow: inset 0 0 0 1px var(--muted); }
+
+/* Three definitions */
+.defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.defs div { padding: 20px 22px; border-right: 1px solid var(--line); display: grid; gap: 6px; align-content: start; }
+.defs div:last-child { border-right: 0; }
+.defs h3 { margin: 0; font: 600 16px var(--display); }
+.defs p { font-size: 14.5px; color: var(--muted); }
+
+/* Example */
+.example { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.code { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.code header { padding: 10px 16px; border-bottom: 1px solid var(--line); font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+.code pre { margin: 0; padding: 16px; font: 13.5px/1.6 var(--mono); overflow-x: auto; }
+.code .ok { color: var(--muted); } .code .err { color: var(--silent); font-weight: 500; }
+
+/* Explorer */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.search { flex: 1; min-width: 180px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: 14px var(--body); }
+.cases { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.cases .scroll { overflow-x: auto; max-height: 560px; overflow-y: auto; }
+.cases th { position: sticky; top: 0; background: var(--surface); font: 500 11.5px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; z-index: 1; }
+.cases td { padding: 10px 12px; border-bottom: 1px solid var(--soft); font-size: 14px; vertical-align: top; }
+.cases tr.row { cursor: pointer; }
+.cases tr.row:hover td { background: var(--soft); }
+.cases td.t { min-width: 300px; max-width: 460px; }
+.cases td.t small { display: block; font: 11.5px var(--mono); color: var(--muted); margin-top: 2px; }
+.tag { display: inline-block; font: 11.5px var(--mono); padding: 3px 7px; border-radius: 4px; white-space: nowrap; border: 1px solid var(--line); color: var(--muted); }
+.tag.match { color: var(--ink); } .tag.loud { border-color: var(--loud); color: var(--loud); }
+.tag.silent { background: var(--silent); border-color: var(--silent); color: #fff; }
+.tag.absent { border-style: dashed; }
+.detail td { background: var(--bg); font-size: 13.5px; }
+.detail ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.detail li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; }
+.detail li b { font-weight: 500; } .detail code { font: 12.5px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.count { font: 13px var(--mono); color: var(--muted); }
+
+/* Method */
+.method { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 40px; }
+.method ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); font-size: 15px; }
+.method ol b { color: var(--ink); font-weight: 500; }
+.runs { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font: 13.5px var(--mono); }
+.runs div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 16px; border-bottom: 1px solid var(--soft); }
+.runs div:last-child { border-bottom: 0; } .runs span { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: 13.5px; }
+.note { font: 12.5px var(--mono); color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 14px; }
+@media (max-width: 720px) {
+  .defs div { border-right: 0; border-bottom: 1px solid var(--line); } .defs div:last-child { border-bottom: 0; }
+  .map { grid-template-columns: repeat(25, 6px); } .map b { width: 6px; height: 6px; }
+  .detail li { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <span class="logo">[.] Respan</span><span class="crumb">Benchmarks / Gateway correctness</span><span class="spacer"></span>
+  <a class="cta" href="#explore">Explore requests</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow" id="eyebrow">Benchmark</span>
+  <h1>Gateway Correctness Benchmark</h1>
+  <p class="lede">Does a request sent through an LLM gateway behave like the same request sent straight to the provider? We send both and compare.</p>
+  <div class="facts" id="facts"></div>
+  <p class="note">Mockup with real results from the November runs. The 58 newest requests and the same-day rerun are not in this data yet.</p>
+</div></header>
+
+<section id="leaderboard"><div class="wrap">
+  <div class="head"><h2>Leaderboard</h2><span class="count">Ranked by fewest silent changes. Click a column to sort.</span></div>
+  <div class="board">
+    <div class="scroll"><table>
+      <thead><tr>
+        <th></th><th>Gateway</th>
+        <th><button data-sort="silent" aria-pressed="true">Silent changes</button></th>
+        <th><button data-sort="fidelity" aria-pressed="false">Fidelity</button></th>
+        <th><button data-sort="coverage" aria-pressed="false">Coverage</button></th>
+        <th>Every request</th>
+      </tr></thead>
+      <tbody id="board"></tbody>
+    </table></div>
+    <div class="legend">
+      <span><b></b>matches the provider</span><span><b class="shape"></b>a field or event is missing</span>
+      <span><b class="loud"></b>fails where the provider works</span><span><b class="silent"></b>silent change</span>
+      <span><b class="absent"></b>no endpoint</span>
+    </div>
+  </div>
+  <div class="defs">
+    <div><h3>Silent changes</h3><p>The gateway returned success but did something else: it accepted a request the provider rejects, ignored an option, or changed a value. You don't find out.</p></div>
+    <div><h3>Fidelity</h3><p>Of the requests a gateway has an endpoint for, the share that come back the same as from the provider.</p></div>
+    <div><h3>Coverage</h3><p>The share of requests the gateway has an endpoint for. A missing API lowers coverage and never counts against fidelity.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>What a silent change looks like</h2></div>
+  <p class="lede">We ask gpt-5.4-mini to count to 10 and stop at 6. This model doesn't support <code>stop</code>.</p>
+  <div class="example">
+    <div class="code"><header><span>Direct to OpenAI</span><span>400</span></header><pre><span class="ok">{ "error": {
+  "message": "Unsupported parameter:
+    'stop' is not supported with
+    this model.",
+  "code": "unsupported_parameter"
+} }</span></pre></div>
+    <div class="code"><header><span>Through four of five gateways</span><span>200</span></header><pre><span class="ok">{ "choices": [{ "message": {
+  "content": </span><span class="err">"1,2,3,4,5,6,7,8,9,10"</span><span class="ok">
+  },
+  "finish_reason": "stop"
+}] }</span></pre></div>
+  </div>
+</div></section>
+
+<section id="explore"><div class="wrap">
+  <div class="head"><h2>Every request</h2><span class="count" id="count"></span></div>
+  <div class="filters" id="cats"></div>
+  <div class="filters">
+    <button class="chip" data-cls="silent" aria-pressed="false">Only silent changes</button>
+    <button class="chip" data-cls="diff" aria-pressed="false">Any difference</button>
+    <input class="search" id="q" type="search" placeholder="Search requests, e.g. tool, stream, cache" aria-label="Search requests">
+  </div>
+  <div class="cases"><div class="scroll"><table>
+    <thead><tr id="casehead"></tr></thead>
+    <tbody id="cases"></tbody>
+  </table></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>How it works</h2></div>
+  <div class="method">
+    <ol>
+      <li><b>Each request goes to the provider twice.</b> Fields that differ between those two calls are ignored.</li>
+      <li><b>Then through each gateway,</b> on default settings, the same day.</li>
+      <li><b>We compare structure, not wording:</b> status, fields, stream events, token counts, and whether an option took effect.</li>
+      <li><b>Scoring rules are fixed before a run.</b> Every request and result is on this page.</li>
+    </ol>
+    <div class="runs" id="runs"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Respan builds one of the gateways tested here and runs this benchmark. Each result shows the request, the provider's answer and the gateway's answer, so you can check our work.</div></footer>
+
+<script>
+/*__DATA__*/
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const pct = (v) => (v == null ? '–' : Math.round(v * 100) + '%');
+const name = Object.fromEntries(DATA.gateways.map((g) => [g.id, g.name]));
+const LABEL = { match: 'same', shape: 'field missing', loud: 'fails', silent: 'silent change', absent: 'no endpoint' };
+const CATS = { limits: 'Request limits', formats: 'API formats', features: 'Provider features', tools: 'Tool calls', streaming: 'Streaming', usage: 'Usage', errors: 'Errors' };
+const ORDER = ['silent', 'loud', 'shape', 'match', 'absent'];
+const scored = DATA.cases.filter((c) => c.scored);
+
+// Hero facts
+const providers = new Set(DATA.cases.map((c) => c.provider));
+$('#eyebrow').textContent = 'Benchmark · last run ' + DATA.dates[DATA.dates.length - 1];
+$('#facts').innerHTML = `<span><b>${DATA.cases.length}</b> requests</span><span><b>${DATA.gateways.length}</b> gateways</span><span><b>${providers.size}</b> providers</span><span>runs: <b>${DATA.dates.join(', ')}</b></span>`;
+
+// Leaderboard
+let sort = 'silent';
+function board() {
+  const rows = [...DATA.rows].sort((a, b) => sort === 'silent' ? a.silent - b.silent || b.fidelity - a.fidelity : b[sort] - a[sort] || a.silent - b.silent);
+  $('#board').innerHTML = rows.map((r, i) => {
+    const cells = scored.map((c) => c.r[r.id]).filter(Boolean).sort((a, b) => ORDER.indexOf(a.c) - ORDER.indexOf(b.c));
+    const map = cells.map((x) => `<b class="${x.c === 'match' ? '' : x.c}"></b>`).join('');
+    return `<tr><td class="rank">${String(i + 1).padStart(2, '0')}</td>
+      <td class="gw">${esc(name[r.id])}<small>${r.counts.match} of ${cells.length - r.counts.absent} match</small></td>
+      <td><span class="big ${r.silent > 1 ? 'bad' : ''}">${r.silent}</span></td>
+      <td><div class="meter"><span>${pct(r.fidelity)}</span><i style="--v:${pct(r.fidelity)}"></i></div></td>
+      <td><div class="meter"><span>${pct(r.coverage)}</span><i style="--v:${pct(r.coverage)}"></i></div></td>
+      <td><div class="map" role="img" aria-label="${r.silent} silent changes, ${r.counts.loud} failures, ${r.counts.shape} with a missing field, ${r.counts.match} matching">${map}</div></td></tr>`;
+  }).join('');
+}
+document.querySelectorAll('[data-sort]').forEach((b) => b.addEventListener('click', () => {
+  sort = b.dataset.sort;
+  document.querySelectorAll('[data-sort]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  board();
+}));
+board();
+
+// Explorer
+let cat = 'all', cls = null, q = '', open = null;
+$('#cats').innerHTML = ['all', ...Object.keys(CATS)].map((k) => `<button class="chip" data-cat="${k}" aria-pressed="${k === 'all'}">${k === 'all' ? 'All' : CATS[k]} <span style="opacity:.6">${k === 'all' ? DATA.cases.length : DATA.cases.filter((c) => c.cat === k).length}</span></button>`).join('');
+$('#casehead').innerHTML = '<th>Request</th><th>Provider</th>' + DATA.gateways.map((g) => `<th>${esc(g.name.replace(' AI Gateway', ''))}</th>`).join('');
+function list() {
+  const rows = DATA.cases.filter((c) => (cat === 'all' || c.cat === cat)
+    && (!cls || Object.values(c.r).some((x) => cls === 'silent' ? x.c === 'silent' : x.c !== 'match'))
+    && (!q || (c.title + ' ' + c.id).toLowerCase().includes(q)));
+  $('#count').textContent = rows.length + ' of ' + DATA.cases.length + ' requests';
+  $('#cases').innerHTML = rows.map((c) => {
+    const tds = DATA.gateways.map((g) => { const x = c.r[g.id]; return `<td>${x ? `<span class="tag ${x.c}">${LABEL[x.c]}</span>` : ''}</td>`; }).join('');
+    let detail = '';
+    if (open === c.id) {
+      const items = DATA.gateways.map((g) => { const x = c.r[g.id]; if (!x) return ''; return `<li><b>${esc(name[g.id])}</b><span>${x.c === 'match' ? 'Same as the provider' : x.c === 'absent' ? 'No endpoint for this API format' : 'Returned ' + esc(x.s) + '. <code>' + x.d.map(esc).join('; ') + '</code>'}</span></li>`; }).join('');
+      detail = `<tr class="detail"><td colspan="${DATA.gateways.length + 2}"><ul><li><b>Provider (${esc(c.provider)})</b><span>Returned ${esc(c.direct)}</span></li>${items}${c.source ? `<li><b>Reproduces</b><span><a href="${esc(c.source)}">${esc(c.source.replace('https://', ''))}</a></span></li>` : ''}</ul></td></tr>`;
+    }
+    return `<tr class="row" data-id="${esc(c.id)}" tabindex="0"><td class="t">${esc(c.title)}${c.scored ? '' : ' <span class="tag">not scored</span>'}<small>${esc(c.id)}</small></td><td><span class="tag">${esc(c.direct)}</span></td>${tds}</tr>${detail}`;
+  }).join('') || `<tr><td colspan="${DATA.gateways.length + 2}" style="padding:28px;color:var(--muted)">No requests match. Clear a filter to see more.</td></tr>`;
+}
+$('#cats').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; document.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', x === b)); list(); });
+document.querySelectorAll('[data-cls]').forEach((b) => b.addEventListener('click', () => { cls = cls === b.dataset.cls ? null : b.dataset.cls; document.querySelectorAll('[data-cls]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.cls === cls)); list(); }));
+$('#q').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); list(); });
+const toggle = (tr) => { if (!tr) return; open = open === tr.dataset.id ? null : tr.dataset.id; list(); };
+$('#cases').addEventListener('click', (e) => { if (e.target.closest('a')) return; toggle(e.target.closest('tr.row')); });
+$('#cases').addEventListener('keydown', (e) => { if (e.key === 'Enter') toggle(e.target.closest('tr.row')); });
+list();
+
+// Run history
+$('#runs').innerHTML = DATA.dates.map((d) => `<div><b>${d}</b><span>${DATA.gateways.length} gateways</span></div>`).reverse().join('') + '<div><b>Next run</b><span>monthly</span></div>';
+</script>
+</body>
+</html>

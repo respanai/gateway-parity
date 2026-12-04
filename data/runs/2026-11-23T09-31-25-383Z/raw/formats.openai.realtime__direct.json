@@ -1,0 +1,42 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/realtime?model=gpt-5.4-mini",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "stream": false,
+        "transport": "websocket",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "skipped": "transport websocket not implemented yet"
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/realtime?model=gpt-5.4-mini",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "stream": false,
+        "transport": "websocket",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "skipped": "transport websocket not implemented yet"
+      }
+    ]
+  }
+]

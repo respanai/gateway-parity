@@ -1,0 +1,75 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1beta/models/gemini/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[14 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Write a 300-word story about a lighthouse."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 16
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 703,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "Saltwater caked the windowpanes of the Black Rock",
+                  "thoughtSignature": "Eo4BCosBAWkUfRP5x//vz9TZ1YFoxS+/qMd/AVv+fseOZiAr8MGtfSvcYqqWs/faSKZvFaaB9fDxSdShj7Jty0qEKr32XnJ4rtFmy1MpuHSzBQLh3Uzg0X2se5TEx+wkRBfJdopR96j12tLk/p3OUA3smwqAWnoVsF6rhMzUIBD9QejEQ6s3jqGeCvhVtONXOQ=="
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "MAX_TOKENS",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 14,
+          "candidatesTokenCount": 12,
+          "totalTokenCount": 26,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 14
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "qQgEa8W0BtLeodAP5frI-Qg"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": []
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_output_tokens": 512,
+        "input": "Fill both fields with the word x.",
+        "text": {
+          "format": {
+            "type": "json_schema",
+            "name": "o",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "zebra": {
+                  "type": "string"
+                },
+                "apple": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "zebra",
+                "apple"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_8f9dd0a6326f4c388f1c51829ae8145e",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 1051,
+      "body": {
+        "id": "resp_IFuwU3oAh_2Fw0G3O88OSNQeX3D6PfOHGNNkrgDzzttjwlIu58uwz6S2wyqA-LK8cmb0FyV2ZVhy3ZbxB3yl5PxuvfrRGgDwrbzNNb-RFxLB2fm05vf1Cjc02M6rwLHuSbNBGXbREMWx3wC_8yFd4-krKz1Y7cI6RRipyC1uV0leEto6yKZnJXRhoPH8i5T2u5VBdIu3mcvtOaP4xrTVtAU5-tLliLIMWXUfRXFO12OrcwFzXDI8-qDhEwiTbXYYKlW1yRskjr98aSESCTFnl-udA0KEZWmaxeK1IRs-YwRh93EYoE9RgyyhxUMK_SK5e9jUSqnvQqM6m1TQo7AdRUB0RBz--psSl7sVhjRMNialw3v7Fx0DxlO22YjQEIWFA-ooK6YpcLvzfwXzBbxVIWKgZBpjGfWjlraN1zI2NS3MnOuy_1QMnLNDp65AVGLYd4r4977-VUYjNSDjFCGMvcFZ",
+        "created_at": 1796341314,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "metadata": {},
+        "model": "openai/gpt-5.4-mini",
+        "object": "response",
+        "output": [
+          {
+            "id": "msg_04e793a795afa8c8006b11fe42b3a487d08ba6cdef38d1db66",
+            "content": [
+              {
+                "annotations": [],
+                "text": "{\"zebra\":\"x\",\"apple\":\"x\"}",
+                "type": "output_text",
+                "logprobs": []
+              }
+            ],
+            "role": "assistant",
+            "status": "completed",
+            "type": "message",
+            "phase": "final_answer"
+          }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1,
+        "tool_choice": "auto",
+        "tools": [],
+        "top_p": 0.98,
+        "max_output_tokens": 512,
+        "previous_response_id": null,
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "none",
+          "mode": "standard",
+          "summary": null
+        },
+        "status": "completed",
+        "text": {
+          "format": {
+            "description": null,
+            "name": "o",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "zebra": {
+                  "type": "string"
+                },
+                "apple": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "zebra",
+                "apple"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true,
+            "type": "json_schema"
+          },
+          "verbosity": "medium"
+        },
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 43,
+          "input_tokens_details": {
+            "audio_tokens": null,
+            "cached_tokens": 0,
+            "cached_tokens_details": null,
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_30m_tokens": 0,
+              "ttl_12h_tokens": 0
+            },
+            "image_tokens": null,
+            "text_tokens": null,
+            "video_tokens": null
+          },
+          "output_tokens": 17,
+          "output_tokens_details": {
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "text_tokens": null
+          },
+          "total_tokens": 60,
+          "cost": null
+        },
+        "user": null,
+        "store": true,
+        "access_programs": null,
+        "background": false,
+        "billing": {
+          "payer": "developer"
+        },
+        "completed_at": 1796341314,
+        "frequency_penalty": 0,
+        "image": {
+          "context_compression": "disabled"
+        },
+        "input_transformations": [],
+        "max_tool_calls": null,
+        "moderation": null,
+        "presence_penalty": 0,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": "24h",
+        "safety_identifier": null,
+        "service_tier": "default",
+        "tool_usage": {
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          },
+          "web_search": {
+            "num_requests": 0
+          }
+        },
+        "top_logprobs": 0
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: usage.input_tokens_details.audio_tokens",
+      "extra field: usage.input_tokens_details.cached_tokens_details",
+      "extra field: usage.input_tokens_details.image_tokens",
+      "extra field: usage.input_tokens_details.text_tokens",
+      "extra field: usage.input_tokens_details.video_tokens",
+      "extra field: usage.output_tokens_details.audio_tokens",
+      "extra field: usage.output_tokens_details.text_tokens",
+      "extra field: usage.cost"
+    ],
+    "minor": []
+  }
+}

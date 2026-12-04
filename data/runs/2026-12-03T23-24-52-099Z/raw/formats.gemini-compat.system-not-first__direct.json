@@ -1,0 +1,138 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "hi"
+            },
+            {
+              "role": "system",
+              "content": "From now on reply with only the word PINEAPPLE."
+            },
+            {
+              "role": "user",
+              "content": "hello"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 807,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "PINEAPPLE",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3teWrneFx74p5/Q4VCVYefeJj47Yz01dq/u4gov59o1S++I5gHiRMuts2im1jEbAJBOJb3qzyJo09gMi2OuUFv/zX9VOGE+bb/tdsb8hCIDpXGyY5FhKYAt4u1Ayh0j+eA5GhqzRGPsp6p8EsT2ok0oxx4N36aGtB790yHGwQwaZ76RnfFDTaCKL8Hd9TjQtyzbCe6KWlJBTW4sf6A="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341350,
+          "id": "Zv4Ra4KaF_D76tkPy7yTiA0",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 17,
+            "total_tokens": 20
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": "hi"
+            },
+            {
+              "role": "system",
+              "content": "From now on reply with only the word PINEAPPLE."
+            },
+            {
+              "role": "user",
+              "content": "hello"
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 578,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "PINEAPPLE",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqMBCqABAVjVB3uiZMNrCFcXGPqIrLOwyd/Ly062tzGd0Q/RVt9dT6dMfb1KQlaz81+nRGb4PfoyVL4JolZAlSXer/7FMUVoCW8j3ntLGP/lNDj5xgyLtZMWPXrvTQbWFFscvzra+n+w1ytNJLy0VPzD+bNowIK1+H9GiEzSXYISPtn6zLpSXkqsvpDMtAGrgFtV4MUAyu4fprBfBvor4EiTRQFX6g=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341351,
+          "id": "Z_4Ra8vrCdK_odAP1afIsQg",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 17,
+            "total_tokens": 20
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1beta/models/gemini/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[14 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Use code to compute the sum of the first 50 prime numbers."
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "codeExecution": {}
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-ratelimit-limit-requests": "15",
+        "x-ratelimit-limit-tokens": "250000",
+        "x-ratelimit-remaining-requests": "13",
+        "x-ratelimit-remaining-tokens": "250000"
+      },
+      "durationMs": 1380,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "executableCode": {
+                    "language": "PYTHON",
+                    "code": "def sum_first_n_primes(n):\n    primes = []\n    candidate = 2\n    while len(primes) < n:\n        is_prime = True\n        for p in primes:\n            if p * p > candidate:\n                break\n            if candidate % p == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(candidate)\n        candidate += 1\n    return sum(primes), primes\n\ntotal_sum, first_50_primes = sum_first_n_primes(50)\nprint(f\"Sum: {total_sum}\")\nprint(f\"Primes: {first_50_primes}\")\n",
+                    "id": "call_9566694406746886813"
+                  },
+                  "thoughtSignature": "EqMBCqABAVjVB3ssEVqJ/cw82kb8dFDNO0RGW9W8rz5NTztQC5vi277swV04JLlGkYw92U2UcvTsLKWUNIecHASVVWtIIVO8FSoFUrlNLKYRkBxPS3oLAPNffvUZaSM5Hwwq7F4qrxh00a1ukQgXNlXPeUsJ8jmn59Xfuw482HJ9x0nwgGOjhGRQkFkdUnUzYnKKwb/9f1BeazliFjZEGmcJ6X0S9g=="
+                },
+                {
+                  "codeExecutionResult": {
+                    "outcome": "OUTCOME_OK",
+                    "output": "Sum: 5117\nPrimes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229]\n",
+                    "id": "call_9566694406746886813"
+                  }
+                },
+                {
+                  "text": "The sum of the first 50 prime numbers is **5117**.",
+                  "thoughtSignature": "EqMBCqABAVjVB3vWcthN+9bnQ5rkKdZLMjojJQecOOJDG37fwXshl3tFD3KUm2oo84JQH9tjJ0r6jInH0bXUGOE9wGDNapOLqF49peX6EVsNxbT+HYvSpAgQfv/vG45fdstXf4ZlI3HotgCy9lPrTE6UgXzyy0bEKL+H5JsCNrzRdS/k4B9EjAh2JNdjAeLC3Klb7ZxgRQNl2KtFCDj6ArmQyLm5qQ=="
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 16,
+          "candidatesTokenCount": 189,
+          "totalTokenCount": 624,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 16
+            }
+          ],
+          "toolUsePromptTokenCount": 419,
+          "toolUsePromptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 419
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "G_4Ra9DcO_i7ur8P0biWiQ8"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

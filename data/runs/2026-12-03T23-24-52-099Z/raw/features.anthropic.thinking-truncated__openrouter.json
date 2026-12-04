@@ -1,0 +1,93 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Prove that the square root of 2 is irrational, then prove there are infinitely many primes, in full detail."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796341340-b2pwzj7jTuRK1LNBXa3a"
+      },
+      "durationMs": 2308,
+      "body": {
+        "id": "msg_011ChfgJd1ujUWdGdu71sv6A",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "I'm going to write out two proofs in full, starting with why √2 can't be rational. My plan is to suppose √2 = a/b in lowest terms and then find the contradiction, probably with a parity argument.\n\nI'm assuming a/b is in lowest terms, which any rational number allows, so I can square both sides and get a² = 2b². That makes a² even, which means a is even too.\n\n",
+            "signature": "CAQSggkKEAgUGAI4AUIIdGhpbmtpbmcSDETLs4OkXgJhPP2F7BoMPwRL2ywNHdXpZTyPIjDiPzNV2da4ZUJhzIuTpXzEQunyvfsYmJbtRhq1NXQY/CytLJutiS6hV7wq2IS4PN0qnwhOUy7IfNiA2UtLEjKcW/fKrqh09shzLwZhhZ+UpQw/R+oXSFNagh8tFnei9w8PrSMNQ2PzquggrZrBkeREJXXZrLHD6fVvVu4ww35maSNJ/vapYgjBU19BhrtZ24FxNnLljL5quSX9df6DOoGuYivNIlOnogThlFeDP8nAEclfzqydajPSsUqQSz4moMm6x8k3uUdquaNtuf5V40qeoRNAq98J07gaoqfSJHVLINILiYNSmKtdFg1kpHe8UhhxeyBh5Z2Ev2VTljuBNX6CfljBFUisVjDKBnJfkVPmf+J/Obn31A2wuzWIUU4PCpvMIlcGdO9RG2wdiccFY+gWPMmefvi/FRAHhKKaXHEde9/manXz8JDfnPUbvvhm/QqBnr6CKv/NxJ1E+Vw4Q5+2O1ZtRFchLTjGB7HDuzhM2eph1B+rddmhlzgpZfOGbH+nB6JZMoxD0JABBHwESx793wP4vycEl94d5kE3WXxGVDkDMJF/wrJECrDWmo1b7HevsGHAFoGgMv7xEG7bzQb87RzpjGyS1ngtJqB6IEuqBBEyrABKBS07b2sZNYy4w0rhMqBiVF81doY09jxV3CkIkufExQr6loo9JI2WMxdVuB6Zr7uHw5WXc6rEA2Jt4fAsZvjdbf0wBjcvCpRBOf+VF6zneEklw2Pl/In6tiDNoN14l537EHLL7Mx5xeVtn810ROtbICtLnqDbp12cIVyUg1sFskZwXBwIXpo6d52MXPjO3el0wPPPu3MGcVX6eT5mP2ErRfml1tq1/lATnK0TI879dXyJJdoslFJMsfWqo0Y4Lewh+Mhyc5GK/LcvOPZKA9g9F3Mj6DhVVNPRfvfOUwRBFceg37+ADyMiVVsiGr5hpzhK5lGx12tiyIBVEc6PPTAI2Lk/6S9wRNnjEtVf1iIYBe4OdYC2/MFMzRf6aDep0jrzK57XQUC7dXTmMTE8oTkWkzBD4jJo6t5cF9xbKvNaSMuEO2hym83JmDJm2PB5VfAmXwI0nNOi2OSUCO0bEsf/Z+ejmYXSiipYprZuM6ME2ZuGqJuSYFRFMgu6e9yF0mibU6t4WKfe5sKHfOzjTV2rMsjGeQ4CWUUinNA68tEhC+cn47Uy8dEcYOLeeoBsVVu9C9p8vmxxv2ch5OEBp5yQYlmkLDnFDvkn2eOztTcRLpdi/XJfzk7R/2bHZhzuM5GanD4Jhd4c6tmUhMTGU4L77pYTB6aSKOTwgO84VmGFeJb5nuuOBiJTNg7/xI7r/5Yv5KcyMsNBT87EAlYDsiCO9Wwm3ngAnIfet+ub2AUQecMpRUwPVl7L9B0B7rzZI7+KLuyq8hWVwuFePq9fvkVc/ZWBfeIfNwMxi/drP35p2wxzEDFkpN4ARi/tlennb53reszjxaPl6YXYk7gWShgB.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9"
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "max_tokens",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 42,
+          "output_tokens": 200,
+          "output_tokens_details": {
+            "thinking_tokens": 200
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.0001042,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0001042,
+            "upstream_inference_prompt_cost": 0.0000042,
+            "upstream_inference_completions_cost": 0.0001
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

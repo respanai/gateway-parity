@@ -1,0 +1,82 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": "[1730243 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 300000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_7a84a4b829f146c68c66ea7da5632281",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1567460",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "12.976s"
+        },
+        "durationMs": 1424,
+        "body": {
+          "error": {
+            "message": "Input tokens exceed the configured limit of 272000 tokens. Your messages resulted in 320405 tokens. Please reduce the length of the messages.",
+            "type": "invalid_request_error",
+            "param": "messages",
+            "code": "context_length_exceeded"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": "[1730243 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 300000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_54d2bbb571e84da1b2a94b1aa81c1d01",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1567460",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "12.976s"
+        },
+        "durationMs": 1956,
+        "body": {
+          "error": {
+            "message": "Input tokens exceed the configured limit of 272000 tokens. Your messages resulted in 320405 tokens. Please reduce the length of the messages.",
+            "type": "invalid_request_error",
+            "param": "messages",
+            "code": "context_length_exceeded"
+          }
+        }
+      }
+    ]
+  }
+]

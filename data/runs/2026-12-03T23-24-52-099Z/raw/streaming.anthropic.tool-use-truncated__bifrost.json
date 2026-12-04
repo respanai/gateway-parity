@@ -1,0 +1,72 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 12,
+        "stream": true,
+        "tool_choice": {
+          "type": "any"
+        },
+        "tools": [
+          {
+            "name": "final_result",
+            "description": "Return the essay",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "essay": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "essay"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a long essay about rivers."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "f0cf4582-4fcf-49c0-836a-2ed85866c8b8",
+        "request-id": "req_011ChfgKLaEcWah2gfioDbqd"
+      },
+      "durationMs": 335,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

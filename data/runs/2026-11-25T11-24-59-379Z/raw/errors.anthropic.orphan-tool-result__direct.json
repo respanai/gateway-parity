@@ -1,0 +1,102 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_does_not_exist",
+                  "content": "Rain"
+                }
+              ]
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChPaBtri7ujJAb8UAgAJU"
+        },
+        "durationMs": 225,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "messages.0.content.0: unexpected `tool_use_id` found in `tool_result` blocks: toolu_does_not_exist. Each `tool_result` block must have a corresponding `tool_use` block in the previous message."
+          },
+          "request_id": "req_011ChPaBtri7ujJAb8UAgAJU"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "toolu_does_not_exist",
+                  "content": "Rain"
+                }
+              ]
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChPaBurjRQe7WUFREcFj8"
+        },
+        "durationMs": 155,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "messages.0.content.0: unexpected `tool_use_id` found in `tool_result` blocks: toolu_does_not_exist. Each `tool_result` block must have a corresponding `tool_use` block in the previous message."
+          },
+          "request_id": "req_011ChPaBurjRQe7WUFREcFj8"
+        }
+      }
+    ]
+  }
+]

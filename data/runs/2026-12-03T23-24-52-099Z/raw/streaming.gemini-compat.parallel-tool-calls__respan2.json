@@ -1,0 +1,101 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "stream": true,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo. Call the tool for both in parallel."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 661,
+      "events": [
+        {
+          "data": "{\"id\":\"mf4Ra6vCCJSs5NoPiIWUgAw\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"mf4Ra6vCCJSs5NoPiIWUgAw\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_8142092354958632028\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"\"},\"extra_content\":{\"google\":{\"thought_signature\":\"EqMBCqABAVjVB3sUP1/f2trmdCDhXoEx6AVoOe2ZAnRC/rDl/VzmmVOQFdmvJe6iMcn3rr0hLUO++LamViRJQnuxxUJUI6VVnWLHvMVcv/CKcotpasm3kyCyK+cJn9jimg4RkKZMSxy9GZIISlkBsIaJG/k1G6LS6CFSWDfM9a3LCjClytatysOQ9kHZiOSTq0iJ7bkgi1GpGhrqGMNizxUDwh087A==\"}}}]},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"mf4Ra6vCCJSs5NoPiIWUgAw\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"}}]},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"mf4Ra6vCCJSs5NoPiIWUgAw\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"id\":\"call_8142092354958631407\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"\"}}]},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"mf4Ra6vCCJSs5NoPiIWUgAw\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"{\\\"city\\\":\\\"Tokyo\\\"}\"}}]},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"mf4Ra6vCCJSs5NoPiIWUgAw\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "choices[0].finish_reason: \"stop\" became \"tool_calls\""
+    ],
+    "info": [
+      "extra field: event:delta.id",
+      "extra field: event:delta.object",
+      "extra field: event:delta.created",
+      "extra field: event:delta.model",
+      "extra field: event:delta.choices[].index",
+      "extra field: event:delta.choices[].delta.role",
+      "extra field: event:delta.choices[].delta.content",
+      "extra field: event:delta.choices[].finish_reason",
+      "extra field: event:tool_call_delta.choices[].delta.tool_calls[].index",
+      "extra field: event:tool_call_delta.choices[].finish_reason"
+    ],
+    "minor": [
+      "missing metadata: event:tool_call_delta.choices[].delta.role",
+      "missing metadata: event:finish.choices[].delta.role"
+    ]
+  }
+}

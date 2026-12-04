@@ -1,0 +1,60 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/google/gemini/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Count from 1 to 5."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 458,
+      "events": [
+        {
+          "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"text\":\"1, 2, 3, 4, 5\",\"thoughtSignature\":\"Eo4BCosBAWkUfRNEg1FMT0rm4kDrafmKVNihaxCGIYyT4a/lIKHLMfLd+D098z8LjreI5W4xfgZLeeRTrwyGBn2jDpmaKygbcLO6L8lO/oxeif2RPuNerEjLe+itSCvxOPgQ6TGsJg+QuEIu+9MDIY9P5azkcPCEBtO5GS7aTviybdHxEJGjnWPlEKz//tnXWQ==\"}]},\"index\":0}],\"modelVersion\":\"gemini-3.5-flash-lite\",\"responseId\":\"egcEa_T3MvmJytMPoNe1yQU\"}"
+        },
+        {
+          "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[]},\"index\":0,\"finishReason\":\"STOP\"}],\"usageMetadata\":{\"promptTokenCount\":9,\"totalTokenCount\":22,\"candidatesTokenCount\":13,\"promptTokensDetails\":[{\"modality\":\"TEXT\",\"tokenCount\":9}],\"serviceTier\":\"standard\"},\"modelVersion\":\"gemini-3.5-flash-lite\",\"responseId\":\"egcEa_T3MvmJytMPoNe1yQU\"}"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: event:chunk.usageMetadata.promptTokenCount",
+      "missing field: event:chunk.usageMetadata.candidatesTokenCount",
+      "missing field: event:chunk.usageMetadata.totalTokenCount",
+      "missing field: event:chunk.usageMetadata.promptTokensDetails[].modality",
+      "missing field: event:chunk.usageMetadata.promptTokensDetails[].tokenCount",
+      "missing field: event:chunk.usageMetadata.serviceTier",
+      "missing field: event:finish.candidates[].content.parts[].text",
+      "missing field: event:finish.candidates[].content.parts[].thoughtSignature"
+    ],
+    "info": [
+      "extra field: event:chunk.candidates[].content.parts[].thoughtSignature"
+    ]
+  }
+}

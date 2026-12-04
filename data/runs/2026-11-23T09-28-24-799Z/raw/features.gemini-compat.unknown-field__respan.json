@@ -1,0 +1,86 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 64,
+        "x_bench_unknown_field": true,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 453,
+      "body": {
+        "id": "FAgEa5LIGtWOytMP36GcyQI",
+        "object": "chat.completion",
+        "created": 1795426324,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK.",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "Eo4BCosBAWkUfRNOX3cvVWL0mOqXXkpPoRYV9Uxp90M7YZ5TbImG+Mx6BRdMr9eec/xRD0WCgUyzNHsUmDUsk3tXGBLZ4hO+uwAg4tQVyejnVZ7h9rHus6s6fDzx63nQ65KGc/P7NMvhQCavJWN6NMY/oEyqyYcZe8Eq4h+mHOu6pulz9ks28Yr4HHBRam3IKA=="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 2,
+          "total_tokens": 7
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: [].error.code",
+      "missing field: [].error.message",
+      "missing field: [].error.status",
+      "missing field: [].error.details[].@type",
+      "missing field: [].error.details[].fieldViolations[].description"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: object",
+      "extra field: created",
+      "extra field: model",
+      "extra field: choices[].index",
+      "extra field: choices[].message.role",
+      "extra field: choices[].message.content",
+      "extra field: choices[].message.extra_content.google.thought_signature",
+      "extra field: choices[].finish_reason",
+      "extra field: usage.prompt_tokens",
+      "extra field: usage.completion_tokens",
+      "extra field: usage.total_tokens"
+    ]
+  }
+}

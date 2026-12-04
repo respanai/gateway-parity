@@ -1,0 +1,61 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": "When the next message is a single period, reply only with cobalt-17"
+          },
+          {
+            "role": "assistant",
+            "content": "Understood"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 215,
+      "body": {
+        "error": {
+          "message": "The messages in the request are not valid for this model. Check that there is at least one, that none is empty, and the roles and their order.",
+          "type": "invalid_messages",
+          "param": null,
+          "code": "invalid_messages"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: [].error.code",
+      "missing field: [].error.message",
+      "missing field: [].error.status"
+    ],
+    "info": [
+      "extra field: error.message",
+      "extra field: error.type",
+      "extra field: error.param",
+      "extra field: error.code"
+    ],
+    "minor": []
+  }
+}

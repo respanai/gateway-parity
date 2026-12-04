@@ -1,0 +1,182 @@
+{
+  "runId": "2026-11-23T18-29-28-576Z",
+  "cases": [
+    "formats.gemini.live"
+  ],
+  "results": [
+    {
+      "gateway": "respan",
+      "case": "formats.gemini.live",
+      "category": "formats",
+      "scored": true,
+      "verdict": "changed",
+      "diffs": [
+        "missing event: empty",
+        "missing field: event:empty",
+        "missing field: event:modelTurn.serverContent.outputTranscription.text"
+      ],
+      "info": [
+        "extra field: event:serverContent.outputTranscription.serverContent.outputTranscription.text"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "openrouter",
+      "case": "formats.gemini.live",
+      "category": "formats",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "provider accepted (200), gateway rejected (404)"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "formats.gemini.live",
+      "category": "formats",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "provider accepted (200), gateway rejected (404)"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "litellm",
+      "case": "formats.gemini.live",
+      "category": "formats",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "provider accepted (200), gateway rejected (404)"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "formats.gemini.live",
+      "category": "formats",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    }
+  ],
+  "rows": [
+    {
+      "gateway": "bifrost",
+      "overall": 1,
+      "categories": {
+        "limits": null,
+        "formats": 1,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 1,
+        "minor": 0,
+        "changed": 0,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "respan",
+      "overall": 0,
+      "categories": {
+        "limits": null,
+        "formats": 0,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 0,
+        "changed": 1,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "openrouter",
+      "overall": 0,
+      "categories": {
+        "limits": null,
+        "formats": 0,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 0,
+        "changed": 0,
+        "fail": 1,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "vercel",
+      "overall": 0,
+      "categories": {
+        "limits": null,
+        "formats": 0,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 0,
+        "changed": 0,
+        "fail": 1,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "litellm",
+      "overall": 0,
+      "categories": {
+        "limits": null,
+        "formats": 0,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 0,
+        "changed": 0,
+        "fail": 1,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    }
+  ]
+}

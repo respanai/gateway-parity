@@ -1,0 +1,124 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Pick level 2."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "o",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "type": "integer",
+                  "enum": [
+                    1,
+                    2,
+                    3
+                  ]
+                }
+              },
+              "required": [
+                "level"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-ratelimit-limit-requests": "15",
+        "x-ratelimit-limit-tokens": "250000",
+        "x-ratelimit-remaining-requests": "14",
+        "x-ratelimit-remaining-tokens": "249984"
+      },
+      "durationMs": 797,
+      "body": {
+        "id": "TP4Ra9DFOvj8kPIP4deH0QU",
+        "created": 1796341324,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "{\n  \"level\": 2\n}",
+              "role": "assistant",
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "EqMBCqABAVjVB3ui5/G1PMHt4Fbn73+GOwAXpPjiF4ar93l/ngKyYSE3kQkQX4SFVY2Wqy7vVkKS8PR0C6mz3kIdniQ5+N1OEamvFPBYic6lna9piDwaztWzocEKXsscIO/jC04WqT93fAKzNagUDrmqMJMHHMsDgrgK/o3sfhXrFWdCXlq0tckR/jf7XqJvp/Z5xuCoDPK+ZuQ1YC17Bty3MRMVbw=="
+                ]
+              }
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 6,
+          "total_tokens": 16,
+          "completion_tokens_details": {
+            "text_tokens": 10
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 6
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.thinking_blocks[]",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier"
+    ],
+    "minor": []
+  }
+}

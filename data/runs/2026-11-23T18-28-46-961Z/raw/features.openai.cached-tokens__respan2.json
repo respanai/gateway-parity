@@ -1,0 +1,121 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": "[13038 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": "[13038 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1114,
+      "body": {
+        "id": "chatcmpl-EnT77b8jUHodkidEuFYQFH9vQm7KL",
+        "object": "chat.completion",
+        "created": 1795458693,
+        "model": "gpt-5.4-mini",
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2715,
+          "completion_tokens": 4,
+          "total_tokens": 2719,
+          "prompt_tokens_details": {
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 760,
+      "body": {
+        "id": "chatcmpl-EnT78etpHJX1sCs6zjfgB8RRzvgsZ",
+        "object": "chat.completion",
+        "created": 1795458694,
+        "model": "gpt-5.4-mini",
+        "service_tier": "default",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 2715,
+          "completion_tokens": 4,
+          "total_tokens": 2719,
+          "prompt_tokens_details": {
+            "cached_tokens": 2560,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "turn 1: missing empty field: choices[].message.refusal",
+      "turn 1: missing empty field: choices[].message.annotations[]",
+      "turn 1: missing empty field: usage.prompt_tokens_details.cached_tokens",
+      "turn 1: missing empty field: usage.completion_tokens_details.reasoning_tokens",
+      "turn 1: missing empty field: system_fingerprint",
+      "turn 2: missing empty field: choices[].message.refusal",
+      "turn 2: missing empty field: choices[].message.annotations[]",
+      "turn 2: missing empty field: usage.completion_tokens_details.reasoning_tokens",
+      "turn 2: missing empty field: system_fingerprint"
+    ]
+  }
+}

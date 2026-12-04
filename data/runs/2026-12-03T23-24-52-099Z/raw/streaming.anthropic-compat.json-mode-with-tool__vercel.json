@@ -1,0 +1,110 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "stream": true,
+        "max_tokens": 256,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "tool_choice": "required",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use get_weather for Paris."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "r",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer"
+              ]
+            }
+          }
+        }
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 1984,
+      "events": [
+        {
+          "data": "{\"id\":\"gen_01M8Z4QV2PTMBVC0Y2TPHDWZNE\",\"object\":\"chat.completion.chunk\",\"created\":1796341494,\"model\":\"anthropic/claude-haiku-5.5\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_hk4x0z6i8c\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M8Z4QV2PTMBVC0Y2TPHDWZNE\",\"object\":\"chat.completion.chunk\",\"created\":1796341494,\"model\":\"anthropic/claude-haiku-5.5\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"toolu_01KAqLTKaaRd18TCARh3YzUt\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"\"}}]},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_hk4x0z6i8c\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M8Z4QV2PTMBVC0Y2TPHDWZNE\",\"object\":\"chat.completion.chunk\",\"created\":1796341494,\"model\":\"anthropic/claude-haiku-5.5\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"city\\\": \\\"Pa\"}}]},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_hk4x0z6i8c\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M8Z4QV2PTMBVC0Y2TPHDWZNE\",\"object\":\"chat.completion.chunk\",\"created\":1796341494,\"model\":\"anthropic/claude-haiku-5.5\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"ris\"}}]},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_hk4x0z6i8c\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M8Z4QV2PTMBVC0Y2TPHDWZNE\",\"object\":\"chat.completion.chunk\",\"created\":1796341494,\"model\":\"anthropic/claude-haiku-5.5\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"\\\"}\"}}]},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_hk4x0z6i8c\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M8Z4QV2PTMBVC0Y2TPHDWZNE\",\"object\":\"chat.completion.chunk\",\"created\":1796341494,\"model\":\"anthropic/claude-haiku-5.5\",\"choices\":[{\"index\":0,\"delta\":{\"provider_metadata\":{\"anthropic\":{\"usage\":{\"input_tokens\":683,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":40,\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\",\"output_tokens_details\":{\"thinking_tokens\":0}},\"cacheCreationInputTokens\":0,\"stopSequence\":null,\"iterations\":null,\"container\":null,\"contextManagement\":null},\"gateway\":{\"routing\":{\"originalModelId\":\"anthropic/claude-haiku-5-5\",\"resolvedProvider\":\"anthropic\",\"fallbacksAvailable\":[\"bedrock\",\"claudeaws\",\"vertexAnthropic\"],\"canonicalSlug\":\"anthropic/claude-haiku-5.5\",\"finalProvider\":\"anthropic\",\"modelAttemptCount\":1,\"modelAttempts\":[{\"canonicalSlug\":\"anthropic/claude-haiku-5.5\",\"success\":true,\"providerAttemptCount\":1,\"providerAttempts\":[{\"provider\":\"anthropic\",\"credentialType\":\"system\",\"success\":true,\"startTime\":1796341492845,\"endTime\":1796341494683,\"providerRequestId\":\"req_011ChfgVrx8FbLRq1smeXiNu\",\"statusCode\":200,\"providerResponseId\":\"msg_011ChfgVs73KojEM48JVePZC\"}]}],\"totalProviderAttemptCount\":1,\"clientSessionId\":\"9214c21ac825693102452ff8fc1f2460\",\"clientSessionIdSource\":\"fingerprint\"},\"cost\":\"0.0000883\",\"marketCost\":\"0.0000883\",\"surchargeCost\":\"0\",\"gatewayCost\":\"0.0000883\",\"inferenceCost\":\"0.0000883\",\"inputInferenceCost\":\"0.0000683\",\"outputInferenceCost\":\"0.00002\",\"generationId\":\"gen_01M8Z4QV2PTMBVC0Y2TPHDWZNE\"}}},\"logprobs\":null,\"finish_reason\":\"tool_calls\"}],\"usage\":{\"prompt_tokens\":683,\"completion_tokens\":40,\"total_tokens\":723,\"cost\":0.0000883,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":null,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0},\"cache_creation_input_tokens\":0,\"market_cost\":0.0000883,\"gateway_cost\":0.0000883},\"system_fingerprint\":\"fp_hk4x0z6i8c\",\"generationId\":\"gen_01M8Z4QV2PTMBVC0Y2TPHDWZNE\"}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.code",
+      "missing field: error.message",
+      "missing field: error.type",
+      "gateway streamed, provider did not"
+    ],
+    "info": [],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

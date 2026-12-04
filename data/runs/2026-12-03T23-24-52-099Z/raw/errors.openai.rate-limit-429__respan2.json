@@ -1,0 +1,42 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": "[12583005 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1862,
+      "body": {
+        "error": {
+          "message": "The value of 'messages' is above this model's limit. Lower it and retry.",
+          "type": "value_too_large",
+          "param": "messages",
+          "code": "value_too_large"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "status 429 became 400",
+      "response header x-ratelimit-*: provider sent it, gateway did not"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

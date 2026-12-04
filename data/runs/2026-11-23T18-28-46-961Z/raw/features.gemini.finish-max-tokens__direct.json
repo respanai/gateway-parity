@@ -1,0 +1,142 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Write a 300-word story about a lighthouse."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 16
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 1702,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "For a hundred years, the Salt Creek Lighthouse stood as a",
+                    "thoughtSignature": "Eo4BCosBAWkUfRMST0288WX1T8WrLFIea0PHw4x/j++rs48/oyLnRxpkD0pB5Y4ESkjxB+i15ZJN35F5onFzhIIQ66fON/muTVfgXXlR4fV3CElKD7+VhFZTva1zLw4NMBKXOq59lj2lh3I9QrsANfO9PEZacQraD593Y6sTL37OVaQBHV/BP4eGdPZ3q6WhUQ=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "MAX_TOKENS",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 14,
+            "candidatesTokenCount": 12,
+            "totalTokenCount": 26,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 14
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "soYEa7-nI_jP6tkPq-6VWQ"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Write a 300-word story about a lighthouse."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "maxOutputTokens": 16
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 914,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "For over a century, the granite bones of Cape Sorrow Lighthouse",
+                    "thoughtSignature": "EpYBCpMBAWkUfRPKetE0A7EQeCfSbQqxPoY7BP3sE8PbfusccnJpNry08btMvciXxeH7EweVp23lO7HtwiV1YIyT1c/opNAR8USdJcsrjvsxR5f3OPoAW45Jv3TXfv2pvLKJhG5yDd697W6DIOzGyo4Y8AuoQPFmEz0bPUl+fMYgtuI9RXz4SN/8SIqmHJQJuhdGZawDmgiA"
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "MAX_TOKENS",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 14,
+            "candidatesTokenCount": 12,
+            "totalTokenCount": 26,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 14
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "tIYEa8u0EO2hur8P89OsiA4"
+        }
+      }
+    ]
+  }
+]

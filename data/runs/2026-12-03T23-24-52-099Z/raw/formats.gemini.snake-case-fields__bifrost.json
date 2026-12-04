@@ -1,0 +1,95 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "system_instruction": {
+          "parts": [
+            {
+              "text": "Always reply with exactly the word PINEAPPLE."
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "hi"
+              }
+            ]
+          }
+        ],
+        "generation_config": {
+          "max_output_tokens": 200
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "4a6b177a-c298-4aa7-84c2-a41fee9c5011"
+      },
+      "durationMs": 630,
+      "body": {
+        "createTime": "2026-12-03T23:45:16Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "EqMBCqABAVjVB3vUaEyROyxKjgcAM7qhFmiDyYfLUI+8K5YPiZ9w6CQuwJkFyowQ4j8OGKY8G3VgsM47jrqjU6eO7wL7JgV0S59YJmjygaEHVCrD/b1ZpoHPL9npe5XD6JAeyfF/q6ks+tWLvAXxHkGDjiJ2iN6TNYmV/77EwnMJUE2k/pX2EFP/os/bLsmUeDZLZqjeOu08FVyKFkN//BPzmH8RZw==",
+                  "text": "PINEAPPLE"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "DP8Ra8upCZS8odAPrMyS-Ao",
+        "usageMetadata": {
+          "candidatesTokenCount": 3,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 12,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 12
+            }
+          ],
+          "totalTokenCount": 15,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ],
+    "minor": [
+      "missing empty field: candidates[].index"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 256,
+        "tool_choice": "required",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Set task ALPHA to priority level 3."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "set_priority",
+              "description": "Set a task priority",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "task": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      5
+                    ]
+                  }
+                },
+                "required": [
+                  "task",
+                  "level"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 595,
+      "body": {
+        "id": "v_4Ra-PkBaql5NoP0aGo-Aw",
+        "object": "chat.completion",
+        "created": 1796341439,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "tool_calls": [
+                {
+                  "id": "call_9868140118082234990",
+                  "type": "function",
+                  "function": {
+                    "name": "set_priority",
+                    "arguments": "{\"level\":2,\"task\":\"ALPHA\"}"
+                  },
+                  "extra_content": {
+                    "google": {
+                      "thought_signature": "EqMBCqABAVjVB3vzu1JHzDlsim/8xZKSjASFSLhq+x9jehnjnIZMzuHUF7NrLxkj9h0KXMgiCnSld9dlHBuH9TmCs9u7+oNbwASlVLEYoqOFq3DdH7WJrA7KifIcrp6AO+ZWmO3wpgf67rRYxjdhZYPUOSbNf81lu2gfqHpGm/pLoL+WV5Pzg98yrvQd+iKkB24MzTCD9Rpa4/IXfDXeYAEJwtyu0g=="
+                    }
+                  }
+                }
+              ]
+            },
+            "finish_reason": "tool_calls"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 77,
+          "completion_tokens": 20,
+          "total_tokens": 97
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.content"
+    ],
+    "minor": []
+  }
+}

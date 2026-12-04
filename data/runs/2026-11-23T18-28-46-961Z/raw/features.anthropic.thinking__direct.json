@@ -1,0 +1,162 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 2048,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "effort": "high"
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChLLM2XRmzF73WQubU37x"
+        },
+        "durationMs": 3785,
+        "body": {
+          "model": "claude-haiku-5-5",
+          "id": "msg_011ChLLM2gcJWFURxSaFAUt8",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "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"
+            },
+            {
+              "type": "text",
+              "text": "**Yes**, 1000003 is prime.\n\nI checked it against the primes up to √1000003 ≈ 1000 (for example 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43), and none divides it. I did not check every prime up to 1000 by hand, so the answer relies partly on the known result that 1000003 is the smallest prime greater than 10⁶."
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 34,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 878,
+            "output_tokens_details": {
+              "thinking_tokens": 735
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 2048,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "effort": "high"
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChLLMJiGf1YQLZJcJpdQg"
+        },
+        "durationMs": 5456,
+        "body": {
+          "model": "claude-haiku-5-5",
+          "id": "msg_011ChLLMJsggR4dRz5qLCvxh",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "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"
+            },
+            {
+              "type": "text",
+              "text": "**Yes**, 1000003 is prime.\n\nI checked it by testing divisibility by primes up to √1000003 ≈ 1000. Some key cases:\n\n- **2, 5:** It's odd and doesn't end in 0 or 5.\n- **3:** The digit sum is 4, which isn't divisible by 3.\n- **7, 11, 13:** Since 10³ ≡ −1 (mod 1001), we get 10⁶ ≡ 1, so 1000003 ≡ 4 (mod 1001). It isn't divisible by 7, 11, or 13.\n- **17 through 47:** Computing 10⁶ modulo each prime and adding 3 gives a nonzero result in every case I checked.\n\nI didn't test every prime up to 1000 by hand. The result also agrees with the known fact that 1000003 is the smallest prime greater than 10⁶."
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 34,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 1277,
+            "output_tokens_details": {
+              "thinking_tokens": 988
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    ]
+  }
+]

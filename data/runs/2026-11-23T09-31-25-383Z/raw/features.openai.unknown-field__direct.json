@@ -1,0 +1,90 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 64,
+          "x_bench_unknown_field": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with OK."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_a8d5b4f1d0674fe19571588afed47ced"
+        },
+        "durationMs": 128,
+        "body": {
+          "error": {
+            "message": "Unknown parameter: 'x_bench_unknown_field'.",
+            "type": "invalid_request_error",
+            "param": "x_bench_unknown_field",
+            "code": "unknown_parameter"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 64,
+          "x_bench_unknown_field": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with OK."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_cfbe51a83652477990efb33b0eaf1754"
+        },
+        "durationMs": 207,
+        "body": {
+          "error": {
+            "message": "Unknown parameter: 'x_bench_unknown_field'.",
+            "type": "invalid_request_error",
+            "param": "x_bench_unknown_field",
+            "code": "unknown_parameter"
+          }
+        }
+      }
+    ]
+  }
+]

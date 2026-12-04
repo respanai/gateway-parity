@@ -1,0 +1,143 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 795,
+      "body": {
+        "id": "gen_01M8Z3XSGT2TPPMZ2B61BR1AHS",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSwAUKEAgUGAI4AUIIdGhpbmtpbmcSDIoWThTCOjpWpfXeMxoM3DkWEvQF2Dw5pnSPIjBb1wCQYtmu+ttt4SCF407mBNPY+BtWKKnavDgMuRdp9j+3yd2N+X8NfjwbTou0bUAq3QS7g5AmjlKSrzQvvaBW52XDGYRYnTc9XWFuIL+iFG6z3YL6FX6wpC+D4gn/W2CZn76w+AZGTK01TIjD69Cs9SUCw3Ji7hB556SomxLuYGuXKaADn8EfGY3YlS2aoZZU2NE4ry/POz46rvIQTP1qrc643rs/e92kOe+6h93+eZfEbnflYI9gjTFvqfhdQ/Ck7qgobiGbNv3Gol6xCtQAcOaiknPfHHGYD/NL2Ly1fNY2dc4W4/ggWZHOerGe8h8rMparHK9grugg4Bc524ui35+2cwlMHj/LaNr7ysD8nt2lEyd5hY77guOWgbyMFNn0ljR13ZSckOprjB6nOL/VvDo6ocvWR02dgPq9bPVT216N7v3q2Ih5ixEIjSspjQlyXSJaIN2qpEnGOblTJ7raF2gE0h5AstmX3H9Zhf0lcxgCxjg7FAf+RIl9WELe2l4SzaakwkIyHRUy65MrAI/PnTp/GX1Q6smHKzMbmDoh9AZCmsy21n8pQ6BKyctGGWqZV65heaEXwdWP3I+FPn9OZhXiRa7YCffNji8aKCn3c7HKOPzJKW1jz2/KQBNtsnq2Vx2zCq0lrHOA7iNeeEeBew9dfjgXEr0ky4m67MAvCLhH4qKVwTHhNa/YkwjGRHPa7hEXsM0Y2dJWJbyl/pOpgR8nPhWBFa9OLxYLuuBmvSaDnM+WCmUroSLtm0t3uo2gn9sQk8KwkSfjgzZC5ZfLEYVlqNZKFRo835stwEEqxumjO2w3Vrq1hFzMI9MZgNBKk19TRqLrSLa1TzlYv8ICsLq2WifEMRUTnyvGLiiVwhgB"
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "max_tokens",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 24,
+          "output_tokens": 16,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 16
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 24,
+              "output_tokens": 16,
+              "output_tokens_details": {
+                "thinking_tokens": 16
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796340639391,
+                      "endTime": 1796340639935,
+                      "providerRequestId": "req_011ChffQx3Cn5u6cm95aN1eG",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011ChffQxJ5UiXNFnXXHyXn7"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "74a5f37fe05cf33b4065e9b1e1281b4f",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0000104",
+            "marketCost": "0.0000104",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0000104",
+            "inferenceCost": "0.0000104",
+            "inputInferenceCost": "0.0000024",
+            "outputInferenceCost": "0.000008",
+            "generationId": "gen_01M8Z3XSGT2TPPMZ2B61BR1AHS"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

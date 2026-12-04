@@ -1,0 +1,398 @@
+{
+  "runId": "2026-11-23T18-48-45-187Z",
+  "cases": [
+    "limits.openai.image-75mb",
+    "limits.openai.image-150mb",
+    "limits.gemini.image-75mb"
+  ],
+  "results": [
+    {
+      "gateway": "respan",
+      "case": "limits.openai.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.openai.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.openai.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider",
+        "extra field: choices[].logprobs",
+        "extra field: choices[].native_finish_reason",
+        "extra field: choices[].message.reasoning",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.openai.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "provider accepted (200), gateway rejected (413)"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.openai.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].provider_specific_fields"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.openai.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "provider accepted (200), gateway rejected (413)"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.openai.image-150mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.prompt_tokens_details.cached_tokens",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.openai.image-150mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: choices[].message.refusal",
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.reasoning_tokens",
+        "missing empty field: system_fingerprint"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.openai.image-150mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider",
+        "extra field: choices[].logprobs",
+        "extra field: choices[].native_finish_reason",
+        "extra field: choices[].message.reasoning",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.prompt_tokens_details.cache_write_tokens",
+        "extra field: usage.prompt_tokens_details.video_tokens",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: usage.completion_tokens_details.image_tokens"
+      ],
+      "minor": [
+        "missing empty field: choices[].message.annotations[]",
+        "missing empty field: usage.completion_tokens_details.accepted_prediction_tokens",
+        "missing empty field: usage.completion_tokens_details.rejected_prediction_tokens"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.openai.image-150mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "provider accepted (200), gateway rejected (413)"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.openai.image-150mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: choices[].provider_specific_fields"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.openai.image-150mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "provider accepted (200), gateway rejected (413)"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "respan",
+      "case": "limits.gemini.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.gemini.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.gemini.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: OpenRouter has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.gemini.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "unsupported: Vercel AI Gateway has no route for gemini.generateContent"
+      ],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.gemini.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.gemini.image-75mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "fail",
+      "diffs": [
+        "provider accepted (200), gateway rejected (413)"
+      ],
+      "info": [],
+      "minor": []
+    }
+  ],
+  "rows": [
+    {
+      "gateway": "respan",
+      "overall": 1,
+      "categories": {
+        "limits": 1,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 1,
+        "minor": 2,
+        "changed": 0,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "respan2",
+      "overall": 1,
+      "categories": {
+        "limits": 1,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 1,
+        "minor": 2,
+        "changed": 0,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "litellm",
+      "overall": 1,
+      "categories": {
+        "limits": 1,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 3,
+        "minor": 0,
+        "changed": 0,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "openrouter",
+      "overall": 0.6666666666666666,
+      "categories": {
+        "limits": 0.6666666666666666,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 2,
+        "changed": 0,
+        "fail": 1,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "vercel",
+      "overall": 0,
+      "categories": {
+        "limits": 0,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 0,
+        "changed": 0,
+        "fail": 3,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "bifrost",
+      "overall": 0,
+      "categories": {
+        "limits": 0,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 0,
+        "changed": 0,
+        "fail": 3,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    }
+  ]
+}

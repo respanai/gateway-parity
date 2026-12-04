@@ -1,0 +1,88 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          }
+        ],
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get weather",
+            "input_schema": {
+              "type": "object",
+              "properties": {}
+            }
+          }
+        ],
+        "tool_choice": {
+          "name": "get_weather"
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1203,
+      "body": {
+        "id": "msg_940fa36d51224bf9bbc9f73e14893dff",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "text",
+            "text": "Hi! How can I help you today?"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 368,
+          "output_tokens": 13
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.type",
+      "missing field: error.message"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: role",
+      "extra field: model",
+      "extra field: content[].type",
+      "extra field: content[].text",
+      "extra field: stop_reason",
+      "extra field: stop_sequence",
+      "extra field: usage.input_tokens",
+      "extra field: usage.output_tokens"
+    ],
+    "minor": [
+      "missing metadata: request_id"
+    ]
+  }
+}

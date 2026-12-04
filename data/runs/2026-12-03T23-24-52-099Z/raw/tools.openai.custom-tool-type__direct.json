@@ -1,0 +1,224 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 512,
+          "tool_choice": "required",
+          "parallel_tool_calls": false,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Call probe with the raw text hello. Do not call other."
+            }
+          ],
+          "tools": [
+            {
+              "type": "custom",
+              "custom": {
+                "name": "probe",
+                "description": "Takes raw text",
+                "format": {
+                  "type": "text"
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "other",
+                "description": "Unused",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_58830a4d326e46d08584524f59ab920d",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999984",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 815,
+        "body": {
+          "id": "chatcmpl-ErAlNsdeSNHjBfaLzpNRKxq3DDOl4",
+          "object": "chat.completion",
+          "created": 1796341465,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_VRQKbjIz7kUjfKWXxOWG4y02",
+                    "type": "custom",
+                    "custom": {
+                      "name": "probe",
+                      "input": "hello"
+                    }
+                  }
+                ],
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 141,
+            "completion_tokens": 11,
+            "total_tokens": 152,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "max_completion_tokens": 512,
+          "tool_choice": "required",
+          "parallel_tool_calls": false,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Call probe with the raw text hello. Do not call other."
+            }
+          ],
+          "tools": [
+            {
+              "type": "custom",
+              "custom": {
+                "name": "probe",
+                "description": "Takes raw text",
+                "format": {
+                  "type": "text"
+                }
+              }
+            },
+            {
+              "type": "function",
+              "function": {
+                "name": "other",
+                "description": "Unused",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_3c4a6d97d86842178494c522ab517727",
+          "x-ratelimit-limit-requests": "5000",
+          "x-ratelimit-limit-tokens": "2000000",
+          "x-ratelimit-remaining-requests": "4999",
+          "x-ratelimit-remaining-tokens": "1999984",
+          "x-ratelimit-reset-requests": "12ms",
+          "x-ratelimit-reset-tokens": "0s"
+        },
+        "durationMs": 482,
+        "body": {
+          "id": "chatcmpl-ErAlNAmxhWEsFarZKpHWv9bbrZKuc",
+          "object": "chat.completion",
+          "created": 1796341465,
+          "model": "gpt-5.4-mini-2026-03-17",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "id": "call_i0ZHj9rm9PezUydveFEsCQDw",
+                    "type": "custom",
+                    "custom": {
+                      "name": "probe",
+                      "input": "hello"
+                    }
+                  }
+                ],
+                "refusal": null,
+                "annotations": []
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 141,
+            "completion_tokens": 11,
+            "total_tokens": 152,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "audio_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0,
+              "audio_tokens": 0,
+              "accepted_prediction_tokens": 0,
+              "rejected_prediction_tokens": 0
+            }
+          },
+          "service_tier": "default",
+          "system_fingerprint": null
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,214 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "reasoning": {
+          "effort": "medium",
+          "summary": "auto"
+        },
+        "max_output_tokens": 4096,
+        "input": "What is 17 * 23? Answer with the number."
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "req_8ba0253ec97949e9a0032f4afd74c174",
+        "x-ratelimit-limit-requests": "5000",
+        "x-ratelimit-limit-tokens": "2000000",
+        "x-ratelimit-remaining-requests": "4999",
+        "x-ratelimit-remaining-tokens": "2000000",
+        "x-ratelimit-reset-requests": "12ms",
+        "x-ratelimit-reset-tokens": "0s"
+      },
+      "durationMs": 835,
+      "body": {
+        "id": "resp_0a24af7778a7aab9006b11fde9b2d887d0abaaa937e3378c71",
+        "object": "response",
+        "background": false,
+        "created_at": 1796341225,
+        "completed_at": 1796341226,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "max_output_tokens": 4096,
+        "max_tool_calls": null,
+        "metadata": {},
+        "model": "gpt-5.4-mini-2026-03-17",
+        "output": [
+          {
+            "id": "rs_0a24af7778a7aab9006b11fde9f08887d09f4f201b4b9d7531",
+            "type": "reasoning",
+            "content": [],
+            "summary": [],
+            "encrypted_content": "gAAAAABrEf3qZe_wdYWG-IO2sRkmBVJWaP0hrnhkyqAwDSk0fte6CJXnBLoqfAElGv1KRkmHUAUgukpXH17qzK_JzblLKlYf0SSevn4czZ5tGHzkfptF-j4ynwcq4abH_pYu_ZEow0lFLHpH9aLkBmdtsjRgsHVZ5CAZxJBQGYgKwoeLY9oT_e1-LpKADJwUFvf_WwF5sxWvJvGXj-xD4FS2Ue-FDKwxSOZqtbX12KMyzgds5dIFT50cKNP_9Yp_Nmtas4F6umyF7dwA8t6Kf3y8ZEn06rLJnU0KYttWmayb0diMCdz-nJx6zQvStL5gWXJrcIT_cM9_khG2lcm-T8Yp7wBdjtHCgF9Lc94DeDYbtgqWmYlVCBJz9EnQluuMhtikc-F5WwhaD3aQloR1k6YAlauesjOlJvP3mmbnsU0FprG_q8aHKMJvLPGPLgiZwmxTjfA6zeTtaHEasojGmc9eeBvKSeqNzRAUCtx1lQ6hYMRpR5WxaTfm1Qi7XoVqHx-ZQ51yEMTIoXayMH3TV1Zf2mAjZfmXZbXO6xJfuE6eBQAb0aSEMlaG2YuKqrdG9J5qlkuh2wuO7xs-JQ4OsInk_qGWrA2bVeJsSCsrRTzQl5AZkkFDLoSlg3M5jEckdX8gmTlAJWDRNj0eUWuOz1mJoXwJ1Bt1eR-tArloyvMP3y6hSWXQitZ9fKzeWV6_kdnGuMFDkijQynmYqlWvDJqlo1qalLca_SZPsvinuQYTcx6qIKVkAXtph3wxaeF3kcLrkkTDVPTuEdnK0FFhFsQ197QSaAPobSpmBipS2Oc5Pv4Sao2JH-8pdOCAfxcz0-0J8JQMMkIMkha1zuyp-kFRUdAPwOEjmNJJxNU2eymv5bHmwVdrn5zP6ZO7mHEZPIiaOB-iJYbIAXMzbfg9Q1mt6pjjY3G_lyA-DpPRHJ7Wke0BzWjHPd38dHkfxCvgyYxGz3AZnAKPXq6Xq7qaV0ehk1uG9VNniCK8xJ77WmKyGa-fsQffbHJPmug8qt7loTfyTaH6TOLxLayJKXKEViJq9Icpf2mh1PZHZmvY4ptcYDIFeX9Che4qNPNK3fxIy0PM9b9AFWXW56PGS47VemNrru5WdK6fOjWVL0t688T_-xYYYOBfsnNKvoquAzeF8rJ_6KhGSqdEyegTQ7D33C6sC_PzzTs6wRasIkeW7LMDCSHUbszwxGEDjrrE_k8J0Py-pFgHOINRwW9TXRL-bZKmMD_JtqQGS5YFZDrtsFWksOiarh0t3W4sc6AFVOvd689Lqh0mtWvqh0kBNWuvwcupcYCUriziTTeTmcuZN-kmKfPXYf0Bdj6b_AiyD6y0hmlsvSj6B1Ae0OXXcgE1q1j8WmaEvLughJJ7Dg4mTy9L99JtJ3phI_2_edHj8D-U3F2GhfXLe5eltxfDeXFwh2937OjV4qp_KsBjr2LlxYkKG23zHdNv-NtRtmZ7asmgFDeHlIbEiqcl3kvEZ-DFWl4t4rzuaRqVDLhgwVIdAjfmTm-qNlbHgTiv8YDS2Ctuv2v0yromJwdrqR3FgWmxbO1C8DCQnNWPOhV8WmxGAVdv9uL44OIrUfkncGnqcwipNhTJXVgEWa1K8csZvAxGRUrIW-w7X84Bo7awJIga2wzgLwZ164rNwqmsYUWPomcy63s7K6f1Zu6chIUIElUG31_oUb65S_xprJrXcp-694QIxBB9rf-E5upP4-A7LSa7d-pdRYrs88BkMTqztAR_cEupAY17xZDrpPHyKhvvyQ-RRXtgkBA6VFoUk4vAYSJZqPEvmWyXJMm4UZ1gyp3f8Se4YQcv7n1R73Sx_2BAqRAJ9-RNxnkdM0yO7zyZX1Ch1ov__H4QTOIQ_nHQQlinYZwMd8n-lNCI_fUUANKV38n34DR_ooLrGamlFp0mHL9D6OBJo-ZDr91i0OZMNk73qSm8nW7RSHdlcNoxgksl3xmLHxIE8KQPTSCrkvpdQQXLs28knXTN6M3sY0FlhMxP0sciiM3uBR5UB-CvVBcnCqjVUnMfok3VBK8f_i4Ix1_u7q5o9Hqpx-ODLQokH-pv6Gq4X4wHxIZofKLkwro71XNbikZiaBOmBoYSWZJeOc9TeAqev-4R3zhOLLB4UxVzJ8O399saVJpKqEwdk5lUCzxG6tuvHx2HRbnquXrjkQIQDAZlJjOfAID_XOggLT9AXWVPwWc2pX7i4vtVtTkeaZEj4SgMbyPYk3DFoXEMcy89DNA6qWLTMu5gys8xCGG3uz07jtibUllrH1OlNULOsplBxR0FijB9VfDe6S8k-u3Y8ndqjuSwada_L36F7Ht6ZXG5reZmDT5Y4-o5zFbEszbawna1IcMrlxZnG6KTU0fYmtfPkd6hA3HcDxqw-faUMOwUXDGppyjECYM8LoDvxfgrHDQe3zCPUFJi7atJ3tR9BNwnwCqqqxwXvHIwsZoKAzSghF474q4t5UX60uVDQ-ciVkNRg7MWj3AH2te3HMmT1I_K1OktWkdqM7thue28920ZNlvmgXUAl73zAzFN--KNaraWBi8p2j0="
+          },
+          {
+            "id": "msg_0a24af7778a7aab9006b11fdea2c1487d0965944c0a4758ce8",
+            "type": "message",
+            "status": "completed",
+            "phase": "final_answer",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "391",
+                "annotations": [],
+                "logprobs": []
+              }
+            ]
+          }
+        ],
+        "parallel_tool_calls": true,
+        "previous_response_id": null,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": "24h",
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "reasoning": {
+          "context": "current_turn",
+          "effort": "medium",
+          "mode": "standard",
+          "summary": "detailed"
+        },
+        "safety_identifier": null,
+        "service_tier": "default",
+        "status": "completed",
+        "store": true,
+        "temperature": 1,
+        "text": {
+          "format": {
+            "type": "text"
+          },
+          "verbosity": "medium"
+        },
+        "top_logprobs": 0,
+        "top_p": 0.98,
+        "tool_choice": "auto",
+        "tools": [],
+        "truncation": "disabled",
+        "usage": {
+          "input_tokens": 19,
+          "input_tokens_details": {
+            "cached_read_tokens": 0,
+            "cached_write_tokens": 0,
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens": 15,
+          "output_tokens_details": {
+            "reasoning_tokens": 8
+          },
+          "total_tokens": 34
+        },
+        "tool_usage": {
+          "web_search": {
+            "num_requests": 0
+          },
+          "image_gen": {
+            "input_tokens": 0,
+            "input_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "output_tokens": 0,
+            "output_tokens_details": {
+              "image_tokens": 0,
+              "text_tokens": 0
+            },
+            "total_tokens": 0
+          }
+        },
+        "extra_fields": {
+          "request_type": "responses",
+          "routing_info": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "key": "openai",
+            "requested_provider": "openai",
+            "requested_model": "gpt-5.4-mini"
+          },
+          "provider": "openai",
+          "original_model_requested": "gpt-5.4-mini",
+          "resolved_model_used": "gpt-5.4-mini",
+          "latency": 830,
+          "upstream_latency": 830,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Version": "2020-10-01",
+            "X-Ratelimit-Limit-Requests": "5000",
+            "X-Ratelimit-Remaining-Requests": "4999",
+            "X-Ratelimit-Remaining-Tokens": "2000000",
+            "Cf-Ray": "a6466a943e072284-SJC",
+            "X-Content-Type-Options": "nosniff",
+            "Openai-Processing-Ms": "749",
+            "X-Ratelimit-Limit-Tokens": "2000000",
+            "X-Ratelimit-Reset-Requests": "12ms",
+            "X-Ratelimit-Reset-Tokens": "0s",
+            "X-Request-Id": "req_8ba0253ec97949e9a0032f4afd74c174",
+            "Cf-Cache-Status": "DYNAMIC",
+            "Openai-Organization": "user-REDACTED"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: image.context_compression"
+    ],
+    "info": [
+      "extra field: usage.input_tokens_details.cached_read_tokens",
+      "extra field: usage.input_tokens_details.cached_write_tokens",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.latency",
+      "extra field: extra_fields.upstream_latency",
+      "extra field: extra_fields.chunk_index",
+      "extra field: extra_fields.provider_response_headers.Openai-Project",
+      "extra field: extra_fields.provider_response_headers.Openai-Version",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Requests",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Requests",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Remaining-Tokens",
+      "extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "extra field: extra_fields.provider_response_headers.X-Content-Type-Options",
+      "extra field: extra_fields.provider_response_headers.Openai-Processing-Ms",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Limit-Tokens",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Requests",
+      "extra field: extra_fields.provider_response_headers.X-Ratelimit-Reset-Tokens",
+      "extra field: extra_fields.provider_response_headers.X-Request-Id",
+      "extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "extra field: extra_fields.provider_response_headers.Openai-Organization"
+    ],
+    "minor": [
+      "missing empty field: access_programs",
+      "missing metadata: billing.payer",
+      "missing empty field: input_transformations[]",
+      "missing empty field: moderation",
+      "missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "missing empty field: user"
+    ]
+  }
+}

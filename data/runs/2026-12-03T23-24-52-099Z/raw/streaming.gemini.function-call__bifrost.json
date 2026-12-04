@@ -1,0 +1,92 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Get the weather in Paris."
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "get_weather",
+                "description": "Get the current weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "toolConfig": {
+          "functionCallingConfig": {
+            "mode": "ANY"
+          }
+        }
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream",
+        "x-request-id": "336e60c4-e3d2-48f1-a46a-5ece2982ba64"
+      },
+      "durationMs": 618,
+      "events": [
+        {
+          "data": "{\"candidates\":[{\"content\":{\"parts\":[{\"thoughtSignature\":\"EqQBCqEBAVjVB3v4r6LNqm/Rz+2xRcmSfGqforPkXb81CnvIeBor42CeERv9a73zNUxJZwGvtumDfuOzDG1iaZMv8yy0U2/RW2rZU4Q5/RrCe3xkNsDLUHtYl2jnjNd0bCzAxYGXfUdcVy8eAo+ifb8gCWal98oVR3+68ld141VG9gGe8X22nAVHcLgbp/fSv3QNEM3ZzBzVBpvPaQ5rSAD+sJXJ6RY=\",\"functionCall\":{\"id\":\"call_5526297156220554115_ts_EqQBCqEBAVjVB3v4r6LNqm_Rz-2xRcmSfGqforPkXb81CnvIeBor42CeERv9a73zNUxJZwGvtumDfuOzDG1iaZMv8yy0U2_RW2rZU4Q5_RrCe3xkNsDLUHtYl2jnjNd0bCzAxYGXfUdcVy8eAo-ifb8gCWal98oVR3-68ld141VG9gGe8X22nAVHcLgbp_fSv3QNEM3ZzBzVBpvPaQ5rSAD-sJXJ6RY\",\"args\":{\"city\":\"Paris\"},\"name\":\"get_weather\"}}],\"role\":\"model\"}}]}"
+        },
+        {
+          "data": "{\"candidates\":[{\"content\":{\"role\":\"model\"},\"finishReason\":\"STOP\"}],\"modelVersion\":\"gemini-3.5-flash-lite\",\"responseId\":\"I_4Ra6yPEbfvkPIPmq7W4AE\",\"usageMetadata\":{\"candidatesTokenCount\":16,\"candidatesTokensDetails\":[{\"modality\":\"TEXT\",\"tokenCount\":0}],\"promptTokenCount\":51,\"promptTokensDetails\":[{\"modality\":\"TEXT\",\"tokenCount\":51}],\"totalTokenCount\":67,\"serviceTier\":\"standard\"}}"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: event:chunk.usageMetadata.promptTokenCount",
+      "missing field: event:chunk.usageMetadata.candidatesTokenCount",
+      "missing field: event:chunk.usageMetadata.totalTokenCount",
+      "missing field: event:chunk.usageMetadata.promptTokensDetails[].modality",
+      "missing field: event:chunk.usageMetadata.promptTokensDetails[].tokenCount",
+      "missing field: event:chunk.usageMetadata.serviceTier",
+      "missing field: event:chunk.modelVersion",
+      "missing field: event:chunk.responseId"
+    ],
+    "info": [
+      "extra field: event:finish.usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: event:finish.usageMetadata.candidatesTokensDetails[].tokenCount"
+    ],
+    "minor": [
+      "missing empty field: event:chunk.candidates[].index",
+      "missing empty field: event:finish.candidates[].content.parts[].text",
+      "missing empty field: event:finish.candidates[].index"
+    ]
+  }
+}

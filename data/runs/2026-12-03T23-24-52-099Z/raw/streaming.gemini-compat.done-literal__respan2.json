@@ -1,0 +1,59 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "stream": true,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with exactly this and nothing else: start [DONE] end"
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 711,
+      "events": [
+        {
+          "data": "{\"id\":\"6P4Ra7mjIN7i0_gPqfbFmQs\",\"object\":\"chat.completion.chunk\",\"created\":1796341480,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"6P4Ra7mjIN7i0_gPqfbFmQs\",\"object\":\"chat.completion.chunk\",\"created\":1796341480,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"start [DONE] end\"},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"6P4Ra7mjIN7i0_gPqfbFmQs\",\"object\":\"chat.completion.chunk\",\"created\":1796341480,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3v9doL5vg8RsIh85/4MJuRusStk24Cjfl1n+g4521vOLhZtHU3At2rnCGK49oBGGiptjp85RsfoIrr74WltgbUVfFg6L4q6EmirHs1Rq0yedNEDCHueirac1paI0SJEGEsGEFmZGQxL/FZll5ivx/A7B2MN2YyCRiIOABxPhe4FTawsi+EVgazEu/3iumpJ/yXweTMbmOAwxFP9kgw=\"}}},\"finish_reason\":\"stop\"}]}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: event:delta.choices[].finish_reason"
+    ],
+    "minor": [
+      "missing metadata: event:finish.choices[].delta.role"
+    ]
+  }
+}

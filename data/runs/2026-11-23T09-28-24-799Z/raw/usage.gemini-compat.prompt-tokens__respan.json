@@ -1,0 +1,65 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 8,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 878,
+      "body": {
+        "id": "lQcEa-nhH9Ta0_gPuZr0YA",
+        "object": "chat.completion",
+        "created": 1795426198,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK.",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "Eo4BCosBAWkUfRMfnNDXe6HDwZ1LGn5983EmQrnz+Q+LgYtfv5bSYRZKcAZHsnh7PXGvB8k6SkXbYOMML0tGgUPFGi/n7HJGA60Wvhmi1fjLmB5lylq6lNWvPFT9TCfcrXBfg6m58z5T8OylDlX/+cHQCIIs2UoclPU9kPE82Oo3HQcsjeIrZkhu4dzBF7uEdQ=="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 5,
+          "completion_tokens": 2,
+          "total_tokens": 7
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": []
+  }
+}

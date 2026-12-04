@@ -1,0 +1,93 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 32,
+        "x_bench_unknown_field": true,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "9cab738e-8680-4893-a129-5a932b413348",
+        "request-id": "req_011ChKdad5AGM7yESmR7mb5u"
+      },
+      "durationMs": 581,
+      "body": {
+        "id": "msg_011ChKdadP1oe4WCpVVGmxDz",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "OK"
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 15,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 4,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.type",
+      "missing field: error.message",
+      "missing field: request_id"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: role",
+      "extra field: content[].type",
+      "extra field: content[].text",
+      "extra field: model",
+      "extra field: stop_reason",
+      "extra field: stop_sequence",
+      "extra field: usage.input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: usage.output_tokens",
+      "extra field: usage.output_tokens_details.thinking_tokens",
+      "extra field: usage.service_tier",
+      "extra field: usage.speed"
+    ]
+  }
+}

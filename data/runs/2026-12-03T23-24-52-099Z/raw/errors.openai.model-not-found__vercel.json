@@ -1,0 +1,52 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-does-not-exist-9",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 190,
+      "body": {
+        "error": {
+          "message": "Model 'openai/gpt-does-not-exist-9' not found",
+          "type": "model_not_found",
+          "param": {
+            "modelId": "openai/gpt-does-not-exist-9"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: error.code"
+    ],
+    "info": [
+      "extra field: error.param.modelId"
+    ],
+    "minor": []
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "requests": [
+    {
+      "unsupported": "Bifrost (self-hosted) has no route for gemini.live"
+    }
+  ],
+  "responses": [
+    {
+      "unsupported": "Bifrost (self-hosted) has no route for gemini.live"
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "unsupported: Bifrost (self-hosted) has no route for gemini.live"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

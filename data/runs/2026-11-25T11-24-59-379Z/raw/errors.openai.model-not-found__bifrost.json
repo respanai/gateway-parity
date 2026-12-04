@@ -1,0 +1,77 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "openai/gpt-does-not-exist-9",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "req_cbe4d98f1ae04c139c121dbddfd210c6"
+      },
+      "durationMs": 132,
+      "body": {
+        "is_bifrost_error": false,
+        "status_code": 404,
+        "error": {
+          "type": "invalid_request_error",
+          "code": "model_not_found",
+          "message": "The model `gpt-does-not-exist-9` does not exist or you do not have access to it."
+        },
+        "extra_fields": {
+          "routing_info": {
+            "provider": "openai",
+            "model": "gpt-does-not-exist-9",
+            "key": "openai",
+            "requested_provider": "openai",
+            "requested_model": "gpt-does-not-exist-9"
+          },
+          "provider": "openai",
+          "original_model_requested": "gpt-does-not-exist-9",
+          "resolved_model_used": "gpt-does-not-exist-9",
+          "request_type": "chat_completion",
+          "latency": 127
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: is_bifrost_error",
+      "extra field: status_code",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.latency"
+    ],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

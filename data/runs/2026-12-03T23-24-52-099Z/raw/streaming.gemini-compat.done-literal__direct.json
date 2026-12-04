@@ -1,0 +1,100 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "stream": true,
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with exactly this and nothing else: start [DONE] end"
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "durationMs": 587,
+        "events": [
+          {
+            "data": "{\"choices\":[{\"delta\":{\"content\":\"start [\",\"role\":\"assistant\"},\"index\":0}],\"created\":1796341479,\"id\":\"5_4Ra9LNDaG5ur8Pj4SxuAs\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "{\"choices\":[{\"delta\":{\"content\":\"DONE] end\",\"role\":\"assistant\"},\"index\":0}],\"created\":1796341479,\"id\":\"5_4Ra9LNDaG5ur8Pj4SxuAs\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EqMBCqABAVjVB3upyleRsK+1QJxy+c9ThJE+y+oJ7VwG2qgPPvyrACLjcPkjHBjmxw+RSHpC8+K9/L/cqY7moSVilZVZmbf6jzAQRcchC7P/HeLQPAU0eCxKE3RB/fJEzOgU30NbIebbRv4lrp92+yPIdbCDjEa6wCEV5iRsgPiBqLCzIyRxWOVGfOgXjmDn8EOKJ/Fixw3vMLE4ZOoH5XeO3Cs7Zw==\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1796341479,\"id\":\"5_4Ra9LNDaG5ur8Pj4SxuAs\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "stream": true,
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with exactly this and nothing else: start [DONE] end"
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "durationMs": 598,
+        "events": [
+          {
+            "data": "{\"choices\":[{\"delta\":{\"content\":\"start [\",\"role\":\"assistant\"},\"index\":0}],\"created\":1796341480,\"id\":\"5_4Ra_3QLu6UvMcPxde00Ak\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "{\"choices\":[{\"delta\":{\"content\":\"DONE] end\",\"role\":\"assistant\"},\"index\":0}],\"created\":1796341480,\"id\":\"5_4Ra_3QLu6UvMcPxde00Ak\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"EqQBCqEBAVjVB3vU7RFt2aPls0KQB3YQW5pMgS7/HlRPun1A5fP3kOToGCGJ5xYvZ2zNg7alLjc3NTM/wV04OxshG162oSV24V9PpWTNPj8A4o4/AVJ++wbeSeekwHUCKxZuqW3IAQN3cG8v0nGUCAHJwE5y/vkxe0/qd7innvYkZkQnYM+gSNOZLtPOfk2LrsL4qPtfzrnpjLE2d7L4WmVPE81OV7w=\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1796341480,\"id\":\"5_4Ra_3QLu6UvMcPxde00Ak\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  }
+]

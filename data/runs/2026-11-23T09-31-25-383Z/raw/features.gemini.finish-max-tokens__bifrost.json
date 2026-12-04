@@ -1,0 +1,87 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Write a 300-word story about a lighthouse."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 16
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "a7fff964-d374-45a1-bc19-2d9c2b1d23fd"
+      },
+      "durationMs": 5346,
+      "body": {
+        "createTime": "2026-11-23T09:34:38Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "Eo4BCosBAWkUfRNPF9T38I8wxOREo7GM/RmfPVmW5BUX7uwsOCL8v4SQbFmojkcCVqxmIU1MPLsuBfW8pGGJOaRcLTzaCXX2KLQwdqDx1gDvcomYUHcL9G7XuJEDzMmK+f1l0izkErYBQV+59TcM0ly7h0N0UKiiACA0r45iRA7RykBRHNfNIifwPGpy1R2tTA==",
+                  "text": "Perched on the jagged spine of Cape Sorrow, the stone"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "MAX_TOKENS"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "qQgEa_uNLMO2odAPsLS16Qo",
+        "usageMetadata": {
+          "candidatesTokenCount": 12,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 14,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 14
+            }
+          ],
+          "totalTokenCount": 26,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: candidates[].index"
+    ],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ]
+  }
+}

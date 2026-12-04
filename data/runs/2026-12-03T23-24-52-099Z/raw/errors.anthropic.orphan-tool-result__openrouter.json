@@ -1,0 +1,97 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_does_not_exist",
+                "content": "Rain"
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796341014-ZX7NS9Z3Mo9ONTi4tJrE"
+      },
+      "durationMs": 1532,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "messages: at least one message is required",
+          "error_type": "invalid_request"
+        },
+        "request_id": "gen-1796341014-ZX7NS9Z3Mo9ONTi4tJrE",
+        "metadata": {
+          "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages: at least one message is required\"},\"request_id\":\"req_vrtx_011ChffthKhxdJNdmA3jU9e2\"}",
+          "provider_name": "Google",
+          "is_byok": false,
+          "previous_errors": [
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Claude Platform on AWS",
+              "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages: at least one message is required\"},\"request_id\":\"req_011Chfftbp4RkMitsvRHi5qY\"}"
+            },
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Anthropic",
+              "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages: at least one message is required\"},\"request_id\":\"req_011ChfftcWyitC9by3gBXXmJ\"}"
+            },
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Azure",
+              "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"messages: at least one message is required\"},\"request_id\":\"req_011Chfftegi1xSr4tJuGv1AZ\"}"
+            },
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Amazon Bedrock",
+              "raw": "{\"message\":\"'messages' must not be empty\"}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: error.error_type",
+      "extra field: metadata.raw",
+      "extra field: metadata.provider_name",
+      "extra field: metadata.is_byok",
+      "extra field: metadata.previous_errors[].code",
+      "extra field: metadata.previous_errors[].message",
+      "extra field: metadata.previous_errors[].provider_name",
+      "extra field: metadata.previous_errors[].raw"
+    ],
+    "minor": []
+  }
+}

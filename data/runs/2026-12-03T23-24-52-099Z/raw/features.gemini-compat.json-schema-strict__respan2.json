@@ -1,0 +1,93 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "city",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                },
+                "population_millions": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "city",
+                "country",
+                "population_millions"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Describe Paris."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 618,
+      "body": {
+        "id": "k_sRa-L2HLfu5NoPgZmb6A8",
+        "object": "chat.completion",
+        "created": 1796340627,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\",\n  \"population_millions\": 2.14\n}",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "EqQBCqEBAVjVB3uxc0rSjGUSKNGoUUUBqflOP4jdqmMJmhMSpxz20m/CuDBbi5H2XgayxhtccMfMdzAtnXkT9/jhQsMvUnOLCDVLX5hxvHyBRqd6anTP8jAzel6V8Sl3gsMx5bvspPjrl+LtZYTluRLJ0ZMlZbZ+4GFQoiHyAA0MHe2eqgtSwAQ1TJCqdQbECYJPEjztQSoG+RGd4yQp7+urBkOMqfk="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 4,
+          "completion_tokens": 32,
+          "total_tokens": 36
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "stream": true,
+        "max_completion_tokens": 16,
+        "reasoning_effort": "low",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 1143,
+      "events": [
+        {
+          "data": "{\"id\":\"gen-1795606766-7znlyBUB9YAXeDW22oaW\",\"object\":\"chat.completion.chunk\",\"created\":1795606766,\"model\":\"openai/gpt-5.4-mini\",\"provider\":\"OpenAI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null,\"reasoning_details\":[{\"type\":\"reasoning.encrypted\",\"data\":\"gAAAAABrBsjvAv_SBWXzW15Yyp4m0PUSN_OJ_xxDunF936Clex2TX-2mMx_6ZxLRCcUhZ0pRYsHNjOvotZwtw3aOJ9NUjKbvHM81g7Uq9YajXvDaBipZ1DTnhn7_3tQBy6j2Cb3_q0nsGMn3dqDIPHQ8Xz-q61El07eZbS-nYLweiJliVM_tKks4PxXhyC9q6JDkzncuITd9VWV21tPnk2hTH9KjYLvTtaHvAB-wO86z2PrDFUfss22aEY23qX_zluovPlTctb_uaFoimss0i6sCdBxcl5EP677M2-WuHuqs5_BcF4aCjo_J1bQVL-ZLrKRjID21SbMGFRJru_3vMEr8bjEdB_fP7aam4-0Nzyd5EeDWBbIooCoPowRVjuTU3ggYcapXi41qVFrBtGHU8RTDhMwpxFxqGtxqTGpGbibHpNQCelE0BNRJbNhtUnyUNVFg0ycyywpRQb5UIkHXrPHRkfiAKs8wTBjNL1FT4NSQnRN_-mHG3ivtKFOKQ_5r_ONxhrGZedUxlB_i2pjGXdRl_QJW8BXm468gRf81MzM2YshRxyho7X7ldZnUSpG1VeI7wbkW6VHCtXurjfad85jQnnCxuWUk4Ff7qZiJIjT3wDVpPtRsGtDwUuiZ6cIgo-hJiiviWJGT12lELM43QBVbJgvpA327gWyC2h_C0ZwSLdVUeQ0Li003lrTi8Mi7LBDUyVCKh0jRLedTJTVLIfNU8_zHlChv_GO2AaGYXySN1sAgvJInCq7ppzXdKq4a-rznrixd-PfKNKIuS90Kgwtc6ORNueq4Dcg7qc7-M7jLP6Y4ovWmAa4hnOJKThMWo9ehTgAOnfg-R0K61ZIuae52JPy7okDP6vwnLcvu8-6xKFJ59Z7xiIT0hC0l19vYIrHpcWX5jF_m82w23eK7VsuFH--VHbR1imVhuacJwhexvheNjfwqm35Sa1C9LpPZP0jIHbZKRCnkwcx7O8mW3ehkzQzSUlygA0F55NPBos-09CxwXnC-VAjtiYoeoW1vgJXPoM3qg5ldd7P6GaHMbE6HlwzSEK0WwCtKIpV01dctwG08xHm3NF_tKRUML0e7m1hr8f19oqB1M55u36nNlKj5jhPfjLEHPZUhwz5mZr_5wmn3efBiCOLD6uM-EiRmsEj7IgCeI-lwXEr090S1qWyM_KMqnIo8gPgjpte4vM0FQZRzDoHPTZGedPfbxgkUnLLRHmPsN5Kq4P_m6PWZqvY03b2nt1Gl8vov20p-mpMuwSieL0F6L5EPxYP37CI9-anVv0kXLRtCIKOYqClfiOLUoAgW3MztmY-8hdb3PKSGnnnsMF3iy0s77Z918yLPoJjSjrmvLS1y621Q3YtspXNknSvaTqNEjekUtvUSHDX_79DvpMkFmscCSymIMsLZKqLyfnpkBcWDrDNG2f4txEIB5htuCljG-42Vc3TLItEVTvtK6_F7-9lTT_OcNAK3Mn1KoBViz-f6Zui8msNscPYiS-tEPuZ2QWA9TiwT7lCfEaRVobq-r7xOGa5jhvZ1EcJZXGtCCSK2u56EXxUb8G_bsR_p5QGsyvgGZmjOwg22QhXwhqdUoSGllu33MjeNaeDst18gkV4euToVP5TBPZJFWLkbYK9QgYbb8ofjv-LQmhJUT27SusitFXv4lthky7EATZGmytCY0QmEO0VWcCcMhiZzAiR8VA==.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjQtbWluaS0yMDI2MDMxN3xvcGVuYWkifQ\",\"format\":\"openai-responses-v1\",\"id\":\"rs_04b12176d99e4bdc016b06c8ef7bc887d1abebf2c78b90f65e\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1795606766-7znlyBUB9YAXeDW22oaW\",\"object\":\"chat.completion.chunk\",\"created\":1795606766,\"model\":\"openai/gpt-5.4-mini\",\"provider\":\"OpenAI\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null},\"finish_reason\":\"length\",\"native_finish_reason\":\"max_output_tokens\"}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1795606766-7znlyBUB9YAXeDW22oaW\",\"object\":\"chat.completion.chunk\",\"created\":1795606766,\"model\":\"openai/gpt-5.4-mini\",\"provider\":\"OpenAI\",\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"length\",\"native_finish_reason\":\"max_output_tokens\"}],\"usage\":{\"prompt_tokens\":16,\"completion_tokens\":16,\"total_tokens\":32,\"cost\":0.000084,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.000084,\"upstream_inference_prompt_cost\":0.000012,\"upstream_inference_completions_cost\":0.000072},\"completion_tokens_details\":{\"reasoning_tokens\":16,\"image_tokens\":0,\"audio_tokens\":0}}}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: event:delta.provider",
+      "extra field: event:delta.choices[].delta.reasoning",
+      "extra field: event:delta.choices[].delta.reasoning_details[].type",
+      "extra field: event:delta.choices[].delta.reasoning_details[].data",
+      "extra field: event:delta.choices[].delta.reasoning_details[].format",
+      "extra field: event:delta.choices[].delta.reasoning_details[].id",
+      "extra field: event:delta.choices[].delta.reasoning_details[].index",
+      "extra field: event:delta.choices[].native_finish_reason",
+      "extra field: event:finish.provider",
+      "extra field: event:finish.choices[].delta.content",
+      "extra field: event:finish.choices[].delta.role",
+      "extra field: event:finish.choices[].delta.reasoning",
+      "extra field: event:finish.choices[].native_finish_reason",
+      "extra field: event:finish.usage.prompt_tokens",
+      "extra field: event:finish.usage.completion_tokens",
+      "extra field: event:finish.usage.total_tokens",
+      "extra field: event:finish.usage.cost",
+      "extra field: event:finish.usage.is_byok",
+      "extra field: event:finish.usage.prompt_tokens_details.cached_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.audio_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.video_tokens",
+      "extra field: event:finish.usage.cost_details.upstream_inference_cost",
+      "extra field: event:finish.usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: event:finish.usage.cost_details.upstream_inference_completions_cost",
+      "extra field: event:finish.usage.completion_tokens_details.reasoning_tokens",
+      "extra field: event:finish.usage.completion_tokens_details.image_tokens",
+      "extra field: event:finish.usage.completion_tokens_details.audio_tokens"
+    ],
+    "minor": [
+      "missing metadata: event:delta.service_tier",
+      "missing empty field: event:delta.system_fingerprint",
+      "missing empty field: event:delta.choices[].delta.refusal",
+      "missing empty field: event:delta.obfuscation",
+      "missing empty field: event:finish.system_fingerprint",
+      "missing metadata: event:finish.obfuscation"
+    ]
+  }
+}

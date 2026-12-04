@@ -1,0 +1,60 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 32,
+        "stop": "",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "00b77428-f3f8-48b6-b8b5-aae6ac5ac8f7"
+      },
+      "durationMs": 1,
+      "body": {
+        "is_bifrost_error": false,
+        "status_code": 400,
+        "error": {
+          "message": "Invalid request payload"
+        },
+        "extra_fields": {
+          "routing_info": {}
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: error.code",
+      "missing field: error.type"
+    ],
+    "info": [
+      "extra field: is_bifrost_error",
+      "extra field: status_code",
+      "extra field: extra_fields.routing_info"
+    ],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

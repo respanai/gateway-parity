@@ -1,0 +1,77 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1beta/models/gemini/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[14 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Reply with the word OK."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-ratelimit-limit-requests": "15",
+        "x-ratelimit-limit-tokens": "250000",
+        "x-ratelimit-remaining-requests": "14",
+        "x-ratelimit-remaining-tokens": "250000"
+      },
+      "durationMs": 618,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "OK",
+                  "thoughtSignature": "EqQBCqEBAVjVB3sdlv4LKXYI4fkcXV2TIUy6h56eDANhEC5mc1ETrR1wxQQUXK1KwRonAfZv9jDlBjsnmVn8RqWIMvIWLaxYDE4B6BiPnwUT+BXce9J+X7p6M+XrXUhUa9YZMVqOjhmgyhzMHWW9u75W7obbKTf2cIk0uvUKawM74IkzWAnO7HFpP3EaubcAXfY4QfN44IS+UyFj4SYg1CtKSGvGEYU="
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 7,
+          "candidatesTokenCount": 1,
+          "totalTokenCount": 8,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 7
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "tPoRa-KCLYXokPIPp5iFsAk"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

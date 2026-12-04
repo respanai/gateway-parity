@@ -1,0 +1,155 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "reasoning": {
+          "effort": "medium",
+          "summary": "auto"
+        },
+        "max_output_tokens": 4096,
+        "input": "What is 17 * 23? Answer with the number."
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1010,
+      "body": {
+        "id": "gen-1795606738-s04Nugr81fYimihHTpi9",
+        "object": "response",
+        "created_at": 1795606738,
+        "model": "openai/gpt-5.4-mini",
+        "status": "completed",
+        "completed_at": 1795606739,
+        "output": [
+          {
+            "id": "rs_034910a821970bf7016b06c8d3143487d19c905853791bd464",
+            "type": "reasoning",
+            "status": "completed",
+            "summary": [],
+            "encrypted_content": "gAAAAABrBsjTWpWdTz5Xs_cG76bUAxzEnOrSYpsv0oy1o-LVpBl8xQyjr2xiFT3CkRmrWkx-CgErAfkVSFaauM23oyy8GhVKkibRJUu_HiXGJ1nYXyqT6MMQYJzMzkEzvmWVNjyOF2BfZfFu0QDoV-FmbOlglXwNBkQNlIUrpL0nZGGqz4YPMacsMbglIIUmchPRiPuyDYuKty12LDJhtTByfPZllFBGqpZe2UjTgX2Z1hpQJddtqh3Rb3Pj65PI0gp4G5aYvJxv07l8aybIcwR9aHKR1KwLEGW6vmMOYVabuOeGxPoutwGHDSR4DRjSDUix43MCLV_ExnZMLwdD_0Lq8eqjQ4zEysuA5txJIWNQQZnOIXMfZYas1SonjOAMnMTC5KGme6w4QCGIFqsqqvl4cyDqeR7_bwEFcSUfarfyn14sn3wXzKbVIxUkxSAaaqaVCIJ79Cn2BfkI9A8CoBIrKBeDnvJG4n3NKDbCWj_nW2B4nab3cie5TEfMCR4WWQ-3J2ifMjqYF7iVdOFmAowRgt_bNR40Jl4B_evGEUBYy3fkBghPzUXUJvCFcKzyxNwcdxkIt1g-yaULtGfZRz9hNnoWRZygbKKMd1AkQgGm1O3GNI6pASsaCdj_2anBDn0LDyx7jH0Qh9XLakXR0R5xAO0WNfUGHYPzp6-uOyfu92iCl7lIpj-XYhMVxfUywpKoSIVXnB95fbPCViUNgDRB0GUH2ntDBKbQBkpiALEhMx3BhmaqZDD22RKmyfgJJvH-ktFTUSKSzUfnnAtjJMBZgv4o3a_1uI2TmamMYPBjPfBa5zeWr7kzFb4KUKQ1Gvomi6hkAhvC7Slku9Eo9WtX5bB3nlcXyMtP_WHpoBaYJBVVDShdHifKVClsHi0TH9FrdVxqnZELhb3O1iSQ-8y9mE8cuOrXMejui3XhjHItEcSbO_J0j7wYHVJP7G6Guk6xfp4L7NON6cEj7UZ8uNEqzQ9wI3NGN72vg6HbSWm4_i5kbe5jCybdi9fDWKLiUXy0RkmMCRd26MYqkgcZhnkxuH_rm3vH6Kyu93rtLbK26qdMNB8PCenZavpIuBCe8fUk74_WWrCyFB6ltYtZ0wiJTg77Txx2HwuL3nPHza_IYjEH4G-KV4TxLz2d12UB7VG2LQJNjzRpE8kIB2kWz1AjlVqrl3IF0USMnikhwFAeBLSgESVHdHkZT5ZhaOC62z8Hy050OhLJdXPnAVIxCZxAXDmzIXX3nwte9niyp9xovQ7WrWHR0IueEvhbVWvzLYDJR9PQtmMKPXO-7i-0a6CZpWlO5SOtv7uPUG-JAZLwA5zfVHw5CqN9FwSbACo2fQZOMfR8yg_3iTXVYxDhKNmwRGKNGSzdAhXldwRBUqL91ieWrySPssdrWiXISe9d85foUA5Ixq23KWFU1rnfPgxrjf3TJnhnt750lZkTKdSgUzcz5scpawH8v1sb1VsqgQGRIRa4hp22M3fHp-Tjgo9rD563yhwHSJ6hA3TDd7QW7Dg8McsqqiD_kBNBzh-ad52fOoV1USpZ7I__8Zwo7qE2MuL2jENhQOpkywZakgOjXt6-xx462E048THUZ9bhomU_XFNHvydFDQcytqA4gc6QONT4eXnKuK8lboB48rSdAMTRXnZJBA4--ITHG4TP2TlQ1JPBRKXHVcavScq4Ac9XHUY7ZT616dICYWvVAxfvLSqIxXVYfAdt7seIaYXo3QKYvpKqqlOzIyuV1weuCgaMl3y4V14oM9M5JqhDgp0NILqJ-mMvmDfNC2I9wg0OlcDTRQDTgXAb2fumy9-NqqMjVkZuPCqSjwEzYpYgllLiHCObcScvx0gWat2mgmJk8HEZzDJ17AEmjivV5hH0jrROiq1ArDBGCqkihDRIjMq8I5qUcOR1Az-pFW2AQiJUk1xfWdiwwCWp7Ar2poUSHVxFxqsMQDcPhNwt_nM7LOIBnDPK-UdTDXY=.eyJlbmRwb2ludF9zbHVnIjoib3BlbmFpL2dwdC01LjQtbWluaS0yMDI2MDMxN3xvcGVuYWkifQ",
+            "format": "openai-responses-v1"
+          },
+          {
+            "id": "msg_tmp_tepmhc4nik",
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "391",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "error": null,
+        "incomplete_details": null,
+        "access_programs": {
+          "cyber": "standard"
+        },
+        "input_transformations": [],
+        "tools": [],
+        "tool_choice": "auto",
+        "parallel_tool_calls": true,
+        "max_output_tokens": 4096,
+        "temperature": 1,
+        "top_p": 1,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "max_tool_calls": null,
+        "metadata": {},
+        "background": false,
+        "previous_response_id": null,
+        "service_tier": "default",
+        "truncation": "disabled",
+        "store": false,
+        "instructions": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "reasoning": {
+          "effort": "medium",
+          "summary": "detailed",
+          "context": "current_turn",
+          "mode": "standard"
+        },
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "usage": {
+          "input_tokens": 19,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 23,
+          "output_tokens_details": {
+            "reasoning_tokens": 16
+          },
+          "total_tokens": 42,
+          "cost": 0.00011775,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.00011775,
+            "upstream_inference_input_cost": 0.00001425,
+            "upstream_inference_output_cost": 0.0001035
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: billing.payer",
+      "missing field: image.context_compression",
+      "missing field: prompt_cache_retention",
+      "missing field: text.verbosity"
+    ],
+    "info": [
+      "extra field: output[].format",
+      "extra field: access_programs.cyber",
+      "extra field: prompt_cache_options",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_input_cost",
+      "extra field: usage.cost_details.upstream_inference_output_cost"
+    ],
+    "minor": [
+      "missing empty field: moderation",
+      "missing empty field: tool_usage.image_gen.input_tokens",
+      "missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "missing empty field: tool_usage.image_gen.output_tokens",
+      "missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "missing empty field: tool_usage.image_gen.total_tokens",
+      "missing empty field: tool_usage.web_search.num_requests",
+      "missing empty field: usage.input_tokens_details.cache_write_tokens",
+      "missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "missing empty field: user"
+    ]
+  }
+}

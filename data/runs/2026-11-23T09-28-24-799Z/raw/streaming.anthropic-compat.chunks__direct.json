@@ -1,0 +1,108 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 64,
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 5."
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-request-id": "req_011ChKdC8sQW3PGpmRWQzsVP"
+        },
+        "durationMs": 531,
+        "events": [
+          {
+            "data": "{\"id\":\"msg_011ChKdC93KbKvRNkSVLiMYD\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1795426179,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"      }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChKdC93KbKvRNkSVLiMYD\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1, 2, 3,\"}}],\"created\":1795426179,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"          }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChKdC93KbKvRNkSVLiMYD\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" 4, 5\"}}],\"created\":1795426179,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"   }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChKdC93KbKvRNkSVLiMYD\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"created\":1795426179,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"      }"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 64,
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 5."
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-request-id": "req_011ChKdCBB4YdX5ALVnehj6L"
+        },
+        "durationMs": 469,
+        "events": [
+          {
+            "data": "{\"id\":\"msg_011ChKdCBMypixV8kTPrgT75\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1795426179,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"       }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChKdCBMypixV8kTPrgT75\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1, 2, 3,\"}}],\"created\":1795426179,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"       }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChKdCBMypixV8kTPrgT75\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" 4, 5\"}}],\"created\":1795426179,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"   }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChKdCBMypixV8kTPrgT75\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"created\":1795426179,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"      }"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  }
+]

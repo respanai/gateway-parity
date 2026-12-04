@@ -1,0 +1,133 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 256,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 586,
+      "body": {
+        "id": "PQgEa939LvWxvMcP-LGkiQY",
+        "created": 1795426365,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "provider_specific_fields": {
+                    "thought_signature": "Eo4BCosBAWkUfRMpX0GXlsUTKNG1arYID8dcQ7osnSOG4WOQdOKUt1bM1rwIyuH1X3lAl9urBr01GgwwsodhlYZs7mT8PuIQz8XFaZpz4qsL/FREH+4630MJ6Dvfhg07BGhqWNet8m9mXHatD9oGlh0hUTDlhfy8b5mlXDp0F2jqrO4K34zwcUx/239LFMFbvg=="
+                  },
+                  "function": {
+                    "arguments": "{\"city\": \"Paris\"}",
+                    "name": "get_weather"
+                  },
+                  "id": "call_5482315053872760819__thought__Eo4BCosBAWkUfRMpX0GXlsUTKNG1arYID8dcQ7osnSOG4WOQdOKUt1bM1rwIyuH1X3lAl9urBr01GgwwsodhlYZs7mT8PuIQz8XFaZpz4qsL/FREH+4630MJ6Dvfhg07BGhqWNet8m9mXHatD9oGlh0hUTDlhfy8b5mlXDp0F2jqrO4K34zwcUx/239LFMFbvg==",
+                  "type": "function"
+                }
+              ],
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "Eo4BCosBAWkUfRMpX0GXlsUTKNG1arYID8dcQ7osnSOG4WOQdOKUt1bM1rwIyuH1X3lAl9urBr01GgwwsodhlYZs7mT8PuIQz8XFaZpz4qsL/FREH+4630MJ6Dvfhg07BGhqWNet8m9mXHatD9oGlh0hUTDlhfy8b5mlXDp0F2jqrO4K34zwcUx/239LFMFbvg=="
+                ]
+              },
+              "content": null
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 50,
+          "total_tokens": 66,
+          "completion_tokens_details": {
+            "text_tokens": 16
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 50
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].provider_specific_fields.thought_signature",
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.thinking_blocks[]",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].message.content",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier"
+    ]
+  }
+}

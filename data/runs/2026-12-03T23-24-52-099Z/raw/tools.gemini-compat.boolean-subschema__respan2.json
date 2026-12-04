@@ -1,0 +1,84 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "browse",
+              "description": "Open a URL",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "evidence": true
+                }
+              }
+            }
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 629,
+      "body": {
+        "id": "w_4Ra9CJO46go_UP57C5EQ",
+        "object": "chat.completion",
+        "created": 1796341444,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK.",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "EqQBCqEBAVjVB3uBewOhqIVOJjYAFGNhJSBfGPOHnTq55jrGGMuYRfLLepAAeZBnQq1JmvlhSAKq7qwVuhrIEVthhG55BSgC6rcpt17vZRUFWWY5O4OU9XPAparDekw1QtaGOzoA92bSmXB3Yf1NBK36A0aaZ+ksI/LtumT/xN47lq5Xf1J/Psea+dfrt6CPUdXmqd2J5QXU8vzZE+aUFiwd65olIRQ="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 40,
+          "completion_tokens": 2,
+          "total_tokens": 42
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

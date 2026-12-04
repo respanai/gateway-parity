@@ -1,0 +1,122 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 300-word story about a lighthouse."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 698,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "content": "For over a century, the granite ribs of Cape Sorrow stood",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3v5oyyOsJAlPwNWkitE44ctrrKEli296NSluDQPx12NxYF2XjZabEuEJKAkax4wDzqE37BlR4YREMnTpMK+PEzFOLpTJn/A89kblg0X7kTVQhQJGyWQNNQj6estzch2pU3WEWoIAw94EWpoq3f33qd/aWwr3wMivUvpR/FgHVpRsQJCq1Ibx39n4Bwg0Ac0XhgMvGfgUa+M6Ho/md8="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796340621,
+          "id": "jPsRa_jVLMOg6tkPis-IiQg",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 14,
+            "total_tokens": 26
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Write a 300-word story about a lighthouse."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 934,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "length",
+              "index": 0,
+              "message": {
+                "content": "For over a century, the granite bones of Cape Sorrow Lighthouse",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3uPGhbeNAcLdQ1UbT3e3VmrHqqOFr0kq9QKU/xt0Pm51kipbq/lB2dZFA2XxzmWW7CTtvQBP0KbiCg6AJy2S2ohMlFqh9xqBWoTxipD3QDnXFxdJr7wY9fiC6TKjuvUj2VUHZE3PGwSowT7ebR47emxIJrIbt3ioy8gXaFy5yK58Za5uF0JJGWlPhhCepUiyrShGoMIyjmG7aHYxwQ="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796340622,
+          "id": "jfsRa4-gGuyOur8Ppd-r6Q4",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 14,
+            "total_tokens": 26
+          }
+        }
+      }
+    ]
+  }
+]

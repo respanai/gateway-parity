@@ -1,0 +1,459 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ],
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 1024,
+        "input": [
+          {
+            "role": "user",
+            "content": "What is 17*23? Answer with the number only."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ],
+        "reasoning": {
+          "effort": "low"
+        },
+        "max_output_tokens": 1024,
+        "input": [
+          {
+            "role": "user",
+            "content": "What is 17*23? Answer with the number only."
+          },
+          {
+            "type": "reasoning",
+            "id": "rs_0b2a23f4e74d87a7016b11fe89921887d190d64e188e02a616",
+            "summary": [],
+            "encrypted_content": "gAAAAABrEf6JoEIj57o-6BoG8iCrOlifIa7gZ8_MMcgtyc_ilroe5gv3AnF2XwK2edcV3fDU7LxcnxYehfI7HL1T1rtVXB89iyK9-TUAZifz80tcLfKvwLUwOIEBiHdTp_L4jiJiiHkdKUQQCz81kDvlEqp362F6Ed3X6CpOV1jA7jDJzIGbn0c_hquqAKjJ6Mrwh1xypb8saDH7Fuao3I6QSV0q6HUYxqDpJ7WoeuYiSxFH3lZDlg2Ep7-c7h8lQw46CH0nStQju2qqufNcR9oGiHDhp0NAcg8hN41ZXkbJT6mchAWVBFcRkqXxzNitwt51kHP9klYKKu3HvPpvmM4VtmkPrvM3Qk-9mqtFCwUC3tf8m7KmuaUsUdH6GECxbdToAcHJ4chb7ye684soF6R5VFtN0mlh04WxY7P24JE8Zeu7ZcAZXrNx2KjJbCN3kLkbbr-eH5bvtIBo5qN_TRmxrfSTrVtyNTzOQjQo-VI1Vl_I4d-I4LMML8uQ3s2OF6MuPfq1mmS1HgKX3AH83WT8dcwvBNQLUCtHQ_SFzXG6SXpJKA7VQOP0Rpv5RCWbttnon_d21KKS575WemmU-ERaITjfcDK_NTum4OssPn7vEjFAz7rQmB6sSGeomQZ06uE8f4ptDWc-KhVL180LZ6Dpc4M1ai89vSkjKY_e9Zclti3Zi08mqgL1bN-aKImTIn8qytqBnnx6odeVIxJhvjI7dwKkDerZ8HBlqdOaO0rqcLwnEGkeIwBXuC8LkQUuHR_cJVnOdfHTzuUzSaHT6TzQTpoART6neJ7_BbZXf6DhzsNVARUkGS9uzbNeNZz1LCRNJyXUiKpOb35gSZ7S0xbQQ2Fl29mY0qU3ihnjFJLPAok2vqbHgrAumgG8U5-FrUpaF_yV3GYrMDDeJHyKjkTji82e_t6Yoas6HZ3S4O0LdoK1rNwT6K5h5cLssLgJirT8LVsaTlbsAygXSNfiDUjIl6-DOeTNNoMIms9qjCIK79ES3GAvyrVxKYUM6Bak5jXwQ1k-qNtSO20jM-XQ-p5S9QR18sIcv4EVmu9kyqotDCyZY-ufm4zW5k6U59gdcJrRwiFOrPTnK9nMXK80YRxBt83fjfCoV5PClFakd_NlmPe6tP1e_QtiErhxv1UatJEY_w12Fvc2SuUC7T3c923qtT7RzHCD8oAukOPvVWpx3nj_2Fb9_q1CeyGiETJ6-APTg0oEDCzEX06hrDVcZpShaPLw6hbqBBSmdYvUZcic2BPrpknnS8biD1Jy_knnrg14Ofkia1sPVvIQZwqUnTpSVY3wTqHK3U8jNrkkz58DRz_xZ8VO2FLeGf9zA4FaZUCyUM8La2uugLcFenLG7EM9__8LxQ_FH_fwo465-88aNnajF0HsnBW6nnjpUbqfsizGwFbL57NA5QzCCMRUwNYfXMW2SIy0V8nDEIWqnDHkx2c1dGCHD0pCP4VIIBvSAJDt6IXGEMpZ_gkpz-OKBA4Px2qT2Ztzv0O8VlZG_432Hl47-EfTNhKya4P65DryLjjTNvyFGJSCpX29bhd4Rm6hMBLoCFzC_x-KmpM2aNkPVxdz2T88Pd05ro-HaiS3brZfcvAmWUOdMgXU6jMeX2Kh9m7d3bl5QGsRHObGCkyvLZI7aZ9FtLwAtlXXmBlqvibTeIu_Ty70zGadd22R6B3KFtI--8ao3y_G6w5UZAeK_gfkx_rcxLrIxCkT4Sp4FP1INk-N4gkgQd-r_GPOVcjncsvUzowakhZjNM9oqMm9k8XJH5O3Zg8agJSFWBld-j2TUe8OLQotjWPPlBfV8ffRMVTPs1l0lDXLKBeGtUOfF6jcAo2NuWjmnySS95dnfl16fGtOAU_HP2AQC61ngnOnTgrtOzQP_57vvH0rNZcOFdzhnl3SisKXyj6UkKEwcRk7csfbUO9YoywyfHSbUOPGa6G2Ru344ECIzTUEUKHfJqRa6OxVCkV9ZU9GXGprIAzHAMEu-77Z_TtGIETCwjMTlpxGltPzDoXN31sea4F0hL5tAoVT_ExUPDewNN0k6JcU0MN2U_xu-tXV6CIB7gPD-HnGvXOYLukGDYM2s-zp8uyysMfr2elEb6fM516cPqW2cD_x5oUlP0RElH1h12r0EEblOh0pgbdSeAghx63hFDnuWJDWcWO9ZxP6QgyaxbeelkENjjiEpLaC31riEpxTgVMPBLpwN088amgEDQNDxTdHJFLyIMVsq8EeWlp6twbk8y1zurI0tQJgPps_EsFeLQ4ck2B_Irt8Htr_tLTG5JwPKziiI9nl6stv937F2AcjuLN5bzJoiu7m_drKN_23gj6cTjXMEBitpAM1IjswJF7TdafUqsSpVUFpbulV3lq9gzaSNWguEfm9HCgvnUcXXXKDFIjq8SO6oimj8BUZyJ7BlzaM33F4KCZmWJosQGrju4XD76Vhf5JTe53OKl5aoibcng4aUHP_BdUmqfrw2SAi1oP_9_XYuO9CGlKzBh7dcFAWb1sDqIHJ0B3Y3_buQIpVyJmdikee8igWDHMewITzkbT-92yhNSwwphzkE8B3sjjqv_dEWwsldaygVeW3TtujkztAMY5UMhOITcr52w4eA3VwStaTZkiVXLbsfS1Sk_O7q_jak-bkYelrp8dQ-KUVMX03vQ=="
+          },
+          {
+            "type": "message",
+            "id": "msg_1796341385689_ava3nda6p68",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "391",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          },
+          {
+            "role": "user",
+            "content": "Add 1. Answer with the number only."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 748,
+      "body": {
+        "id": "gen_01M8Z4MHZGEFJ9AFTWM3H63AN9",
+        "object": "response",
+        "created_at": 1796341385,
+        "status": "completed",
+        "completed_at": 1796341385,
+        "incomplete_details": null,
+        "error": null,
+        "output": [
+          {
+            "type": "reasoning",
+            "id": "rs_0b2a23f4e74d87a7016b11fe89921887d190d64e188e02a616",
+            "summary": [],
+            "encrypted_content": "gAAAAABrEf6JoEIj57o-6BoG8iCrOlifIa7gZ8_MMcgtyc_ilroe5gv3AnF2XwK2edcV3fDU7LxcnxYehfI7HL1T1rtVXB89iyK9-TUAZifz80tcLfKvwLUwOIEBiHdTp_L4jiJiiHkdKUQQCz81kDvlEqp362F6Ed3X6CpOV1jA7jDJzIGbn0c_hquqAKjJ6Mrwh1xypb8saDH7Fuao3I6QSV0q6HUYxqDpJ7WoeuYiSxFH3lZDlg2Ep7-c7h8lQw46CH0nStQju2qqufNcR9oGiHDhp0NAcg8hN41ZXkbJT6mchAWVBFcRkqXxzNitwt51kHP9klYKKu3HvPpvmM4VtmkPrvM3Qk-9mqtFCwUC3tf8m7KmuaUsUdH6GECxbdToAcHJ4chb7ye684soF6R5VFtN0mlh04WxY7P24JE8Zeu7ZcAZXrNx2KjJbCN3kLkbbr-eH5bvtIBo5qN_TRmxrfSTrVtyNTzOQjQo-VI1Vl_I4d-I4LMML8uQ3s2OF6MuPfq1mmS1HgKX3AH83WT8dcwvBNQLUCtHQ_SFzXG6SXpJKA7VQOP0Rpv5RCWbttnon_d21KKS575WemmU-ERaITjfcDK_NTum4OssPn7vEjFAz7rQmB6sSGeomQZ06uE8f4ptDWc-KhVL180LZ6Dpc4M1ai89vSkjKY_e9Zclti3Zi08mqgL1bN-aKImTIn8qytqBnnx6odeVIxJhvjI7dwKkDerZ8HBlqdOaO0rqcLwnEGkeIwBXuC8LkQUuHR_cJVnOdfHTzuUzSaHT6TzQTpoART6neJ7_BbZXf6DhzsNVARUkGS9uzbNeNZz1LCRNJyXUiKpOb35gSZ7S0xbQQ2Fl29mY0qU3ihnjFJLPAok2vqbHgrAumgG8U5-FrUpaF_yV3GYrMDDeJHyKjkTji82e_t6Yoas6HZ3S4O0LdoK1rNwT6K5h5cLssLgJirT8LVsaTlbsAygXSNfiDUjIl6-DOeTNNoMIms9qjCIK79ES3GAvyrVxKYUM6Bak5jXwQ1k-qNtSO20jM-XQ-p5S9QR18sIcv4EVmu9kyqotDCyZY-ufm4zW5k6U59gdcJrRwiFOrPTnK9nMXK80YRxBt83fjfCoV5PClFakd_NlmPe6tP1e_QtiErhxv1UatJEY_w12Fvc2SuUC7T3c923qtT7RzHCD8oAukOPvVWpx3nj_2Fb9_q1CeyGiETJ6-APTg0oEDCzEX06hrDVcZpShaPLw6hbqBBSmdYvUZcic2BPrpknnS8biD1Jy_knnrg14Ofkia1sPVvIQZwqUnTpSVY3wTqHK3U8jNrkkz58DRz_xZ8VO2FLeGf9zA4FaZUCyUM8La2uugLcFenLG7EM9__8LxQ_FH_fwo465-88aNnajF0HsnBW6nnjpUbqfsizGwFbL57NA5QzCCMRUwNYfXMW2SIy0V8nDEIWqnDHkx2c1dGCHD0pCP4VIIBvSAJDt6IXGEMpZ_gkpz-OKBA4Px2qT2Ztzv0O8VlZG_432Hl47-EfTNhKya4P65DryLjjTNvyFGJSCpX29bhd4Rm6hMBLoCFzC_x-KmpM2aNkPVxdz2T88Pd05ro-HaiS3brZfcvAmWUOdMgXU6jMeX2Kh9m7d3bl5QGsRHObGCkyvLZI7aZ9FtLwAtlXXmBlqvibTeIu_Ty70zGadd22R6B3KFtI--8ao3y_G6w5UZAeK_gfkx_rcxLrIxCkT4Sp4FP1INk-N4gkgQd-r_GPOVcjncsvUzowakhZjNM9oqMm9k8XJH5O3Zg8agJSFWBld-j2TUe8OLQotjWPPlBfV8ffRMVTPs1l0lDXLKBeGtUOfF6jcAo2NuWjmnySS95dnfl16fGtOAU_HP2AQC61ngnOnTgrtOzQP_57vvH0rNZcOFdzhnl3SisKXyj6UkKEwcRk7csfbUO9YoywyfHSbUOPGa6G2Ru344ECIzTUEUKHfJqRa6OxVCkV9ZU9GXGprIAzHAMEu-77Z_TtGIETCwjMTlpxGltPzDoXN31sea4F0hL5tAoVT_ExUPDewNN0k6JcU0MN2U_xu-tXV6CIB7gPD-HnGvXOYLukGDYM2s-zp8uyysMfr2elEb6fM516cPqW2cD_x5oUlP0RElH1h12r0EEblOh0pgbdSeAghx63hFDnuWJDWcWO9ZxP6QgyaxbeelkENjjiEpLaC31riEpxTgVMPBLpwN088amgEDQNDxTdHJFLyIMVsq8EeWlp6twbk8y1zurI0tQJgPps_EsFeLQ4ck2B_Irt8Htr_tLTG5JwPKziiI9nl6stv937F2AcjuLN5bzJoiu7m_drKN_23gj6cTjXMEBitpAM1IjswJF7TdafUqsSpVUFpbulV3lq9gzaSNWguEfm9HCgvnUcXXXKDFIjq8SO6oimj8BUZyJ7BlzaM33F4KCZmWJosQGrju4XD76Vhf5JTe53OKl5aoibcng4aUHP_BdUmqfrw2SAi1oP_9_XYuO9CGlKzBh7dcFAWb1sDqIHJ0B3Y3_buQIpVyJmdikee8igWDHMewITzkbT-92yhNSwwphzkE8B3sjjqv_dEWwsldaygVeW3TtujkztAMY5UMhOITcr52w4eA3VwStaTZkiVXLbsfS1Sk_O7q_jak-bkYelrp8dQ-KUVMX03vQ=="
+          },
+          {
+            "type": "message",
+            "id": "msg_1796341385689_ava3nda6p68",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "391",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "usage": {
+          "input_tokens": 19,
+          "output_tokens": 18,
+          "total_tokens": 37,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens_details": {
+            "reasoning_tokens": 11
+          }
+        },
+        "model": "openai/gpt-5.4-mini",
+        "instructions": null,
+        "previous_response_id": null,
+        "temperature": 1,
+        "top_p": 1,
+        "max_output_tokens": 1024,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "tools": [],
+        "tool_choice": "auto",
+        "parallel_tool_calls": true,
+        "max_tool_calls": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "truncation": "disabled",
+        "reasoning": {
+          "effort": "low"
+        },
+        "store": false,
+        "background": false,
+        "service_tier": "default",
+        "metadata": {},
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": null,
+        "provider_metadata": {
+          "openai": {
+            "responseId": "resp_0b2a23f4e74d87a7016b11fe895da087d1801b472c12541312",
+            "serviceTier": "default",
+            "reasoningContext": "current_turn"
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "openai/gpt-5.4-mini",
+              "resolvedProvider": "openai",
+              "fallbacksAvailable": [
+                "azure"
+              ],
+              "canonicalSlug": "openai/gpt-5.4-mini",
+              "finalProvider": "openai",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "openai/gpt-5.4-mini",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "openai",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796341385289,
+                      "endTime": 1796341385688,
+                      "providerRequestId": "req_e2e6f00a9d0e41f5be442285bf09d5c6",
+                      "statusCode": 200,
+                      "providerResponseId": "resp_0b2a23f4e74d87a7016b11fe895da087d1801b472c12541312"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "a0f58057add45a69b4921564d8f90a19",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.00009525",
+            "marketCost": "0.00009525",
+            "surchargeCost": "0",
+            "gatewayCost": "0.00009525",
+            "inferenceCost": "0.00009525",
+            "inputInferenceCost": "0.00001425",
+            "outputInferenceCost": "0.000081",
+            "generationId": "gen_01M8Z4MHZGEFJ9AFTWM3H63AN9"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 651,
+      "body": {
+        "id": "gen_01M8Z4MJJD8ZEXKC336XB82PR2",
+        "object": "response",
+        "created_at": 1796341386,
+        "status": "completed",
+        "completed_at": 1796341386,
+        "incomplete_details": null,
+        "error": null,
+        "output": [
+          {
+            "type": "reasoning",
+            "id": "rs_083b989a575ba8a1016b11fe8a396887d1ae244a9bc877992c",
+            "summary": [],
+            "encrypted_content": "gAAAAABrEf6KcydcLOJd7h0Dbb0zka6cUUpyjxOMKwMWxIUZgXPoKT_GM7YR7aDMV6r3BOwIQmAa2DEEDO5ROurqOTBjkwg2PZsWCDRnovX_VQmwWKXmg8NQjWJQ0LUNuPF-W-Eos4B4j07NP9qETSOzZZ1eHEmfuI1cGvDa1pPfi5AwBa87IWJ9TJE2p_69HENF3Mi5rbvFyoqnSbHhWBnPGlZ_ylTgjLu5c8Y8sYQ6z3gTUOgDcTBLY8acdZGl6Zbf6E3P6-8WGzbxVV3Q9CDQx6u5vG086rx3ljUd3l2-DvyYVtfBUkYXL91lgfNc6R3k8ImISkScMen7zzfAv5_8i7w6wFIpACFo1uqh316U-w1CwRQkfnB_ii4IEVuR1Q4kRX5jD5TroIfcsaH0-nWHhGDBvSaBE4TadvyD4NRrOQQ2nwy12YdxhRRQiBTdXsDZA9LlMPcT_nuz-Pu1PQ-mcbvDPxAsbiteZHv0ae07wfUJLQLXCGWr91uRAwIfN9YeE9ny-HLkKZPwvxtdLc_TWRGnuNZ-f9zFMMdvFEhVhd853bFs3e2Qkw5tWrAOY5SS7dmPMZqoI3v-w_jIaZIcWtgzZbbIgk7p1hW9ZVrgp5LWJhqPhiGTtSTSqQug2yu89yuuDvR-7RcWr9pxf14cTQgVXrSagBDyYpDHsY3HBhhq3FLvUk3UzdFhTYNW9yh9QUY35NrrqNW-_YtlFGMCe24tqiNcZbfg0oyBi6donanPLOA0wQ-cDFm7Xu2TCRssadmRrZFh1ie0P5I9dmPoPqNkBUNElQkiZ5eewIss1Z_oOFqOr_8JQpynTDwAKZwI3sS5y32UMBdxtuzej3SGB5sglPYRUoByY2RhqHK9c0XJr9HrUbFqUCJS4maP3UfPzxTK4gQGzVsxVW78U6I3yk_K5DUsnoEzmIpaYFG1mb6DQaEnXXVGYHowu1iShMgMh3ux7f14b8apyvW6E3NEVtRYx2OQMi-4WXNsgkqLQdXERLqoxQcHGmiNVCufUgD6V6EuVaTuPxuYc5Pcb4D-uLbUijpFkFIsBzEyguCwxaMWQayfKQJyzNl4q4QnrND8HBxADtWiiD4C3l-rNl9eXsvM2KpOeHBrT3aSeRxCUBse6dS3-aQ6kqMYbUBXHYuvXE_rxJG9okneuQvPLlcqNDD1Y0G3ly1LWO-IO3NJtv973IpADXqiqfXX2kW_enboT3QBAYBfJgGbfnb_r34VRUqpFrEfvHCcQP3ZCXzzecQ4yZlkWAW08o4K4o7C15sZl-s0BV9aDZXCTs_oESE1GxZtuSecQEBWCnHkZAvTehmMIU4DFsSMzYiF9RelxmNA8gZgS9ME08xl_VNsfMyWK_CmodMpEcfhow2HHe-ScAlP_3_79mYIHC_V2NyZ6XEa47ueb1fzTeQhTV6UZztmalEu2WyPKjSZmKOGuqxnYWKmZv4RoBrkNWNjx61spyPTcGzDgM-IRcXgchaMNspVxQ0ejl03IbRrSQpYsY9QS7w86YUZtVgIU1EBT05leaU9D4dNyN-97IAn1VCvolsGIlIKR1QkFE-WH2Rhy9Y9-SoElrkg7ZDSlh_rG8tbmcnGgSlAOZ62r06_aahlOdwCyLsoS8QDZEYBfkOLHy9y1dxN-m2GA6fGVQ89O8J63H6WOH9XiH4EMiGs7NbR131vyljjWAWXKKl37XrcTgag87nbhnG_tr8yUTzG5QS2_Q10nbWdYTANOAz5ABw-kwv3qb4Ey2A8C-FuYArkRocf2dokgylv3XpirQ-BN7KiBYeuy98RJdEdcQ15HxnyrOPR98JpFCublFTmI0xa8PvIq-SU37LBheKjwtpXo3V3HEu-mnciYby0qneJHPc2ebaEWjNTUxIePWVBH0y18k_2iUMWTwFmU9920JqHgjZgUUkH4odc6sIZ4Lyu6FlLUtR1sGgivgCS6lal0S89R24D8qH9z_YjjCtQdHNRWEWzflaErYYBqMEi12fzCKDQrt5BS_xsMuuzXU4DIkBs3mgnbeBCHCpYp-HKJxfbdH93yPa3vOJmWl5qvw2YWLtSXFwwHbg1QTXZDpqjx8ei6TMg4gx-CnRp4IM75fxspJn9aeHE4-sSREZhg8iu4ytvUEqxPOopYdoEfUytS6HR6twRSzvWIlgbcTuYLER_mRcXkPav4iLBsRxkKMBGQHyCRbt2uD2Vxy9c3bHbnnccdKdisavzBjrmzs-RikEPJQcPTLP2griskPX3DxSi-u1VwbM8vqva8-ZaCq8b4weamNDOLHbsWtjMJmyCOjKAUO0nbKhNrK3hpMfld-lnMb9bWibf6n6gBvG5OYy71AvKjtwkJHVa4mmWm4zPjF34IDSt8W-au34iHkbNxUVJpN-dOavQhsPKl-azZ63XrEu4hGJ6Phs1Ef0s4HLYiyY6ryVXDtPtxpBXgshinWSuPlBJEgFv9cGOW3zOzyJodrSK7kkQUrwcxHoz-x9HpQBaopcNozV_IDYo1sny1q85bTCFf6d13OGg3G0p_aKhhQT1E5G0eEucKWIpG1gImgPUjS9CZu_5bFNqiaULtaYTyPnTTuaUaX73S3mBjEt9C4fvjWISvCWV7Cm7SALE1hoB4OcEzw2nq919rbrCg7_F30S7c2ybt2e3Q74NhRloFIXyRy55G2jUhXNMuK0NT3dpe_G0-ZctPEhew2aKHM5pan6A7G8EvCC7W0dgusTIN0-tCijYEyY0OzdhbqFDPpCfaa2uGmQo7XYnqq6KL6BVGYTjwM4IOSrnQIIx2xN1U4fCljqDp9fnAEHJmG-JrEvu-U_jtEY7b-LgrdJDCqXg0tpWG4lKPTzVwnypdbpWDqx1FYyRvt73pWPCzV5n_i72kpYzhbXmmXRYniSmTWjnwAK9y8WNm9fP5YJcffD5t6mK2_AzO_c25Vh8bWQ="
+          },
+          {
+            "type": "message",
+            "id": "msg_1796341386345_7wmtc6psonv",
+            "status": "completed",
+            "role": "assistant",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "392",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "usage": {
+          "input_tokens": 40,
+          "output_tokens": 17,
+          "total_tokens": 57,
+          "input_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "output_tokens_details": {
+            "reasoning_tokens": 10
+          }
+        },
+        "model": "openai/gpt-5.4-mini",
+        "instructions": null,
+        "previous_response_id": null,
+        "temperature": 1,
+        "top_p": 1,
+        "max_output_tokens": 1024,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "tools": [],
+        "tool_choice": "auto",
+        "parallel_tool_calls": true,
+        "max_tool_calls": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "truncation": "disabled",
+        "reasoning": {
+          "effort": "low"
+        },
+        "store": false,
+        "background": false,
+        "service_tier": "default",
+        "metadata": {},
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_retention": null,
+        "provider_metadata": {
+          "openai": {
+            "responseId": "resp_083b989a575ba8a1016b11fe89e6dc87d18192630318f090ad",
+            "serviceTier": "default",
+            "reasoningContext": "current_turn"
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "openai/gpt-5.4-mini",
+              "resolvedProvider": "openai",
+              "fallbacksAvailable": [
+                "azure"
+              ],
+              "canonicalSlug": "openai/gpt-5.4-mini",
+              "finalProvider": "openai",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "openai/gpt-5.4-mini",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "openai",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796341385821,
+                      "endTime": 1796341386344,
+                      "providerRequestId": "req_f2ccaedd3aa045329414a8baf5fc7469",
+                      "statusCode": 200,
+                      "providerResponseId": "resp_083b989a575ba8a1016b11fe89e6dc87d18192630318f090ad"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "a0f58057add45a69b4921564d8f90a19",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0001065",
+            "marketCost": "0.0001065",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0001065",
+            "inferenceCost": "0.0001065",
+            "inputInferenceCost": "0.00003",
+            "outputInferenceCost": "0.0000765",
+            "generationId": "gen_01M8Z4MJJD8ZEXKC336XB82PR2"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: image.context_compression",
+      "turn 1: missing field: reasoning.context",
+      "turn 1: missing field: reasoning.mode",
+      "turn 1: missing field: text.verbosity",
+      "turn 2: missing field: image.context_compression",
+      "turn 2: missing field: input_transformations[].action",
+      "turn 2: missing field: input_transformations[].id",
+      "turn 2: missing field: input_transformations[].reason",
+      "turn 2: missing field: input_transformations[].type",
+      "turn 2: missing field: reasoning.context",
+      "turn 2: missing field: reasoning.mode",
+      "turn 2: missing field: text.verbosity"
+    ],
+    "info": [
+      "turn 1: extra field: provider_metadata.openai.responseId",
+      "turn 1: extra field: provider_metadata.openai.serviceTier",
+      "turn 1: extra field: provider_metadata.openai.reasoningContext",
+      "turn 1: extra field: provider_metadata.gateway.routing.originalModelId",
+      "turn 1: extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "turn 1: extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 1: extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "turn 1: extra field: provider_metadata.gateway.routing.finalProvider",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 1: extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.clientSessionId",
+      "turn 1: extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 1: extra field: provider_metadata.gateway.cost",
+      "turn 1: extra field: provider_metadata.gateway.marketCost",
+      "turn 1: extra field: provider_metadata.gateway.surchargeCost",
+      "turn 1: extra field: provider_metadata.gateway.gatewayCost",
+      "turn 1: extra field: provider_metadata.gateway.inferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.inputInferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.outputInferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.generationId",
+      "turn 2: extra field: provider_metadata.openai.responseId",
+      "turn 2: extra field: provider_metadata.openai.serviceTier",
+      "turn 2: extra field: provider_metadata.openai.reasoningContext",
+      "turn 2: extra field: provider_metadata.gateway.routing.originalModelId",
+      "turn 2: extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "turn 2: extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 2: extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "turn 2: extra field: provider_metadata.gateway.routing.finalProvider",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 2: extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 2: extra field: provider_metadata.gateway.routing.clientSessionId",
+      "turn 2: extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 2: extra field: provider_metadata.gateway.cost",
+      "turn 2: extra field: provider_metadata.gateway.marketCost",
+      "turn 2: extra field: provider_metadata.gateway.surchargeCost",
+      "turn 2: extra field: provider_metadata.gateway.gatewayCost",
+      "turn 2: extra field: provider_metadata.gateway.inferenceCost",
+      "turn 2: extra field: provider_metadata.gateway.inputInferenceCost",
+      "turn 2: extra field: provider_metadata.gateway.outputInferenceCost",
+      "turn 2: extra field: provider_metadata.gateway.generationId"
+    ],
+    "minor": [
+      "turn 1: missing empty field: access_programs",
+      "turn 1: missing metadata: billing.payer",
+      "turn 1: missing empty field: input_transformations[]",
+      "turn 1: missing empty field: moderation",
+      "turn 1: missing empty field: reasoning.summary",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.total_tokens",
+      "turn 1: missing empty field: tool_usage.web_search.num_requests",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 1: missing empty field: user",
+      "turn 2: missing empty field: access_programs",
+      "turn 2: missing metadata: billing.payer",
+      "turn 2: missing empty field: moderation",
+      "turn 2: missing empty field: reasoning.summary",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.total_tokens",
+      "turn 2: missing empty field: tool_usage.web_search.num_requests",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 2: missing empty field: user"
+    ]
+  }
+}

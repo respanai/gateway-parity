@@ -1,0 +1,38 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": "[104880637 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 900000
+    }
+  ],
+  "responses": [
+    {
+      "status": 413,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 52,
+      "body": {
+        "error": {
+          "message": "Request body exceeds this Bifrost gateway's request size limit of 100 MB. The limit is configurable with client_config.max_request_body_size_mb.",
+          "type": "request_too_large"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (413)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?model=google/gemini-3.8-live",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "ws": {
+        "script": [
+          {
+            "send": {
+              "setup": {
+                "model": "models/google/gemini-3.8-live",
+                "generationConfig": {
+                  "responseModalities": [
+                    "AUDIO"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "wait": "setupComplete"
+          },
+          {
+            "send": {
+              "clientContent": {
+                "turns": [
+                  {
+                    "role": "user",
+                    "parts": [
+                      {
+                        "text": "Say the word OK."
+                      }
+                    ]
+                  }
+                ],
+                "turnComplete": true
+              }
+            }
+          }
+        ],
+        "doneOn": [
+          "turnComplete",
+          "error"
+        ]
+      },
+      "stream": false,
+      "transport": "websocket",
+      "timeoutMs": 45000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "body": {
+        "_text": "<!DOCTYPE html><html data-dpl-id=\"dpl_E6uw8j4RxUxiUDVeLLPP6GeR3Xuo\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/immutable/chunks/29_6vrv2706lu.js\"/><script src=\"/_next/static/immutable/chunks/3fwm_cnnds8-9.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/3e7-vy1ekf7i7.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/turbopack-3h_ctkfaeun7f.js\" async=\"\"></script><script src=\"/_next/static/immutable/chunks/35e9hag1v8q9k.js\" async=\"\"></script><meta name=\"robots\" content=\"noindex\"/><title>404: This page could not be found.</title><script src=\"/_next/static/immutable/chunks/0c0hxoamwjsbw.js\" noModule=\"\"></script></head><body><div hidden=\"\"><!--$--><!--/$--></div><div style=\"font-family:system-ui,&quot;Segoe UI&quot;,Roboto,Helvetica,Arial,sans-serif,&quot;Apple Color Emoji&quot;,&quot;Segoe UI Emoji&quot;;height:100vh;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center\"><div><style>body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}</style><h1 class=\"next-error-h1\" style=\"display:inline-block;margin:0 20px 0 0;padding:0 23px 0 0;font-size:24px;font-weight:500;vertical-align:top;line-height:49px\">404</h1><div style=\"display:inline-block\"><h2 style=\"font-size:14px;font-weight:400;line-height:49px;margin:0\">This page could not be found.</h2></div></div></div><!--$--><!--/$--><script id=\"_R_\">(globalThis[\"TURBOPACK\"] || (globalThis[\"TURBOPACK\"] = [])).push({\"otherChunks\":[\"static/immutable/chunks/29_6vrv2706lu.js\",\"static/immutable/chunks/3fwm_cnnds8-9.js\",\"static/immutable/chunks/3e7-vy1ekf7i7.js\"],\"runtimeModuleIds\":[47917]});</script><script src=\"/_next/static/immutable/chunks/29_6vrv2706lu.js\" async=\"\"></"
+      },
+      "wsError": "handshake refused",
+      "durationMs": 149
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (404)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

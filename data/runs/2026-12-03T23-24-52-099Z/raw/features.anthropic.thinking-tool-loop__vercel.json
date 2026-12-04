@@ -1,0 +1,354 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 4096,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella. Think it through first."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 4096,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella. Think it through first."
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_01T8Mm62a2HfRo6bBmDwVkhz",
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                },
+                "caller": {
+                  "type": "direct"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_01T8Mm62a2HfRo6bBmDwVkhz",
+                "content": "Rain, 14C"
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 785,
+      "body": {
+        "id": "gen_01M8Z3V80JFE7PC1G1VVJQGTEE",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01T8Mm62a2HfRo6bBmDwVkhz",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 405,
+          "output_tokens": 50,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 405,
+              "output_tokens": 50,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796340555810,
+                      "endTime": 1796340556396,
+                      "providerRequestId": "req_011ChffJnjC5RzJZ98HzXwUw",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011ChffJnyaG7ExWHdNu7vLG"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "dc9328cc26e55113355eca26a37c3615",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0000655",
+            "marketCost": "0.0000655",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0000655",
+            "inferenceCost": "0.0000655",
+            "inputInferenceCost": "0.0000405",
+            "outputInferenceCost": "0.000025",
+            "generationId": "gen_01M8Z3V80JFE7PC1G1VVJQGTEE"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1124,
+      "body": {
+        "id": "gen_01M8Z3V8PW9J2W63G0S2JN0ERG",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS+wYKEAgUGAI4AUIIdGhpbmtpbmcSDIa1QqtXQ6vhzVuNthoMyeDP9rV9Pd9b/gDdIjC34Zw9l6aVSWrrg3OS43UbCu7RMqfcfXHFdjluaaVYDJ2Y8iLxcSk3x0kdIYiU2r8qmAa9RB4GPXwVgMDiNHO2DFuMpzhlEjXvKqf92zWV1jGGSV3CmGzrBxetc3pZ6mUZOTc//fxyI7OCWMcSL/q1GtsVErLeklcPsaZeejk+KS4MZMVkwGS22FSa6WmKgU5RgqRExF0/Jxx8LxBHtTi6pmco1eEIuKY++0QDLsieeMrrT2kbIbWfh7np5vtZo14JNz34e63rtnfKeEsVdKLe6Lf2b9mPxmmm97mMlzyz+5lsOZvdn8u6haIr5LN2zkKUkF41l+eaxmNhFJhuqaRTE3kTGEUNdUTGijedyvI8X4zoFknwk9u0cZzCTezC16zSdrJBYp8tBUFF500UPubvZ9dhcdTX4tEePJsdldw1gNP6fH0tB5ukHw5K5F2lJs0d9H3Dfe/ICtVE4FNQm5dHLpzXOBYDij5x0dJ96huoEQdYJ8bvZJjCPqhDl4lVVRSLBn9SpqOpSVN5QcPXZyk1StMOH4vPNqgGDerHUb5GlWwIUFYv2cFKW3CrzSCdqrctMp03AasL604fS9jUkektqRuBHXpfGqcsUkaMtdoDmqRmuYyUeyVJYfDLyLvQJ0QsO2B8s/fgrKmYD8dyz9KuGX1ycL0kC8/JUek6V1sSKZEe7i0ixMkAQPpau+pcWyVt1qspQYfyhWgrA9+QekXz13km5IWt6u8PZAvfLhH2VXoNdIg8YdtBsAvL04JaFZHtvqmh3cYZ1qdGciHRweE3V2HQftqPf9IcI0WRkF8aZlISTuP/N+OP5fd4gWi1rCI1LjnxyWvr62GJlsGI1JS4bQwI9v0BRmhZIQ285jV2R2gjqz2nvqpQmExtNQXx4oXOPFG2OsHmN+677e/uO+vOuFnpRvuqWRb/S95CNod/B5Axup0K0cW4qMgSuelST7jHUKzUOh10hif0Gnm80uEbR8dlVkGWwl3+bzlnZGfWHbrrFZ61jANep7/N2K40yCa2n6tFsZF9eKNx8NbjzC4DBCwEi4Kk1jIT86CApZqX1Lxl6lBn0BSvHGcfPpCVmMdpTlF/Vy2uomz0rFD2qSRZbP4UkZiwWoDKxP0YAQ=="
+          },
+          {
+            "type": "text",
+            "text": "Yes, bring an umbrella, because it's currently raining in Paris at 14°C."
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 467,
+          "output_tokens": 108,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 77
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 467,
+              "output_tokens": 108,
+              "output_tokens_details": {
+                "thinking_tokens": 77
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796340556528,
+                      "endTime": 1796340557515,
+                      "providerRequestId": "req_011ChffJqnW2pPv1kTguqmNe",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011ChffJr6c8iqnVWDV6558g"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "dc9328cc26e55113355eca26a37c3615",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0001007",
+            "marketCost": "0.0001007",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0001007",
+            "inferenceCost": "0.0001007",
+            "inputInferenceCost": "0.0000467",
+            "outputInferenceCost": "0.000054",
+            "generationId": "gen_01M8Z3V8PW9J2W63G0S2JN0ERG"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "turn 1: baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

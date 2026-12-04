@@ -1,0 +1,128 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 256,
+          "stop": [
+            "6"
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 807,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "1,2,3,4,5,",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3umd3iT7AnP2ERu6PkOgxqRzttuyG61W0UX+lOcl3KuJof4U97FDodnImx7SyRnI+EFFbsF6XRFb0v3rmZgAq1cS1gWOEQZRZaZo3MusHadDt9LKSuh28VsletzVPXQ3EI5w5yNjk1z8zX8mfp4sm7LeIoWoXa6GZTrzNJOgh0YlOutKfOLJ6FS2Jl/DLfGRh87nNTwklsE9kjL25A="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796340616,
+          "id": "h_sRa9nZHti2ur8PtMvFmQE",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 10,
+            "prompt_tokens": 20,
+            "total_tokens": 30
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 256,
+          "stop": [
+            "6"
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 10 as digits separated by commas. Output only the numbers."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 750,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "1, 2, 3, 4, 5, ",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqMBCqABAVjVB3vYynGrP7b4SW4dH7TnDdx9bC7jeSFm9RPy93inPQMsS1tb+9fCeQVIi1pP9gTJRnXTHur9na3Km/EEfNRUSTMqf44MyWdI5g1E05/f222ItREb5YGBSIeysC75o7JTgrg/I+jwYDFaDrAjXBJnJ4YWpGy6mewpf9z4WY2o+fzuzU+gfcp+x4FMz2/QgXKYc/6QnOCH4t8dDQkafw=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796340616,
+          "id": "iPsRa8L5DOr1kPIP0NfJ-QU",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 20,
+            "total_tokens": 35
+          }
+        }
+      }
+    ]
+  }
+]

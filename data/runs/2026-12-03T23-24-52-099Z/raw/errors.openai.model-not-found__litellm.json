@@ -1,0 +1,48 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-does-not-exist-9",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_9ef70aa4de8645fdb2595129cdd112bf"
+      },
+      "durationMs": 159,
+      "body": {
+        "error": {
+          "message": "litellm.NotFoundError: OpenAIException - The model `gpt-does-not-exist-9` does not exist or you do not have access to it.\n\nLiteLLM: model group 'openai/gpt-does-not-exist-9' failed with the error above. No fallback was attempted.",
+          "type": "invalid_request_error",
+          "param": null,
+          "code": "404"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

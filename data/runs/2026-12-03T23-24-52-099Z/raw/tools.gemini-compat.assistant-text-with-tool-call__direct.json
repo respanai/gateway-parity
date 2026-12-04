@@ -1,0 +1,202 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 64,
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup",
+                "description": "Look something up",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Look up x."
+            },
+            {
+              "role": "assistant",
+              "content": "The secret code is MANGO-42. Looking it up now.",
+              "tool_calls": [
+                {
+                  "id": "call_1",
+                  "type": "function",
+                  "function": {
+                    "name": "lookup",
+                    "arguments": "{\"q\":\"x\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_1",
+              "content": "found"
+            },
+            {
+              "role": "user",
+              "content": "What secret code did you mention before the lookup? Answer with the code only."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 668,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "MANGO-42",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqMBCqABAVjVB3sqX1Ekz4IDIsLVG8PSjOG8qccbW+jvfp+THoBvhBYv8EF9h9jxuTsjRn2IvN+TjJNlGPdom6Y42huhhis88ZnTDccxE+3eOA5sBpOMV+rRLvoFLr2rT+35w3YMhpaAjCnXotrAKXEVbFdbDsohkCYlgwY+b+TanFq6Bm8ZeSXy5Y+/oi2mKhsvHnQkONVdPoDziTAv/R8AkkQ7WQ=="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341365,
+          "id": "dP4Ra-WfPOry6tkPiNnymAI",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 5,
+            "prompt_tokens": 95,
+            "total_tokens": 100
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 64,
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup",
+                "description": "Look something up",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Look up x."
+            },
+            {
+              "role": "assistant",
+              "content": "The secret code is MANGO-42. Looking it up now.",
+              "tool_calls": [
+                {
+                  "id": "call_1",
+                  "type": "function",
+                  "function": {
+                    "name": "lookup",
+                    "arguments": "{\"q\":\"x\"}"
+                  }
+                }
+              ]
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_1",
+              "content": "found"
+            },
+            {
+              "role": "user",
+              "content": "What secret code did you mention before the lookup? Answer with the code only."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "durationMs": 736,
+        "body": {
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "MANGO-42",
+                "extra_content": {
+                  "google": {
+                    "thought_signature": "EqQBCqEBAVjVB3sI0vFt3HcxcUCP0nDG1YHy7If2amq0lo69SH7n5zR7ApxdivXQJtVmAaoYRLHTxUL3qb8gSCt3zX+JtAaiAVUAjcJGybpv1wMIA+hkBPzHt6qvFREONaiRN7+MeAe9SetmSfIUPzCbTTG5qkYNS1n1jaVrnOXziSAtgznEFUMsvZUwOMRN2F+07WnfwJC8PT6slw03Qj2tq3zpl1Y="
+                  }
+                },
+                "role": "assistant"
+              }
+            }
+          ],
+          "created": 1796341366,
+          "id": "df4Ra7uTJcu3ur8P7a35mAs",
+          "model": "gemini-3.5-flash-lite",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 5,
+            "prompt_tokens": 95,
+            "total_tokens": 100
+          }
+        }
+      }
+    ]
+  }
+]

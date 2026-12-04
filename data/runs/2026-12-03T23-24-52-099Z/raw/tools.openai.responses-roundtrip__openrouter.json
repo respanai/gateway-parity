@@ -1,0 +1,366 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris, then say in one sentence if I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://openrouter.ai/api/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        ],
+        "input": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris, then say in one sentence if I need an umbrella."
+          },
+          {
+            "id": "fc_tmp_es5vbbitjc",
+            "type": "function_call",
+            "status": "completed",
+            "call_id": "call_2634215a2cb0452cbeaa1abf1fc12972",
+            "name": "get_weather",
+            "arguments": "{\"city\":\"Paris\"}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_2634215a2cb0452cbeaa1abf1fc12972",
+            "output": "Rain, 14C"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 590,
+      "body": {
+        "id": "gen-1796341234-ocLSy6d06GLXhEENp4VE",
+        "object": "response",
+        "created_at": 1796341234,
+        "model": "openai/gpt-5.4-mini",
+        "status": "completed",
+        "completed_at": 1796341235,
+        "output": [
+          {
+            "id": "fc_tmp_es5vbbitjc",
+            "type": "function_call",
+            "status": "completed",
+            "call_id": "call_2634215a2cb0452cbeaa1abf1fc12972",
+            "name": "get_weather",
+            "arguments": "{\"city\":\"Paris\"}"
+          }
+        ],
+        "error": null,
+        "incomplete_details": null,
+        "access_programs": {
+          "cyber": "standard"
+        },
+        "input_transformations": [],
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "tool_choice": "required",
+        "parallel_tool_calls": true,
+        "max_output_tokens": null,
+        "temperature": 1,
+        "top_p": 1,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "max_tool_calls": null,
+        "metadata": {},
+        "background": false,
+        "previous_response_id": null,
+        "service_tier": "default",
+        "truncation": "disabled",
+        "store": false,
+        "instructions": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "reasoning": {
+          "effort": "none",
+          "summary": "detailed",
+          "context": "current_turn",
+          "mode": "standard"
+        },
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "usage": {
+          "input_tokens": 61,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 18,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 79,
+          "cost": 0.00012675,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.00012675,
+            "upstream_inference_input_cost": 0.00004575,
+            "upstream_inference_output_cost": 0.000081
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 581,
+      "body": {
+        "id": "gen-1796341235-JCfwMrWMpcfKccY13ErX",
+        "object": "response",
+        "created_at": 1796341235,
+        "model": "openai/gpt-5.4-mini",
+        "status": "completed",
+        "completed_at": 1796341235,
+        "output": [
+          {
+            "id": "msg_tmp_dcbvybty0z",
+            "type": "message",
+            "role": "assistant",
+            "status": "completed",
+            "content": [
+              {
+                "type": "output_text",
+                "text": "Paris: Rain, 14°C — yes, you should bring an umbrella.",
+                "annotations": [],
+                "logprobs": []
+              }
+            ],
+            "phase": "final_answer"
+          }
+        ],
+        "error": null,
+        "incomplete_details": null,
+        "access_programs": {
+          "cyber": "standard"
+        },
+        "input_transformations": [],
+        "tools": [
+          {
+            "type": "function",
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "strict": true,
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ],
+        "tool_choice": "auto",
+        "parallel_tool_calls": true,
+        "max_output_tokens": null,
+        "temperature": 1,
+        "top_p": 1,
+        "presence_penalty": 0,
+        "frequency_penalty": 0,
+        "top_logprobs": 0,
+        "max_tool_calls": null,
+        "metadata": {},
+        "background": false,
+        "previous_response_id": null,
+        "service_tier": "default",
+        "truncation": "disabled",
+        "store": false,
+        "instructions": null,
+        "text": {
+          "format": {
+            "type": "text"
+          }
+        },
+        "reasoning": {
+          "effort": "none",
+          "summary": "detailed",
+          "context": "current_turn",
+          "mode": "standard"
+        },
+        "safety_identifier": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "usage": {
+          "input_tokens": 95,
+          "input_tokens_details": {
+            "cached_tokens": 0
+          },
+          "output_tokens": 20,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 115,
+          "cost": 0.00016125,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.00016125,
+            "upstream_inference_input_cost": 0.00007125,
+            "upstream_inference_output_cost": 0.00009
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: image.context_compression",
+      "turn 1: missing field: prompt_cache_retention",
+      "turn 1: missing field: text.verbosity",
+      "turn 2: missing field: image.context_compression",
+      "turn 2: missing field: prompt_cache_retention",
+      "turn 2: missing field: text.verbosity"
+    ],
+    "info": [
+      "turn 1: extra field: access_programs.cyber",
+      "turn 1: extra field: prompt_cache_options",
+      "turn 1: extra field: usage.cost",
+      "turn 1: extra field: usage.is_byok",
+      "turn 1: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_input_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_output_cost",
+      "turn 2: extra field: access_programs.cyber",
+      "turn 2: extra field: prompt_cache_options",
+      "turn 2: extra field: usage.cost",
+      "turn 2: extra field: usage.is_byok",
+      "turn 2: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_input_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_output_cost"
+    ],
+    "minor": [
+      "turn 1: missing metadata: billing.payer",
+      "turn 1: missing empty field: moderation",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 1: missing empty field: tool_usage.image_gen.total_tokens",
+      "turn 1: missing empty field: tool_usage.web_search.num_requests",
+      "turn 1: missing empty field: tools[].output_schema",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 1: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 1: missing empty field: user",
+      "turn 2: missing metadata: billing.payer",
+      "turn 2: missing empty field: moderation",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens_details.image_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.input_tokens_details.text_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens_details.image_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.output_tokens_details.text_tokens",
+      "turn 2: missing empty field: tool_usage.image_gen.total_tokens",
+      "turn 2: missing empty field: tool_usage.web_search.num_requests",
+      "turn 2: missing empty field: tools[].output_schema",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "turn 2: missing empty field: usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "turn 2: missing empty field: user"
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "requests": [
+    {
+      "url": "https://api.respan.ai/api/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "max_tokens": 1024,
+        "stream": true,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "book_trip",
+              "description": "Book a trip",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "traveler": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "seat": {
+                        "type": "string",
+                        "enum": [
+                          "window",
+                          "aisle"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "seat"
+                    ]
+                  },
+                  "legs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to"
+                      ]
+                    }
+                  },
+                  "budget": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "traveler",
+                  "legs"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 591,
+      "events": [
+        {
+          "data": "{\"id\":\"YggEa7KTI7O5wbUPipbksAw\",\"object\":\"chat.completion.chunk\",\"created\":1795426402,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\",\"content\":\"\"},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"YggEa7KTI7O5wbUPipbksAw\",\"object\":\"chat.completion.chunk\",\"created\":1795426402,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"id\":\"call_6316983876620258796\",\"type\":\"function\",\"function\":{\"name\":\"book_trip\",\"arguments\":\"\"},\"extra_content\":{\"google\":{\"thought_signature\":\"Eo4BCosBAWkUfRMAXxT8DRbu/blWhwEpOGZkxvFlMNbBJ3qwqalpdwTT/fHhiu0Ctxs/ueuw5TebQc+yhTdhTd6zF2865sN9RsFfu+GQ8QTkIj61EUZCGmoobCoSV0S5iYfeYFiesqcuCUChZ0pDw/zoEh3fGs7UadDjvRIRIP5csKoijS97u9Dm1qTplKp/yg==\"}}}]},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"YggEa7KTI7O5wbUPipbksAw\",\"object\":\"chat.completion.chunk\",\"created\":1795426402,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"legs\\\":[{\\\"date\\\":\\\"2026-12-01\\\",\\\"from\\\":\\\"Paris\\\",\\\"to\\\":\\\"Rome\\\"}],\\\"budget\\\":300,\\\"traveler\\\":{\\\"seat\\\":\\\"window\\\",\\\"name\\\":\\\"Ana\\\"}}\"}}]},\"finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"YggEa7KTI7O5wbUPipbksAw\",\"object\":\"chat.completion.chunk\",\"created\":1795426402,\"model\":\"gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"tool_calls\"}]}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: event:tool_call_delta.choices[].delta.role",
+      "missing field: event:finish.choices[].delta.role"
+    ],
+    "info": [
+      "extra field: event:role.id",
+      "extra field: event:role.object",
+      "extra field: event:role.created",
+      "extra field: event:role.model",
+      "extra field: event:role.choices[].index",
+      "extra field: event:role.choices[].delta.role",
+      "extra field: event:role.choices[].delta.content",
+      "extra field: event:role.choices[].finish_reason",
+      "extra field: event:tool_call_delta.choices[].delta.tool_calls[].index",
+      "extra field: event:tool_call_delta.choices[].finish_reason"
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "You answer only in JSON."
+              }
+            ]
+          },
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Describe Paris."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "OBJECT",
+              "properties": {
+                "city": {
+                  "type": "STRING"
+                },
+                "country": {
+                  "type": "STRING"
+                }
+              },
+              "required": [
+                "city",
+                "country"
+              ]
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 762,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}",
+                    "thoughtSignature": "EqMBCqABAVjVB3tR2aVnpstOUuX+hF4I7UkJo9zJZCyCdqWEoQL+8RSx5Cqvj4TMn3TdjVEzj5J9wEhHgaXnJpSHVNcqf7N27he6sMkN51/PNDd6s36Fsjz0oZJLdfA5wmzSY2JxsQ1fUu2AirYXtfwn+WgHAMQCLfdQO/PKkybJ0WxG5R1wGM9AttEeipK47K8ow3E7DVRMwkwNjWq0VhgneMG20Q=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 10,
+            "candidatesTokenCount": 19,
+            "totalTokenCount": 29,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 10
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "Af4Ra7uUCJnD8L0P7LGD0AM"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": {
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "You answer only in JSON."
+              }
+            ]
+          },
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "Describe Paris."
+                }
+              ]
+            }
+          ],
+          "generationConfig": {
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "OBJECT",
+              "properties": {
+                "city": {
+                  "type": "STRING"
+                },
+                "country": {
+                  "type": "STRING"
+                }
+              },
+              "required": [
+                "city",
+                "country"
+              ]
+            }
+          }
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 719,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}",
+                    "thoughtSignature": "EqQBCqEBAVjVB3s5/XBxNjpABf++su+yTk7FVkqtebRR3Yfq7+gezfX0l+SUBNjF3YxracnLoScwAaKeSb2gLFtBYfsT+A8lNOAkkVfKydQAbBq/NFwiWUVLA2gsZ/Owx6MzWZTSKdTnCg7Y7+lb7NZW/9iAwjpu+pe/lmTeHWZn0RHQrn394n8/PwTSwL3Chae7vqinOdOr/izHrNgIRq7Ht3F0LYE="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 10,
+            "candidatesTokenCount": 19,
+            "totalTokenCount": 29,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 10
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "Af4Ra9CmMeS2ur8PodOhoQY"
+        }
+      }
+    ]
+  }
+]

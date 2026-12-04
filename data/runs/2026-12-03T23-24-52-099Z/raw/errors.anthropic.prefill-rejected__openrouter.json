@@ -1,0 +1,65 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 64,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Give me a JSON object with a key \"city\" set to Paris."
+          },
+          {
+            "role": "assistant",
+            "content": "{"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796340588-jRY7p3NFtxzlpCKcqH3Y"
+      },
+      "durationMs": 237,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "This model does not support assistant message prefill. The conversation must end with a user message.",
+          "error_type": "invalid_request"
+        },
+        "request_id": "gen-1796340588-jRY7p3NFtxzlpCKcqH3Y",
+        "metadata": {
+          "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"This model does not support assistant message prefill. The conversation must end with a user message.\"},\"request_id\":\"req_011ChffMCCtFnNY21zYUQcGo\"}",
+          "provider_name": "Claude Platform on AWS",
+          "is_byok": false
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: error.error_type",
+      "extra field: metadata.raw",
+      "extra field: metadata.provider_name",
+      "extra field: metadata.is_byok"
+    ],
+    "minor": []
+  }
+}

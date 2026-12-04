@@ -1,0 +1,96 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "gemini-3.5-flash-lite",
+        "reasoning_effort": "high",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return greeting hello and score 1."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "r",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "greeting": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "greeting",
+                "score"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 3162,
+      "body": {
+        "id": "FP8Ra5HGCPq1xdIPmdeU8Qg",
+        "object": "chat.completion",
+        "created": 1796341527,
+        "model": "gemini-3.5-flash-lite",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "{\"greeting\":\"hello\",\"score\":1}",
+              "reasoning_content": "**My Thought Process: JSON Object Construction**\n\nOkay, here's how I'm approaching this. The objective is clear: create a JSON object. Specifically, it needs a `greeting` key with the value \"hello\" and a `score` key with the value 1.\n\nI'm starting by mentally ticking off the constraints. I need to output only valid, parseable JSON. No comments, no control characters like newlines or tabs, and it has to be a single, standalone JSON object – no extra text around it. The provided JSON schema is the guide, so I must stick to it: an object with `greeting` (string) and `score` (integer), both required.\n\nNow, constructing the JSON is straightforward. I'll simply build the object: `{\"greeting\": \"hello\", \"score\": 1}`.\n\nBefore outputting this, I'll flatten it to fulfill the formatting constraint. I need to remove any newlines or tabs to strictly adhere to the requirement of no control tokens. That gives me: `{\"greeting\":\"hello\",\"score\":1}`.\n\nFinally, a quick review is essential. Is it valid JSON? Absolutely. Double quotes are used. No control tokens are present. No extraneous text. And the schema is followed; both `greeting` (string) and `score` (integer) are present, as defined. Perfect.\n\n\n",
+              "extra_content": {
+                "google": {
+                  "thought_signature": "ErELCq4LAVjVB3t2F5pyevT+e/OqF8HLcreBHBFuP1v0hm7B+NzXTqCI4UVPSt/JCcK1eqgDs1poIzKX8c6b4nLShb/QTsCtp+xqukXg3Pziyy+HTGE7Qc+gUPsTD9sVlNgbE5nqP3r9Z+/XiP1T08uvYYgePs3elbKAArjJ8WLnoRYU9OdZi7VQUuVXpcvAqMSJzCbKR3KAjSaYBkU18TysRsyV6Y7ezQlwYruya5upYVuwordzIXT7n+ke/5dPUwCzQs95pRfdLQSFQMDfBLtkbAQFo3COnLh9GkJS8vQCX/3LyvL0HvFNzAWKOcaPrRgRGerTSwTHRGMEzSmOA3omFCpt7y6ac0Fc5r3EAfyOpw9V//Roo5Nn7pvXXcs6TrtxaluEjQrhLXQlnQzyldsBfw6u49fjsDtou3CUiMrDkkAbMO0Wmk5qwRrS0xE84MPxFwul6VBerjLd72DQA3KTuUADWLDq6x9pM5+qsDZe1MxKNYGm3YIq4bob7uifQ9ZVZVQBW1Ycqpi59ae9Ng6pnMru+2zu6CQhU0roWH0oUPHxIH9TAic+Yin3LtvVv8nN8MKWGLF6NapBX7UboacxrRdqQNQW39Of7i66s6o49bC3Funx3c2EbRS42e8Vp29tekdoKxi82oluNyaonxHQzg09el4fwzo0Kk5m4ES51Sxd8dbNi6L+R7OL43YIPxKzXJPCtPob0LmPD9s+0dWlYtV773/HGpla5BmsccAZiT3tkX25XjQuLe6ie4HNyujeDh45BlxT6xOCmnczA8sZy8d2mhIUX6wnd2TxLKvfSUPM8DvhyCTxkGrH2QoMaO4kqPaxawE1nw4p8SG23hdHef6fLck3ho9PCsd/U/GOVPHeMHHoGOcbHK2W92kqQvRLmWsRBVFFx5Gn5akom5rkA/P0z+OVMyybI4AmwnHgwgeMZ2UKbwBUUDNwUEHdY9P75xaXWtxuRs5RAjbCS5gFS+11cZcD8348RVWX5yZU+j6XJV0kWTRXsdd8Zs++4LFhL0SEhXoayeJrNoTbU6h6rJydz+2tzJJfaVkdXXFHVCjwj+9Zq/uMzXjSfvK+nSSTEoi+kCE7dc6HA+83rA3iAks5Hy98pSVGVOmZSm64HpVWZnZHrTEFPJNSH39YTETwStiBgAbLMhVM5nrVLluvudHtVJos1QgJdj9q8EbE/ARErCYmt/iPXkBjJIa9dzY51yFBfFNm0RKMqhYJ2H8KS67gAPVxD9KRy3gHuzEBZ1fIcCWQ5s6OUFgfZ8EwwfF2n5z1Wl+FhuAVaipm4Yq+tFOGE6y2l3YQcgtGLCzQgxIE8Dx2b6v+gGhWf+mu5e6fFOFLIkFUfvLkZ/kkg5vzJLqU6CGzPrf8mfLpwDEL/GBSVnZ4w+A+TEI+H1hPrwwJvVEogjIHCfL2i1WfJuLCDQ1+a9BDWG2UPTf9oQyzOU5WZ3Z9MypcrZU9VpCuZJEdh1UqiFqnwvzURV5zWJ/zb7KJUsWaMkhDN1o6Crg9vshOMejHLdSuDedOBzhC2Rt0PxLn8gF6Uve94rPkvoRI37fG5u14BqGGI6m9ToTtQPMQeordpDODmQ2635QEONPOfTBoTrJqW0EoeMUhgMhK8ieadM8B1JF9wPvsXHFkNXZAs79mxvVeMBlhIah6oefoAx1tqoRocmTUKmAZWySX5QbgLz+FEOs5zdYOISrFb6RuK0TlONxvQyxZxm5lJHwsbOLcyCfAVNoq5t5KEhSBWctLF2Jko/UiImEvN95JrnZIf5Y3pOuxmZ+GDDCO80btHhqph8cWG7OCKGJR0CLZkK2bWl7/PuT0Fvh9LtiXEq2HEruDnmujUUpsrsE67aL7Tj8ltnB4rNFop3xoJbFb+yFqVIPsOWpG0f+61EYJS3d5j3BCyOruGKu5lQoHroBTdyOLJKyrKo4mHDWVrT1HPIo="
+                }
+              }
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 9,
+          "completion_tokens": 380,
+          "total_tokens": 389,
+          "completion_tokens_details": {
+            "reasoning_tokens": 371
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.reasoning_content",
+      "extra field: usage.completion_tokens_details.reasoning_tokens"
+    ],
+    "minor": []
+  }
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 64,
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 5."
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "durationMs": 765,
+        "events": [
+          {
+            "data": "{\"choices\":[{\"delta\":{\"content\":\"1,\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795426192,\"id\":\"jwcEa8yRMtLeodAP6PrI-Qg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "{\"choices\":[{\"delta\":{\"content\":\" 2, 3, 4, 5\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795426192,\"id\":\"jwcEa8yRMtLeodAP6PrI-Qg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"Eo4BCosBAWkUfRNSXRWtMJ9z5Z/G5M0q+OpUXDNUKe7CAHOYKug3Y8nJsrYK4swl5/JdBOlcF3XzejXyvfadrGIhOUz3qGxtECZykLi+obG4Eze7k550zMkPi9pycHzhtJeSyIcAQzf0lG95/XtJWbjTA8xFkQB2Ib+kl7GQgu3LFBgvzZ03x09PVBz9RVtdMQ==\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795426192,\"id\":\"jwcEa8yRMtLeodAP6PrI-Qg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[60 chars]"
+        },
+        "body": {
+          "model": "gemini-3.5-flash-lite",
+          "max_tokens": 64,
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 5."
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream"
+        },
+        "durationMs": 736,
+        "events": [
+          {
+            "data": "{\"choices\":[{\"delta\":{\"content\":\"1,\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795426193,\"id\":\"kAcEa8O0JL3AodAP2M2woAg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "{\"choices\":[{\"delta\":{\"content\":\" 2, 3, 4, 5\",\"role\":\"assistant\"},\"index\":0}],\"created\":1795426193,\"id\":\"kAcEa8O0JL3AodAP2M2woAg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "{\"choices\":[{\"delta\":{\"extra_content\":{\"google\":{\"thought_signature\":\"Eo4BCosBAWkUfRM48O0V4dmN+a/laObwap+1FmLdudkloxt33iLvxtZDaE8UBFadsEm7phzpElrt8IcpHREeM5TTz++4+nXd/qIlNI84CEINiODkS0jSe/2ZJ1RfTWN06Wxm/EmxmEcUMYO4dMBzM2l3BhZRQLA9MVOB2kiEEXyPJRrHds1dUyLXXW2pNqQoHg==\"}},\"role\":\"assistant\"},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1795426193,\"id\":\"kAcEa8O0JL3AodAP2M2woAg\",\"model\":\"gemini-3.5-flash-lite\",\"object\":\"chat.completion.chunk\"}"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  }
+]

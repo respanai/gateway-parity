@@ -1,0 +1,66 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "max_completion_tokens": 64,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "f",
+              "description": "x",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "banana"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_e596390f79f94ad09b34ef9efab3eb05"
+      },
+      "durationMs": 121,
+      "body": {
+        "error": {
+          "message": "litellm.BadRequestError: OpenAIException - {\n  \"error\": {\n    \"code\": \"invalid_function_parameters\",\n    \"message\": \"Invalid schema for function 'f': 'banana' is not valid under any of the given schemas.\",\n    \"param\": \"tools[0].parameters\",\n    \"type\": \"invalid_request_error\"\n  }\n}\n\nLiteLLM: model group 'openai/gpt-5.4-mini' failed with the error above. No fallback was attempted.",
+          "type": "invalid_request_error",
+          "param": null,
+          "code": "400"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

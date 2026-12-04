@@ -1,0 +1,358 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "any"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 512,
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_01HQit4az52kFnZhmbSbVpEz",
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                },
+                "caller": {
+                  "type": "direct"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_01HQit4az52kFnZhmbSbVpEz",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Radar image attached. Rain, 14C."
+                  },
+                  {
+                    "type": "image",
+                    "source": {
+                      "type": "base64",
+                      "media_type": "image/png",
+                      "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 635,
+      "body": {
+        "id": "gen_01M8Z3V0XASGMEPFHXKBAKE30M",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01HQit4az52kFnZhmbSbVpEz",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 519,
+          "output_tokens": 40,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 519,
+              "output_tokens": 40,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796340548556,
+                      "endTime": 1796340549016,
+                      "providerRequestId": "req_011ChffJFeRK9cFsFmGGmnf7",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011ChffJFuYiSzYmrVUYrEpm"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "72fab2659631dd050f5bee5d01a6d2b5",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0000719",
+            "marketCost": "0.0000719",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0000719",
+            "inferenceCost": "0.0000719",
+            "inputInferenceCost": "0.0000519",
+            "outputInferenceCost": "0.00002",
+            "generationId": "gen_01M8Z3V0XASGMEPFHXKBAKE30M"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1064,
+      "body": {
+        "id": "gen_01M8Z3V1FR860WYT06SWTAX8DJ",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS4AYKEAgUGAI4AUIIdGhpbmtpbmcSDLpWZhl0lm/oVBTEZRoM/cXrDgMqdN5tmezVIjCPHOmixXd/A+tRtsRF3yuxfZfx4ZCLD8sVdNJI3cwSgRT/zatTFmqx7xz28ob9GdMq/QWH6NrbKqoJJn6jeKzL5J3aSTDw2OQzoSXLkK6BrrwT3sVSsjJ85MDF1JG92kftk66QHaMqF0Qqb8QTSimVrPkuphu33bF0kYjM9ieZTPhbPsfcScEHw3qPK/FpIjvpX48j9b4/uGmt0/Y5PYhPcZvYtrefTEMGLW1cmEbQIgUI/j2d/JlHToYzUxnk7t6qCTi1FO6UTcyVRsaBgOQNLEYhED0mlMHHbmw+xw1XShyjvw3ZCkt9F+qh3gY/IJrUvJ0n3wG/qbV9QXRJ8+6kOWXRwOK9z7WxU7Q8lUoAu75MgjqBpd+VURSQTDNi7eDIzAymZGmNwoF/oggpG0USgnSxOrdxSzrzUv/fhGUGujk5SYMZxxzDV5w6AYPW4slb8L6kAv0QzEQKQKfsHwZ8bhDQrUqcyeZ2hbXBR8emP3pMJemY6ZgS/EOx8TPB8SUF+2UywkQxMcB99MDKyUjoW3o8pyT/W+XtbQwOx4r8S3KU3+baahqRCO3fk5iVto3OdAmjp6XArykvfdkRV4YkBUXfvh60wk3UGsAiTwieLaF/2BP9bqUXsZhwRMPYPS9F56FgdmnbV+8j8NLXyNUdiBrHnPIgc8vKLUtCmcOjSBq7QJrJte29ZlC5dEeP5pNb/tajApGZ4vVGcqec7AARMkC1HVIYkbwMVdi/ukN+aBuTqBRVmkvQG/FsGDltxwobmvZKzsVWbEEiqP91+zx8t/b88S3t2pUxfhQ4InkHGnQnfQ22/AuM2XixSmp9b3EU7FVWPS2P70YtdvgzV8Y001vY5r3QnUOZ6LbxbCaLbn7Tp+e1Q0vSOpK2/LW2wffcIanwqUL+mjgm9lS/iOfYljhZmhImKs8lb3OAkjUern5atbURd8rymudIHR3YVSwDez7d9pCp6MwgaQDAY7jy9L6HsMpXVTUAImBlZ6AqkDI7PSCzs8EnODfrbZhKvPUv82sotqkqTL+wImWll1ZC+0JyXx7qj3PkcQmWk5IAR5Jbs57/o1M3KNEyRTPq2loYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "Yes, you should bring an umbrella, since it's currently raining in Paris at 14°C."
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 491,
+          "output_tokens": 109,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 76
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 491,
+              "output_tokens": 109,
+              "output_tokens_details": {
+                "thinking_tokens": 76
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796340549129,
+                      "endTime": 1796340550082,
+                      "providerRequestId": "req_011ChffJJByKAzs7uaD6CK8T",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011ChffJJSr6cjtg6FGJdZQE"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "72fab2659631dd050f5bee5d01a6d2b5",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0001036",
+            "marketCost": "0.0001036",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0001036",
+            "inferenceCost": "0.0001036",
+            "inputInferenceCost": "0.0000491",
+            "outputInferenceCost": "0.0000545",
+            "generationId": "gen_01M8Z3V1FR860WYT06SWTAX8DJ"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "invalid",
+    "diffs": [
+      "turn 1: baseline returned 400, case expects success"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

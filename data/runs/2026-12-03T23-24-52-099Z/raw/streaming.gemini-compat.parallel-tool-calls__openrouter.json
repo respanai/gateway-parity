@@ -1,0 +1,133 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "google/gemini-3.5-flash-lite",
+        "max_tokens": 512,
+        "stream": true,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Get the weather in Paris and in Tokyo. Call the tool for both in parallel."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 881,
+      "events": [
+        {
+          "data": "{\"id\":\"gen-1796341401-KUppGEQekUmXTQ6ZT7GN\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null,\"reasoning_details\":[{\"type\":\"reasoning.encrypted\",\"data\":\"AY89a1+quUB/W8wovU3qOctR4iPYeABwnwNeXuxn05k8Re0ov+QMOj/hvj5xh0S74925KbfXY9vQhsTS4ecFzgc6U4jNIIyvARdXaOgcHhxPGbgFm7rGWIAQSpSrtbquAZhWkjQufAMcMtAhytTuEYgvQRxxK0miqxxmzsEXvjhMDZu8W3AgjKQ/mTCj.eyJlbmRwb2ludF9zbHVnIjoiZ29vZ2xlL2dlbWluaS0zLjUtZmxhc2gtbGl0ZS0yMDI2MDcyMXxnb29nbGUtdmVydGV4L2dsb2JhbCJ9\",\"format\":\"google-gemini-v1\",\"id\":\"call_16082770013206447119\",\"index\":0}]},\"finish_reason\":null,\"native_finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796341401-KUppGEQekUmXTQ6ZT7GN\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"id\":\"call_16082770013206447119\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796341401-KUppGEQekUmXTQ6ZT7GN\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":0,\"function\":{\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796341401-KUppGEQekUmXTQ6ZT7GN\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":1,\"id\":\"call_16082770013206447852\",\"type\":\"function\",\"function\":{\"name\":\"get_weather\",\"arguments\":\"\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796341401-KUppGEQekUmXTQ6ZT7GN\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"choices\":[{\"index\":0,\"delta\":{\"content\":null,\"role\":\"assistant\",\"tool_calls\":[{\"index\":1,\"function\":{\"arguments\":\"{\\\"city\\\":\\\"Tokyo\\\"}\"}}]},\"finish_reason\":null,\"native_finish_reason\":null}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796341401-KUppGEQekUmXTQ6ZT7GN\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"reasoning\":null},\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"STOP\"}]}"
+        },
+        {
+          "data": "{\"id\":\"gen-1796341401-KUppGEQekUmXTQ6ZT7GN\",\"object\":\"chat.completion.chunk\",\"created\":1796341401,\"model\":\"google/gemini-3.5-flash-lite\",\"provider\":\"Google\",\"service_tier\":\"default\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\"},\"finish_reason\":\"tool_calls\",\"native_finish_reason\":\"STOP\"}],\"usage\":{\"prompt_tokens\":41,\"completion_tokens\":32,\"total_tokens\":73,\"cost\":0.0000923,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"cache_write_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":0.0000923,\"upstream_inference_prompt_cost\":0.0000123,\"upstream_inference_completions_cost\":0.00008},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0,\"audio_tokens\":0}}}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: event:tool_call_delta.choices[].delta.tool_calls[].extra_content.google.thought_signature",
+      "choices[0].finish_reason: \"stop\" became \"tool_calls\""
+    ],
+    "info": [
+      "extra field: event:delta.id",
+      "extra field: event:delta.object",
+      "extra field: event:delta.created",
+      "extra field: event:delta.model",
+      "extra field: event:delta.provider",
+      "extra field: event:delta.choices[].index",
+      "extra field: event:delta.choices[].delta.content",
+      "extra field: event:delta.choices[].delta.role",
+      "extra field: event:delta.choices[].delta.reasoning",
+      "extra field: event:delta.choices[].delta.reasoning_details[].type",
+      "extra field: event:delta.choices[].delta.reasoning_details[].data",
+      "extra field: event:delta.choices[].delta.reasoning_details[].format",
+      "extra field: event:delta.choices[].delta.reasoning_details[].id",
+      "extra field: event:delta.choices[].delta.reasoning_details[].index",
+      "extra field: event:delta.choices[].finish_reason",
+      "extra field: event:delta.choices[].native_finish_reason",
+      "extra field: event:tool_call_delta.provider",
+      "extra field: event:tool_call_delta.choices[].delta.content",
+      "extra field: event:tool_call_delta.choices[].delta.tool_calls[].index",
+      "extra field: event:tool_call_delta.choices[].finish_reason",
+      "extra field: event:tool_call_delta.choices[].native_finish_reason",
+      "extra field: event:finish.provider",
+      "extra field: event:finish.choices[].delta.content",
+      "extra field: event:finish.choices[].delta.reasoning",
+      "extra field: event:finish.choices[].native_finish_reason",
+      "extra field: event:finish.service_tier",
+      "extra field: event:finish.usage.prompt_tokens",
+      "extra field: event:finish.usage.completion_tokens",
+      "extra field: event:finish.usage.total_tokens",
+      "extra field: event:finish.usage.cost",
+      "extra field: event:finish.usage.is_byok",
+      "extra field: event:finish.usage.prompt_tokens_details.cached_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.audio_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.video_tokens",
+      "extra field: event:finish.usage.cost_details.upstream_inference_cost",
+      "extra field: event:finish.usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: event:finish.usage.cost_details.upstream_inference_completions_cost",
+      "extra field: event:finish.usage.completion_tokens_details.reasoning_tokens",
+      "extra field: event:finish.usage.completion_tokens_details.image_tokens",
+      "extra field: event:finish.usage.completion_tokens_details.audio_tokens"
+    ],
+    "minor": []
+  }
+}

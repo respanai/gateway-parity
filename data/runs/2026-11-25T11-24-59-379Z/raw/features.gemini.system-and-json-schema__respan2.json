@@ -1,0 +1,98 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You answer only in JSON."
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Describe Paris."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "responseMimeType": "application/json",
+          "responseSchema": {
+            "type": "OBJECT",
+            "properties": {
+              "city": {
+                "type": "STRING"
+              },
+              "country": {
+                "type": "STRING"
+              }
+            },
+            "required": [
+              "city",
+              "country"
+            ]
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1044,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}",
+                  "thoughtSignature": "EpYBCpMBAWkUfRNNr8ICdHy/X4CnxHIRJBLRMu2rYpEmTOi4MuZVDiOwd0malXm4eIHzlrg0W/5Ucm73cSj8VbTCQY9E7IN6XeJaBU4pyCIXV611jGkJGe4Zlf68nfdyS4YLv5zwVKr5/8MKQW8I1OpL41DZoR3JJYkYlb5vXQ5LQq6MUSUVrG/hzM41C9JeqQcPKna+ejEr"
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 10,
+          "totalTokenCount": 29,
+          "candidatesTokenCount": 19,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 10
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "_sgGa-6LDf3jytMPray3sQs"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

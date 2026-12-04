@@ -1,0 +1,259 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "any"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 512,
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_0191DY8Kh427iEgnwNSvMp6m",
+                "caller": {
+                  "type": "direct"
+                },
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_0191DY8Kh427iEgnwNSvMp6m",
+                "is_error": true,
+                "content": "Weather service unavailable"
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1795426529-zu2ixTlH39kOaPAsd9UC"
+      },
+      "durationMs": 735,
+      "body": {
+        "id": "msg_011ChKddx2kqUqZgVs33y7XT",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_0191DY8Kh427iEgnwNSvMp6m",
+            "caller": {
+              "type": "direct"
+            },
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            }
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "tool_use",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 519,
+          "output_tokens": 40,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.0000719,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0000719,
+            "upstream_inference_prompt_cost": 0.0000519,
+            "upstream_inference_completions_cost": 0.00002
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1795426529-61mK98foEHTt4E6RPlBr"
+      },
+      "durationMs": 1073,
+      "body": {
+        "id": "msg_011ChKde1QAhzJjxCvEnXe9g",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSpwYKEAgUGAI4AUIIdGhpbmtpbmcSDP1p8lUaQL2kLtU9/xoM4oHiQQJm08Y3dsdgIjC9RykathpBfzwRr7VeKzj2OANxeanYTdvfs+Zmfexeq7S/MwAi40ix8oZqzs6Yi7MqxAUFIhpEDkMT6EWeR5tIiutOFtjEN9V+uQ2n7OyuJDBvuu+pWZEYe5amCjBzLdVGVdPXJ96LVa9mPa2woRde9VyGdibH93L7Eqzspf1xqV8VytCPk1MdLsllLf7D5IrB5Ke1lujlVICZKMWYlqEuICDeQRPmTihaLEeYVWgeD/jQbICMOV3NfPcyv1YbvSm5LmcNHj86HDohOYyb5QJtEBkg8zU9FyICQ3W4HXYNO9P0MIPLm8rrN3rZonPK/LJTiWdCBnzXUFOwMZ7LmVIlm4DJUmPfZLzct+y8bXpufUp9AHLphNRLOrlRVWFmJZXQbXl8iBrcYIat1dSVgs7ZP6rq9Wn/45wmWjkfCiqBEGN80pCCU1qJrwRHbDhTH6BvYTeT0ic6SLWsZIPRuPINlIGY5GWhvOpVErKOCzkuXaec1GT1zXWJ8Tu8a5/ISNtVQg7WN2VAObyKBUtikbbpyt65K8dwJrdtRp1zbxhbCxwxHwXccjLweHgsVcx8TOIKXZfSsgjSshZ9ZKE5Z3XSC7t+4lWbHdYhf2n9wJkg5iD3ilS2NxYAO8kr+sdl6uWLA0zVltLb9tLEAR0Kg53WbmVX12JrqGS7cly+j/fmTq/Ky7VSbWGROtuRaknLplHyJPzFgsyhQ54sm46Gq1CfYqqjCZ4IT6sw+Buu51PqOEpep5Woc/aJ0xSkpdXxECEqiYKP7mBDzj7bQQKAqiqwCD6J699Y1kM6qG4lhbHpRaEpHCvtqdpTmbj4HAHKv1A0LDKptRv+0w7shU2l3aHYrBBzdqHdAy4euPLnOjvl8yAQO+VwDK+Zitx5WVRaPGfuV9tN6JsiFZBzxZrTtgObunCiopSh0KrKQ2eiP4LEsuH2vT0GcgqaER2l7ygFMpnUG02Kus27DWc7clhRhlZ4nmvRv3esFLtUwpWRf+GR7JzMp8QwoZYYAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01U76cBVVThPo44VUcGTzyF9",
+            "caller": {
+              "type": "direct"
+            },
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            }
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "tool_use",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 468,
+          "output_tokens": 114,
+          "output_tokens_details": {
+            "thinking_tokens": 63
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.0001038,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0001038,
+            "upstream_inference_prompt_cost": 0.0000468,
+            "upstream_inference_completions_cost": 0.000057
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: usage.server_tool_use",
+      "turn 1: extra field: usage.cost",
+      "turn 1: extra field: usage.is_byok",
+      "turn 1: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_completions_cost",
+      "turn 1: extra field: context_management",
+      "turn 1: extra field: provider",
+      "turn 2: extra field: usage.server_tool_use",
+      "turn 2: extra field: usage.cost",
+      "turn 2: extra field: usage.is_byok",
+      "turn 2: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_completions_cost",
+      "turn 2: extra field: context_management",
+      "turn 2: extra field: provider"
+    ],
+    "minor": [
+      "turn 1: missing empty field: diagnostics",
+      "turn 2: missing empty field: diagnostics"
+    ]
+  }
+}

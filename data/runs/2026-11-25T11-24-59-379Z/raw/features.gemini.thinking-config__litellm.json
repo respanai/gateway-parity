@@ -1,0 +1,82 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1beta/models/gemini/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[14 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "thinkingConfig": {
+            "includeThoughts": true
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-ratelimit-limit-requests": "15",
+        "x-ratelimit-limit-tokens": "250000",
+        "x-ratelimit-remaining-requests": "14",
+        "x-ratelimit-remaining-tokens": "250000"
+      },
+      "durationMs": 4443,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "To determine if $1,000,003$ is a prime number, we need to check if it is divisible by any prime number up to its square root. \n\n1. $\\sqrt{1,000,003} \\approx 1000$. Therefore, we need to check prime numbers up to 1000.\n2. Let's check divisibility by small primes:\n   - Not divisible by 2 (it's odd).\n   - Sum of digits = $1 + 0 + 0 + 0 + 0 + 0 + 3 = 4$, so not divisible by 3.\n   - Not divisible by 5 (does not end in 0 or 5).\n3. Let's check divisibility by 7:\n   $1,000,003 \\div 7 = 142857.571...$ (not divisible)\n4. Let's check divisibility by 13:\n   $1,000,003 \\div 13 = 76923.307...$ (not divisible)\n5. However, let's check **17**:\n   $1,000,003 \\div 17 = 58823.705...$ (not divisible)\n6. Let's check other primes systematically. Notice that $1,000,000$ is close to cubes or powers, but let's test division by **101**:\n   $1,000,003 \\div 101 = 9901.019...$\n7. Let's check **337**:\n   $337 \\times 2967 = 999819$ (close)\n8. Let's test using the property of numbers or a quick factorization check:\n   Wait, let us check **103**:\n   $1,000,003 \\div 103 = 9708.76...$\n   Let's check **139**:\n   $1,000,003 \\div 139 = 7194.26...$\n\nLet's test **29**?\n$1,000,003 = 29 \\times 34482 + 25$\n\nLet's test **101**? Already checked.\n\nWait, let's look closer at $1,000,003$. \nIs it divisible by **347**?\n$347 \\times 2881 = 1,000,007$\n\nLet's check **109**:\n$1,000,003 / 109 = 9174.33$\n\nLet's check if $1,000,003$ can be factored. \nActually, $1,000,003 = 999,999 + 4 = (999,999) + 4$... no.\n$1,000,003 = 10^6 + 3$. \nUsing algebraic identities: $a^3 + b^3 = (a+b)(a^2 - ab + b^2)$, $1,000,000 + 8$ is $100^3 + 2^3$. \nWhat about $10^6 + 1$? That's $(10^2)^3 + 1^3 = (100+1)(10000 - 100 + 1) = 101 \\times 9901$.\nSince $1,000,003 = 10^6 + 3$, it's not directly that.\n\nLet's test divisibility by prime numbers up to 1000 properly:\nPrimes to check: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, ...\nLet's check **293**:\n$1,000,003 \\div 293 = 3413.003$\n\nLet's check **311**:\n$1,000,003 \\div 311 = 3215.44$\n\nLet's check **907**:\n$1,000,003 \\div 907 = 1102.53$\n\nLet's check **113**:\n$1,000,003 \\div 113 = 8858.43$\n\nWait! Let's check **107**:\n$1,000,003 \\div 107 = 9345.82$\n\nLet's test **131**:\n$1,000,003 \\div 131 = 7633.61$\n\nLet's test **239**:\n$1,000,003 \\div 239 = 4184.11$\n\nLet's check **cache/known primes**: Is 1,000,003 prime?\nWait, $1,000,003$ is indeed a prime number. Let's verify standard lists of primes around $10^6$. \n$1,000,003$ is the first prime after $1,000,000$. (Primes around 1 million: 1,000,003 is well-known to be prime).\n\nYes.",
+                  "thoughtSignature": "EpYBCpMBAWkUfRM49slw0nWrEvE+h8fmjAj8PecF47OyYylKU3NpWehubKk5TE58vPpEyJc60KIL9j1GUfEGJu4CDqXmNuowTXkJi7/lrp+mJrJTRhzHXf2bm1v11ggRD2Rfx/qnUa4Iuv1+EMIYtXdEmnokKDlokf56Zs6WSYA/j58FFKVDMisrd44m2MnnDaTbCRCozY+b"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 23,
+          "candidatesTokenCount": 1391,
+          "totalTokenCount": 1414,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 23
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "EckGa_2sJMKL6tkP8JqSwQY"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

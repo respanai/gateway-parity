@@ -1,0 +1,570 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 4096,
+        "stream": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream",
+        "x-request-id": "ce788141-0f6c-4eef-b839-9b843ee297e3",
+        "request-id": "req_011ChPaLEtwimCQnYnMViK3g",
+        "anthropic-ratelimit-input-tokens-limit": "10000000",
+        "anthropic-ratelimit-input-tokens-remaining": "10000000",
+        "anthropic-ratelimit-input-tokens-reset": "2026-11-25T11:34:31Z",
+        "anthropic-ratelimit-output-tokens-limit": "2000000",
+        "anthropic-ratelimit-output-tokens-remaining": "2000000",
+        "anthropic-ratelimit-output-tokens-reset": "2026-11-25T11:34:31Z",
+        "anthropic-ratelimit-requests-limit": "13000",
+        "anthropic-ratelimit-requests-remaining": "12999",
+        "anthropic-ratelimit-requests-reset": "2026-11-25T11:34:31Z",
+        "anthropic-ratelimit-tokens-limit": "12000000",
+        "anthropic-ratelimit-tokens-remaining": "12000000",
+        "anthropic-ratelimit-tokens-reset": "2026-11-25T11:34:31Z"
+      },
+      "durationMs": 7010,
+      "events": [
+        {
+          "event": "message_start",
+          "data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_011ChPaLFEmeeFmwvjdM8ehk\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"claude-haiku-5-5\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":34,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":2}}}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}"
+        },
+        {
+          "event": "ping",
+          "data": "{\"type\":\"ping\"}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"I'm checking whether \",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1000003 is prime,\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and I rec\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"all it is\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\", though I want to verify.\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" The\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" square root is\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" about 1000,\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" so I only need to test primes\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" up to 1000. I've\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ruled out 2\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" since\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" it's odd, and 3\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" since its\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" digit sum is 4.\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" Next I'm checking 5\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\".\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\\n\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Now I'm working\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" through the remaining prim\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"es,\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" checking each one by\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" re\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ducing 10\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"^3 modulo it,\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" so 1000003 is \",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1000·\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"1\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"000 + 3 \",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"and then adding 3 to\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" residue,\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" up to 43,\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and none of them divide\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" it.\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\\n\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Still\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" checking the rem\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"aining primes up\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to 73, reducing \",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"10^3 modulo each\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" one and adding 3,\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" and none of them divide 1\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"000003.\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\\n\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"I'm working through the rema\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ining primes up\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to 97, re\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ducing 10^3 mod\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ulo each one and adding \",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"3, and none of them divide\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 1000003. This\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" is get\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ting long, but\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" I'm fairly confident\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 1000003 is prime\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\", the smallest prime above\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" one million,\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" so I'll answ\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"er yes.\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\\n\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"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\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":0}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"**Yes**\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\", 1000003 is pr\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ime.\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" It\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" is the smallest prime gre\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ater than one\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" million.\\n\\nI checked it\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" by testing div\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"isibility by every\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" prime up to √1000003\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" ≈ 1000\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".0015, which means\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" every\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" prime up to 997\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\". The\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" first several\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" chec\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ks:\\n\\n- **2,\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 5:\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"** It\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" is odd and do\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"esn't end in 0\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" or 5.\\n- **\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"3:** The digit sum\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" is 4.\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n- **7:** 1\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"000003 = 7 \",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"× 142857 + 4\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\\n- **11:** The\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" alternating dig\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"it sum is 4.\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"\\n- **13 \",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"through 97:** Using\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 10³ ≡\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" −1 (mod 13\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"),\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" the remainders\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" are n\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"onzero for each\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" prime I\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" checked.\\n\\nI did not fin\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ish every\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" prime up\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" to 997\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" in full\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" detail, so the ver\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ification above\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" is part\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ial. The\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" prim\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ality it\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"self is a\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" well-established\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" fact.\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":1}"
+        },
+        {
+          "event": "message_delta",
+          "data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":34,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":1399,\"output_tokens_details\":{\"thinking_tokens\":1147}}}"
+        },
+        {
+          "event": "message_stop",
+          "data": "{\"type\":\"message_stop\"}"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: event:content_block_delta.delta.stop_sequence"
+    ],
+    "minor": [
+      "missing empty field: event:message_start.message.container",
+      "missing empty field: event:message_start.message.stop_details",
+      "missing metadata: event:message_start.message.usage.service_tier",
+      "missing metadata: event:message_start.message.usage.inference_geo",
+      "missing metadata: event:message_start.message.usage.speed",
+      "missing empty field: event:message_start.message.diagnostics",
+      "missing empty field: event:message_delta.delta.stop_details",
+      "missing empty field: event:message_delta.delta.container"
+    ]
+  }
+}

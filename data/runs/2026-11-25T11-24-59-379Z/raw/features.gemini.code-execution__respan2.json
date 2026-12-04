@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "[41 chars]"
+      },
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Use code to compute the sum of the first 50 prime numbers."
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "codeExecution": {}
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1998,
+      "body": {
+        "candidates": [
+          {
+            "content": {
+              "role": "model",
+              "parts": [
+                {
+                  "executableCode": {
+                    "language": "PYTHON",
+                    "code": "def sum_first_n_primes(n):\n    primes = []\n    candidate = 2\n    while len(primes) < n:\n        is_prime = True\n        for p in primes:\n            if p * p > candidate:\n                break\n            if candidate % p == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(candidate)\n        candidate += 1\n    return sum(primes), primes\n\ntotal_sum, first_50_primes = sum_first_n_primes(50)\nprint(f\"Sum: {total_sum}\")\nprint(f\"Primes: {first_50_primes}\")\n",
+                    "id": "call_15196751009308443829"
+                  },
+                  "thoughtSignature": "EpYBCpMBAWkUfRNMvK4D+XJ8K10ASl+eL8LwXOL+AYw02/6aP/Qbzkh21VrcXehkFjvAxpWTeRBU15s7qla+DJ8abs72+yiXYUQJOSgz1SF0oIhi+Mv1VXYXL1hDJeAzY6WrZQKCuWOIYSdMIt/0OfR3LiG+hwnjxReXMCaPY7j4+KC9PT1V8XZGtKIBBVQl7McwDajkd4ea"
+                },
+                {
+                  "codeExecutionResult": {
+                    "outcome": "OUTCOME_OK",
+                    "output": "Sum: 5117\nPrimes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229]\n",
+                    "id": "call_15196751009308443829"
+                  }
+                },
+                {
+                  "text": "The sum of the first 50 prime numbers is **5117**. \n\nHere is the Python code used to compute it:\n\n```python\ndef sum_first_n_primes(n):\n    primes = []\n    candidate = 2\n    while len(primes) < n:\n        is_prime = True\n        for p in primes:\n            if p * p > candidate:\n                break\n            if candidate % p == 0:\n                is_prime = False\n                break\n        if is_prime:\n            primes.append(candidate)\n        candidate += 1\n    return sum(primes)\n\nprint(sum_first_n_primes(50))\n```",
+                  "thoughtSignature": "EpYBCpMBAWkUfRM0uGWDdIhP0FJEVUJDoqJ+7GkrO0mquXnoAxtVZYWEcosPjadu6dHuSKoaq1vLEJzW0dczZdBI7o9Zg2jV9TP0DN+7LjXq2eDMruabSY9UBRCXO+qwYeKpkEQZ99q07erBli0FhOuN68ldNZaNxOWlCuI6G3kEbN8JWRPL/9+KwfpUkTpyjM14CKa38B4C"
+                }
+              ]
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 16,
+          "totalTokenCount": 762,
+          "candidatesTokenCount": 327,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 16
+            }
+          ],
+          "toolUsePromptTokenCount": 419,
+          "toolUsePromptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 419
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "HMkGa8r7Mr2gytMPt6S_-Ac"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

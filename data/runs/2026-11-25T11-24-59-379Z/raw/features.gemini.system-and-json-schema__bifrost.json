@@ -1,0 +1,110 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/genai/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You answer only in JSON."
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Describe Paris."
+              }
+            ]
+          }
+        ],
+        "generationConfig": {
+          "responseMimeType": "application/json",
+          "responseSchema": {
+            "type": "OBJECT",
+            "properties": {
+              "city": {
+                "type": "STRING"
+              },
+              "country": {
+                "type": "STRING"
+              }
+            },
+            "required": [
+              "city",
+              "country"
+            ]
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "dd002a19-915a-4906-8287-69185bdb1cdf"
+      },
+      "durationMs": 1281,
+      "body": {
+        "createTime": "2026-11-25T11:39:45Z",
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "thoughtSignature": "EpYBCpMBAWkUfRMLKni4PG5/NuGJrbpDsrvNBLbF7YsoiZ4fujSLYCY+JEBmX2i8GHUwVlrzwvjZmehV508umYwHgcmAwXcrn10e1zFnLLUyZliEwSnQ0Kiag5iyywUHUN/IF2YNMiJWMPD7w7jhEbOlqRr7NDsuM6TsbU/KuxpNV7qJ0acDHslWzW5Bh1OpU7QgqlQdyMao",
+                  "text": "{\n  \"city\": \"Paris\",\n  \"country\": \"France\"\n}"
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP"
+          }
+        ],
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "AMkGa9eiHa2Mur8PjJ7W0Qk",
+        "usageMetadata": {
+          "candidatesTokenCount": 19,
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 0
+            }
+          ],
+          "promptTokenCount": 10,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 10
+            }
+          ],
+          "totalTokenCount": 29,
+          "serviceTier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: createTime",
+      "extra field: usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: usageMetadata.candidatesTokensDetails[].tokenCount"
+    ],
+    "minor": [
+      "missing empty field: candidates[].index"
+    ]
+  }
+}

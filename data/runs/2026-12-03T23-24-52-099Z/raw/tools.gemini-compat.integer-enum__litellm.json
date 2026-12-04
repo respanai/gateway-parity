@@ -1,0 +1,147 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "gemini/gemini-3.5-flash-lite",
+        "max_tokens": 256,
+        "tool_choice": "required",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Set task ALPHA to priority level 3."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "set_priority",
+              "description": "Set a task priority",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "task": {
+                    "type": "string"
+                  },
+                  "level": {
+                    "type": "integer",
+                    "enum": [
+                      1,
+                      2,
+                      5
+                    ]
+                  }
+                },
+                "required": [
+                  "task",
+                  "level"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-ratelimit-limit-requests": "15",
+        "x-ratelimit-limit-tokens": "250000",
+        "x-ratelimit-remaining-requests": "14",
+        "x-ratelimit-remaining-tokens": "249903"
+      },
+      "durationMs": 817,
+      "body": {
+        "id": "wf4Ra_LXGNaQ8L0P7fDCkQ8",
+        "created": 1796341441,
+        "model": "gemini/gemini-3.5-flash-lite",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "provider_specific_fields": {
+                    "thought_signature": "EqQBCqEBAVjVB3vYbbT1wBchi6W2FCYu7aYVDlNTrKZfz5wM6DZC0Jk94z/2rG8OmMjm/PrKYl+7HeeXgYwaFo0B30JKkcl00Y8bApmdEHybXOtWLbpo6KEM/te0j8J0Wd6McS213V6Y+LBhXnIJMzlZ+HBzcLG+500pLKSfSaqvOlFGeu4GLXJUwxKh5PGSYFTvYB2vscAgdnimNwtimLQZxl5af+o="
+                  },
+                  "function": {
+                    "arguments": "{\"level\": 2, \"task\": \"ALPHA\"}",
+                    "name": "set_priority"
+                  },
+                  "id": "call_15528103609426508511__thought__EqQBCqEBAVjVB3vYbbT1wBchi6W2FCYu7aYVDlNTrKZfz5wM6DZC0Jk94z/2rG8OmMjm/PrKYl+7HeeXgYwaFo0B30JKkcl00Y8bApmdEHybXOtWLbpo6KEM/te0j8J0Wd6McS213V6Y+LBhXnIJMzlZ+HBzcLG+500pLKSfSaqvOlFGeu4GLXJUwxKh5PGSYFTvYB2vscAgdnimNwtimLQZxl5af+o=",
+                  "type": "function"
+                }
+              ],
+              "images": [],
+              "thinking_blocks": [],
+              "provider_specific_fields": {
+                "thought_signatures": [
+                  "EqQBCqEBAVjVB3vYbbT1wBchi6W2FCYu7aYVDlNTrKZfz5wM6DZC0Jk94z/2rG8OmMjm/PrKYl+7HeeXgYwaFo0B30JKkcl00Y8bApmdEHybXOtWLbpo6KEM/te0j8J0Wd6McS213V6Y+LBhXnIJMzlZ+HBzcLG+500pLKSfSaqvOlFGeu4GLXJUwxKh5PGSYFTvYB2vscAgdnimNwtimLQZxl5af+o="
+                ]
+              },
+              "content": null
+            },
+            "provider_specific_fields": {
+              "native_finish_reason": "STOP"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 77,
+          "total_tokens": 97,
+          "completion_tokens_details": {
+            "text_tokens": 20
+          },
+          "prompt_tokens_details": {
+            "text_tokens": 77
+          }
+        },
+        "vertex_ai_grounding_metadata": [],
+        "vertex_ai_url_context_metadata": [],
+        "vertex_ai_safety_results": [],
+        "vertex_ai_citation_metadata": [],
+        "service_tier": "default"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: choices[].message.tool_calls[].extra_content.google.thought_signature"
+    ],
+    "info": [
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: choices[].message.tool_calls[].provider_specific_fields.thought_signature",
+      "extra field: choices[].message.images[]",
+      "extra field: choices[].message.thinking_blocks[]",
+      "extra field: choices[].message.provider_specific_fields.thought_signatures[]",
+      "extra field: choices[].message.content",
+      "extra field: choices[].provider_specific_fields.native_finish_reason",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: vertex_ai_grounding_metadata[]",
+      "extra field: vertex_ai_url_context_metadata[]",
+      "extra field: vertex_ai_safety_results[]",
+      "extra field: vertex_ai_citation_metadata[]",
+      "extra field: service_tier"
+    ],
+    "minor": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "rawBody": "{\"model\":\"gpt-5.4-mini\",\"max_completion_tokens\":64,\"messages\":[{\"role\":\"user\",\"content\":\"Echo this: before\\ud83dafter\"}]}",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 114,
+      "body": {
+        "error": {
+          "message": "request body is not a JSON object",
+          "type": "bad_request",
+          "param": null,
+          "code": "bad_request"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

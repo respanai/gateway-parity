@@ -1,0 +1,262 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 4096,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella. Think it through first."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 4096,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella. Think it through first."
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_01P5NMfwk2eXYJ1MYgNn6iwV",
+                "caller": {
+                  "type": "direct"
+                },
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_01P5NMfwk2eXYJ1MYgNn6iwV",
+                "content": "Rain, 14C"
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1795426545-QiAvQJqO8sH6r6HBF4Lw"
+      },
+      "durationMs": 846,
+      "body": {
+        "id": "msg_011ChKdfAnzrQwz2sALqnP3w",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01P5NMfwk2eXYJ1MYgNn6iwV",
+            "caller": {
+              "type": "direct"
+            },
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            }
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "tool_use",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 405,
+          "output_tokens": 50,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.0000655,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0000655,
+            "upstream_inference_prompt_cost": 0.0000405,
+            "upstream_inference_completions_cost": 0.000025
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1795426546-XN0BEz7To58HVpOhkEkL"
+      },
+      "durationMs": 2080,
+      "body": {
+        "id": "msg_011ChKdfEKL6ES9dpXYYNgvM",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "The tool came back with rain and 14°C, so the question is whether an umbrella is needed. The user asked me to think it through, but they want a one-sentence answer, so I'll keep the reasoning to myself. Yes, I'd bring an umbrella, since it's raining in Paris right now at 14°C.\n\n",
+            "signature": "CAQSsgcKEAgUGAI4AUIIdGhpbmtpbmcSDK5PJ9Pz6cbKqiFKsRoM8E2QDVvWhCzftiYIIjBWPmazT55rOJtW6OCdfZfREq6toofiji9LiKxxUW4yWpgyDDJD987Gv7P6vzGimMUqzwacB/mnynbpsCHa65BNERsw8WfL8H838lRRyQ1Y/V4S5cVo5jEdbf3uDxgoFArDc9p/1Tn0PzrNhR7GehcPUpCbP8G7xyqDU9+Qcn97sMDnAMleZd/+BUIV6TiKxdlJuLuN9Hti2gJud1YJ2sf1bdB3xkVumjKd/nBvsjSnTb89CCjtyS4MQIwH/3rDmgA/GKcEJIXjkr2sn+RLm1wIN72Jy0MZ/vlUX4et1hsfP0p8+674yHjVT+erbtLWQfJfHjFmxLvyeV9tnfzVicVgHDuQZPfinnJVU56x3TZozNUqJvBFezqmvmQAxeqe04k4N7qhu9aKj5PDPJPGtXm7LA4eWwIwMT0L197aNJjsXdp3XuCmkj5G0RnfvWWtWpRsnQpzPB70+XQe/rAFBW2rpzR5fzf/MHO9AlHBxqM1vY9SgGwvR6HtUxVvwdwxQNNXVluwhkvDQ09oO3ETdkk3ZFjtI7puzOGG9fZII2yl1LtmD7s0Rwr+J1NJs1Cqb4Q1UkXdjgvfuTIBMxRlueCkA4ZOkzdBwsu+3ZlDI1gZS5aMCpUwgtpy4Yk/gtQ5kuFt+Cr8R6oE9GfZHal6gukEsZSxeOEJ1CMeiCZu3SwixRW0QzQj/QB6kor08sJdS92iPsKvXbdFLQMj2q1YnmIYc6zviYYc2BSx9B0S7cC/d9DIpKsoyP1niKRojkeCRoMo39Mvp02rxZ11eOKLyT7r+7ZM0sTihK0bK+tnhHG1cluRJ1FR27ITl1DrOy5haeFvD1HKuLslPZJmoleToZdIVFfqq+MoWiP1/+t0XkxhSDnX0x4EF05th57h4livA079ileG1AThp+BbRwtgndEE6wkO8HlEXzC8AmeeY7r+6K2f6VUOhjvcKHGq/M1fjG3pN3lAvyqFuHzrd83AWHS3obo5ZxXYvgUdKCY0bw70pCrE0f86tiY7FhN2z0UncXEvOIKpJ5tApWsSuFirQ6qD9/CrHQOXSxcXVrgOJLSkSuSXsVEIHqmeFUgeGUW1f20cPMgA3Elw6DS5Xxo9uMrJzAESTDIRIDnuaZz/n9bU2ZW9AEWDwDhv1vVCQmPlcl2JFqtjE3p4lJWfiwFEtEw8sEO4lsVElQbTiasenmpLSubdGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9"
+          },
+          {
+            "type": "text",
+            "text": "Yes, you'll want an umbrella, since it's currently raining in Paris at 14°C.",
+            "citations": []
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "end_turn",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 467,
+          "output_tokens": 141,
+          "output_tokens_details": {
+            "thinking_tokens": 108
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.0001172,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0001172,
+            "upstream_inference_prompt_cost": 0.0000467,
+            "upstream_inference_completions_cost": 0.0000705
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: usage.server_tool_use",
+      "turn 1: extra field: usage.cost",
+      "turn 1: extra field: usage.is_byok",
+      "turn 1: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "turn 1: extra field: usage.cost_details.upstream_inference_completions_cost",
+      "turn 1: extra field: context_management",
+      "turn 1: extra field: provider",
+      "turn 2: extra field: content[].citations[]",
+      "turn 2: extra field: usage.server_tool_use",
+      "turn 2: extra field: usage.cost",
+      "turn 2: extra field: usage.is_byok",
+      "turn 2: extra field: usage.cost_details.upstream_inference_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "turn 2: extra field: usage.cost_details.upstream_inference_completions_cost",
+      "turn 2: extra field: context_management",
+      "turn 2: extra field: provider"
+    ],
+    "minor": [
+      "turn 1: missing empty field: diagnostics",
+      "turn 2: missing empty field: diagnostics"
+    ]
+  }
+}

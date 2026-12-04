@@ -1,0 +1,169 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/responses",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "openai/gpt-5.4-mini",
+        "stream": true,
+        "max_output_tokens": 256,
+        "input": "Count from 1 to 5."
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 784,
+      "events": [
+        {
+          "data": "{\"type\":\"response.created\",\"response\":{\"id\":\"gen-1795606746-2c2je5sCO9w7e9k68UYN\",\"object\":\"response\",\"created_at\":1795606746,\"model\":\"openai/gpt-5.4-mini\",\"status\":\"in_progress\",\"completed_at\":null,\"output\":[],\"error\":null,\"incomplete_details\":null,\"access_programs\":null,\"tools\":[],\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,\"max_output_tokens\":256,\"temperature\":1,\"top_p\":1,\"presence_penalty\":0,\"frequency_penalty\":0,\"top_logprobs\":0,\"max_tool_calls\":null,\"metadata\":{},\"background\":false,\"previous_response_id\":null,\"service_tier\":\"auto\",\"truncation\":\"disabled\",\"store\":false,\"instructions\":null,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":null,\"safety_identifier\":null,\"prompt_cache_key\":null,\"prompt_cache_options\":null,\"usage\":null},\"sequence_number\":0}"
+        },
+        {
+          "data": "{\"type\":\"response.in_progress\",\"response\":{\"id\":\"gen-1795606746-2c2je5sCO9w7e9k68UYN\",\"object\":\"response\",\"created_at\":1795606746,\"model\":\"openai/gpt-5.4-mini\",\"status\":\"in_progress\",\"completed_at\":null,\"output\":[],\"error\":null,\"incomplete_details\":null,\"access_programs\":null,\"tools\":[],\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,\"max_output_tokens\":256,\"temperature\":1,\"top_p\":1,\"presence_penalty\":0,\"frequency_penalty\":0,\"top_logprobs\":0,\"max_tool_calls\":null,\"metadata\":{},\"background\":false,\"previous_response_id\":null,\"service_tier\":\"auto\",\"truncation\":\"disabled\",\"store\":false,\"instructions\":null,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":null,\"safety_identifier\":null,\"prompt_cache_key\":null,\"prompt_cache_options\":null,\"usage\":null},\"sequence_number\":1}"
+        },
+        {
+          "data": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"msg_tmp_ki08jt0c5eh\",\"type\":\"message\",\"status\":\"in_progress\",\"role\":\"assistant\",\"content\":[],\"phase\":\"final_answer\"},\"sequence_number\":2}"
+        },
+        {
+          "data": "{\"type\":\"response.content_part.added\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"part\":{\"type\":\"output_text\",\"text\":\"\",\"annotations\":[],\"logprobs\":[]},\"sequence_number\":3}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\"1\",\"logprobs\":[],\"sequence_number\":4}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\",\",\"logprobs\":[],\"sequence_number\":5}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\" \",\"logprobs\":[],\"sequence_number\":6}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\"2\",\"logprobs\":[],\"sequence_number\":7}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\",\",\"logprobs\":[],\"sequence_number\":8}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\" \",\"logprobs\":[],\"sequence_number\":9}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\"3\",\"logprobs\":[],\"sequence_number\":10}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\",\",\"logprobs\":[],\"sequence_number\":11}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\" \",\"logprobs\":[],\"sequence_number\":12}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\"4\",\"logprobs\":[],\"sequence_number\":13}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\",\",\"logprobs\":[],\"sequence_number\":14}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\" \",\"logprobs\":[],\"sequence_number\":15}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"delta\":\"5\",\"logprobs\":[],\"sequence_number\":16}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.done\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"text\":\"1, 2, 3, 4, 5\",\"logprobs\":[],\"sequence_number\":17}"
+        },
+        {
+          "data": "{\"type\":\"response.content_part.done\",\"output_index\":0,\"item_id\":\"msg_tmp_ki08jt0c5eh\",\"content_index\":0,\"part\":{\"type\":\"output_text\",\"text\":\"1, 2, 3, 4, 5\",\"annotations\":[],\"logprobs\":[]},\"sequence_number\":18}"
+        },
+        {
+          "data": "{\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"id\":\"msg_tmp_ki08jt0c5eh\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"1, 2, 3, 4, 5\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"},\"sequence_number\":19}"
+        },
+        {
+          "data": "{\"type\":\"response.completed\",\"response\":{\"id\":\"gen-1795606746-2c2je5sCO9w7e9k68UYN\",\"object\":\"response\",\"created_at\":1795606746,\"model\":\"openai/gpt-5.4-mini\",\"status\":\"completed\",\"completed_at\":1795606747,\"output\":[{\"id\":\"msg_tmp_ki08jt0c5eh\",\"type\":\"message\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"1, 2, 3, 4, 5\",\"annotations\":[],\"logprobs\":[]}],\"phase\":\"final_answer\"}],\"error\":null,\"incomplete_details\":null,\"access_programs\":{\"cyber\":\"standard\"},\"input_transformations\":[],\"tools\":[],\"tool_choice\":\"auto\",\"parallel_tool_calls\":true,\"max_output_tokens\":256,\"temperature\":1,\"top_p\":1,\"presence_penalty\":0,\"frequency_penalty\":0,\"top_logprobs\":0,\"max_tool_calls\":null,\"metadata\":{},\"background\":false,\"previous_response_id\":null,\"service_tier\":\"default\",\"truncation\":\"disabled\",\"store\":false,\"instructions\":null,\"text\":{\"format\":{\"type\":\"text\"}},\"reasoning\":{\"effort\":\"none\",\"summary\":\"detailed\",\"context\":\"current_turn\",\"mode\":\"standard\"},\"safety_identifier\":null,\"prompt_cache_key\":null,\"prompt_cache_options\":null,\"usage\":{\"input_tokens\":14,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens\":17,\"output_tokens_details\":{\"reasoning_tokens\":0},\"total_tokens\":31,\"cost\":0.000087,\"is_byok\":false,\"cost_details\":{\"upstream_inference_cost\":0.000087,\"upstream_inference_input_cost\":0.0000105,\"upstream_inference_output_cost\":0.0000765}}},\"sequence_number\":20}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: event:response.created.response.prompt_cache_retention",
+      "missing field: event:response.created.response.text.verbosity",
+      "missing field: event:response.created.response.reasoning.context",
+      "missing field: event:response.created.response.reasoning.effort",
+      "missing field: event:response.created.response.reasoning.mode",
+      "missing field: event:response.created.response.image.context_compression",
+      "missing field: event:response.in_progress.response.prompt_cache_retention",
+      "missing field: event:response.in_progress.response.text.verbosity",
+      "missing field: event:response.in_progress.response.reasoning.context",
+      "missing field: event:response.in_progress.response.reasoning.effort",
+      "missing field: event:response.in_progress.response.reasoning.mode",
+      "missing field: event:response.in_progress.response.image.context_compression",
+      "missing field: event:response.completed.response.prompt_cache_retention",
+      "missing field: event:response.completed.response.text.verbosity",
+      "missing field: event:response.completed.response.image.context_compression"
+    ],
+    "info": [
+      "extra field: event:response.created.response.prompt_cache_options",
+      "extra field: event:response.in_progress.response.prompt_cache_options",
+      "extra field: event:response.completed.response.access_programs.cyber",
+      "extra field: event:response.completed.response.prompt_cache_options",
+      "extra field: event:response.completed.response.usage.cost",
+      "extra field: event:response.completed.response.usage.is_byok",
+      "extra field: event:response.completed.response.usage.cost_details.upstream_inference_cost",
+      "extra field: event:response.completed.response.usage.cost_details.upstream_inference_input_cost",
+      "extra field: event:response.completed.response.usage.cost_details.upstream_inference_output_cost"
+    ],
+    "minor": [
+      "missing empty field: event:response.created.response.input_transformations[]",
+      "missing empty field: event:response.created.response.moderation",
+      "missing empty field: event:response.created.response.reasoning.summary",
+      "missing empty field: event:response.created.response.user",
+      "missing empty field: event:response.created.response.tool_usage.image_gen.input_tokens",
+      "missing empty field: event:response.created.response.tool_usage.image_gen.output_tokens",
+      "missing empty field: event:response.created.response.tool_usage.image_gen.total_tokens",
+      "missing empty field: event:response.created.response.tool_usage.image_gen.input_tokens_details.text_tokens",
+      "missing empty field: event:response.created.response.tool_usage.image_gen.input_tokens_details.image_tokens",
+      "missing empty field: event:response.created.response.tool_usage.image_gen.output_tokens_details.image_tokens",
+      "missing empty field: event:response.created.response.tool_usage.image_gen.output_tokens_details.text_tokens",
+      "missing empty field: event:response.created.response.tool_usage.web_search.num_requests",
+      "missing empty field: event:response.in_progress.response.input_transformations[]",
+      "missing empty field: event:response.in_progress.response.moderation",
+      "missing empty field: event:response.in_progress.response.reasoning.summary",
+      "missing empty field: event:response.in_progress.response.user",
+      "missing empty field: event:response.in_progress.response.tool_usage.image_gen.input_tokens",
+      "missing empty field: event:response.in_progress.response.tool_usage.image_gen.output_tokens",
+      "missing empty field: event:response.in_progress.response.tool_usage.image_gen.total_tokens",
+      "missing empty field: event:response.in_progress.response.tool_usage.image_gen.input_tokens_details.text_tokens",
+      "missing empty field: event:response.in_progress.response.tool_usage.image_gen.input_tokens_details.image_tokens",
+      "missing empty field: event:response.in_progress.response.tool_usage.image_gen.output_tokens_details.image_tokens",
+      "missing empty field: event:response.in_progress.response.tool_usage.image_gen.output_tokens_details.text_tokens",
+      "missing empty field: event:response.in_progress.response.tool_usage.web_search.num_requests",
+      "missing metadata: event:response.output_text.delta.obfuscation",
+      "missing empty field: event:response.completed.response.moderation",
+      "missing empty field: event:response.completed.response.user",
+      "missing empty field: event:response.completed.response.usage.input_tokens_details.cache_write_tokens",
+      "missing empty field: event:response.completed.response.usage.input_tokens_details.cache_write_tokens_details.ttl_30m_tokens",
+      "missing empty field: event:response.completed.response.usage.input_tokens_details.cache_write_tokens_details.ttl_12h_tokens",
+      "missing empty field: event:response.completed.response.tool_usage.image_gen.input_tokens",
+      "missing empty field: event:response.completed.response.tool_usage.image_gen.output_tokens",
+      "missing empty field: event:response.completed.response.tool_usage.image_gen.total_tokens",
+      "missing empty field: event:response.completed.response.tool_usage.image_gen.input_tokens_details.text_tokens",
+      "missing empty field: event:response.completed.response.tool_usage.image_gen.input_tokens_details.image_tokens",
+      "missing empty field: event:response.completed.response.tool_usage.image_gen.output_tokens_details.image_tokens",
+      "missing empty field: event:response.completed.response.tool_usage.image_gen.output_tokens_details.text_tokens",
+      "missing empty field: event:response.completed.response.tool_usage.web_search.num_requests"
+    ]
+  }
+}

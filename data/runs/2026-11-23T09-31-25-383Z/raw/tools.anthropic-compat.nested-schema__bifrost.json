@@ -1,0 +1,237 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 1024,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "book_trip",
+              "description": "Book a trip",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "traveler": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "seat": {
+                        "type": "string",
+                        "enum": [
+                          "window",
+                          "aisle"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "seat"
+                    ]
+                  },
+                  "legs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to"
+                      ]
+                    }
+                  },
+                  "budget": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "traveler",
+                  "legs"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "843ce1a6-bd92-43a3-a4ee-cb5f0c2304cb",
+        "request-id": "req_011ChKdcK7TwL2vU9nN17X6m"
+      },
+      "durationMs": 925,
+      "body": {
+        "id": "msg_011ChKdcKR5oCcm5PZQZg7VE",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "tool_calls",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "index": 0,
+                  "type": "function",
+                  "id": "toolu_01XPPRhUJyaEdoUqzR5h677V",
+                  "function": {
+                    "name": "book_trip",
+                    "arguments": "{\"traveler\":{\"name\":\"Ana\",\"seat\":\"window\"},\"legs\":[{\"from\":\"Paris\",\"to\":\"Rome\",\"date\":\"2026-12-01\"}],\"budget\":\"300\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "created": 1795426507,
+        "model": "claude-haiku-5-5",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "speed": "standard",
+        "inference_geo": "global",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 687,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 130,
+          "completion_tokens_details": {},
+          "total_tokens": 817
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "anthropic",
+            "model": "claude-haiku-5-5",
+            "key": "anthropic",
+            "requested_provider": "anthropic",
+            "requested_model": "claude-haiku-5-5"
+          },
+          "provider": "anthropic",
+          "original_model_requested": "claude-haiku-5-5",
+          "resolved_model_used": "claude-haiku-5-5",
+          "latency": 918,
+          "upstream_latency": 918,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Anthropic-Organization-Id": "4ee35e10-84a1-4308-9811-ef15b6ef375c",
+            "Anthropic-Ratelimit-Input-Tokens-Limit": "10000000",
+            "Anthropic-Ratelimit-Input-Tokens-Remaining": "10000000",
+            "Anthropic-Ratelimit-Input-Tokens-Reset": "2026-11-23T09:35:07Z",
+            "Anthropic-Ratelimit-Output-Tokens-Limit": "2000000",
+            "Anthropic-Ratelimit-Output-Tokens-Remaining": "2000000",
+            "Anthropic-Ratelimit-Output-Tokens-Reset": "2026-11-23T09:35:07Z",
+            "Anthropic-Ratelimit-Requests-Limit": "13000",
+            "Anthropic-Ratelimit-Requests-Remaining": "12999",
+            "Anthropic-Ratelimit-Requests-Reset": "2026-11-23T09:35:07Z",
+            "Anthropic-Ratelimit-Tokens-Limit": "12000000",
+            "Anthropic-Ratelimit-Tokens-Remaining": "12000000",
+            "Anthropic-Ratelimit-Tokens-Reset": "2026-11-23T09:35:07Z",
+            "Anthropic-Workspace-Id": "wrkspc_01HLzmnfSoJrU7o1NzASgvRe",
+            "Cf-Cache-Status": "DYNAMIC",
+            "Cf-Ray": "a5ef2e943d2a2ed1-SJC",
+            "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+            "Request-Id": "req_011ChKdcK7TwL2vU9nN17X6m",
+            "Server-Timing": "x-originResponse;dur=850",
+            "Traceresponse": "00-3256cd845214571b59e2b45cd1329c79-0d5ff258a1ec1284-01",
+            "Vary": "Accept-Encoding",
+            "X-Robots-Tag": "none"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].logprobs",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.tool_calls[].index",
+      "extra field: service_tier",
+      "extra field: speed",
+      "extra field: inference_geo",
+      "extra field: system_fingerprint",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.completion_tokens_details",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.latency",
+      "extra field: extra_fields.upstream_latency",
+      "extra field: extra_fields.chunk_index",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Organization-Id",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Limit",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Remaining",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Reset",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Limit",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Remaining",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Reset",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Limit",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Remaining",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Reset",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Limit",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Remaining",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Reset",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Workspace-Id",
+      "extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "extra field: extra_fields.provider_response_headers.Content-Security-Policy",
+      "extra field: extra_fields.provider_response_headers.Request-Id",
+      "extra field: extra_fields.provider_response_headers.Server-Timing",
+      "extra field: extra_fields.provider_response_headers.Traceresponse",
+      "extra field: extra_fields.provider_response_headers.Vary",
+      "extra field: extra_fields.provider_response_headers.X-Robots-Tag"
+    ]
+  }
+}

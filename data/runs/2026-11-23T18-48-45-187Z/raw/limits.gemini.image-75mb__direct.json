@@ -1,0 +1,62 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-goog-api-key": "[53 chars]"
+        },
+        "body": "[104880637 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 900000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=UTF-8"
+        },
+        "durationMs": 14258,
+        "body": {
+          "candidates": [
+            {
+              "content": {
+                "parts": [
+                  {
+                    "text": "OK.",
+                    "thoughtSignature": "Eo4BCosBAWkUfRNt0KFXHtnLRYa5m9kyI/ueHylhnWryHcUdlmZoo1eEzUA1HJS6M22gX4OqQcbdFXPmVb4zwR4p8vSroU/UBt34RS/I6bRctQZQh28nHYprl/k9QOlyQh8WXveM5geWd4ETVAdTEpNPhjxOa8eQSXxPFTw06fCMRMKuZqbSWXVZaBsgbroQoA=="
+                  }
+                ],
+                "role": "model"
+              },
+              "finishReason": "STOP",
+              "index": 0
+            }
+          ],
+          "usageMetadata": {
+            "promptTokenCount": 1096,
+            "candidatesTokenCount": 2,
+            "totalTokenCount": 1098,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 7
+              },
+              {
+                "modality": "IMAGE",
+                "tokenCount": 1089
+              }
+            ],
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite",
+          "responseId": "dosEa6uSC_K7odAPjbukqQs"
+        }
+      }
+    ]
+  }
+]

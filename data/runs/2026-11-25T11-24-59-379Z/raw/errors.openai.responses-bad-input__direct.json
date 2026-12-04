@@ -1,0 +1,76 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "input": 123
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_a5f5e6e973c547abaf1689ac1149d699"
+        },
+        "durationMs": 120,
+        "body": {
+          "error": {
+            "message": "Invalid type for 'input': expected one of a string or array of input items, but got an integer instead.",
+            "type": "invalid_request_error",
+            "param": "input",
+            "code": "invalid_type"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.openai.com/v1/responses",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[171 chars]"
+        },
+        "body": {
+          "model": "gpt-5.4-mini",
+          "input": 123
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_6801e035c4144ed399234f6bf4319057"
+        },
+        "durationMs": 155,
+        "body": {
+          "error": {
+            "message": "Invalid type for 'input': expected one of a string or array of input items, but got an integer instead.",
+            "type": "invalid_request_error",
+            "param": "input",
+            "code": "invalid_type"
+          }
+        }
+      }
+    ]
+  }
+]

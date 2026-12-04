@@ -1,0 +1,67 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "rawBody": "{\"model\":\"openai/gpt-5.4-mini\",\"max_completion_tokens\":64,\"messages\":[{\"role\":\"user\",\"content\":\"Echo this: before\\ud83dafter\"}]}",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 313,
+      "body": {
+        "error": {
+          "message": "Provider returned error",
+          "code": 400,
+          "metadata": {
+            "raw": "{\n  \"error\": {\n    \"message\": \"Invalid body: failed to parse JSON value. Please check the value to ensure it is valid JSON. (Common errors include trailing commas, missing closing brackets, missing quotation marks, etc.)\",\n    \"type\": \"invalid_request_error\",\n    \"param\": null,\n    \"code\": \"invalid_json\"\n  }\n}",
+            "provider_name": "Azure",
+            "is_byok": false,
+            "provider_error_code": "invalid_json",
+            "previous_errors": [
+              {
+                "code": 400,
+                "message": "Provider returned error",
+                "provider_name": "OpenAI",
+                "raw": "{\n  \"error\": {\n    \"message\": \"Invalid body: failed to parse JSON value. Please check the value to ensure it is valid JSON. (Common errors include trailing commas, missing closing brackets, missing quotation marks, etc.)\",\n    \"type\": \"invalid_request_error\",\n    \"param\": null,\n    \"code\": \"invalid_json\"\n  }\n}"
+              }
+            ]
+          }
+        },
+        "user_id": "user_37aipENdDpz78W1UsueZltgUQXx"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: error.type",
+      "type of error.code: string became number"
+    ],
+    "info": [
+      "extra field: error.metadata.raw",
+      "extra field: error.metadata.provider_name",
+      "extra field: error.metadata.is_byok",
+      "extra field: error.metadata.provider_error_code",
+      "extra field: error.metadata.previous_errors[].code",
+      "extra field: error.metadata.previous_errors[].message",
+      "extra field: error.metadata.previous_errors[].provider_name",
+      "extra field: error.metadata.previous_errors[].raw",
+      "extra field: user_id"
+    ],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

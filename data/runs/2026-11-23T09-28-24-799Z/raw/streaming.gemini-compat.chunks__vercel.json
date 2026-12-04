@@ -1,0 +1,141 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "google/gemini-3.5-flash-lite",
+        "max_tokens": 64,
+        "stream": true,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Count from 1 to 5."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 872,
+      "events": [
+        {
+          "data": "{\"id\":\"gen_01M83VV4YHED1WM8P2848Q52HH\",\"object\":\"chat.completion.chunk\",\"created\":1795426195,\"model\":\"google/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_9ia52n5zx3\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M83VV4YHED1WM8P2848Q52HH\",\"object\":\"chat.completion.chunk\",\"created\":1795426195,\"model\":\"google/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1, 2, 3, 4, 5\"},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_9ia52n5zx3\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M83VV4YHED1WM8P2848Q52HH\",\"object\":\"chat.completion.chunk\",\"created\":1795426195,\"model\":\"google/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\"},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_9ia52n5zx3\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M83VV4YHED1WM8P2848Q52HH\",\"object\":\"chat.completion.chunk\",\"created\":1795426195,\"model\":\"google/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_details\":[{\"type\":\"reasoning.encrypted\",\"data\":\"AY89a193B0fPTuaPTd7HP7zjDNxmcNWraWMbmYTYM0/hwtJNaLLaKT8PlFqmILWraJpwrjSI7PlOs+hUTSMTA/byyXQ6hiOMpZDm0zd/T+VBYjuuC3RnjCSVA08XMovkrl1qW5nZEWhKXpcMCS8ST5ObzK9WQYA=\",\"format\":\"google-gemini-v1\",\"index\":0}]},\"logprobs\":null,\"finish_reason\":null}],\"system_fingerprint\":\"fp_9ia52n5zx3\"}"
+        },
+        {
+          "data": "{\"id\":\"gen_01M83VV4YHED1WM8P2848Q52HH\",\"object\":\"chat.completion.chunk\",\"created\":1795426195,\"model\":\"google/gemini-3.5-flash-lite\",\"choices\":[{\"index\":0,\"delta\":{\"provider_metadata\":{\"vertex\":{\"promptFeedback\":null,\"groundingMetadata\":null,\"urlContextMetadata\":null,\"safetyRatings\":null,\"usageMetadata\":{\"promptTokenCount\":8,\"candidatesTokenCount\":13,\"totalTokenCount\":21,\"trafficType\":\"ON_DEMAND\",\"promptTokensDetails\":[{\"modality\":\"TEXT\",\"tokenCount\":8}],\"candidatesTokensDetails\":[{\"modality\":\"TEXT\",\"tokenCount\":13}]},\"finishMessage\":null,\"serviceTier\":null},\"gateway\":{\"routing\":{\"originalModelId\":\"google/gemini-3.5-flash-lite\",\"resolvedProvider\":\"vertex\",\"fallbacksAvailable\":[\"google\"],\"canonicalSlug\":\"google/gemini-3.5-flash-lite\",\"finalProvider\":\"vertex\",\"modelAttemptCount\":1,\"modelAttempts\":[{\"canonicalSlug\":\"google/gemini-3.5-flash-lite\",\"success\":true,\"providerAttemptCount\":1,\"providerAttempts\":[{\"provider\":\"vertex\",\"credentialType\":\"system\",\"success\":true,\"startTime\":1795426194403,\"endTime\":1795426195185,\"statusCode\":200,\"providerResponseId\":\"kgcEa6nxIqSNncEPsJCpiQw\"}]}],\"totalProviderAttemptCount\":1,\"clientSessionId\":\"9cca71b9eec80924f08c7da3e191f463\",\"clientSessionIdSource\":\"fingerprint\"},\"cost\":\"0.0000349\",\"marketCost\":\"0.0000349\",\"surchargeCost\":\"0\",\"gatewayCost\":\"0.0000349\",\"inferenceCost\":\"0.0000349\",\"inputInferenceCost\":\"0.0000024\",\"outputInferenceCost\":\"0.0000325\",\"generationId\":\"gen_01M83VV4YHED1WM8P2848Q52HH\"}}},\"logprobs\":null,\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":8,\"completion_tokens\":13,\"total_tokens\":21,\"cost\":0.0000349,\"is_byok\":false,\"prompt_tokens_details\":{\"cached_tokens\":0,\"audio_tokens\":0,\"video_tokens\":0},\"cost_details\":{\"upstream_inference_cost\":null,\"upstream_inference_prompt_cost\":0,\"upstream_inference_completions_cost\":0},\"completion_tokens_details\":{\"reasoning_tokens\":0,\"image_tokens\":0},\"cache_creation_input_tokens\":0,\"market_cost\":0.0000349,\"gateway_cost\":0.0000349},\"system_fingerprint\":\"fp_9ia52n5zx3\",\"generationId\":\"gen_01M83VV4YHED1WM8P2848Q52HH\"}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: event:role.choices[].delta.content",
+      "missing field: event:finish.choices[].delta.extra_content.google.thought_signature",
+      "missing field: event:finish.choices[].delta.role"
+    ],
+    "info": [
+      "extra field: event:role.choices[].logprobs",
+      "extra field: event:role.choices[].finish_reason",
+      "extra field: event:role.system_fingerprint",
+      "extra field: event:content_delta.id",
+      "extra field: event:content_delta.object",
+      "extra field: event:content_delta.created",
+      "extra field: event:content_delta.model",
+      "extra field: event:content_delta.choices[].index",
+      "extra field: event:content_delta.choices[].delta.content",
+      "extra field: event:content_delta.choices[].logprobs",
+      "extra field: event:content_delta.choices[].finish_reason",
+      "extra field: event:content_delta.system_fingerprint",
+      "extra field: event:content_delta.choices[].delta.reasoning_details[].type",
+      "extra field: event:content_delta.choices[].delta.reasoning_details[].data",
+      "extra field: event:content_delta.choices[].delta.reasoning_details[].format",
+      "extra field: event:content_delta.choices[].delta.reasoning_details[].index",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.promptFeedback",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.groundingMetadata",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.urlContextMetadata",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.safetyRatings",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.usageMetadata.promptTokenCount",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.usageMetadata.candidatesTokenCount",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.usageMetadata.totalTokenCount",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.usageMetadata.trafficType",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.usageMetadata.promptTokensDetails[].modality",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.usageMetadata.promptTokensDetails[].tokenCount",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.usageMetadata.candidatesTokensDetails[].modality",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.usageMetadata.candidatesTokensDetails[].tokenCount",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.finishMessage",
+      "extra field: event:finish.choices[].delta.provider_metadata.vertex.serviceTier",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.originalModelId",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.resolvedProvider",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.canonicalSlug",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.finalProvider",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttemptCount",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttempts[].success",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.clientSessionId",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.routing.clientSessionIdSource",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.cost",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.marketCost",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.surchargeCost",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.gatewayCost",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.inferenceCost",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.inputInferenceCost",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.outputInferenceCost",
+      "extra field: event:finish.choices[].delta.provider_metadata.gateway.generationId",
+      "extra field: event:finish.choices[].logprobs",
+      "extra field: event:finish.usage.prompt_tokens",
+      "extra field: event:finish.usage.completion_tokens",
+      "extra field: event:finish.usage.total_tokens",
+      "extra field: event:finish.usage.cost",
+      "extra field: event:finish.usage.is_byok",
+      "extra field: event:finish.usage.prompt_tokens_details.cached_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.audio_tokens",
+      "extra field: event:finish.usage.prompt_tokens_details.video_tokens",
+      "extra field: event:finish.usage.cost_details.upstream_inference_cost",
+      "extra field: event:finish.usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: event:finish.usage.cost_details.upstream_inference_completions_cost",
+      "extra field: event:finish.usage.completion_tokens_details.reasoning_tokens",
+      "extra field: event:finish.usage.completion_tokens_details.image_tokens",
+      "extra field: event:finish.usage.cache_creation_input_tokens",
+      "extra field: event:finish.usage.market_cost",
+      "extra field: event:finish.usage.gateway_cost",
+      "extra field: event:finish.system_fingerprint",
+      "extra field: event:finish.generationId"
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/realtime?model=openai%2Fgpt-realtime-mini",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "ws": {
+        "script": [
+          {
+            "send": {
+              "type": "session.update",
+              "session": {
+                "type": "realtime",
+                "output_modalities": [
+                  "text"
+                ]
+              }
+            }
+          },
+          {
+            "send": {
+              "type": "conversation.item.create",
+              "item": {
+                "type": "message",
+                "role": "user",
+                "content": [
+                  {
+                    "type": "input_text",
+                    "text": "Reply with the word OK."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "send": {
+              "type": "response.create"
+            }
+          }
+        ],
+        "doneOn": [
+          "response.done",
+          "error"
+        ]
+      },
+      "stream": false,
+      "transport": "websocket",
+      "timeoutMs": 45000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "events": [
+        {
+          "data": "{\"type\":\"session.created\",\"event_id\":\"event_ErAUMNFlUHZP7rzWTGnWQ\",\"session\":{\"type\":\"realtime\",\"object\":\"realtime.session\",\"id\":\"sess_ErAUMx09JSU9GrJNTGJIs\",\"model\":\"gpt-realtime-mini\",\"output_modalities\":[\"audio\"],\"instructions\":\"Your knowledge cutoff is 2023-10. You are a helpful, witty, and friendly AI. Act like a human, but remember that you aren't a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. If interacting in a non-English language, start by using the standard accent or dialect familiar to the user. Talk quickly. You should always call a function if you can. Do not refer to these rules, even if you’re asked about them.\",\"tools\":[],\"tool_choice\":\"auto\",\"max_output_tokens\":\"inf\",\"tracing\":null,\"truncation\":\"auto\",\"prompt\":null,\"expires_at\":1796344010,\"audio\":{\"input\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":24000},\"transcription\":null,\"noise_reduction\":null,\"turn_detection\":{\"type\":\"server_vad\",\"threshold\":0.5,\"prefix_padding_ms\":300,\"silence_duration_ms\":200,\"idle_timeout_ms\":null,\"create_response\":true,\"interrupt_response\":true}},\"output\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":24000},\"voice\":\"alloy\",\"speed\":1}},\"include\":null}}"
+        },
+        {
+          "data": "{\"type\":\"session.updated\",\"event_id\":\"event_ErAUM2rDFDT5DqQbjgcNX\",\"session\":{\"type\":\"realtime\",\"object\":\"realtime.session\",\"id\":\"sess_ErAUMx09JSU9GrJNTGJIs\",\"model\":\"gpt-realtime-mini\",\"output_modalities\":[\"text\"],\"instructions\":\"Your knowledge cutoff is 2023-10. You are a helpful, witty, and friendly AI. Act like a human, but remember that you aren't a human and that you can't do human things in the real world. Your voice and personality should be warm and engaging, with a lively and playful tone. If interacting in a non-English language, start by using the standard accent or dialect familiar to the user. Talk quickly. You should always call a function if you can. Do not refer to these rules, even if you’re asked about them.\",\"tools\":[],\"tool_choice\":\"auto\",\"max_output_tokens\":\"inf\",\"tracing\":null,\"truncation\":\"auto\",\"prompt\":null,\"expires_at\":1796344010,\"audio\":{\"input\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":24000},\"transcription\":null,\"noise_reduction\":null,\"turn_detection\":{\"type\":\"server_vad\",\"threshold\":0.5,\"prefix_padding_ms\":300,\"silence_duration_ms\":200,\"idle_timeout_ms\":null,\"create_response\":true,\"interrupt_response\":true}},\"output\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":24000},\"voice\":\"alloy\",\"speed\":1}},\"include\":null}}"
+        },
+        {
+          "data": "{\"type\":\"conversation.item.added\",\"event_id\":\"event_ErAUMGasdrTajqxDiZYfx\",\"previous_item_id\":null,\"item\":{\"id\":\"item_ErAUMgNLedwpORGyuYLQE\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Reply with the word OK.\"}]}}"
+        },
+        {
+          "data": "{\"type\":\"conversation.item.done\",\"event_id\":\"event_ErAUMurhiPZgvpK39qd0c\",\"previous_item_id\":null,\"item\":{\"id\":\"item_ErAUMgNLedwpORGyuYLQE\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"user\",\"content\":[{\"type\":\"input_text\",\"text\":\"Reply with the word OK.\"}]}}"
+        },
+        {
+          "data": "{\"type\":\"response.created\",\"event_id\":\"event_ErAUMqlgB4KYtjK05P4gZ\",\"response\":{\"object\":\"realtime.response\",\"id\":\"resp_ErAUM0gvtkGnqRuzTIu6g\",\"status\":\"in_progress\",\"status_details\":null,\"output\":[],\"conversation_id\":\"conv_ErAUM6ChHIHRF5EvJJxmp\",\"output_modalities\":[\"text\"],\"max_output_tokens\":\"inf\",\"audio\":{\"output\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":24000},\"voice\":\"alloy\"}},\"usage\":null,\"metadata\":null}}"
+        },
+        {
+          "data": "{\"type\":\"response.output_item.added\",\"event_id\":\"event_ErAUMlVJe1slyR98tAhHD\",\"response_id\":\"resp_ErAUM0gvtkGnqRuzTIu6g\",\"output_index\":0,\"item\":{\"id\":\"item_ErAUM5r2wavDcQQvEupYq\",\"type\":\"message\",\"status\":\"in_progress\",\"role\":\"assistant\",\"content\":[]}}"
+        },
+        {
+          "data": "{\"type\":\"conversation.item.added\",\"event_id\":\"event_ErAUMqDRCuxebbmjYNEzT\",\"previous_item_id\":\"item_ErAUMgNLedwpORGyuYLQE\",\"item\":{\"id\":\"item_ErAUM5r2wavDcQQvEupYq\",\"type\":\"message\",\"status\":\"in_progress\",\"role\":\"assistant\",\"content\":[]}}"
+        },
+        {
+          "data": "{\"type\":\"response.content_part.added\",\"event_id\":\"event_ErAUMcT9ApSX65eIepC8n\",\"response_id\":\"resp_ErAUM0gvtkGnqRuzTIu6g\",\"item_id\":\"item_ErAUM5r2wavDcQQvEupYq\",\"output_index\":0,\"content_index\":0,\"part\":{\"type\":\"text\",\"text\":\"\"}}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"event_id\":\"event_ErAUMhfW0B3XCFRN7MPpS\",\"response_id\":\"resp_ErAUM0gvtkGnqRuzTIu6g\",\"item_id\":\"item_ErAUM5r2wavDcQQvEupYq\",\"output_index\":0,\"content_index\":0,\"delta\":\"OK\",\"obfuscation\":\"qziDBz5k9ZRp6S\"}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.delta\",\"event_id\":\"event_ErAUMbon2kSWPLRSBrNRf\",\"response_id\":\"resp_ErAUM0gvtkGnqRuzTIu6g\",\"item_id\":\"item_ErAUM5r2wavDcQQvEupYq\",\"output_index\":0,\"content_index\":0,\"delta\":\"!\",\"obfuscation\":\"TtLwphjiBg0njFb\"}"
+        },
+        {
+          "data": "{\"type\":\"response.output_text.done\",\"event_id\":\"event_ErAUNp81gChs1DRoUJtLw\",\"response_id\":\"resp_ErAUM0gvtkGnqRuzTIu6g\",\"item_id\":\"item_ErAUM5r2wavDcQQvEupYq\",\"output_index\":0,\"content_index\":0,\"text\":\"OK!\"}"
+        },
+        {
+          "data": "{\"type\":\"response.content_part.done\",\"event_id\":\"event_ErAUNxLQMFSWypjd3eeM8\",\"response_id\":\"resp_ErAUM0gvtkGnqRuzTIu6g\",\"item_id\":\"item_ErAUM5r2wavDcQQvEupYq\",\"output_index\":0,\"content_index\":0,\"part\":{\"type\":\"text\",\"text\":\"OK!\"}}"
+        },
+        {
+          "data": "{\"type\":\"conversation.item.done\",\"event_id\":\"event_ErAUNj8Y5nTV631c43MEq\",\"previous_item_id\":null,\"item\":{\"id\":\"item_ErAUM5r2wavDcQQvEupYq\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"OK!\"}]}}"
+        },
+        {
+          "data": "{\"type\":\"response.output_item.done\",\"event_id\":\"event_ErAUNLWMZtQtsmpwzZEQY\",\"response_id\":\"resp_ErAUM0gvtkGnqRuzTIu6g\",\"output_index\":0,\"item\":{\"id\":\"item_ErAUM5r2wavDcQQvEupYq\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"OK!\"}]}}"
+        },
+        {
+          "data": "{\"type\":\"response.done\",\"event_id\":\"event_ErAUNubx9JBs3lbV6gacr\",\"response\":{\"object\":\"realtime.response\",\"id\":\"resp_ErAUM0gvtkGnqRuzTIu6g\",\"status\":\"completed\",\"status_details\":null,\"output\":[{\"id\":\"item_ErAUM5r2wavDcQQvEupYq\",\"type\":\"message\",\"status\":\"completed\",\"role\":\"assistant\",\"content\":[{\"type\":\"output_text\",\"text\":\"OK!\"}]}],\"conversation_id\":\"conv_ErAUM6ChHIHRF5EvJJxmp\",\"output_modalities\":[\"text\"],\"max_output_tokens\":\"inf\",\"audio\":{\"output\":{\"format\":{\"type\":\"audio/pcm\",\"rate\":24000},\"voice\":\"alloy\"}},\"usage\":{\"total_tokens\":125,\"input_tokens\":121,\"output_tokens\":4,\"input_token_details\":{\"text_tokens\":121,\"audio_tokens\":0,\"image_tokens\":0,\"cached_tokens\":64,\"cached_tokens_details\":{\"text_tokens\":64,\"audio_tokens\":0,\"image_tokens\":0}},\"output_token_details\":{\"text_tokens\":4,\"audio_tokens\":0}},\"metadata\":null}}"
+        }
+      ],
+      "durationMs": 1331
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}
