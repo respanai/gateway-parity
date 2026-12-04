@@ -1,0 +1,188 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 256,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011ChfmdHqs2jSHjtAaF3zZr",
+          "x-ratelimit-remaining-requests": "44999",
+          "x-ratelimit-remaining-tokens": "12000000",
+          "x-ratelimit-requests": "45000",
+          "x-ratelimit-reset-requests": "0s",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-ratelimit-tokens": "12000000"
+        },
+        "durationMs": 442,
+        "body": {
+          "id": "msg_011ChfmdHwpGVaunV33zzNeU",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "toolu_01Cy9er2rKy5zSfL16BatRZh",
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\": \"Paris\"}"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796345528,
+          "model": "claude-haiku-5-5",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 494,
+            "total_tokens": 534
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 256,
+          "tool_choice": "required",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "get_weather",
+                "description": "Get the weather for a city",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "city"
+                  ]
+                }
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Get the weather in Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011ChfmdKhj5zuvaFMmNradh",
+          "x-ratelimit-remaining-requests": "44999",
+          "x-ratelimit-remaining-tokens": "12000000",
+          "x-ratelimit-requests": "45000",
+          "x-ratelimit-reset-requests": "0s",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-ratelimit-tokens": "12000000"
+        },
+        "durationMs": 487,
+        "body": {
+          "id": "msg_011ChfmdKoBGUowvMMnjBT6E",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "id": "toolu_01XEBCw3h7iVBqFF3CTELWiE",
+                    "type": "function",
+                    "function": {
+                      "name": "get_weather",
+                      "arguments": "{\"city\": \"Paris\"}"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "created": 1796345528,
+          "model": "claude-haiku-5-5",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 494,
+            "total_tokens": 534
+          }
+        }
+      }
+    ]
+  }
+]

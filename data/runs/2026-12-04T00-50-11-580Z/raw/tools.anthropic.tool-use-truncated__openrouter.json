@@ -1,0 +1,120 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 12,
+        "tool_choice": {
+          "type": "any"
+        },
+        "tools": [
+          {
+            "name": "final_result",
+            "description": "Return the essay",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "essay": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "essay"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a long essay about rivers."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796345790-KjFtvEn1IypxGatv2oUU"
+      },
+      "durationMs": 714,
+      "body": {
+        "id": "msg_011ChfmxhonuyU3gjjzaEYsE",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_018Et5WCtJwct73vJU9pbCvz",
+            "caller": {
+              "type": "direct"
+            },
+            "name": "final_result",
+            "input": {}
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "max_tokens",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 493,
+          "output_tokens": 12,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.0000553,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0000553,
+            "upstream_inference_prompt_cost": 0.0000493,
+            "upstream_inference_completions_cost": 0.000006
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: usage.server_tool_use",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: context_management",
+      "extra field: provider"
+    ],
+    "minor": [
+      "missing empty field: diagnostics"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[27949877 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "b40ba62c-600d-4b6a-b6aa-236a0b150921",
+        "request-id": "req_011ChfnBn1QoWYtUn5kdQEZa"
+      },
+      "durationMs": 2948,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 27949664 bytes > 10485760 bytes"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing metadata: request_id"
+    ]
+  }
+}

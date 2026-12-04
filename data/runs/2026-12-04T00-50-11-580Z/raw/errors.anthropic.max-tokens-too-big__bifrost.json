@@ -1,0 +1,106 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 100000000,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "8144e64f-cabc-4759-97e6-882c17b7c140",
+        "request-id": "req_011ChfmqB8sBSaH816sNsCaL",
+        "anthropic-ratelimit-input-tokens-limit": "10000000",
+        "anthropic-ratelimit-input-tokens-remaining": "9978000",
+        "anthropic-ratelimit-input-tokens-reset": "2026-12-04T00:54:49Z",
+        "anthropic-ratelimit-output-tokens-limit": "2000000",
+        "anthropic-ratelimit-output-tokens-remaining": "2000000",
+        "anthropic-ratelimit-output-tokens-reset": "2026-12-04T00:54:49Z",
+        "anthropic-ratelimit-requests-limit": "45000",
+        "anthropic-ratelimit-requests-remaining": "44999",
+        "anthropic-ratelimit-requests-reset": "2026-12-04T00:54:49Z",
+        "anthropic-ratelimit-tokens-limit": "12000000",
+        "anthropic-ratelimit-tokens-remaining": "11978000",
+        "anthropic-ratelimit-tokens-reset": "2026-12-04T00:54:49Z"
+      },
+      "durationMs": 411,
+      "body": {
+        "id": "msg_011ChfmqBJJN3StN3mPE2Lc3",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "OK"
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 15,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 4,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.type",
+      "missing field: error.message"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: role",
+      "extra field: content[].type",
+      "extra field: content[].text",
+      "extra field: model",
+      "extra field: stop_reason",
+      "extra field: stop_sequence",
+      "extra field: usage.input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: usage.output_tokens",
+      "extra field: usage.output_tokens_details.thinking_tokens",
+      "extra field: usage.service_tier",
+      "extra field: usage.speed"
+    ],
+    "minor": [
+      "missing metadata: request_id"
+    ]
+  }
+}

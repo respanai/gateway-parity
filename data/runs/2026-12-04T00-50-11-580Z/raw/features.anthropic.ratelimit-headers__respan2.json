@@ -1,0 +1,75 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 543,
+      "body": {
+        "id": "msg_011ChfmutZcS5Dp3jbk9STVZ",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "text",
+            "text": "OK"
+          }
+        ],
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 15,
+          "output_tokens": 4,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "response header anthropic-ratelimit-*: provider sent it, gateway did not"
+    ],
+    "info": [],
+    "minor": [
+      "missing empty field: container",
+      "missing empty field: stop_details",
+      "missing empty field: usage.cache_creation_input_tokens",
+      "missing empty field: usage.cache_read_input_tokens",
+      "missing empty field: usage.output_tokens_details.thinking_tokens",
+      "missing empty field: diagnostics"
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 64,
+        "stream": true,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Count from 1 to 5."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream",
+        "x-request-id": "a447f0b1-7dda-4059-b075-d40a8e1fa97f",
+        "request-id": "req_011ChfmcdT3YfxHgcsWZrzfj",
+        "anthropic-ratelimit-input-tokens-limit": "10000000",
+        "anthropic-ratelimit-input-tokens-remaining": "9939000",
+        "anthropic-ratelimit-input-tokens-reset": "2026-12-04T00:51:59Z",
+        "anthropic-ratelimit-output-tokens-limit": "2000000",
+        "anthropic-ratelimit-output-tokens-remaining": "2000000",
+        "anthropic-ratelimit-output-tokens-reset": "2026-12-04T00:51:58Z",
+        "anthropic-ratelimit-requests-limit": "45000",
+        "anthropic-ratelimit-requests-remaining": "44999",
+        "anthropic-ratelimit-requests-reset": "2026-12-04T00:51:58Z",
+        "anthropic-ratelimit-tokens-limit": "12000000",
+        "anthropic-ratelimit-tokens-remaining": "11939000",
+        "anthropic-ratelimit-tokens-reset": "2026-12-04T00:51:58Z"
+      },
+      "durationMs": 454,
+      "events": [
+        {
+          "event": "message_start",
+          "data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_011ChfmcdbjEWgMFUxST9jqX\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"claude-haiku-5-5\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":8}}}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+        },
+        {
+          "event": "ping",
+          "data": "{\"type\":\"ping\"}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1, 2, 3,\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\" 4, 5\",\"stop_sequence\":null}}"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":0}"
+        },
+        {
+          "event": "message_delta",
+          "data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":18,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":15,\"output_tokens_details\":{\"thinking_tokens\":0}}}"
+        },
+        {
+          "event": "message_stop",
+          "data": "{\"type\":\"message_stop\"}"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: event:content_block_delta.delta.stop_sequence"
+    ],
+    "minor": [
+      "missing empty field: event:message_start.message.container",
+      "missing empty field: event:message_start.message.stop_details",
+      "missing metadata: event:message_start.message.usage.service_tier",
+      "missing metadata: event:message_start.message.usage.inference_geo",
+      "missing metadata: event:message_start.message.usage.speed",
+      "missing empty field: event:message_start.message.diagnostics",
+      "missing empty field: event:message_delta.delta.stop_details",
+      "missing empty field: event:message_delta.delta.container"
+    ]
+  }
+}

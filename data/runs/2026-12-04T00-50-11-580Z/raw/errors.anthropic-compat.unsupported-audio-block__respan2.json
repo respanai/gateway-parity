@@ -1,0 +1,96 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Transcribe this."
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
+                  "format": "wav"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 578,
+      "body": {
+        "id": "msg_011Chfn5JxoZYQ5Vs4cvPq3M",
+        "object": "chat.completion",
+        "created": 1796345881,
+        "model": "claude-haiku-5-5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": ""
+            },
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 15,
+          "completion_tokens": 32,
+          "total_tokens": 47,
+          "completion_tokens_details": {
+            "reasoning_tokens": 31
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.code",
+      "missing field: error.message",
+      "missing field: error.type"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: object",
+      "extra field: created",
+      "extra field: model",
+      "extra field: choices[].index",
+      "extra field: choices[].message.role",
+      "extra field: choices[].message.content",
+      "extra field: choices[].finish_reason",
+      "extra field: usage.prompt_tokens",
+      "extra field: usage.completion_tokens",
+      "extra field: usage.total_tokens",
+      "extra field: usage.completion_tokens_details.reasoning_tokens"
+    ],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

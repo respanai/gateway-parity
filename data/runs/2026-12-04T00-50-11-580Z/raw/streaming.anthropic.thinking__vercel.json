@@ -1,0 +1,298 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 4096,
+        "stream": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 2963,
+      "events": [
+        {
+          "event": "message_start",
+          "data": "{\"type\":\"message_start\",\"message\":{\"id\":\"gen_01M8Z8SCJ39FWMJY5YKGCG3P5T\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"anthropic/claude-haiku-5-5\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"CAQSqgoKEAgUGAI4AUIIdGhpbmtpbmcSDNJXEtlLLqSBSSPJzBoMwOqMBQoXiVFGZVQaIjCn4GTBzsiy3AvRFtkOd0MyVIg/jo9wjG7W0FSuoNS7wYl90ZTDqZSwjd82+5wEloUqxwm7IFlZmJdjLYOZBp5sep3iGhYlwXrnUAcecbhVh3ljYsjlmucsYVftGF2W/qxPSVjRkEaFVIkoJFxq5V70lF5HbzTNDf6Pza5HVRef5EPEA1wYrSS0LccA8n7HL/e24JHOpQyzsfprxNgYI2bUTGp2OMULIofT0WE/a+AoRCnmD+sUaleeiogUnDbth0QkHYyV7a2eAVjBWlD8Nl2VPHcmA6DCmLxfoMdd/w8LXzZYDnM/F2uduqyUZL/zOenarofNOzSfoGC5m1bazHkCLJcJ3dQIVHD5jMn5nWYHQDRquSXXGJUgK9bo+cIQIHXvrxtmV5amB76IFnwUzrYUUPX0C/iLFEIL9XPfWZhXJYGGqNGOesBZCp7UJMJYR2YYLav0Gu2slS7M8TY0tyDnxe+T5TxREjM2O85UnPADSpiA+9Tzs2s3wyuYMRHUTsa2tglH0l/kaQLm3JuLReI9jAwF9Ih1RUQ4CZ9IlHSlMXxwEXlhZnVkKpGt2NzwP1kt2weZ5H92pv5JcNBTQTNCQ1VRd6PVzps+MF588o4L1kunPC8NN5RqVhjTTWPn2kgzWYC/KPNCl20LsWCA8q5QHkFOSmR5eD5R/DNORKP2b5WUYd5V/cHj0C2QcbiZ49XgX4fgnQapjGhFhBeX3oMxQXo6mRmDDvL228Q+uYzRB26aYnLsq4r0WzIck/RalQEScNRtUbBrYcPtP5T0dtfAQ9ISSeZeW0B0tJarWF6SLjBYGlIrL+nRt+RGoFlj/v5i72mdD1kCr3B4tX6ra9K2QzVfnflWT+A43hqT6EivmuIftj7GJpdl/LTxUf0uKE8FHJEEZ+jhFjzx1q7BVMIACkmP7sHEqbD+kjAUnYeo8KbtARRcf4rOtkINWzuaKHFNy0Tf1AKa5hbYRS6olYk8cHpAZ3qyTBoJKyCww1SBHsC4OrxOK12W0hsP7Be3sOG5UxMEUNLn4umV+DE4m69Hvv+Ho48DQ5mdav3jWNIdwdGxgncbCgvAs1fP7/KQVeT3wdeusNmLfKZyYJuDBBZHrQAZdo5Jo2mPvxiyOlv3JiNBHjNb+ev8svwiSxZsvphKAnLtZoNTmPDo7nL9R/s1N4XXtxrCjHkP1imNCk+1TXYJeHQV8VYyhOAQsmurXaeIiKixZSGw6rBgukaMgW+qnmXVAY6FtOQ8tSXDJmptK4zLgLvvBX/Xzbht7v8vxWh5mj38kHumPOfQpeNpUYZz65ZXPIvwalCCUEqsFf6xfihk7oBPBRTUdcGGyLXJ5xxgCjsKNsDTUZyIevxYv5o3sztBDrIyasCQ0ws8ipZ0mU6l42aPAXE/WXC2A25rOOaccseN1GMbqOO/fJAQeTNnCQdec/UXvYtNbtwt18P4gsLA8C8MUjFWdW6sCKvjYxTXWazVP1wwHyxvMMVnHmxyy54LL+QzD21JQTjA33oIjCdh6vNr7rMHg9V08Zz1tORXY5ENG4BfrkLLTgYQhcyGOdFkONESj7IxG3CCQRdjn32Vk0Y7EoyQEZipb4dERWL8eZtkHlanfmf5HkIne7BkhQgWVLYKrlYa+01qR0aKSh8JP6DsbTMrbEXP6gkeRWfzgSA9ohJrBnPoSkkxYVhDSUi8SsI2zUTzkxgB\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\"}}"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":0}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"**Yes**\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\", 1000003 is pr\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ime.\\n\\nI\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" checked it\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" by\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" h\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"and for small\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" div\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"isors.\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Since √1000003 \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"≈ 1000.0\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"015, a\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" compos\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ite number\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" would need a prime factor at\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" or\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" below 1000.\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" Checking 3, 7,\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 11, and\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 13 gives rem\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ainders of 1,\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 4, 4, and \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"4 respectively, so none\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" divides it. This do\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"esn't c\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"over all\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" primes up to 1000,\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" though\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" The result\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" that 1000003 is pr\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ime is well established\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\":\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" it is the smallest prime\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" greater than 10\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"⁶.\"}}"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":1}"
+        },
+        {
+          "event": "message_delta",
+          "data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"container\":null},\"usage\":{\"input_tokens\":34,\"output_tokens\":536,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens_details\":{\"thinking_tokens\":374},\"speed\":\"standard\"},\"provider_metadata\":{\"anthropic\":{\"usage\":{\"input_tokens\":34,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":536,\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\",\"output_tokens_details\":{\"thinking_tokens\":374}},\"cacheCreationInputTokens\":0,\"stopSequence\":null,\"iterations\":null,\"container\":null,\"contextManagement\":null},\"gateway\":{\"routing\":{\"originalModelId\":\"anthropic/claude-haiku-5-5\",\"resolvedProvider\":\"anthropic\",\"fallbacksAvailable\":[\"bedrock\",\"claudeaws\",\"vertexAnthropic\"],\"canonicalSlug\":\"anthropic/claude-haiku-5.5\",\"finalProvider\":\"anthropic\",\"modelAttemptCount\":1,\"modelAttempts\":[{\"canonicalSlug\":\"anthropic/claude-haiku-5.5\",\"success\":true,\"providerAttemptCount\":1,\"providerAttempts\":[{\"provider\":\"anthropic\",\"credentialType\":\"system\",\"success\":true,\"startTime\":1796345737831,\"endTime\":1796345740583,\"providerRequestId\":\"req_011Chfmtn5Qg3fRkFH75nQvM\",\"statusCode\":200,\"providerResponseId\":\"msg_011ChfmtnQFnkWWjsQyP2ooB\"}]}],\"totalProviderAttemptCount\":1,\"clientSessionId\":\"63a83c22f13e8c656dc3d6c8fab29fb4\",\"clientSessionIdSource\":\"fingerprint\"},\"cost\":\"0.0002714\",\"marketCost\":\"0.0002714\",\"surchargeCost\":\"0\",\"gatewayCost\":\"0.0002714\",\"inferenceCost\":\"0.0002714\",\"inputInferenceCost\":\"0.0000034\",\"outputInferenceCost\":\"0.000268\",\"generationId\":\"gen_01M8Z8SCJ39FWMJY5YKGCG3P5T\"}}}"
+        },
+        {
+          "event": "message_stop",
+          "data": "{\"type\":\"message_stop\"}"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: event:message_delta.usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: event:message_delta.usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: event:message_delta.usage.speed",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.input_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.cache_creation_input_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.cache_read_input_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.output_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.service_tier",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.inference_geo",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.speed",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.cacheCreationInputTokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.stopSequence",
+      "extra field: event:message_delta.provider_metadata.anthropic.iterations",
+      "extra field: event:message_delta.provider_metadata.anthropic.container",
+      "extra field: event:message_delta.provider_metadata.anthropic.contextManagement",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.originalModelId",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.resolvedProvider",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.canonicalSlug",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.finalProvider",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttemptCount",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].success",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.clientSessionId",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.clientSessionIdSource",
+      "extra field: event:message_delta.provider_metadata.gateway.cost",
+      "extra field: event:message_delta.provider_metadata.gateway.marketCost",
+      "extra field: event:message_delta.provider_metadata.gateway.surchargeCost",
+      "extra field: event:message_delta.provider_metadata.gateway.gatewayCost",
+      "extra field: event:message_delta.provider_metadata.gateway.inferenceCost",
+      "extra field: event:message_delta.provider_metadata.gateway.inputInferenceCost",
+      "extra field: event:message_delta.provider_metadata.gateway.outputInferenceCost",
+      "extra field: event:message_delta.provider_metadata.gateway.generationId"
+    ],
+    "minor": [
+      "missing event: ping",
+      "missing empty field: event:message_start.message.container",
+      "missing empty field: event:message_start.message.stop_details",
+      "missing empty field: event:message_start.message.usage.cache_creation_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_read_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_creation.ephemeral_5m_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_creation.ephemeral_1h_input_tokens",
+      "missing metadata: event:message_start.message.usage.service_tier",
+      "missing metadata: event:message_start.message.usage.inference_geo",
+      "missing metadata: event:message_start.message.usage.speed",
+      "missing empty field: event:message_start.message.diagnostics",
+      "missing empty field: event:content_block_start.content_block.signature",
+      "missing metadata: event:ping.type",
+      "missing empty field: event:message_delta.delta.stop_details",
+      "missing empty field: event:message_delta.usage.cache_creation_input_tokens",
+      "missing empty field: event:message_delta.usage.cache_read_input_tokens"
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[27949887 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 7982,
+      "body": {
+        "error": {
+          "message": "messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 27949664 bytes > 10485760 bytes",
+          "type": "AI_APICallError",
+          "param": {
+            "error": "messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 27949664 bytes > 10485760 bytes",
+            "statusCode": 400,
+            "name": "AI_APICallError",
+            "message": "messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 27949664 bytes > 10485760 bytes",
+            "isRetryable": false,
+            "type": "AI_APICallError"
+          }
+        },
+        "providerMetadata": {
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": false,
+                  "providerAttemptCount": 4,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 27949664 bytes > 10485760 bytes",
+                      "startTime": 1796345960052,
+                      "endTime": 1796345961370,
+                      "providerRequestId": "req_011ChfnBAyznhBsWEpQ3FtTh",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "claudeaws",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 27949664 bytes > 10485760 bytes",
+                      "startTime": 1796345961374,
+                      "endTime": 1796345962567,
+                      "providerRequestId": "req_011ChfnBJnoN6z78CFiRri85",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "bedrock",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "The JSON object in the request body is malformed. Fix the syntax errors and retry your request.",
+                      "startTime": 1796345962570,
+                      "endTime": 1796345963575,
+                      "providerRequestId": "2c32443f-e8fc-4db8-8b36-c0a248436391",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "vertexAnthropic",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "messages.0.content.0.image.source.base64: image exceeds 10 MB maximum: 27949664 bytes > 10485760 bytes",
+                      "startTime": 1796345963582,
+                      "endTime": 1796345966012,
+                      "providerRequestId": "req_vrtx_011ChfnBZJv9cvXvmnzXqZ8L",
+                      "statusCode": 400
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 4,
+              "affinity": {
+                "pinned": true,
+                "pinnedProvider": "anthropic"
+              },
+              "clientSessionId": "072eb398449d4fd52259777aee42ebce",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "generationId": "gen_01M8Z904DF3RQQ6Q7W5MMBPSRY"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing field: type"
+    ],
+    "info": [
+      "extra field: error.param.error",
+      "extra field: error.param.statusCode",
+      "extra field: error.param.name",
+      "extra field: error.param.message",
+      "extra field: error.param.isRetryable",
+      "extra field: error.param.type",
+      "extra field: providerMetadata.gateway.routing.originalModelId",
+      "extra field: providerMetadata.gateway.routing.resolvedProvider",
+      "extra field: providerMetadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: providerMetadata.gateway.routing.canonicalSlug",
+      "extra field: providerMetadata.gateway.routing.modelAttemptCount",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].success",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].error",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: providerMetadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: providerMetadata.gateway.routing.affinity.pinned",
+      "extra field: providerMetadata.gateway.routing.affinity.pinnedProvider",
+      "extra field: providerMetadata.gateway.routing.clientSessionId",
+      "extra field: providerMetadata.gateway.routing.clientSessionIdSource",
+      "extra field: providerMetadata.gateway.generationId"
+    ],
+    "minor": [
+      "missing metadata: request_id"
+    ]
+  }
+}

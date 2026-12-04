@@ -1,0 +1,42 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": "[12582998 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 300000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "27581bf7-ab7e-44fe-b910-e4f1e42d720e",
+        "request-id": "req_011ChfmpLrzSQhUL4kfp1MUJ"
+      },
+      "durationMs": 1035,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "prompt is too long: 6524531 tokens > 1000000 maximum"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "missing metadata: request_id"
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 64,
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 5."
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-request-id": "req_011ChfmdcfwTEdzdbBPBEDtm",
+          "x-ratelimit-remaining-requests": "44999",
+          "x-ratelimit-remaining-tokens": "12000000",
+          "x-ratelimit-requests": "45000",
+          "x-ratelimit-reset-requests": "0s",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-ratelimit-tokens": "12000000"
+        },
+        "durationMs": 338,
+        "events": [
+          {
+            "data": "{\"id\":\"msg_011ChfmdcmeYRgkVW8DJGQvW\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1796345532,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"   }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChfmdcmeYRgkVW8DJGQvW\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1, 2, 3,\"}}],\"created\":1796345532,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"  }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChfmdcmeYRgkVW8DJGQvW\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" 4, 5\"}}],\"created\":1796345532,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"  }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChfmdcmeYRgkVW8DJGQvW\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"created\":1796345532,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"              }"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 64,
+          "stream": true,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Count from 1 to 5."
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-request-id": "req_011Chfmde7Ftk8FmPDrEdLr9",
+          "x-ratelimit-remaining-requests": "44999",
+          "x-ratelimit-remaining-tokens": "12000000",
+          "x-ratelimit-requests": "45000",
+          "x-ratelimit-reset-requests": "0s",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-ratelimit-tokens": "12000000"
+        },
+        "durationMs": 363,
+        "events": [
+          {
+            "data": "{\"id\":\"msg_011ChfmdeByhgbG6wTESUpCk\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1796345532,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"               }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChfmdeByhgbG6wTESUpCk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"1, 2, 3,\"}}],\"created\":1796345532,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"             }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChfmdeByhgbG6wTESUpCk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" 4, 5\"}}],\"created\":1796345532,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"          }"
+          },
+          {
+            "data": "{\"id\":\"msg_011ChfmdeByhgbG6wTESUpCk\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"created\":1796345532,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"              }"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  }
+]

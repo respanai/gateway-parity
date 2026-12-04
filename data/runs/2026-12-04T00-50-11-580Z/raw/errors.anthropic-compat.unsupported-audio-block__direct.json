@@ -1,0 +1,112 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Transcribe this."
+                },
+                {
+                  "type": "input_audio",
+                  "input_audio": {
+                    "data": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
+                    "format": "wav"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011Chfn5Hch8wWYntYdvdCR1"
+        },
+        "durationMs": 109,
+        "body": {
+          "error": {
+            "code": "invalid_request_error",
+            "message": "Audio content is not supported",
+            "type": "invalid_request_error",
+            "param": null
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 32,
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Transcribe this."
+                },
+                {
+                  "type": "input_audio",
+                  "input_audio": {
+                    "data": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
+                    "format": "wav"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011Chfn5J5DaHbip2zd6qez7"
+        },
+        "durationMs": 116,
+        "body": {
+          "error": {
+            "code": "invalid_request_error",
+            "message": "Audio content is not supported",
+            "type": "invalid_request_error",
+            "param": null
+          }
+        }
+      }
+    ]
+  }
+]

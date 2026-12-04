@@ -1,0 +1,104 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "bm90IGFuIGltYWdl"
+                }
+              },
+              {
+                "type": "text",
+                "text": "Describe this."
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796345679-G7jkdd7HSrBmLfib0PMV"
+      },
+      "durationMs": 2238,
+      "body": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "Could not process image",
+          "error_type": "invalid_request"
+        },
+        "request_id": "gen-1796345679-G7jkdd7HSrBmLfib0PMV",
+        "metadata": {
+          "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Could not process image\"},\"request_id\":\"req_011ChfmpdLBunqGYYjxBhPUe\"}",
+          "provider_name": "Anthropic",
+          "is_byok": false,
+          "previous_errors": [
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Claude Platform on AWS",
+              "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Could not process image\"},\"request_id\":\"req_011ChfmpX7dJCPFVaG5Y5JPe\"}"
+            },
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Azure",
+              "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Could not process image\"},\"request_id\":\"req_011ChfmpZE8jmaRkqdZNrPBi\"}"
+            },
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Google",
+              "raw": "{\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Could not process image\"},\"request_id\":\"req_vrtx_011ChfmpaiBN8YcVXwaRfN7B\"}"
+            },
+            {
+              "code": 400,
+              "message": "Provider returned error",
+              "provider_name": "Amazon Bedrock",
+              "raw": "{\"message\":\"Could not process image\"}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: error.error_type",
+      "extra field: metadata.raw",
+      "extra field: metadata.provider_name",
+      "extra field: metadata.is_byok",
+      "extra field: metadata.previous_errors[].code",
+      "extra field: metadata.previous_errors[].message",
+      "extra field: metadata.previous_errors[].provider_name",
+      "extra field: metadata.previous_errors[].raw"
+    ],
+    "minor": []
+  }
+}

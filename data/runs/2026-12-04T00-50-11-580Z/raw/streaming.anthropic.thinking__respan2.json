@@ -1,0 +1,233 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 4096,
+        "stream": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 2547,
+      "events": [
+        {
+          "event": "message_start",
+          "data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_011ChfmtPgWdhULwY4mCLC9F\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-haiku-5-5\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":34,\"output_tokens\":6}}}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}"
+        },
+        {
+          "event": "ping",
+          "data": "{\"type\":\"ping\"}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"CAQSpgoKEAgUGAI4AUIIdGhpbmtpbmcSDLeEeCiBUqWy9ET1YBoM1vysEWsrjBou38y0IjAIMFIjipTurvoqAagRGpYgC/CNRnwsaWnTJWaBXfBhLLbsCouxxLq1eWRAJxq+eTkqwwkoOiCqj7wFHfWcicZ66aUsdt5sdGn0besI9nHPf0v7xTBVy4tvvFtrYS55v7XFlCa+hsRLzLKEiLYC0yls9bYyUgvmijxC9jaHTZ/RLLBb83gQABUh3Y25/aOKylyJSYUrix/Gxb2VGGKnyFlA/2WOEGVKxZQ01w2byhPkWphOh1Ae3VycYAN1hUrk0TmRmY192Dk146qP3IjojbuYLZyN1CpmpgfGp8SEpE98dpap5a3A3ZvKVRTQ0LSms/FWbBQJt4uGpRlJ77ydwP4ttaVRQNe9Wlmv676XNU7MgkkMyinF0TEJrUdrXdTxjGih52Yo6UDpeokV+NXVTWY3QzzJC6BCJt9vVplyh3/OtOKIMb3JuPxndfEN9+1pJ6Sqm6nVFTKqBeKziX0h4WuH+dXf+VxwLDA4t4QT6y/10vj1PxXPHrNErxZhsM/+LW2fOqTTqcYET4BAcNJmMRBwiZ8vtQxosKBswE+0qX161w9fU49ggTRKf+cDfi2R9uvnbTSi+bwoyxdtFEr7freNAfxub5C9Bol9CiBpYTDfi4VQ00mcV48j/1iGGeaggFQc61BVl9mufMJw+MIRvM9nTHUbNavwF03ue/A3WBvZ8eA2f6+HAows0VpdplpOSmuQmmk8B5iht0taQwp9ZLYtcOUJUW24am8FcCNpRCqlm4A7MXXomMKfyGVQOISalSIZV0djLzw80Mly+/8kWAJXvMweEAG2SjL1v4i8ygsjGyCggeX/4L+C9mqagDyAgpoX+4dd1lltOl3XMqlla947Q+E7y00iKhvh5KHSE7ewb87RNBD/yjjWeWSWGPnSVkWNhrVODvjJF36geBwQpnfD+EhyUZtxdEHBLbeG9e2R6ymZBCqTx5EBeTqQ7GAN4NsWXPN2dQYQfDsX99H8HpLt3DRYGsjUqGcfZz5s1+Pd7mkOGDcFtgRSiVXbjh96VXwbxBuAixDv1VHg4R5mf8nHNyKJfUSPvUZ9S3u1urNrTpl5Rk8xO0BkRXQ0mzhpuUH0DqKs6vG0YTzTRUwHJ1VOtOqMUkvpm8/NWtvjZxL9f/wgLpmafj1hO7Va+pKZmtWaanAzTaXJRXB19gmSvEi1DqCrutgIJjYuFd3x+ISVjYVND7c5cHaHU//Ky8olKGMB8s+rMapOGekhBYwqUXa8FqdyF/u25RgL4VwIKVO+Ntjq7Iq7w/V8UVBqVnHeZUdwZq3gXOdU3e6IVGcXiRNTheMnw2KLrmBhXEBeGkz8My6bK9VHFfW40ryjAr07g8JCjNIoIGdQQQUI8/8w75lKd/7ejRFBh7u04fP3tH2NtwR/RPA915lM20jWzOedlgI4v1UXQC1EVEoENpKMl3yqO2NfEtqbbLTjZN7wJYhqDUOq+g/OtVqPT1Z5+Qa8ljjiNNJDM776oo8Va/5m+Ja4Qhn/kR3dk5Xs0k4X7Y0cu3+AkcUg/ptWAK2CUoBV8uWD3kHK2m+JHBuAGrAHNzEYKwHdMS/q395dtVftPjjYKTNl8EnF+bBXEhPDdvbua3kaGEeRJa7Z7nVmQo4h7ThwpHDlY47hl0+VSnViqv+6PI+/9gNg0Lwtnj6RE6NMu2XEz/sF/LbkyP8Gfvh9gzfmOkpmxofJGAE=\"}}"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":0}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"**\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"Yes.** 1000\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"003 is prime. It is\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" the smallest prime gre\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ater than 10\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"^6, since 999983 \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"is the largest prime below \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"10^6.\\n\\nI checked\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" small\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" divisors as\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" well: it is not divisible\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" by 2, 3 \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"(digit sum is 4\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"), 5, 7 \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"(rem\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ainder 4), 11 \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"(al\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ternating dig\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"it sum is 4), or\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 13 (remainder \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"4). Its square root is about\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" 1000.0\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"015, so a\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" full check would need prim\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"es up to \"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1000, and\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" the\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" known result conf\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"irms none\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" div\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ide it.\"}}"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":1}"
+        },
+        {
+          "event": "message_delta",
+          "data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"input_tokens\":34,\"output_tokens\":460,\"output_tokens_details\":{\"thinking_tokens\":299},\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"}}"
+        },
+        {
+          "event": "message_stop",
+          "data": "{\"type\":\"message_stop\"}"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: event:message_delta.usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: event:message_delta.usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: event:message_delta.usage.service_tier",
+      "extra field: event:message_delta.usage.inference_geo",
+      "extra field: event:message_delta.usage.speed"
+    ],
+    "minor": [
+      "missing empty field: event:message_start.message.container",
+      "missing empty field: event:message_start.message.stop_details",
+      "missing empty field: event:message_start.message.usage.cache_creation_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_read_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_creation.ephemeral_5m_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_creation.ephemeral_1h_input_tokens",
+      "missing metadata: event:message_start.message.usage.service_tier",
+      "missing metadata: event:message_start.message.usage.inference_geo",
+      "missing metadata: event:message_start.message.usage.speed",
+      "missing empty field: event:message_start.message.diagnostics",
+      "missing empty field: event:content_block_start.content_block.signature",
+      "missing empty field: event:content_block_delta.delta.thinking",
+      "missing empty field: event:message_delta.delta.stop_details",
+      "missing empty field: event:message_delta.delta.container",
+      "missing empty field: event:message_delta.usage.cache_creation_input_tokens",
+      "missing empty field: event:message_delta.usage.cache_read_input_tokens"
+    ]
+  }
+}

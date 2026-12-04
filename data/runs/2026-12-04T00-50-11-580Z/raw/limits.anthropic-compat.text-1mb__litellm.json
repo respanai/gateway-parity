@@ -1,0 +1,96 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": "[1048690 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_011ChfmZZM9SXRshc8F8iSYh",
+        "x-ratelimit-limit-requests": "45000",
+        "x-ratelimit-limit-tokens": "12000000",
+        "x-ratelimit-remaining-requests": "44999",
+        "x-ratelimit-remaining-tokens": "11505000"
+      },
+      "durationMs": 860,
+      "body": {
+        "id": "chatcmpl-795600b1-b22e-49fd-ad09-f95f2e0d8a11",
+        "created": 1796345477,
+        "model": "anthropic/claude-haiku-5-5",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "OK",
+              "role": "assistant",
+              "provider_specific_fields": {
+                "citations": null,
+                "thinking_blocks": null
+              }
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 611685,
+          "total_tokens": 611689,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "text_tokens": 4
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 611685,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "speed": "standard",
+          "service_tier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.provider_specific_fields.citations",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_5m_input_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_1h_input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.inference_geo",
+      "extra field: usage.speed",
+      "extra field: usage.service_tier"
+    ],
+    "minor": []
+  }
+}

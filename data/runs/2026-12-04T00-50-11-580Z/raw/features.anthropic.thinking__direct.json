@@ -1,0 +1,186 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 2048,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "effort": "high"
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChfmaBzo4hMd87n7EtFY2",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "9980000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-12-04T00:51:26Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "1999000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-12-04T00:51:29Z",
+          "anthropic-ratelimit-requests-limit": "45000",
+          "anthropic-ratelimit-requests-remaining": "44999",
+          "anthropic-ratelimit-requests-reset": "2026-12-04T00:51:25Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11979000",
+          "anthropic-ratelimit-tokens-reset": "2026-12-04T00:51:26Z"
+        },
+        "durationMs": 4268,
+        "body": {
+          "model": "claude-haiku-5-5",
+          "id": "msg_011ChfmaCBTbsPGd7igYLLBT",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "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"
+            },
+            {
+              "type": "text",
+              "text": "**Yes.** 1000003 is prime. It is the smallest prime greater than 10^6.\n\nI checked it by hand against the small primes. It is odd, its digit sum (4) rules out 3, and it doesn't end in 0 or 5, so it isn't divisible by 2 or 5. Modular checks also rule out 7, 11, 13, 17, 19, 23, 29, and 31. Since √1000003 is a little over 1000, a complete trial-division check would require testing all primes up to 1000. I didn't do that by hand, so the conclusion relies on the known result that 1000003 is the first prime after 10^6."
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 34,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 919,
+            "output_tokens_details": {
+              "thinking_tokens": 713
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 2048,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "effort": "high"
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChfmaWHNh9AmHHbcHcygF",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "9951000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-12-04T00:51:30Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "1999000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-12-04T00:51:33Z",
+          "anthropic-ratelimit-requests-limit": "45000",
+          "anthropic-ratelimit-requests-remaining": "44999",
+          "anthropic-ratelimit-requests-reset": "2026-12-04T00:51:30Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11950000",
+          "anthropic-ratelimit-tokens-reset": "2026-12-04T00:51:30Z"
+        },
+        "durationMs": 4054,
+        "body": {
+          "model": "claude-haiku-5-5",
+          "id": "msg_011ChfmaWSozFRNU9VjAC4zJ",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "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"
+            },
+            {
+              "type": "text",
+              "text": "**Yes.** 1000003 is prime.\n\nI checked small divisors directly. It isn't divisible by 2, 3, 5, 7, 11, or 13. Since 10⁶ ≡ 1 (mod 3, 7, 11, 13), 1000003 ≡ 4 (mod 7, 11, 13), so none of those divide it. Since √1000003 ≈ 1000, a full check would require testing primes up to 1000. I didn't run that full check by hand, but 1000003 is the well-known smallest prime above 10⁶, and it appears in standard tables of primes just above powers of 10."
+            }
+          ],
+          "container": null,
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 34,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 824,
+            "output_tokens_details": {
+              "thinking_tokens": 622
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    ]
+  }
+]

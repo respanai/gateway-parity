@@ -1,0 +1,218 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "any"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://gateway.respan.ai/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[41 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 512,
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_01Bgt5BmeWL9aQyHe4kb6nGM",
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                },
+                "caller": {
+                  "type": "direct"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_01Bgt5BmeWL9aQyHe4kb6nGM",
+                "is_error": true,
+                "content": "Weather service unavailable"
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 573,
+      "body": {
+        "id": "msg_011ChfmfQSY91R4hANVjChNp",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01Bgt5BmeWL9aQyHe4kb6nGM",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 519,
+          "output_tokens": 40,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 863,
+      "body": {
+        "id": "msg_011ChfmfSjhNnuj6sJBSTVkh",
+        "type": "message",
+        "role": "assistant",
+        "model": "claude-haiku-5-5",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQShQYKEAgUGAI4AUIIdGhpbmtpbmcSDFV+wj9FJA9Cp8R+OBoMhJe0BxKIaIaPGxNHIjDCeoHR0L4hSY/XDAw3ktNUph0jdugugGhes7y6XHQ0T5xHy5Dt+CrgHkA7Ku03NiEqogX9lFpFRCQkeFnWwWu+V2YEVb8JY5DCRFx5K3AJyYhGWx6jHlQridN3AQfehuexSw9l67dhe6JWnrwjbHmCSO5kNyK5JTavJpVvXkFBSoJSwdDuWKX160VSynMRBiZX0PUSgp8pOpo9k0WcQ3qKI7jKfYTpydcpFohZd4/jjevgqfHWTvMpkMKp75ItZSCYXGtbDnkYlPrI3psOBeB4GtoNaQQgyTeaVEAQ3qmni50dqH9XYlHfstmY8wFHHCLG07iyQ95IxMxMfHbisOYIvwdEay055ViFHxt94NxWTnbvN3YwbcJTVabwC3Nc7Pm10nJSIKkG7P6aFQ9nupaArLoSdNlYV0HyoMBTb/GZzznw+aCC1ZaMZOoVjUBglDG+Kyp+nFostb0JPdUfnF/j0yWGjufHMvgswvM9kVvgeqD8bLFf4+P1Jb4Sr8aadqGBPUaRKiH0qq46ic5acM9YFrTdcYP9k3cqbCKZXGbxP09Akh8+71ot3z/2vjSLVMKKgFO2SD6qsz9Y5E9QeyjGy0mw7D3x6JE7xMSvP++LSeeIZEUoxlfmE0TUxoYbotPdwm0048Zv/WLgoKUCYXSDFmIhBahBn6pXAeioaKnXl0LsnIc4xXAcezjajJv5cF4NagvIHM8URsSpktUAGdd1Ubb/oQn+UrVw5tc1SwQ1RUZAPT2EA7oJ/3ixF33JoasxtMy9ep1m1HCAl8NKijtMwhbzjev5+UrWI7rFpsOVcYzw7vaUd0nYr9SII+XkZxAipy8HstPoA+hqgEXSD+exfTmyCPy6xx+8H7ccyD/FmQwGyRjaIlujzVUfvFNsWu6PNIfPk5SI7Sy54uu+QUn71Q2SsTzK6yJasRl24v146ff5/AptZ0BRr5VfQMpzUJvanMTK0xgB"
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01DWrWcTkaR4iLJSTNaksiQc",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 468,
+          "output_tokens": 81,
+          "output_tokens_details": {
+            "thinking_tokens": 30
+          },
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [],
+    "minor": [
+      "turn 1: missing empty field: container",
+      "turn 1: missing empty field: stop_details",
+      "turn 1: missing empty field: usage.cache_creation_input_tokens",
+      "turn 1: missing empty field: usage.cache_read_input_tokens",
+      "turn 1: missing empty field: usage.output_tokens_details.thinking_tokens",
+      "turn 1: missing empty field: diagnostics",
+      "turn 2: missing empty field: container",
+      "turn 2: missing empty field: stop_details",
+      "turn 2: missing empty field: usage.cache_creation_input_tokens",
+      "turn 2: missing empty field: usage.cache_read_input_tokens",
+      "turn 2: missing empty field: diagnostics"
+    ]
+  }
+}

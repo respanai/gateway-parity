@@ -1,0 +1,178 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 200,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "effort": "high"
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prove that the square root of 2 is irrational, then prove there are infinitely many primes, in full detail."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChfmwbjtMs5MxL6buGRny",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "9964000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-12-04T00:56:16Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-12-04T00:56:17Z",
+          "anthropic-ratelimit-requests-limit": "45000",
+          "anthropic-ratelimit-requests-remaining": "44999",
+          "anthropic-ratelimit-requests-reset": "2026-12-04T00:56:16Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11964000",
+          "anthropic-ratelimit-tokens-reset": "2026-12-04T00:56:16Z"
+        },
+        "durationMs": 1609,
+        "body": {
+          "model": "claude-haiku-5-5",
+          "id": "msg_011ChfmwbwYGcsrh1pfykoQE",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQSwQgKEAgUGAI4AUIIdGhpbmtpbmcSDNgHiQIsgMXSjPk4PhoM8/jP3zT40g6F9XJyIjDxD1VF6d/IMOXj2Wxb24K28Egdtm9gzs7GDTy2XIG4tKjeID3vEOcHmg6X73UljeUq3gc4l072YF1JhVp/KmQZBoA/Dbbs6vwpsv1jMZn3xnCqRkuZ4A8vwgABnoch06nUjCO7PFcgP8MmtvbUA2In0qliB3wQkcQqUtBACuUTGd0EAZn3dMwwgBZnTQkgdYK44bt7oxMUWWJGeEECG48H6a4JQVqD2B4JaNGJ6bCEhr39zOw5t9nweM3GUFD7aSfCSjLSkv5RXOB585SHuETrhKj6SC0kiz/Gd3DXR9r+YuPC37Cu2v9TemKkPmTGPrLDQvWm7Jbujlbt8q0BQmn0IkJgEbFN0LZcELuKDJsvXXwlJ8VnXlZU9O4eqe//ke11O2rDLS9B5Ge3XnHUsp2P9F6HRMASQmNl7MILDwH49s/cKGzNgQyJ6D0m1596KDSm6cIOZa1Na/rfviW8fKL+z/SqV1kfzMY7QYpdYyVwZKUw3ZcsVzrdd4tG4+XQ3XF2YrUtJf8IlwrN4JGTyJZaY2H8zyWBe4TlAgEm9XAUwp6d4GhnAduF0PK+VoEbgP2NfM1430b40FZbuQ8HpB2LPdEhjUnVFHs0O94kdhiZfhea0Z19+sE6JRAqNRa9kBpq8HjKPOixD4pTCscVPhMu/ssyQsElENCekA+6cRiO3CUk9NyMDlZ2nZslG0r2P19wIwVbX7GiChm/06Km/lDx5Fwq2YotaxzbZxGKUvDVJdQ8xe9+Idf6XUdNCa0bOxDEkBF+fz14U5PJhmyI63dMfMhIws0t3T5izYvIfzKSVwWNaPFe6GX0uuHzfhqGTqQEt3/2wenOZM+hipKFrCIzJ7hIcBvSQzTtlGrWZogy3ojS+F93Ceusg/S2S5STESzQFM5bMK+f8+lhF9dZ+VsRiA/mC8i+CVG+3CkJZyOpxG+mUo15bgJvTxhBrWiTfZxa7yEKl2nACAiM4OX2kFa7zgOYYPvQ4VkHsp9FqBn+fELeTn2s/M0Yuvwikh6YYrzMmm7lcGOCyXL8UO5eJwGWeK5N2BcDUzph1ZUs9TdIAqB2FayLQJSiANJ8WZS7D4rUE9NJXHCU3iytQIeZaOmpyIE7LuY9xR2rNcVcHv5AtyKkTygXBqS93+1ZmaSr9N0AbeV8vh/qXKIO5M0nhlpFmOm43KKVBGDjKceG7u7i4f+oD1WC/WS4hi3NKV0a2J/G9r0AE1le23kLoY4Fxu0MobSu2cu1WZ3CTdskkV6PXSgryV0tuT0XAu30g9G4l0o/rwUnFBh2pIMCY2b/YopzdNSQ6jN2vmbig3nhuH8kPuHKXWO8SjcFTlj2OeaW6jZS3J7NhrbkzmcKaN4r+0GOSgR6FX8sDDUuv3V8EDkMM9EYAQ=="
+            }
+          ],
+          "container": null,
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 42,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 200,
+            "output_tokens_details": {
+              "thinking_tokens": 200
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 200,
+          "thinking": {
+            "type": "adaptive"
+          },
+          "output_config": {
+            "effort": "high"
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Prove that the square root of 2 is irrational, then prove there are infinitely many primes, in full detail."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011Chfmwip2rjmQjVuWX9Jx8",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-12-04T00:56:18Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-12-04T00:56:19Z",
+          "anthropic-ratelimit-requests-limit": "45000",
+          "anthropic-ratelimit-requests-remaining": "44999",
+          "anthropic-ratelimit-requests-reset": "2026-12-04T00:56:17Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-12-04T00:56:18Z"
+        },
+        "durationMs": 1564,
+        "body": {
+          "model": "claude-haiku-5-5",
+          "id": "msg_011ChfmwiwyQq8brpoFZ7Q66",
+          "type": "message",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "thinking",
+              "thinking": "",
+              "signature": "CAQS8wgKEAgUGAI4AUIIdGhpbmtpbmcSDNvDGeE8rh8GUilqThoM4xFcrGhoCqxTwu1SIjAIWGFXJBhnayQQ4VdoBw4umSNDZvPdrDJFYSTDnaeiiopuI+Lq9lM6J2KGnpOCN1kqkAi/dc5aDf8WY/0YLr3KHRfLfGgtdSAYMf5fAHTJn30YxgAcD/RvvPhWRDP4EwOaJNZj8lk9AG7LcpON+EOqhwCrrkqlJka+VcTSgn4to2mDEUuQp2EO2ngQXllBQZoZruB7DsqjJyVrFie5+2qv/v3SW2wB0ixqplisA+MZQZO8UsckcU05pr7j8J0r483ZbP2wC+shQkiEur4XmHiDGETVffLDCqt6N7lw0RT7N9RUUawKUZSQgnyX8UTn7s0HpBrYlDLVoRfq2CIGRjzJ4KQHQ4isMWkkZb1ysckZ9lm2E7on6bRDGDVmJj92lEatZDhaUgLxigLe3zWfY2sEDBRRWDeNlXTopEAzrGLlKeW4cG7p58MFsIREmdk2UuGRAv/NuVJPVt7y8wlWIPB/Dc9uJrIfrMuCQDbUB2e9JJqmOQaTaCC5FGnhj54G1BZde9w8rW3B0RZ1/FagkBDgd3IMNxApeLcHkI36yWPl6An7E3f56VP8JQqQo82wjQ8bAT1SUtZWP5adO/EKnkboEEbbLvzP3R/LTEOcnPtSWp4m2A926UeYop+VRu4kJ+LW49en16fd4XVvqMnht3Nkq0hEKuqw9J7RQDnbwpeh5XH+/JLbTm1JljfWfTpPJRUUv77TKYdg+ysfhPmMVbMEDTHaGu2tcddZYpsFfO75iydbQbR4NHTcNULmBDnpM/f/R0tdYNyWV9sZMpeVIHEdrcrfuShf5Ie1UCHTxqg8ms0ZINuLpEr0Wfu3T/dNlcJpD+t8heclfuCwJKI45851zMh43DOiDaaJ9PWuIKcPjuVbPCpYgxaQSmiIwqn+DaFRkmBXDjfOpIOsByCgFODG3gzwHFtbBNgGJbiCWW0ObLMnaiuGbPagSOgBaQIdi8fyQidrStXS1hRn6QAAv2z5ErxHc0ffSaydjqhFG5xzSFIa7khYkvCk+p7slwf+3SIZIGd374t4G/Sm2d1rg8+ZN6CBJ3O6AE6zbuZUha4s7jmGyAs/fpVm2hCZElmkTOVs/pBKt5P1Vr6SKlmMxO60oKUSWHEUfGp5DbHw5bgBYKMYDJduXojnusWwMyz5/JNf0x8gBdEtuZJWOKnKjCXG7ENWCbGdu+KcUNUWL2Bqemq1Rq6cvU4qTfPlR1sauZF4pPgFE8lGev5RXkX76co53vZVQk0yOCDajkDPvGMAE3t89ZaP+I7lSlYNXjRwf5beEcMfHy1YJkIlfDyPo+W+fBTIFppVr8QtR3QD6G9qDBaQRScBGBOKLK8IzMj6e/OMq1gnLvDfs0Byae8jSFimfokCjqJdjxSverxRjIcP7lh6PWCN1v8NAubN69yNOcSnJsmK/XPLMpMa6K2D354OBeFzfC/EK3jp+9zTvaQNS4l5PhgB"
+            }
+          ],
+          "container": null,
+          "stop_reason": "max_tokens",
+          "stop_sequence": null,
+          "stop_details": null,
+          "usage": {
+            "input_tokens": 42,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "output_tokens": 200,
+            "output_tokens_details": {
+              "thinking_tokens": 200
+            },
+            "service_tier": "standard",
+            "inference_geo": "global",
+            "speed": "standard"
+          },
+          "diagnostics": null
+        }
+      }
+    ]
+  }
+]

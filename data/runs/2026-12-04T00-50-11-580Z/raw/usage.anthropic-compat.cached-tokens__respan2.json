@@ -1,0 +1,101 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": "[29592 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": "[29592 bytes]",
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1009,
+      "body": {
+        "id": "msg_011Chfn1B3hDUo4NDumMwDmg",
+        "object": "chat.completion",
+        "created": 1796345825,
+        "model": "claude-haiku-5-5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 8416,
+          "completion_tokens": 4,
+          "total_tokens": 8420,
+          "prompt_tokens_details": {
+            "cache_write_tokens": 8403
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 909,
+      "body": {
+        "id": "msg_011Chfn1FETJtmwURyFbrgC2",
+        "object": "chat.completion",
+        "created": 1796345826,
+        "model": "claude-haiku-5-5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "OK"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 8416,
+          "completion_tokens": 4,
+          "total_tokens": 8420,
+          "prompt_tokens_details": {
+            "cached_tokens": 8403
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "turn 2: extra field: usage.prompt_tokens_details.cached_tokens"
+    ],
+    "minor": []
+  }
+}

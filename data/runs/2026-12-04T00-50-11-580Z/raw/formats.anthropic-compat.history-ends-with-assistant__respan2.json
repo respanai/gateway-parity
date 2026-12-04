@@ -1,0 +1,52 @@
+{
+  "requests": [
+    {
+      "url": "https://gateway.respan.ai/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[48 chars]"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": "When the next message is a single period, reply only with cobalt-17"
+          },
+          {
+            "role": "assistant",
+            "content": "Understood"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 332,
+      "body": {
+        "error": {
+          "message": "This model does not support assistant message prefill. The conversation must end with a user message.",
+          "type": "invalid_request_error",
+          "param": null,
+          "code": "invalid_request_error"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

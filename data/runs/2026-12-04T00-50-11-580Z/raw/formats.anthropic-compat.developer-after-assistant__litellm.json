@@ -1,0 +1,137 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          },
+          {
+            "role": "assistant",
+            "content": "Hello."
+          },
+          {
+            "role": "developer",
+            "content": "Reply with only the word MANGO."
+          },
+          {
+            "role": "user",
+            "content": "continue"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_011Chfmyj9gd5Eem8yXCTokn",
+        "x-ratelimit-limit-requests": "45000",
+        "x-ratelimit-limit-tokens": "12000000",
+        "x-ratelimit-remaining-requests": "44999",
+        "x-ratelimit-remaining-tokens": "12000000"
+      },
+      "durationMs": 732,
+      "body": {
+        "id": "chatcmpl-80367c0f-dc16-42b3-8327-c5e915a2a6e2",
+        "created": 1796345805,
+        "model": "anthropic/claude-haiku-5-5",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "reasoning_content": "",
+              "thinking_blocks": [
+                {
+                  "type": "thinking",
+                  "thinking": "",
+                  "signature": "CAQSiQYKEAgUGAI4AUIIdGhpbmtpbmcSDFszb1L7QYXLG6E21xoMWl64SKjZtbSMefvfIjD2WK0TjtHOiYbqe6oS983z3QRTH010epJtZnqSOzHrg6VoUoBcrVJDPpML0XnXM1oqpgXpvAutivjGq6SELefNtj6tYgtVIeIfSjHPoJ+6SEWU52KnaoQYvVa5BReakxlJ720K0BzxNd+6h8jWbWFpLPHF4QWkEfMI/QXIRnB39u2FypMyBqLfkQxBYn07PVrS1jB7//MNNL65IAdEo3rvg9ALz5EKxm/ojo8sCs96/JVgoQkI4zYasP7GY0y92cqpiow0aj5uHo6HvyR10Uywq7wY7EFMrDSD8gAs1plB7merzTrQBF2DTCd6dkMLAjpGRRqBsoZXiETnKrQRDTxGCua8GALtUiAMr2VFrjUVdgtbQfyl4fOtRit3rgk2TzdAT0REtzSxxKZ+mVxNl7/6wTFBWg9A2QZi8azTvADGJGfci3Pjt8iW0yD1koYSID5H4q4CaM50UtHCduUn6+xRHeOH+/T2m/xOdEPKcvLIIZc31iPfCbuhsY/Wf1nYuipyLRAy9s0ONCZvrsDfpGS9ls2Hmfj6QGYderLuGKFi4X4ZffV8Rgk5HQHKpzNRKcQC53D6h+56Ig/xTUZuJT0vh4+Gqke1XZXsuu8BwSRoCP2PRAiUB48kZzAbA3sD3xoL5R49N8IK4S2gmzHvCyyFY6N/FWC1+vunkKlKLZkBfUBk4T3zLDQgtVZXij2UeknoZrPKPbe7mOxWQa0Iu0TrOLwy22ilqAy/JdrMJiHf/naAX5s4Kh4VCgvyM9B7WVGnTLirnqSlAcIuo2sKkNGRfLpp6FlD1LURTeSWZktkLQLHOuqXUDKphNJzgLpVHmhKszdbynvpTh/dq9wMkwncWpa3f044EHVU/hJbp3n33K5c9RnXDPi3OKacsHN9Bvz4vz0VprSe6OAHR676XTfGkjv5/GLgXpLbxsT5aPTfZyEkd30XF6htgbN2Ik20MJq1j05jAZYQ6wEYAQ=="
+                }
+              ],
+              "provider_specific_fields": {
+                "citations": null,
+                "thinking_blocks": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSiQYKEAgUGAI4AUIIdGhpbmtpbmcSDFszb1L7QYXLG6E21xoMWl64SKjZtbSMefvfIjD2WK0TjtHOiYbqe6oS983z3QRTH010epJtZnqSOzHrg6VoUoBcrVJDPpML0XnXM1oqpgXpvAutivjGq6SELefNtj6tYgtVIeIfSjHPoJ+6SEWU52KnaoQYvVa5BReakxlJ720K0BzxNd+6h8jWbWFpLPHF4QWkEfMI/QXIRnB39u2FypMyBqLfkQxBYn07PVrS1jB7//MNNL65IAdEo3rvg9ALz5EKxm/ojo8sCs96/JVgoQkI4zYasP7GY0y92cqpiow0aj5uHo6HvyR10Uywq7wY7EFMrDSD8gAs1plB7merzTrQBF2DTCd6dkMLAjpGRRqBsoZXiETnKrQRDTxGCua8GALtUiAMr2VFrjUVdgtbQfyl4fOtRit3rgk2TzdAT0REtzSxxKZ+mVxNl7/6wTFBWg9A2QZi8azTvADGJGfci3Pjt8iW0yD1koYSID5H4q4CaM50UtHCduUn6+xRHeOH+/T2m/xOdEPKcvLIIZc31iPfCbuhsY/Wf1nYuipyLRAy9s0ONCZvrsDfpGS9ls2Hmfj6QGYderLuGKFi4X4ZffV8Rgk5HQHKpzNRKcQC53D6h+56Ig/xTUZuJT0vh4+Gqke1XZXsuu8BwSRoCP2PRAiUB48kZzAbA3sD3xoL5R49N8IK4S2gmzHvCyyFY6N/FWC1+vunkKlKLZkBfUBk4T3zLDQgtVZXij2UeknoZrPKPbe7mOxWQa0Iu0TrOLwy22ilqAy/JdrMJiHf/naAX5s4Kh4VCgvyM9B7WVGnTLirnqSlAcIuo2sKkNGRfLpp6FlD1LURTeSWZktkLQLHOuqXUDKphNJzgLpVHmhKszdbynvpTh/dq9wMkwncWpa3f044EHVU/hJbp3n33K5c9RnXDPi3OKacsHN9Bvz4vz0VprSe6OAHR676XTfGkjv5/GLgXpLbxsT5aPTfZyEkd30XF6htgbN2Ik20MJq1j05jAZYQ6wEYAQ=="
+                  }
+                ]
+              },
+              "content": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 33,
+          "total_tokens": 65,
+          "completion_tokens_details": {
+            "reasoning_tokens": 32,
+            "text_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 33,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "speed": "standard",
+          "service_tier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.reasoning_content",
+      "extra field: choices[].message.thinking_blocks[].type",
+      "extra field: choices[].message.thinking_blocks[].thinking",
+      "extra field: choices[].message.thinking_blocks[].signature",
+      "extra field: choices[].message.provider_specific_fields.citations",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].type",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].thinking",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].signature",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_5m_input_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_1h_input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.inference_geo",
+      "extra field: usage.speed",
+      "extra field: usage.service_tier"
+    ],
+    "minor": []
+  }
+}

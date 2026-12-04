@@ -1,0 +1,180 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 1024,
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "city",
+              "strict": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "population_millions": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "city",
+                  "country",
+                  "population_millions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Describe Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011Chfmj6SRkVspp5mDJFJkA",
+          "x-ratelimit-remaining-requests": "44999",
+          "x-ratelimit-remaining-tokens": "12000000",
+          "x-ratelimit-requests": "45000",
+          "x-ratelimit-reset-requests": "0s",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-ratelimit-tokens": "12000000"
+        },
+        "durationMs": 1197,
+        "body": {
+          "id": "msg_011Chfmj6XdhAhoEvQQ1YbzD",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\"city\": \"Paris\", \"country\": \"France\", \"population_millions\": 2.1}"
+              }
+            }
+          ],
+          "created": 1796345607,
+          "model": "claude-haiku-5-5",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 249,
+            "total_tokens": 277
+          }
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "max_tokens": 1024,
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "city",
+              "strict": true,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "population_millions": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "city",
+                  "country",
+                  "population_millions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "messages": [
+            {
+              "role": "user",
+              "content": "Describe Paris."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-request-id": "req_011ChfmjBdTovGDmM1kD2Lkj",
+          "x-ratelimit-remaining-requests": "44999",
+          "x-ratelimit-remaining-tokens": "12000000",
+          "x-ratelimit-requests": "45000",
+          "x-ratelimit-reset-requests": "0s",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-ratelimit-tokens": "12000000"
+        },
+        "durationMs": 815,
+        "body": {
+          "id": "msg_011ChfmjBivopsmqo5ZPRQeS",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "{\"city\": \"Paris\", \"country\": \"France\", \"population_millions\": 2.1}"
+              }
+            }
+          ],
+          "created": 1796345608,
+          "model": "claude-haiku-5-5",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 249,
+            "total_tokens": 277
+          }
+        }
+      }
+    ]
+  }
+]

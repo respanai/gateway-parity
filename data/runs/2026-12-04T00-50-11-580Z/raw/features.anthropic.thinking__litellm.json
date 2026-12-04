@@ -1,0 +1,85 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[14 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 2048,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 3466,
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "id": "msg_011ChfmbWwbMmiMuaayo3tfy",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSiwsKEAgUGAI4AUIIdGhpbmtpbmcSDLVM0BoTuPX+ngHerBoMEq8ZcDUYLB5Xhah3IjCRAZJ2OaESFbozaW8yUTzw61zUJh0090r3R/Ev0AQWhlQW8myKYuwk5d3C/8b4dzAqqArsz5leHcbUJQO35PCFD3oEnJD8O/D5LAMIdvxWOznLcS9IeIsFcBF8fMM02fshChX5BzXlLu39JUA4HSRkUnusWFrQaB2NhYQLMSFUP84vmyVRpncbKBHWVSIK79RFk0lZT4DPvCZbPkuLc+15jBVwtd+3guhF0GQvsL9i//Un/iM33HZAXAqRE5uw7z7IYLLfxUxOJV2m7deGHCpyxIkZj0MXtsW4TtaORV531SBCNVoyRZ4fcpSh13DuXYpe/VWn4Swyvc+TJOmBdoHsiKlFIu/QO5q7AB1LLNrQOJzXf2Ao8lcdz7tXWQcakmoS/PCuvcaNiAu1M4+/O57vPgz4g7WlKJzaV5vMJxeAP5iLpzqMFFFptoD8XumYP2iwzq8X9WkeKDOT51j8rJEjoe3kQtbPNwafxJMsClOkg42hp+GgYX+V7sMqpMjsN792PifdxnxMRcAVsxfx+p7AGhTEc5DGdADZZG4LhrBEWNDd3mWitRYEv0xUwfhYaPOp9H8KdB6sG1TTcBlb8xeN4hIY4leybBY1lNEiYC7a9bHX2Kl2TjHh7nuEZ1NE6CclrOTNaVePPBhs+QdoWfB2FRFsXgDzXGYa6Nt+PCtw7r9hvmU6+0z6C5TcAbxJd7k3GAR0y+961WmQvmzmJALUYxC++USzKxHyXw7sUF2D+8CZIhWRk2SXhm83Ga0fM9pi2rEmE94jkihngTm7ZvbkLJ3N7wZJbkN058nCiPMH/W7ZgN0csbEPJJTZNT/Nxqgys1b2KXLtw67BFzQs6tmeEk7Up0G5AIgNMhIZXELpm32SIddnsfhz1am+KdDpkuG5hLdqkyYst7cK0AO8JfV5NYJwPCC2uRCs7PN8w8XiFSsOnITXJwrohKgxBuSGtiNIJiszXJmxMMqRoBI133c197UXUrjgiwtfpjDZDpbQipL5gyY0HmEiXdMqbEd76XrG7hAYol/uzwH1WqGbwTd/IizoWRNyR8YwW+Lg7IpKm33UIgulNJbnjSk+Tu45dsDSMcs+WiBjXOyMwD7ADj/oqAd/GxaBWncMgktJyh525K5ZRz/uHT/MQeOIrOj2B4WygP2SCImwBDUvq9X/akpm3JiWaUMHC70doOFwv0jWesSctj+Ny+DJ9+yji0GJIhorcvWfSoJepO2yI5cl8N3Jz/KCjd5Kw8/c3hiKk2khZYkDq0rJ3z69kFDVHbizLSNVoC2/ODsGb+a9JgvK61kitK4FuV1szZL0vjYoG+vnLBvikO5UuEbkC+wDHNWLHMJshAtR4afydkQBfDbv7TR+fdyLWXDE2b3MK0lEqfnlWuv2q1zdQ6TcjpdX9x8TQUGyfXr36hfVrfGIbN1aXvMCFQnac2rEfoAwwT5rvvWlbpm0VSKfgM6duZ0Q8ulqoqWC9Pst1nekBkjgSKC00UeznEZ8Q2KJ8o4nyhpL+K4kaEYwgDq9y2n/Dz+vAODcoy8jLU7EGNIaDTvQAh/evizQL2GG96FdVZDc7b8zERT/4UqmUdxj1f0cILITCwqa/kQSlbjAHuzGw6eLy0Wl3GrzPXeSGfvaszIyCLsMj692Ip8JrHDlHJrbiFhBdO+cbRm50KAPRa4wIJHxlKBWpOf6yy2x908VCi7LMmXP6Jx5TFrpM4YBSwBk/otiGeJj0kopZHKrlZd9sB7i5F3UP6GDz7QHiEq/vN2FwOpOKS0UneCfN8ezosT39N+LW61qQbRVawR7JISx0sPjjhJCZsE5rQr6nI/z8Q4Hm0YYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "**Yes.** 1000003 is prime.\n\nSince √1000003 ≈ 1000.0015, it suffices to check primes up to 1000. I spot-checked the small primes:\n\n- **7, 11, 13:** 10⁶ ≡ 1 (mod each, since 1001 = 7·11·13), so 1000003 ≡ 1 + 3 = 4, not divisible.\n- **17:** 10² ≡ −2 (mod 17), so 10⁶ ≡ −8 ≡ 9 and 1000003 ≡ 12, not divisible.\n- **19:** 10⁶ ≡ 11 (mod 19), so 1000003 ≡ 14, not divisible.\n\nI did not complete the check of every prime up to 1000 by hand. The result rests on the well-known fact that 1000003 is the smallest prime greater than 10⁶, which I'm confident of."
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 34,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 739,
+          "output_tokens_details": {
+            "thinking_tokens": 442
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

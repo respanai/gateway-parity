@@ -1,0 +1,445 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "any"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 512,
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_01XwAsZSUVV5P3E775r4xFZL",
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                },
+                "caller": {
+                  "type": "direct"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_01XwAsZSUVV5P3E775r4xFZL",
+                "is_error": true,
+                "content": "Weather service unavailable"
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 665,
+      "body": {
+        "id": "gen_01M8Z8KYET2Y58RZ7VFQKVNSQ2",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01XwAsZSUVV5P3E775r4xFZL",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 519,
+          "output_tokens": 40,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 519,
+              "output_tokens": 40,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796345559547,
+                      "endTime": 1796345559978,
+                      "providerRequestId": "req_011ChfmfdphrnRVacwyxYtbt",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011Chfmfe4M1DsnbL8tDP3hi"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "72fab2659631dd050f5bee5d01a6d2b5",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0000719",
+            "marketCost": "0.0000719",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0000719",
+            "inferenceCost": "0.0000719",
+            "inputInferenceCost": "0.0000519",
+            "outputInferenceCost": "0.00002",
+            "generationId": "gen_01M8Z8KYET2Y58RZ7VFQKVNSQ2"
+          }
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 947,
+      "body": {
+        "id": "gen_01M8Z8KZ2ZTDD4YWMX4QST9CEY",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS9QUKEAgUGAI4AUIIdGhpbmtpbmcSDDWn9fCwgABykUGaWRoMvsUsnqN69/ESQ2MaIjBDUyfdNYxPY2M2R7PK7s142FHKUSa2F/cPMX7od0uD7lStz3dGDwW5zxpDL+4meKcqkgWfVVIarLiR76cZdypGrUu/KfoHjg3JtZO42OizdYNs2DNlCAjeYUmndFTotoV+4Rq4c4ZsSTKpgvhF1QzLZqPIuoKHtE+DLWGYtYnfy3Ax5oyT/XUKzOkkjKah7U5tQ2w1LWx/RP+FSWSOgSKI0L3SX2isZTlpJZAgNKsQ6fsqAsbkiDqfdjGsrN5DRqopFCcdWa2tIiZGbCujxDQs8idptDVchI9ZJcYVv3Pq+zKcP7WY3Ao5Q948M/IvTBWr7/W0GF83vlUe3WVAbtFX48FLJsI1htzejHoiVl0f8RVlyj6mB1AqnPdVQBVsOz6v2Z+vNgn8mD0ytQh4tehhdzLu3XKclkUfMVT1crRCFjFqTOZyrOCkz5Feq+p22+Hsy5tSXlXpVAWosfdlPyT7VjLLdqvvJ6UzUyFdBW0O+Wc8Ac+MWixE22CzLjcr2MnUEZGGqHZlAA2tK5lpyKzMgQ+gG6dZpY8HoYaj6O4AAiblitnlHZRdsP5vuLpN8JnoMV4WGyHizTyte0S9RafUuhcpvDeEtOQeWACMZfM7yozlsWhQx7fccNvPHq/F7WsU+c3ta+ZH6xU4IQJHxy0slwCuSf8XLAahxzw16jh6GEn6Vb1sF/2lx2z5pq69M5UBtO7uhA9xYel73PFBLgcL9A8P87RCOTCwLxqWacSqni3cOx2ErRuMQE97sli6LdyBDgkddP9SP+tdYOZrwH9r3QwiXqUFn00Y7O4ISoWAJ6aRFd3UXnVimvNVqxV9vRk/xAktIgs1nGQe4qs3z0LmEnTfNnTI95+ExDa4MYZGirSzKt8nD+6rQSTOaA7oBJ5JkiEP0pNHOZDpMIk46Xnpbxv2Jbnjnf8Gd2678AKXfVyuvRCOGAE="
+          },
+          {
+            "type": "tool_use",
+            "id": "toolu_01VRnegvxqc46jGB9A1TVufJ",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 468,
+          "output_tokens": 88,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 37
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 468,
+              "output_tokens": 88,
+              "output_tokens_details": {
+                "thinking_tokens": 37
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796345560179,
+                      "endTime": 1796345561005,
+                      "providerRequestId": "req_011ChfmfgYujV9WQkqgtjLXi",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011ChfmfgqGp4xrpPWcdGt9P"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "72fab2659631dd050f5bee5d01a6d2b5",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0000908",
+            "marketCost": "0.0000908",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0000908",
+            "inferenceCost": "0.0000908",
+            "inputInferenceCost": "0.0000468",
+            "outputInferenceCost": "0.000044",
+            "generationId": "gen_01M8Z8KZ2ZTDD4YWMX4QST9CEY"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "turn 1: extra field: provider_metadata.anthropic.usage.input_tokens",
+      "turn 1: extra field: provider_metadata.anthropic.usage.output_tokens",
+      "turn 1: extra field: provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+      "turn 1: extra field: provider_metadata.anthropic.usage.cache_creation_input_tokens",
+      "turn 1: extra field: provider_metadata.anthropic.usage.cache_read_input_tokens",
+      "turn 1: extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+      "turn 1: extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+      "turn 1: extra field: provider_metadata.anthropic.usage.service_tier",
+      "turn 1: extra field: provider_metadata.anthropic.usage.inference_geo",
+      "turn 1: extra field: provider_metadata.anthropic.usage.speed",
+      "turn 1: extra field: provider_metadata.anthropic.cacheCreationInputTokens",
+      "turn 1: extra field: provider_metadata.anthropic.stopSequence",
+      "turn 1: extra field: provider_metadata.anthropic.iterations",
+      "turn 1: extra field: provider_metadata.anthropic.container",
+      "turn 1: extra field: provider_metadata.anthropic.contextManagement",
+      "turn 1: extra field: provider_metadata.gateway.routing.originalModelId",
+      "turn 1: extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "turn 1: extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 1: extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "turn 1: extra field: provider_metadata.gateway.routing.finalProvider",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 1: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 1: extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 1: extra field: provider_metadata.gateway.routing.clientSessionId",
+      "turn 1: extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 1: extra field: provider_metadata.gateway.cost",
+      "turn 1: extra field: provider_metadata.gateway.marketCost",
+      "turn 1: extra field: provider_metadata.gateway.surchargeCost",
+      "turn 1: extra field: provider_metadata.gateway.gatewayCost",
+      "turn 1: extra field: provider_metadata.gateway.inferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.inputInferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.outputInferenceCost",
+      "turn 1: extra field: provider_metadata.gateway.generationId",
+      "turn 2: extra field: provider_metadata.anthropic.usage.input_tokens",
+      "turn 2: extra field: provider_metadata.anthropic.usage.output_tokens",
+      "turn 2: extra field: provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+      "turn 2: extra field: provider_metadata.anthropic.usage.cache_creation_input_tokens",
+      "turn 2: extra field: provider_metadata.anthropic.usage.cache_read_input_tokens",
+      "turn 2: extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+      "turn 2: extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+      "turn 2: extra field: provider_metadata.anthropic.usage.service_tier",
+      "turn 2: extra field: provider_metadata.anthropic.usage.inference_geo",
+      "turn 2: extra field: provider_metadata.anthropic.usage.speed",
+      "turn 2: extra field: provider_metadata.anthropic.cacheCreationInputTokens",
+      "turn 2: extra field: provider_metadata.anthropic.stopSequence",
+      "turn 2: extra field: provider_metadata.anthropic.iterations",
+      "turn 2: extra field: provider_metadata.anthropic.container",
+      "turn 2: extra field: provider_metadata.anthropic.contextManagement",
+      "turn 2: extra field: provider_metadata.gateway.routing.originalModelId",
+      "turn 2: extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "turn 2: extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "turn 2: extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "turn 2: extra field: provider_metadata.gateway.routing.finalProvider",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "turn 2: extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "turn 2: extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "turn 2: extra field: provider_metadata.gateway.routing.clientSessionId",
+      "turn 2: extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "turn 2: extra field: provider_metadata.gateway.cost",
+      "turn 2: extra field: provider_metadata.gateway.marketCost",
+      "turn 2: extra field: provider_metadata.gateway.surchargeCost",
+      "turn 2: extra field: provider_metadata.gateway.gatewayCost",
+      "turn 2: extra field: provider_metadata.gateway.inferenceCost",
+      "turn 2: extra field: provider_metadata.gateway.inputInferenceCost",
+      "turn 2: extra field: provider_metadata.gateway.outputInferenceCost",
+      "turn 2: extra field: provider_metadata.gateway.generationId"
+    ],
+    "minor": [
+      "turn 1: missing empty field: stop_details",
+      "turn 1: missing metadata: usage.inference_geo",
+      "turn 1: missing empty field: diagnostics",
+      "turn 2: missing empty field: stop_details",
+      "turn 2: missing metadata: usage.inference_geo",
+      "turn 2: missing empty field: diagnostics"
+    ]
+  }
+}

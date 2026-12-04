@@ -1,0 +1,125 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 32,
+        "stop": "",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1006,
+      "body": {
+        "error": {
+          "message": "stop_sequences: each stop sequence must be non-empty",
+          "type": "AI_APICallError",
+          "param": {
+            "error": "stop_sequences: each stop sequence must be non-empty",
+            "statusCode": 400,
+            "name": "AI_APICallError",
+            "message": "stop_sequences: each stop sequence must be non-empty",
+            "isRetryable": false,
+            "type": "AI_APICallError"
+          }
+        },
+        "providerMetadata": {
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": false,
+                  "providerAttemptCount": 4,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "stop_sequences: each stop sequence must be non-empty",
+                      "startTime": 1796345760378,
+                      "endTime": 1796345760536,
+                      "providerRequestId": "req_011ChfmvSZhtnNKKQgAUMkw5",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "claudeaws",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "stop_sequences: each stop sequence must be non-empty",
+                      "startTime": 1796345760540,
+                      "endTime": 1796345760711,
+                      "providerRequestId": "req_011ChfmvTR3UJrXF9miwHANz",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "bedrock",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "stop_sequences: each stop sequence must be non-empty",
+                      "startTime": 1796345760729,
+                      "endTime": 1796345760966,
+                      "providerRequestId": "e485ba0b-6ee0-4cd9-8430-ac9ab72aaffc",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "vertexAnthropic",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "stop_sequences: each stop sequence must be non-empty",
+                      "startTime": 1796345760971,
+                      "endTime": 1796345761246,
+                      "providerRequestId": "req_vrtx_011ChfmvVZ2dCJ7UanMvNNbd",
+                      "statusCode": 400
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 4,
+              "clientSessionId": "3d9f4a497a742cf971768dd23125796d",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "generationId": "gen_01M8Z8T2JQDS9XRF4V9QWE77GD"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (400)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

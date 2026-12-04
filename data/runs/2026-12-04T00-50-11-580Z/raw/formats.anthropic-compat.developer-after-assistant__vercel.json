@@ -1,0 +1,238 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          },
+          {
+            "role": "assistant",
+            "content": "Hello."
+          },
+          {
+            "role": "developer",
+            "content": "Reply with only the word MANGO."
+          },
+          {
+            "role": "user",
+            "content": "continue"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1896,
+      "body": {
+        "id": "gen_01M8Z8VCB70FB8C2D84ABHSJYC",
+        "object": "chat.completion",
+        "created": 1796345804,
+        "model": "anthropic/claude-haiku-5.5",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "",
+              "reasoning_details": [
+                {
+                  "type": "reasoning.text",
+                  "text": "",
+                  "signature": "CAQShwYKEAgUGAI4AUIIdGhpbmtpbmcSDMGJKbaFuXITjluB8BoMkGG4S1vS0/K3NBiFIjDYpWPOuAKC6qI3H1OmSkU2Wyamd4/IvoyHb+pa7T0eGU/bxV5zqEUmWfNIRkvNODsqpAV4nL0zZXIZ1PZYgAzV47JEfG7Gw7/jOX5HcfWRDIgHILS35moFSoBq4CEGZoRx8Be8JPgF/NfbOwe6ww1CGuk2U6l2TMIM/XzifPQ2itf1pYrbajnBT9yeeU8Fhjp4HtgkjgdGggY4RZp1bSQ3t9JbTUYrkQSKkKSeyFX4eu6uS5sU53tD+BHP+iMi6qJ6zR3ab8ovHfUtJ8FV8l3h4EPRMvPYMq6KciFBAY2SH7HjZcg1H+wFYMz5KVdidi69DkqaniWvSxiO5D+sOqPvBQUu2BBpfYhYKOP22EcTFMUTmlvRLCoSwn9/piBSjJJIZmk+UNxlBnZTA/yf9591gN1RHCGp3PzzZU3QMpJ65wq3gXagKlMBf64HLgDppJuCqFuQTuf8Odpece+xCUvF2zJSup+sPa96avHalAO0p6uYoNo2u2pZG9509ybzRPLGqvp0riz8Bu5Swi1fV1IfehHMIY74kH85VujGwoNpgZRJIEpBWB5iYBLarSGn+bzPqFYu06GngpVRdk8yChgMlIy/Y26gbX9FDJyvZh/GkqN7eAMscGhkua4n/SifB6mhnBfXCGct3hF+lU/t3i/VrI29UlKUpsy7oAx5w9feTEtwIZGTAnRCroWFMyqz4rquXz8neDjenj9s3hvJ4R3ajTekK+EfoV3cqDWq/IYLjJ7EurCvC9E0jSkilxiBI4IaaeE5TkgevDcMgRCGHwR9zjLhZa/hxSowtPKTkgZYzuIKsp5f4S5flcbdtvt3Ku0SqtRi6KgTPmQRqMOAkCCMpOEzx6j/KWgObFe8/bmPvvCyz3PVXMBk96dI1TVc4GQRHZ/V2xWLh/ELGWfQDAj4EKCzhAqOPHKvcxrPsWA9hstWSbCR/XrwVW07b0+q9e+svCtP93+OGAE=",
+                  "format": "anthropic-claude-v1",
+                  "index": 0
+                }
+              ],
+              "provider_metadata": {
+                "anthropic": {
+                  "usage": {
+                    "input_tokens": 33,
+                    "output_tokens": 32,
+                    "output_tokens_details": {
+                      "thinking_tokens": 32
+                    },
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 0,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 0
+                    },
+                    "service_tier": "standard",
+                    "inference_geo": "global",
+                    "speed": "standard"
+                  },
+                  "cacheCreationInputTokens": 0,
+                  "stopSequence": null,
+                  "iterations": null,
+                  "container": null,
+                  "contextManagement": null
+                },
+                "gateway": {
+                  "routing": {
+                    "originalModelId": "anthropic/claude-haiku-5-5",
+                    "resolvedProvider": "anthropic",
+                    "fallbacksAvailable": [
+                      "bedrock",
+                      "claudeaws",
+                      "vertexAnthropic"
+                    ],
+                    "canonicalSlug": "anthropic/claude-haiku-5.5",
+                    "finalProvider": "anthropic",
+                    "modelAttemptCount": 1,
+                    "modelAttempts": [
+                      {
+                        "canonicalSlug": "anthropic/claude-haiku-5.5",
+                        "success": true,
+                        "providerAttemptCount": 1,
+                        "providerAttempts": [
+                          {
+                            "provider": "anthropic",
+                            "credentialType": "system",
+                            "success": true,
+                            "startTime": 1796345803163,
+                            "endTime": 1796345804897,
+                            "providerRequestId": "req_011ChfmybPcLdLczeVkDCrkg",
+                            "statusCode": 200,
+                            "providerResponseId": "msg_011ChfmybY2pdkq2iWmh3zn7"
+                          }
+                        ]
+                      }
+                    ],
+                    "totalProviderAttemptCount": 1,
+                    "clientSessionId": "93446eae2325116f365e3277f7964cc1",
+                    "clientSessionIdSource": "fingerprint"
+                  },
+                  "cost": "0.0000193",
+                  "marketCost": "0.0000193",
+                  "surchargeCost": "0",
+                  "gatewayCost": "0.0000193",
+                  "inferenceCost": "0.0000193",
+                  "inputInferenceCost": "0.0000033",
+                  "outputInferenceCost": "0.000016",
+                  "generationId": "gen_01M8Z8VCB70FB8C2D84ABHSJYC"
+                }
+              }
+            },
+            "logprobs": null,
+            "finish_reason": "length"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 33,
+          "completion_tokens": 32,
+          "total_tokens": 65,
+          "cost": 0.0000193,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": null,
+            "upstream_inference_prompt_cost": 0,
+            "upstream_inference_completions_cost": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 32,
+            "image_tokens": 0
+          },
+          "cache_creation_input_tokens": 0,
+          "market_cost": 0.0000193,
+          "gateway_cost": 0.0000193
+        },
+        "system_fingerprint": "fp_gxokkvzoh7",
+        "generationId": "gen_01M8Z8VCB70FB8C2D84ABHSJYC"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].text",
+      "extra field: choices[].message.reasoning_details[].signature",
+      "extra field: choices[].message.reasoning_details[].format",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: choices[].message.provider_metadata.anthropic.usage.input_tokens",
+      "extra field: choices[].message.provider_metadata.anthropic.usage.output_tokens",
+      "extra field: choices[].message.provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+      "extra field: choices[].message.provider_metadata.anthropic.usage.cache_creation_input_tokens",
+      "extra field: choices[].message.provider_metadata.anthropic.usage.cache_read_input_tokens",
+      "extra field: choices[].message.provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: choices[].message.provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: choices[].message.provider_metadata.anthropic.usage.service_tier",
+      "extra field: choices[].message.provider_metadata.anthropic.usage.inference_geo",
+      "extra field: choices[].message.provider_metadata.anthropic.usage.speed",
+      "extra field: choices[].message.provider_metadata.anthropic.cacheCreationInputTokens",
+      "extra field: choices[].message.provider_metadata.anthropic.stopSequence",
+      "extra field: choices[].message.provider_metadata.anthropic.iterations",
+      "extra field: choices[].message.provider_metadata.anthropic.container",
+      "extra field: choices[].message.provider_metadata.anthropic.contextManagement",
+      "extra field: choices[].message.provider_metadata.gateway.routing.originalModelId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.resolvedProvider",
+      "extra field: choices[].message.provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: choices[].message.provider_metadata.gateway.routing.canonicalSlug",
+      "extra field: choices[].message.provider_metadata.gateway.routing.finalProvider",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttemptCount",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].success",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: choices[].message.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionId",
+      "extra field: choices[].message.provider_metadata.gateway.routing.clientSessionIdSource",
+      "extra field: choices[].message.provider_metadata.gateway.cost",
+      "extra field: choices[].message.provider_metadata.gateway.marketCost",
+      "extra field: choices[].message.provider_metadata.gateway.surchargeCost",
+      "extra field: choices[].message.provider_metadata.gateway.gatewayCost",
+      "extra field: choices[].message.provider_metadata.gateway.inferenceCost",
+      "extra field: choices[].message.provider_metadata.gateway.inputInferenceCost",
+      "extra field: choices[].message.provider_metadata.gateway.outputInferenceCost",
+      "extra field: choices[].message.provider_metadata.gateway.generationId",
+      "extra field: choices[].logprobs",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.audio_tokens",
+      "extra field: usage.prompt_tokens_details.video_tokens",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.image_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.market_cost",
+      "extra field: usage.gateway_cost",
+      "extra field: system_fingerprint",
+      "extra field: generationId"
+    ],
+    "minor": []
+  }
+}

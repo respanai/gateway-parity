@@ -1,0 +1,81 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[80 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Transcribe this."
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
+                  "format": "wav"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 46,
+      "body": {
+        "error": {
+          "message": "No endpoints found that support input audio",
+          "code": 404,
+          "metadata": {
+            "routing_funnel": [
+              {
+                "step": "Initial Endpoints",
+                "endpoint_count": 10
+              },
+              {
+                "step": "Filter by Regional Surcharge",
+                "endpoint_count": 5
+              }
+            ],
+            "failed_routing_step": "Filter by Input Audio Support"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "status 400 became 404",
+      "type of error.code: string became number",
+      "missing field: error.type"
+    ],
+    "info": [
+      "extra field: error.metadata.routing_funnel[].step",
+      "extra field: error.metadata.routing_funnel[].endpoint_count",
+      "extra field: error.metadata.failed_routing_step"
+    ],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

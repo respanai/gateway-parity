@@ -1,0 +1,195 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 200,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Prove that the square root of 2 is irrational, then prove there are infinitely many primes, in full detail."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1608,
+      "body": {
+        "id": "gen_01M8Z8TRMRW8NMJE14TVT4VYX7",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSrQkKEAgUGAI4AUIIdGhpbmtpbmcSDEaaqEYX7FqgsaXG2xoMeUWILfCQET3qOG3OIjBaW5ZZ2CVLHaWjQyf8NHzRZapxCyiMd0+pvpHkcRol+ipymhP6xFTrxF9uaatT1RgqyghZZkgapPgeqEe8mrRTSLThSK/5TTOcxZ6Ku2ZFahQ52a8Ga6VAXHFASZ3zLpnQatyp1d0sDdSbauDCDiFPzLaeKIhUUM5jmkCQVjmtLPvHH7vNQ5YucH5DMXuLS+aT9vLrJEY1eFJpmdrERRcgXicFcQJL2fCE84knx8LO64UC6TyLdUw74zaX0uBVCpIqvJm+eLG+QjbGxq7NpE9Ned0fZIXrXq21d7qwH1VY/2PmPdvJEHt4ZgzTzWVT9oiXYQCFLlnt+OzFvzoEPlp0GdPM0nY+0u4vTVviYaRWvTQhVRydkZA533pmrm/RWbWgOZBxi0qk0OaCSYL2UxGNeqWd23bwAXhyHo0+ICkJ7f4wRYkB3D4FLWsjL03404ZLdxQYUsImE14Uyp2DeCtDEDTAdA9VgllC75MN5k8r2BtBGDCa9uqtHVOBBRs+NT/Z8lA4JGNBPhoXhYM+NImxgCfsozkV7Yg2HR6Wpc6IAB04kr0Qmhz3E8VbwA5MP9MnsiOfaXjM322uo3zKA1ryT8GdisHFGl8ijLcN2ONS5MgLBjQb50Ws5n+tZuvlTrjWs1ajTVZQGfyVO6cOTHDfXRTtx3+EaafZhTjqm7Z7zRJ7WSRvzRid0WT1EwQkVYUXpQ4je2IcxIlD1ozJvPOOMdLjkTe+LPniQSFxKi3LldKCnzqkyLUSywILlkmrCqlqk2dGEhS+mhJoAS3WbjKLtYBVV00XpnCyuBBF2xqaaZEbLL5nN9+dfgbPF4Nm4o3uZGvAKVQyiWPQjlLQW7qHUUhF8gCDgny1/q1v9UujBSr1XGh6W6RE0RTo2AhCDc7v7xCuRUCv6JSne233fov3WBOL2qu4mjko3Pd2EClkcQcQwLDuvwrNph4tkM2S34GIzSrVmaQ2mO5wtFQkhtW/H3nquaFETPT6nnocsGs9gXkXvqfMJdXAhbvcVi9tEhSGG9u1/iHqPM0jUFfae1nCOjaSmE6tXHqz9L9YeZxJnr3ZuZFufYnp2+hG4mFoJry5HNP0tadWncPc3Cwnvt7to/eGgJTemq6jeYLjj9fzv6PhJZ4kC87rPDJoFtCdweRHTuM73yImZrfzaBU3UnqvlzVlL7b71ifuXbUYlxvg4x/2Y/o/lX5shHZ3URZMrH/hHNjyCYFF+WLvcbSG0EpcuIM5PXzRe99QTzDqpwH2vZq+J7aNrlH2cZEYR9iZn1ZUEd1cRYXbiZI0n0KIWaRk1MiMu8mkGcQf+JXjPdcJI1fs5i/Nnf/5iIjcQ/KTS0kbD3GiuGuMjTXBmI31GnmPFAV0Z/alU2hwECyLcRk9O5V4bYxpodsk2vqpigQCR+PwfEkoBSnoJaq74Tbqd9GfcNOIR3nI3M10TFhF4QlhUxdfkUPSy5AmSOruDHodimF7552zitlDLpHKx04+zKU+9zYfa1LdFJN6nzRo3qfhTOEG2zTDeQK96mOY+Y0YAQ=="
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "max_tokens",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 42,
+          "output_tokens": 200,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 200
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 42,
+              "output_tokens": 200,
+              "output_tokens_details": {
+                "thinking_tokens": 200
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796345782989,
+                      "endTime": 1796345784355,
+                      "providerRequestId": "req_011Chfmx7AwasWjPsxkrNidA",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011Chfmx7TZStrKzF7oAJK9H"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "cf4d21bf4dcd497e6e3ac06bb40eb555",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0001042",
+            "marketCost": "0.0001042",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0001042",
+            "inferenceCost": "0.0001042",
+            "inputInferenceCost": "0.0000042",
+            "outputInferenceCost": "0.0001",
+            "generationId": "gen_01M8Z8TRMRW8NMJE14TVT4VYX7"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: provider_metadata.anthropic.usage.input_tokens",
+      "extra field: provider_metadata.anthropic.usage.output_tokens",
+      "extra field: provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_creation_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_read_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.service_tier",
+      "extra field: provider_metadata.anthropic.usage.inference_geo",
+      "extra field: provider_metadata.anthropic.usage.speed",
+      "extra field: provider_metadata.anthropic.cacheCreationInputTokens",
+      "extra field: provider_metadata.anthropic.stopSequence",
+      "extra field: provider_metadata.anthropic.iterations",
+      "extra field: provider_metadata.anthropic.container",
+      "extra field: provider_metadata.anthropic.contextManagement",
+      "extra field: provider_metadata.gateway.routing.originalModelId",
+      "extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "extra field: provider_metadata.gateway.routing.finalProvider",
+      "extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: provider_metadata.gateway.routing.clientSessionId",
+      "extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "extra field: provider_metadata.gateway.cost",
+      "extra field: provider_metadata.gateway.marketCost",
+      "extra field: provider_metadata.gateway.surchargeCost",
+      "extra field: provider_metadata.gateway.gatewayCost",
+      "extra field: provider_metadata.gateway.inferenceCost",
+      "extra field: provider_metadata.gateway.inputInferenceCost",
+      "extra field: provider_metadata.gateway.outputInferenceCost",
+      "extra field: provider_metadata.gateway.generationId"
+    ],
+    "minor": [
+      "missing empty field: stop_details",
+      "missing metadata: usage.inference_geo",
+      "missing empty field: diagnostics"
+    ]
+  }
+}

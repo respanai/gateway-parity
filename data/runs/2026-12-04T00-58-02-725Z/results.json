@@ -1,0 +1,660 @@
+{
+  "runId": "2026-12-04T00-58-02-725Z",
+  "cases": [
+    "limits.anthropic.image-1mb",
+    "limits.anthropic.image-4mb",
+    "limits.anthropic.image-10mb",
+    "limits.anthropic.image-20mb",
+    "limits.anthropic.image-40mb"
+  ],
+  "results": [
+    {
+      "gateway": "respan2",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing empty field: usage.cache_creation_input_tokens",
+        "missing empty field: usage.cache_read_input_tokens",
+        "missing empty field: usage.output_tokens_details.thinking_tokens",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: content[].citations[]",
+        "extra field: usage.server_tool_use",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: context_management",
+        "extra field: provider"
+      ],
+      "minor": [
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider_metadata.anthropic.usage.input_tokens",
+        "extra field: provider_metadata.anthropic.usage.output_tokens",
+        "extra field: provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_read_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.service_tier",
+        "extra field: provider_metadata.anthropic.usage.inference_geo",
+        "extra field: provider_metadata.anthropic.usage.speed",
+        "extra field: provider_metadata.anthropic.cacheCreationInputTokens",
+        "extra field: provider_metadata.anthropic.stopSequence",
+        "extra field: provider_metadata.anthropic.iterations",
+        "extra field: provider_metadata.anthropic.container",
+        "extra field: provider_metadata.anthropic.contextManagement",
+        "extra field: provider_metadata.gateway.routing.originalModelId",
+        "extra field: provider_metadata.gateway.routing.resolvedProvider",
+        "extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: provider_metadata.gateway.routing.canonicalSlug",
+        "extra field: provider_metadata.gateway.routing.finalProvider",
+        "extra field: provider_metadata.gateway.routing.modelAttemptCount",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+        "extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: provider_metadata.gateway.routing.clientSessionId",
+        "extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+        "extra field: provider_metadata.gateway.cost",
+        "extra field: provider_metadata.gateway.marketCost",
+        "extra field: provider_metadata.gateway.surchargeCost",
+        "extra field: provider_metadata.gateway.gatewayCost",
+        "extra field: provider_metadata.gateway.inferenceCost",
+        "extra field: provider_metadata.gateway.inputInferenceCost",
+        "extra field: provider_metadata.gateway.outputInferenceCost",
+        "extra field: provider_metadata.gateway.generationId"
+      ],
+      "minor": [
+        "missing empty field: stop_details",
+        "missing metadata: usage.inference_geo",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.anthropic.image-1mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing metadata: usage.inference_geo",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing empty field: usage.cache_creation_input_tokens",
+        "missing empty field: usage.cache_read_input_tokens",
+        "missing empty field: usage.output_tokens_details.thinking_tokens",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: content[].citations[]",
+        "extra field: usage.server_tool_use",
+        "extra field: usage.cost",
+        "extra field: usage.is_byok",
+        "extra field: usage.cost_details.upstream_inference_cost",
+        "extra field: usage.cost_details.upstream_inference_prompt_cost",
+        "extra field: usage.cost_details.upstream_inference_completions_cost",
+        "extra field: context_management",
+        "extra field: provider"
+      ],
+      "minor": [
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [
+        "extra field: provider_metadata.anthropic.usage.input_tokens",
+        "extra field: provider_metadata.anthropic.usage.output_tokens",
+        "extra field: provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_read_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+        "extra field: provider_metadata.anthropic.usage.service_tier",
+        "extra field: provider_metadata.anthropic.usage.inference_geo",
+        "extra field: provider_metadata.anthropic.usage.speed",
+        "extra field: provider_metadata.anthropic.cacheCreationInputTokens",
+        "extra field: provider_metadata.anthropic.stopSequence",
+        "extra field: provider_metadata.anthropic.iterations",
+        "extra field: provider_metadata.anthropic.container",
+        "extra field: provider_metadata.anthropic.contextManagement",
+        "extra field: provider_metadata.gateway.routing.originalModelId",
+        "extra field: provider_metadata.gateway.routing.resolvedProvider",
+        "extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: provider_metadata.gateway.routing.canonicalSlug",
+        "extra field: provider_metadata.gateway.routing.finalProvider",
+        "extra field: provider_metadata.gateway.routing.modelAttemptCount",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+        "extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: provider_metadata.gateway.routing.affinity.pinned",
+        "extra field: provider_metadata.gateway.routing.affinity.pinnedProvider",
+        "extra field: provider_metadata.gateway.routing.clientSessionId",
+        "extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+        "extra field: provider_metadata.gateway.cost",
+        "extra field: provider_metadata.gateway.marketCost",
+        "extra field: provider_metadata.gateway.surchargeCost",
+        "extra field: provider_metadata.gateway.gatewayCost",
+        "extra field: provider_metadata.gateway.inferenceCost",
+        "extra field: provider_metadata.gateway.inputInferenceCost",
+        "extra field: provider_metadata.gateway.outputInferenceCost",
+        "extra field: provider_metadata.gateway.generationId"
+      ],
+      "minor": [
+        "missing empty field: stop_details",
+        "missing metadata: usage.inference_geo",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [],
+      "minor": []
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.anthropic.image-4mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing empty field: container",
+        "missing empty field: stop_details",
+        "missing metadata: usage.inference_geo",
+        "missing empty field: diagnostics"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: error.error_type",
+        "extra field: metadata.raw",
+        "extra field: metadata.provider_name",
+        "extra field: metadata.is_byok",
+        "extra field: metadata.previous_errors[].code",
+        "extra field: metadata.previous_errors[].message",
+        "extra field: metadata.previous_errors[].provider_name",
+        "extra field: metadata.previous_errors[].raw"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "changed",
+      "diffs": [
+        "missing field: type"
+      ],
+      "info": [
+        "extra field: error.param.error",
+        "extra field: error.param.statusCode",
+        "extra field: error.param.name",
+        "extra field: error.param.message",
+        "extra field: error.param.isRetryable",
+        "extra field: error.param.type",
+        "extra field: providerMetadata.gateway.routing.originalModelId",
+        "extra field: providerMetadata.gateway.routing.resolvedProvider",
+        "extra field: providerMetadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: providerMetadata.gateway.routing.canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].error",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: providerMetadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: providerMetadata.gateway.routing.affinity.pinned",
+        "extra field: providerMetadata.gateway.routing.affinity.pinnedProvider",
+        "extra field: providerMetadata.gateway.routing.clientSessionId",
+        "extra field: providerMetadata.gateway.routing.clientSessionIdSource",
+        "extra field: providerMetadata.gateway.generationId"
+      ],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.anthropic.image-10mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "pass",
+      "diffs": [],
+      "info": [
+        "extra field: error.error_type",
+        "extra field: metadata.raw",
+        "extra field: metadata.provider_name",
+        "extra field: metadata.is_byok",
+        "extra field: metadata.previous_errors[].code",
+        "extra field: metadata.previous_errors[].message",
+        "extra field: metadata.previous_errors[].provider_name",
+        "extra field: metadata.previous_errors[].raw"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "changed",
+      "diffs": [
+        "missing field: type"
+      ],
+      "info": [
+        "extra field: error.param.error",
+        "extra field: error.param.statusCode",
+        "extra field: error.param.name",
+        "extra field: error.param.message",
+        "extra field: error.param.isRetryable",
+        "extra field: error.param.type",
+        "extra field: providerMetadata.gateway.routing.originalModelId",
+        "extra field: providerMetadata.gateway.routing.resolvedProvider",
+        "extra field: providerMetadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: providerMetadata.gateway.routing.canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].error",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: providerMetadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: providerMetadata.gateway.routing.affinity.pinned",
+        "extra field: providerMetadata.gateway.routing.affinity.pinnedProvider",
+        "extra field: providerMetadata.gateway.routing.clientSessionId",
+        "extra field: providerMetadata.gateway.routing.clientSessionIdSource",
+        "extra field: providerMetadata.gateway.generationId"
+      ],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.anthropic.image-20mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "respan2",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "openrouter",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "changed",
+      "diffs": [
+        "status 400 became 413"
+      ],
+      "info": [
+        "extra field: error.error_type",
+        "extra field: metadata.provider_name"
+      ],
+      "minor": []
+    },
+    {
+      "gateway": "vercel",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "changed",
+      "diffs": [
+        "missing field: type"
+      ],
+      "info": [
+        "extra field: error.param.error",
+        "extra field: error.param.statusCode",
+        "extra field: error.param.name",
+        "extra field: error.param.message",
+        "extra field: error.param.isRetryable",
+        "extra field: error.param.type",
+        "extra field: providerMetadata.gateway.routing.originalModelId",
+        "extra field: providerMetadata.gateway.routing.resolvedProvider",
+        "extra field: providerMetadata.gateway.routing.fallbacksAvailable[]",
+        "extra field: providerMetadata.gateway.routing.canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].canonicalSlug",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttemptCount",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].error",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+        "extra field: providerMetadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+        "extra field: providerMetadata.gateway.routing.totalProviderAttemptCount",
+        "extra field: providerMetadata.gateway.routing.affinity.pinned",
+        "extra field: providerMetadata.gateway.routing.affinity.pinnedProvider",
+        "extra field: providerMetadata.gateway.routing.clientSessionId",
+        "extra field: providerMetadata.gateway.routing.clientSessionIdSource",
+        "extra field: providerMetadata.gateway.generationId"
+      ],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "litellm",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    },
+    {
+      "gateway": "bifrost",
+      "case": "limits.anthropic.image-40mb",
+      "category": "limits",
+      "scored": true,
+      "verdict": "minor",
+      "diffs": [],
+      "info": [],
+      "minor": [
+        "missing metadata: request_id"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "gateway": "respan2",
+      "overall": 1,
+      "categories": {
+        "limits": 1,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 5,
+        "changed": 0,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "litellm",
+      "overall": 1,
+      "categories": {
+        "limits": 1,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 2,
+        "minor": 3,
+        "changed": 0,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "bifrost",
+      "overall": 1,
+      "categories": {
+        "limits": 1,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 5,
+        "changed": 0,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "openrouter",
+      "overall": 0.8,
+      "categories": {
+        "limits": 0.8,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 2,
+        "minor": 2,
+        "changed": 1,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    },
+    {
+      "gateway": "vercel",
+      "overall": 0.4,
+      "categories": {
+        "limits": 0.4,
+        "formats": null,
+        "features": null,
+        "tools": null,
+        "streaming": null,
+        "usage": null,
+        "errors": null
+      },
+      "counts": {
+        "pass": 0,
+        "minor": 2,
+        "changed": 3,
+        "fail": 0,
+        "skipped": 0,
+        "invalid": 0,
+        "unscored": 0
+      }
+    }
+  ]
+}

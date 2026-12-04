@@ -1,0 +1,114 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "stream": true,
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with exactly this and nothing else: start [DONE] end"
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-request-id": "req_011Chfn3L3EMqkQX49Stnk56",
+          "x-ratelimit-remaining-requests": "44999",
+          "x-ratelimit-remaining-tokens": "12000000",
+          "x-ratelimit-requests": "45000",
+          "x-ratelimit-reset-requests": "0s",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-ratelimit-tokens": "12000000"
+        },
+        "durationMs": 363,
+        "events": [
+          {
+            "data": "{\"id\":\"msg_011Chfn3L9gWHoGhDuy8PubW\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1796345853,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"          }"
+          },
+          {
+            "data": "{\"id\":\"msg_011Chfn3L9gWHoGhDuy8PubW\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"start [DONE] end\"}}],\"created\":1796345853,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"    }"
+          },
+          {
+            "data": "{\"id\":\"msg_011Chfn3L9gWHoGhDuy8PubW\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"created\":1796345853,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"      }"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/chat/completions",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "authorization": "[113 chars]"
+        },
+        "body": {
+          "model": "claude-haiku-5-5",
+          "stream": true,
+          "max_tokens": 256,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with exactly this and nothing else: start [DONE] end"
+            }
+          ]
+        },
+        "stream": true,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 200,
+        "headers": {
+          "content-type": "text/event-stream",
+          "x-request-id": "req_011Chfn3MbkJeKGbTEdJ1Jyi",
+          "x-ratelimit-remaining-requests": "44999",
+          "x-ratelimit-remaining-tokens": "12000000",
+          "x-ratelimit-requests": "45000",
+          "x-ratelimit-reset-requests": "0s",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-ratelimit-tokens": "12000000"
+        },
+        "durationMs": 352,
+        "events": [
+          {
+            "data": "{\"id\":\"msg_011Chfn3MgD5tMrwp77ieYb7\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}],\"created\":1796345854,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"  }"
+          },
+          {
+            "data": "{\"id\":\"msg_011Chfn3MgD5tMrwp77ieYb7\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"start [DONE] end\"}}],\"created\":1796345854,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"             }"
+          },
+          {
+            "data": "{\"id\":\"msg_011Chfn3MgD5tMrwp77ieYb7\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"created\":1796345854,\"model\":\"claude-haiku-5-5\",\"object\":\"chat.completion.chunk\"  }"
+          },
+          {
+            "data": "[DONE]"
+          }
+        ]
+      }
+    ]
+  }
+]

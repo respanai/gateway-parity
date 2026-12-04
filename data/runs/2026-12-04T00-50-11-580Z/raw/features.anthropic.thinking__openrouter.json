@@ -1,0 +1,108 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2048,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796345496-uTrXmZMSsfcIyWiBjIBR"
+      },
+      "durationMs": 2786,
+      "body": {
+        "id": "msg_011Chfmb37mcjRZ6FxLNgtnL",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "I'm checking whether 1000003 is prime, and I recall it is the smallest prime above 10^6. Taking the square root gives about 1000.0015, so a full check would mean testing primes up to 1000, though I'm fairly confident in the recalled fact.\n\nI'm confirming that 1000039 is also prime and that 1000003 holds up, since it's not divisible by 3, 7, 11, or 13.\n\n",
+            "signature": "CAQSqwoKEAgUGAI4AUIIdGhpbmtpbmcSDL56vnetzZfZeDRj4hoM/N3PoMvO7WJzv+fLIjD2db60XR+/Rumj1UjeWmEnxrF7iFiievgrIsAU9tDv3a+ASaRPGVADwj1x3yAgiRQqyAltMWREkLuHE/HLFSLFBqicj8bJqjbLO26SPRPW4gUiCK/uxViEZTd7MY1FvUzwmMYGMXf1jlEicW/4sdVx7bsWElqtOwi66akPsMQ5j9Zkg5LkbOPgn8vGYODSozhi2oRTf7T1uxr3nZ4EkUxiR8N4220xrjLI3ELDec4EMCQpzAluTBmFO9uKFoZGqsB6ASQwBsYSoBLOMH1Wa/o99F6mye/ySMVUY9gvI6NcDNv7Yo2o82Yp0yceccLUsX09uAVPza1zdaY3vP2yk6pIFKgIXW9CynF0awP6RIpI03MKrlNfc5XKfX4tHKIEuVyXK2rNo+/2RrW5z8vgTypX2wUYAb8tMNtrRI+c5Z0n/EXlYpiWeyAzbtLXjtB6tQFm25iMBUwyNzlOHVU4W+ejC5httzw4D7NavovUSu9plV1iru/ir+TqipZeZVXxtK7SwuXZp0sM8GyBkjgv0olgk7s96pukOZnHDW176qSTREYKHwyntoqR4f0DFVgvy4bm4kSMTVfe4GnnKF034jVf7h7ZZ5kG32ertp7YwKY7OnHPRq6PkCrgReHyIVy2UlybcoFts78vPjDeMzhN24vKYY8ytWIffYp3+NmOCIkzXDaKtrl488tPjm9bM/+qJQtdEz6tbqZ+pSzPveXya106ashVT9JjVfsf52pmkH18hFdiBu2fpMc9B8I2ubMckXy2LdrJOpnpPxga+X02MWfy5PftGDoWggbLhhJZ0V4J7Z2uwgcYArdevuLoCNF4drS4GmNIHcndK78jV/5nNCbTZrLaEgF3t+4TR2NNnYI7Vl+pkxpZISWiwrPPLcH2aKUANrsNQKBJHk3jpEeGBSlcag8Zn8nXdw2f3vEC7lecPYCprNasRjYO8ee6MA41X+hyUvTcHLO3Ugt9jB+VuPeK6UUbefdyYyi+4wy6Bornp25vRjgPIMrI5o4kPBCanjGsOT2nlzF+Y1+M8nQ/YjDNGAsoVnM824C3tVBNBmF/SfFQOtCr8NJCnrJHiv8+2HpcRDBnMuUpux8v3rXvkzzP3pn2eHrK8SiOfTE3QGMlUOBuG4+wuc4ANpWtDUyqSf4FKhEsur3+mtixaf2ujXnePhKbqSaftddHiQHZYrE+1rcU8j1r4d/DIVCSqRhfu7vRhUkIaP8BIqvaZdie0KWvjmuPWyK00Sy5qjhH1Anr9HXt6moY/ostcirQ/pGNuWN7LcFdVB40OetDmoCuAM35rGP+zXOQ4YMD3JwjEYFB8aRFmgfWQ9+car+dKte4fHZvAueLLkfNr5qWcOCH+qNlmAqVKqFlg1ev/62uhI0mACTJj95dmzJIMpnqmU3xImI/0wJ8BUvPymz20vkh2m05scuh5AK/W9n79fuxMHtHJMQ02VSDWucnJ91B+T2hATnXpob5YVdL5yT9UFByHAowSuNOmeXtj+eHqKUEuV6y3oJJ0Mw/OvIzL5ywE0jBqfXkReGXonH3rfIsPhOKDelJZ/gow9NrdUKf/aR5bJ8RhizmicxRuPeOMvZANSv8+nLmnXUgZ48In5aLysHvu32p6yBjqXu58m4CsAko9k/XNbUPsFvr04mR07Nf2cfXD0BXsdi07v+mLh40Ujt0Js4Lwx53UkUGjdSzUe8YAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9"
+          },
+          {
+            "type": "text",
+            "text": "**Yes.** 1000003 is prime. It is the smallest prime greater than 10^6.\n\nI checked the small primes: its digit sum is 4, so it isn't divisible by 3. It leaves remainder 4 when divided by 7, 11, or 13. Since √1000003 ≈ 1000.0015, a full check would require testing primes up to 1000, which I did not do by hand. The result rests on the known fact that 1000003 is the first prime after 10^6.",
+            "citations": []
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "end_turn",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 34,
+          "output_tokens": 532,
+          "output_tokens_details": {
+            "thinking_tokens": 377
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.0002694,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0002694,
+            "upstream_inference_prompt_cost": 0.0000034,
+            "upstream_inference_completions_cost": 0.000266
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: content[].citations[]",
+      "extra field: usage.server_tool_use",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: context_management",
+      "extra field: provider"
+    ],
+    "minor": [
+      "missing empty field: diagnostics"
+    ]
+  }
+}

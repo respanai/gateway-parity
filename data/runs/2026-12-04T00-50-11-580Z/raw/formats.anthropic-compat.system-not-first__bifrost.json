@@ -1,0 +1,199 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          },
+          {
+            "role": "system",
+            "content": "From now on reply with only the word PINEAPPLE."
+          },
+          {
+            "role": "user",
+            "content": "hello"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "d48101e7-0595-4cfe-8be6-8279af22f055",
+        "request-id": "req_011ChfmyMYQxry9GCyMiWgJ8",
+        "anthropic-ratelimit-input-tokens-limit": "10000000",
+        "anthropic-ratelimit-input-tokens-remaining": "10000000",
+        "anthropic-ratelimit-input-tokens-reset": "2026-12-04T00:56:40Z",
+        "anthropic-ratelimit-output-tokens-limit": "2000000",
+        "anthropic-ratelimit-output-tokens-remaining": "2000000",
+        "anthropic-ratelimit-output-tokens-reset": "2026-12-04T00:56:40Z",
+        "anthropic-ratelimit-requests-limit": "45000",
+        "anthropic-ratelimit-requests-remaining": "44999",
+        "anthropic-ratelimit-requests-reset": "2026-12-04T00:56:40Z",
+        "anthropic-ratelimit-tokens-limit": "12000000",
+        "anthropic-ratelimit-tokens-remaining": "12000000",
+        "anthropic-ratelimit-tokens-reset": "2026-12-04T00:56:40Z"
+      },
+      "durationMs": 534,
+      "body": {
+        "id": "msg_011ChfmyMk4yh366zjVDxLyg",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "length",
+            "logprobs": null,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "reasoning": "\n",
+              "reasoning_details": [
+                {
+                  "index": 0,
+                  "type": "reasoning.text",
+                  "text": "",
+                  "signature": "CAQSjwYKEAgUGAI4AUIIdGhpbmtpbmcSDGmcq+rQQOUr72DaFhoMZItRpS6hUYGZXI/hIjCb54/1VPnauASjiLSwFkRnXGo1dvlmQstBbdc+0Hpq37CT9u4ehu9FUlcHSg5kYPIqrAXRqu4iql4vTaXFTamaynLgytdBb0kKZmsXmVWYU5NiQHl8ryJW58BEFmTpC4HJB1EfGeNHVrTTpmvWQtxdqwhtcmSpDyPma8wSxLFSTxEq74qpWXBNTxiIG8IWDdy09QyT5lX1wjYse7SxnLNSTvUzQwtzpzG4mbfn7SUySxryS32ZxUCGVxVyEi9vx808Z52VUyiX5PD28Nxghjy4mbyQK1dQTVRhLkOD+FiucsoZSJMLNWKfDWrTR8mkxFlxfCHhNF7TCrGzTKV+6CZTJUAx59xQ9j2J4NmF5nmGW1U5pLGEMhpvmDBTSUtbO1WJwF/Ego9qCLmFOZ6LBM5Nv7vE3PVcDL269QeywSbmuQ89mQle7TL2Ge64JPk337tpbpGEiKI0MUomFSzK4abuaun4O7ZSDL6+B77XqZ5yRVjpxvYrpgDDeZGaHWBytR5txkOAqRBXwZYFY3GzAwiYi7kHQoBhndOKeh//OJvo1VSKv2HhD+awav0Wda3K8VlV2opmycycqZo2O/KwdIGVCH6AJkCp3E1qK8WwQ22a6MzTraVqgO60eKIQMgwJb70kRVssArgJWazb+uFrPkjWvj5DC1Rc+9canKWl/5xz/j0PuhugB5Q6YaG+mBhHpHG35OuR5G5YhY4G+AHDYLWhtxTc8r1ZKN/Hv+dZh47wUCxZovEUqTr2c68xqRqCGz1wm17+eK8eHuSHNcOpua8k1mayMXE7pXrqrAMV/UBeDcOsMzDTv+IDpPT1O52vM9nvfIyTR5vekw0EBIRYTxpTWP0N9YwUVbYCAJDS+rlbXncd2H3zupWXfmo95P03nj11JsHrnyi5Sc577SvNrZRtMVHEmMk53iyIjZJNZdDp+Gk8/VkPfkaU5gBRENoH7ZBrUyEc/z9UWLpngxBCC7YYAQ=="
+                }
+              ],
+              "reasoning_content": "\n"
+            }
+          }
+        ],
+        "created": 1796345800,
+        "model": "claude-haiku-5-5",
+        "object": "chat.completion",
+        "service_tier": "default",
+        "speed": "standard",
+        "inference_geo": "global",
+        "system_fingerprint": "",
+        "usage": {
+          "prompt_tokens": 48,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0
+          },
+          "completion_tokens": 32,
+          "completion_tokens_details": {
+            "reasoning_tokens": 32
+          },
+          "total_tokens": 80
+        },
+        "extra_fields": {
+          "request_type": "chat_completion",
+          "routing_info": {
+            "provider": "anthropic",
+            "model": "claude-haiku-5-5",
+            "key": "anthropic",
+            "requested_provider": "anthropic",
+            "requested_model": "claude-haiku-5-5"
+          },
+          "provider": "anthropic",
+          "original_model_requested": "claude-haiku-5-5",
+          "resolved_model_used": "claude-haiku-5-5",
+          "latency": 530,
+          "upstream_latency": 530,
+          "chunk_index": 0,
+          "provider_response_headers": {
+            "Accept-Encoding": "gzip, identity",
+            "Anthropic-Organization-Id": "8b96ebc9-abb6-40cc-8cc1-241eb8b991ab",
+            "Anthropic-Ratelimit-Input-Tokens-Limit": "10000000",
+            "Anthropic-Ratelimit-Input-Tokens-Remaining": "10000000",
+            "Anthropic-Ratelimit-Input-Tokens-Reset": "2026-12-04T00:56:40Z",
+            "Anthropic-Ratelimit-Output-Tokens-Limit": "2000000",
+            "Anthropic-Ratelimit-Output-Tokens-Remaining": "2000000",
+            "Anthropic-Ratelimit-Output-Tokens-Reset": "2026-12-04T00:56:40Z",
+            "Anthropic-Ratelimit-Requests-Limit": "45000",
+            "Anthropic-Ratelimit-Requests-Remaining": "44999",
+            "Anthropic-Ratelimit-Requests-Reset": "2026-12-04T00:56:40Z",
+            "Anthropic-Ratelimit-Tokens-Limit": "12000000",
+            "Anthropic-Ratelimit-Tokens-Remaining": "12000000",
+            "Anthropic-Ratelimit-Tokens-Reset": "2026-12-04T00:56:40Z",
+            "Anthropic-Workspace-Id": "wrkspc_01GXQoEh3veCpGxNxjYVkdSm",
+            "Cf-Cache-Status": "DYNAMIC",
+            "Cf-Ray": "a646da4179a72af7-SJC",
+            "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+            "Request-Id": "req_011ChfmyMYQxry9GCyMiWgJ8",
+            "Server-Timing": "x-originResponse;dur=456",
+            "Traceresponse": "00-b0c234a205b697ccc77465637644a136-e7d2f8b3ddeb5bbb-01",
+            "Vary": "Accept-Encoding",
+            "X-Robots-Tag": "none"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "output text: provider's contains \"PINEAPPLE\", gateway's does not"
+    ],
+    "info": [
+      "extra field: choices[].logprobs",
+      "extra field: choices[].message.refusal",
+      "extra field: choices[].message.reasoning",
+      "extra field: choices[].message.reasoning_details[].index",
+      "extra field: choices[].message.reasoning_details[].type",
+      "extra field: choices[].message.reasoning_details[].text",
+      "extra field: choices[].message.reasoning_details[].signature",
+      "extra field: choices[].message.reasoning_content",
+      "extra field: service_tier",
+      "extra field: speed",
+      "extra field: inference_geo",
+      "extra field: system_fingerprint",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: extra_fields.request_type",
+      "extra field: extra_fields.routing_info.provider",
+      "extra field: extra_fields.routing_info.model",
+      "extra field: extra_fields.routing_info.key",
+      "extra field: extra_fields.routing_info.requested_provider",
+      "extra field: extra_fields.routing_info.requested_model",
+      "extra field: extra_fields.provider",
+      "extra field: extra_fields.original_model_requested",
+      "extra field: extra_fields.resolved_model_used",
+      "extra field: extra_fields.latency",
+      "extra field: extra_fields.upstream_latency",
+      "extra field: extra_fields.chunk_index",
+      "extra field: extra_fields.provider_response_headers.Accept-Encoding",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Organization-Id",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Limit",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Remaining",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Input-Tokens-Reset",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Limit",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Remaining",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Output-Tokens-Reset",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Limit",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Remaining",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Requests-Reset",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Limit",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Remaining",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Ratelimit-Tokens-Reset",
+      "extra field: extra_fields.provider_response_headers.Anthropic-Workspace-Id",
+      "extra field: extra_fields.provider_response_headers.Cf-Cache-Status",
+      "extra field: extra_fields.provider_response_headers.Cf-Ray",
+      "extra field: extra_fields.provider_response_headers.Content-Security-Policy",
+      "extra field: extra_fields.provider_response_headers.Request-Id",
+      "extra field: extra_fields.provider_response_headers.Server-Timing",
+      "extra field: extra_fields.provider_response_headers.Traceresponse",
+      "extra field: extra_fields.provider_response_headers.Vary",
+      "extra field: extra_fields.provider_response_headers.X-Robots-Tag"
+    ],
+    "minor": []
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "[12582998 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 300000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011Chfmo6UGW3avui8XqqWnk"
+        },
+        "durationMs": 1452,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "prompt is too long: 6524531 tokens > 1000000 maximum"
+          },
+          "request_id": "req_011Chfmo6UGW3avui8XqqWnk"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": "[12582998 bytes]",
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 300000
+      }
+    ],
+    "responses": [
+      {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChfmoCoH5LwhpshNZDAKT"
+        },
+        "durationMs": 1171,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "invalid_request_error",
+            "message": "prompt is too long: 6524531 tokens > 1000000 maximum"
+          },
+          "request_id": "req_011ChfmoCoH5LwhpshNZDAKT"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,150 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 12,
+        "stream": true,
+        "tool_choice": {
+          "type": "any"
+        },
+        "tools": [
+          {
+            "name": "final_result",
+            "description": "Return the essay",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "essay": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "essay"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a long essay about rivers."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream"
+      },
+      "durationMs": 586,
+      "events": [
+        {
+          "event": "message_start",
+          "data": "{\"type\":\"message_start\",\"message\":{\"id\":\"gen_01M8Z8V4GF169DK4AZMXE0W7CR\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"model\":\"anthropic/claude-haiku-5-5\",\"stop_reason\":null,\"stop_sequence\":null,\"usage\":{\"input_tokens\":0,\"output_tokens\":0}}}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\",\"id\":\"toolu_01Y13f8yXv2v5kbcC5pFCwGF\",\"name\":\"final_result\",\"input\":{}}}"
+        },
+        {
+          "event": "message_delta",
+          "data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\",\"stop_sequence\":null,\"container\":null},\"usage\":{\"input_tokens\":493,\"output_tokens\":12,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens_details\":{\"thinking_tokens\":0},\"speed\":\"standard\"},\"provider_metadata\":{\"anthropic\":{\"usage\":{\"input_tokens\":493,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":12,\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\",\"output_tokens_details\":{\"thinking_tokens\":0}},\"cacheCreationInputTokens\":0,\"stopSequence\":null,\"iterations\":null,\"container\":null,\"contextManagement\":null},\"gateway\":{\"routing\":{\"originalModelId\":\"anthropic/claude-haiku-5-5\",\"resolvedProvider\":\"anthropic\",\"fallbacksAvailable\":[\"bedrock\",\"claudeaws\",\"vertexAnthropic\"],\"canonicalSlug\":\"anthropic/claude-haiku-5.5\",\"finalProvider\":\"anthropic\",\"modelAttemptCount\":1,\"modelAttempts\":[{\"canonicalSlug\":\"anthropic/claude-haiku-5.5\",\"success\":true,\"providerAttemptCount\":1,\"providerAttempts\":[{\"provider\":\"anthropic\",\"credentialType\":\"system\",\"success\":true,\"startTime\":1796345795112,\"endTime\":1796345795555,\"providerRequestId\":\"req_011ChfmxzvvQjaPG6J3NZmQd\",\"statusCode\":200,\"providerResponseId\":\"msg_011Chfmy1DYmSrEVaJ63KQTa\"}]}],\"totalProviderAttemptCount\":1,\"clientSessionId\":\"eebf090f84e184a476afb9b4b34d5bf8\",\"clientSessionIdSource\":\"fingerprint\"},\"cost\":\"0.0000553\",\"marketCost\":\"0.0000553\",\"surchargeCost\":\"0\",\"gatewayCost\":\"0.0000553\",\"inferenceCost\":\"0.0000553\",\"inputInferenceCost\":\"0.0000493\",\"outputInferenceCost\":\"0.000006\",\"generationId\":\"gen_01M8Z8V4GF169DK4AZMXE0W7CR\"}}}"
+        },
+        {
+          "event": "message_stop",
+          "data": "{\"type\":\"message_stop\"}"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing event: content_block_delta",
+      "missing field: event:content_block_start.content_block.caller.type",
+      "missing field: event:content_block_delta.type",
+      "missing field: event:content_block_delta.delta.type"
+    ],
+    "info": [
+      "extra field: event:message_delta.usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: event:message_delta.usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: event:message_delta.usage.speed",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.input_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.cache_creation_input_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.cache_read_input_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.output_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.service_tier",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.inference_geo",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.speed",
+      "extra field: event:message_delta.provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.cacheCreationInputTokens",
+      "extra field: event:message_delta.provider_metadata.anthropic.stopSequence",
+      "extra field: event:message_delta.provider_metadata.anthropic.iterations",
+      "extra field: event:message_delta.provider_metadata.anthropic.container",
+      "extra field: event:message_delta.provider_metadata.anthropic.contextManagement",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.originalModelId",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.resolvedProvider",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.canonicalSlug",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.finalProvider",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttemptCount",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].success",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.clientSessionId",
+      "extra field: event:message_delta.provider_metadata.gateway.routing.clientSessionIdSource",
+      "extra field: event:message_delta.provider_metadata.gateway.cost",
+      "extra field: event:message_delta.provider_metadata.gateway.marketCost",
+      "extra field: event:message_delta.provider_metadata.gateway.surchargeCost",
+      "extra field: event:message_delta.provider_metadata.gateway.gatewayCost",
+      "extra field: event:message_delta.provider_metadata.gateway.inferenceCost",
+      "extra field: event:message_delta.provider_metadata.gateway.inputInferenceCost",
+      "extra field: event:message_delta.provider_metadata.gateway.outputInferenceCost",
+      "extra field: event:message_delta.provider_metadata.gateway.generationId"
+    ],
+    "minor": [
+      "missing event: ping",
+      "missing empty field: event:message_start.message.container",
+      "missing empty field: event:message_start.message.stop_details",
+      "missing empty field: event:message_start.message.usage.cache_creation_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_read_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_creation.ephemeral_5m_input_tokens",
+      "missing empty field: event:message_start.message.usage.cache_creation.ephemeral_1h_input_tokens",
+      "missing metadata: event:message_start.message.usage.service_tier",
+      "missing metadata: event:message_start.message.usage.inference_geo",
+      "missing metadata: event:message_start.message.usage.speed",
+      "missing empty field: event:message_start.message.diagnostics",
+      "missing metadata: event:ping.type",
+      "missing empty field: event:content_block_delta.index",
+      "missing empty field: event:content_block_delta.delta.partial_json",
+      "missing empty field: event:message_delta.delta.stop_details",
+      "missing empty field: event:message_delta.usage.cache_creation_input_tokens",
+      "missing empty field: event:message_delta.usage.cache_read_input_tokens"
+    ]
+  }
+}

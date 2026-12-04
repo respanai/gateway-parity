@@ -1,0 +1,102 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[14 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 32,
+        "x_bench_unknown_field": true,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 579,
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "id": "msg_011ChfmkWuNT8GvysAYhxKp1",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "OK"
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 15,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 4,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.type",
+      "missing field: error.message"
+    ],
+    "info": [
+      "extra field: model",
+      "extra field: id",
+      "extra field: role",
+      "extra field: content[].type",
+      "extra field: content[].text",
+      "extra field: container",
+      "extra field: stop_reason",
+      "extra field: stop_sequence",
+      "extra field: stop_details",
+      "extra field: usage.input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: usage.output_tokens",
+      "extra field: usage.output_tokens_details.thinking_tokens",
+      "extra field: usage.service_tier",
+      "extra field: usage.inference_geo",
+      "extra field: usage.speed",
+      "extra field: diagnostics"
+    ],
+    "minor": [
+      "missing metadata: request_id"
+    ]
+  }
+}

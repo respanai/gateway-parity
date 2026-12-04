@@ -12,19 +12,19 @@ the results can be checked and rerun.
 
 ## Results
 
-Runs of November 23 and 25, 2026 (146 cases). The December rerun with all 205 cases is in
-progress; its completed part is in `data/runs/`.
+Run of December 3, 2026 (204 cases; every gateway tested the same day).
 
 | Gateway | Silent changes | Fidelity | Coverage |
 | --- | --- | --- | --- |
-| LiteLLM | 1 | 86% | 100% |
-| Respan | 8 | 88% | 100% |
-| Vercel AI Gateway | 11 | 60% | 83% |
-| OpenRouter | 13 | 58% | 83% |
-| Bifrost | 16 | 57% | 100% |
+| LiteLLM | 8 | 78% | 99% |
+| Respan | 11 | 90% | 100% |
+| Vercel AI Gateway | 19 | 59% | 87% |
+| OpenRouter | 20 | 56% | 86% |
+| Bifrost | 25 | 54% | 100% |
 
 Ranked by fewest silent changes. Gateways were tested on default settings; LiteLLM and Bifrost
-ran locally in Docker.
+ran locally in Docker. Per-case results are in [`data/combined-2026-12.json`](data/combined-2026-12.json);
+the November run (146 cases) is in `data/combined-2026-11.json`.
 
 ## What the three numbers mean
 

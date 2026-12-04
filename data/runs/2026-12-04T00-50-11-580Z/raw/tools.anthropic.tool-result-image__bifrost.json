@@ -1,0 +1,247 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "any"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:8080/anthropic/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-haiku-5-5",
+        "max_tokens": 512,
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_01RGRkpj4aiDtSWi9YBycaPj",
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_01RGRkpj4aiDtSWi9YBycaPj",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Radar image attached. Rain, 14C."
+                  },
+                  {
+                    "type": "image",
+                    "source": {
+                      "type": "base64",
+                      "media_type": "image/png",
+                      "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "9420d5e6-9ef5-4886-9649-c423eff32974",
+        "request-id": "req_011ChfmgbsQijDH7u8mjK53m",
+        "anthropic-ratelimit-input-tokens-limit": "10000000",
+        "anthropic-ratelimit-input-tokens-remaining": "10000000",
+        "anthropic-ratelimit-input-tokens-reset": "2026-12-04T00:52:53Z",
+        "anthropic-ratelimit-output-tokens-limit": "2000000",
+        "anthropic-ratelimit-output-tokens-remaining": "2000000",
+        "anthropic-ratelimit-output-tokens-reset": "2026-12-04T00:52:53Z",
+        "anthropic-ratelimit-requests-limit": "45000",
+        "anthropic-ratelimit-requests-remaining": "44999",
+        "anthropic-ratelimit-requests-reset": "2026-12-04T00:52:52Z",
+        "anthropic-ratelimit-tokens-limit": "12000000",
+        "anthropic-ratelimit-tokens-remaining": "12000000",
+        "anthropic-ratelimit-tokens-reset": "2026-12-04T00:52:53Z"
+      },
+      "durationMs": 557,
+      "body": {
+        "id": "msg_011Chfmgc2aVfBbYD39mbMR1",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01RGRkpj4aiDtSWi9YBycaPj",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            }
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 519,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 40,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "f3263bf7-f344-438c-bd22-26c87197ce71",
+        "request-id": "req_011ChfmgeLjSz8ueneyee7zs",
+        "anthropic-ratelimit-input-tokens-limit": "10000000",
+        "anthropic-ratelimit-input-tokens-remaining": "9993000",
+        "anthropic-ratelimit-input-tokens-reset": "2026-12-04T00:52:53Z",
+        "anthropic-ratelimit-output-tokens-limit": "2000000",
+        "anthropic-ratelimit-output-tokens-remaining": "1995000",
+        "anthropic-ratelimit-output-tokens-reset": "2026-12-04T00:52:54Z",
+        "anthropic-ratelimit-requests-limit": "45000",
+        "anthropic-ratelimit-requests-remaining": "44999",
+        "anthropic-ratelimit-requests-reset": "2026-12-04T00:52:53Z",
+        "anthropic-ratelimit-tokens-limit": "12000000",
+        "anthropic-ratelimit-tokens-remaining": "11988000",
+        "anthropic-ratelimit-tokens-reset": "2026-12-04T00:52:53Z"
+      },
+      "durationMs": 945,
+      "body": {
+        "id": "msg_011ChfmgeXeJ3SV2P4bxDWph",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQS0QYKEAgUGAI4AUIIdGhpbmtpbmcSDIndwwCpTn77ewJZpBoMKCrrHYjn5/kLlV6mIjCXzM+Cl2g4fsfzbycT+XbwBxm+Md12jrQh0aOMTsGo5Y0TAI+wysmP2HdizqkCnaoq7gUUXKPJ/bCAlLn0Qplmbw/DqmNw6Fig9PyrpyBHHi4JDnbq2svql0jCvoWICIhjbvqFjTkxUZiPYv0TEh6n1bOuIw04vLpsbY0VSg/OqAFjuDg8YNMQe39aljF2qSW3ZPLjKc3SBoseQOWI3ePMZPiLZXpAqMNEoZ5zsTG21CDFAN2hGulfbQDtF3+FDXs9DF1S5uP0c93KGVnlnJajBi8rOFjrqbXyp6BXy0wCerTUh28Ze9ql2q4kivpJWlSXBB5zJXoDhn11ScounlIysLCflXyyuyLIA+QN/p6YPTUE2DyxngXXSXXWIXZOSsCK0x+GgM9Zxq/9Ef1qfO+zjnNr0jUicPsdOoUavj5A30daD1sn9x1AlI6iWUpujYawVU0IIepn2+3BIrG8L7rpLTxw4r2OC6p24bOKJdi+ywj6ANcqME5OUMcGPrZCDpBvRlVPISL0nNguqOmaycD9pC8ifW+zSLAe6U9jH11sDdmZycxHC6mRpAzNmdH1x73lHajeL5eHnRgb8VBfI+a+eRN5fxEfKYTaYfyWcG0Pdu7xXHPrU7JjmTJd2UI6z3a1pB/iEvNYsTxG7QG/GfDtPbwJ63iZl6FWZQ0j28SL4BtFh3/Yq4XpCT17oU9LvZCuMpd2uQsj0mQ/0W0CY2NuNxDsT68YH3lpNoCMupE91CDnmNlqOFG92p105pOv4F2CVikVch/C7hTGWbN2uXMpXg2j+4M/Z/I0mAtOQvsd63mO8oj9EnW51dvD+QVUrb6c8t1D4cXIFHs6W8JdfxEZDTTsDvkHy6vH0HCGNGQP8dtx0LSfrf15II0i/eNqNT2ovDaGmRQ6IH/QzRUvyM68ydJ2k/mUHPdgPe3Jww+2WURaMv9xoDcegEB1kDgrH3iFlAFUZ7d4Tfq2CAL75T/EVEz1uj04a6SPYJ5RUvMPYrfDvd/6qZRIcDcLx5Hy7ZKXUfapVSoikKl4SFk6SDopqkXNLoq5i33ainOPtfiQ49gYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "Yes, you should bring an umbrella, since it's raining in Paris right now at 14°C."
+          }
+        ],
+        "model": "claude-haiku-5-5",
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 491,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 102,
+          "output_tokens_details": {
+            "thinking_tokens": 69
+          },
+          "service_tier": "standard",
+          "speed": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "turn 1: missing field: content[].caller.type"
+    ],
+    "info": [],
+    "minor": [
+      "turn 1: missing empty field: container",
+      "turn 1: missing empty field: stop_details",
+      "turn 1: missing metadata: usage.inference_geo",
+      "turn 1: missing empty field: diagnostics",
+      "turn 2: missing empty field: container",
+      "turn 2: missing empty field: stop_details",
+      "turn 2: missing metadata: usage.inference_geo",
+      "turn 2: missing empty field: diagnostics"
+    ]
+  }
+}

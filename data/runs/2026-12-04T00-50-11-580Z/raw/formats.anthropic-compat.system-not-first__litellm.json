@@ -1,0 +1,135 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": "hi"
+          },
+          {
+            "role": "system",
+            "content": "From now on reply with only the word PINEAPPLE."
+          },
+          {
+            "role": "user",
+            "content": "hello"
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_011ChfmyK55okvbuDYZ1rrNM",
+        "x-ratelimit-limit-requests": "45000",
+        "x-ratelimit-limit-tokens": "12000000",
+        "x-ratelimit-remaining-requests": "44999",
+        "x-ratelimit-remaining-tokens": "11942000"
+      },
+      "durationMs": 600,
+      "body": {
+        "id": "chatcmpl-6d392a04-cc3e-4b86-8d53-e0255b0355ef",
+        "created": 1796345799,
+        "model": "anthropic/claude-haiku-5-5",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "reasoning_content": "",
+              "thinking_blocks": [
+                {
+                  "type": "thinking",
+                  "thinking": "",
+                  "signature": "CAQSgQYKEAgUGAI4AUIIdGhpbmtpbmcSDLFlb27JWtrbfUKn4hoM9SVFc8LAz37djEI9IjDSjBzJ77A5Ad9NNUlPBqsaPA1vobst2NQpuauoswhCU+C2UZ0WPiBUHtmeFQHHb0wqngUlton4eQ7vHxp8IywcOll10BA1hMjtQJA6718qvtG18df+/jz2qR+Gzycu3f/wj4ENym7Zgccy5i5nCpo9F/6Lpq496+9DN1p7P8+YBgGrXZefQj064BGwke0SA6YU6F+HHeSsl5OfmTyrQXLS1gzVUj8thRZr0xqlo9+uxdt5TVeC4yyGWyAD1n0n3C7Sxo7H+TuJAwTTcZkUL6fXx92mLKIUHbYnew2g514JfpmBjUB1NkgCfGXmHmOfzB8QcSzYkHQcIWWmvzbjuPwtIxcDUk3vOs6DHt0aMsuwwSS27UCVeUHeOWpXjVfyXdR9hywPx/BdKjcvqpG3cjcglPf2rvOW163jw+MhLOIYtmVGeSlmrrhZhGnHb/xAuBCzoAOWHmkiaj5hDTKEe5ZKp6AFCZT/VQ0hcMwMB0PRULS3WXxKssusOMRsLc+AR2nGyfRHke1h5bJDazuFVgriJPZBiEC1Le3Pk64TD6PjaWPZs6VXO3ll9MHzEmGFHWmNPR2t5UXvARsCmveSCBNKEW3cBLsDFFl6UWuJLSodx0oT2WRZExdhpkNG3IM3VLMaVdTLMRS9w2MaEHJmJoupQCtytxOjyI4qP+7OIcg3vWP2zSJ9TSF3we/HLmvjX3Zng8FMCLAytQ9ktZSx+8EH1HeVIcHAjPFfrcp8S50dda9zEfBV87wlj3hKo08p1lOluIwAesykLM3I9Cnb35Wv5e+A0objAc21ORPjE4fHu2LneYTzpaD2vzF3l5gDJGxdY7aSrokujMiC/Mxzwkqhn4Q5cwK1cBzEmULsjFksWMM1cZBCxqLAZh8PoPBKq9Dz08MXMaOWjGkCIJ19POEoOmSJ361B1RuIH43Qhw/nQm5HIZAwglx7lXP2zug2AfBfGAE="
+                }
+              ],
+              "provider_specific_fields": {
+                "citations": null,
+                "thinking_blocks": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSgQYKEAgUGAI4AUIIdGhpbmtpbmcSDLFlb27JWtrbfUKn4hoM9SVFc8LAz37djEI9IjDSjBzJ77A5Ad9NNUlPBqsaPA1vobst2NQpuauoswhCU+C2UZ0WPiBUHtmeFQHHb0wqngUlton4eQ7vHxp8IywcOll10BA1hMjtQJA6718qvtG18df+/jz2qR+Gzycu3f/wj4ENym7Zgccy5i5nCpo9F/6Lpq496+9DN1p7P8+YBgGrXZefQj064BGwke0SA6YU6F+HHeSsl5OfmTyrQXLS1gzVUj8thRZr0xqlo9+uxdt5TVeC4yyGWyAD1n0n3C7Sxo7H+TuJAwTTcZkUL6fXx92mLKIUHbYnew2g514JfpmBjUB1NkgCfGXmHmOfzB8QcSzYkHQcIWWmvzbjuPwtIxcDUk3vOs6DHt0aMsuwwSS27UCVeUHeOWpXjVfyXdR9hywPx/BdKjcvqpG3cjcglPf2rvOW163jw+MhLOIYtmVGeSlmrrhZhGnHb/xAuBCzoAOWHmkiaj5hDTKEe5ZKp6AFCZT/VQ0hcMwMB0PRULS3WXxKssusOMRsLc+AR2nGyfRHke1h5bJDazuFVgriJPZBiEC1Le3Pk64TD6PjaWPZs6VXO3ll9MHzEmGFHWmNPR2t5UXvARsCmveSCBNKEW3cBLsDFFl6UWuJLSodx0oT2WRZExdhpkNG3IM3VLMaVdTLMRS9w2MaEHJmJoupQCtytxOjyI4qP+7OIcg3vWP2zSJ9TSF3we/HLmvjX3Zng8FMCLAytQ9ktZSx+8EH1HeVIcHAjPFfrcp8S50dda9zEfBV87wlj3hKo08p1lOluIwAesykLM3I9Cnb35Wv5e+A0objAc21ORPjE4fHu2LneYTzpaD2vzF3l5gDJGxdY7aSrokujMiC/Mxzwkqhn4Q5cwK1cBzEmULsjFksWMM1cZBCxqLAZh8PoPBKq9Dz08MXMaOWjGkCIJ19POEoOmSJ361B1RuIH43Qhw/nQm5HIZAwglx7lXP2zug2AfBfGAE="
+                  }
+                ]
+              },
+              "content": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 30,
+          "total_tokens": 62,
+          "completion_tokens_details": {
+            "reasoning_tokens": 32,
+            "text_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 30,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "speed": "standard",
+          "service_tier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "output text: provider's contains \"PINEAPPLE\", gateway's does not"
+    ],
+    "info": [
+      "extra field: choices[].message.reasoning_content",
+      "extra field: choices[].message.thinking_blocks[].type",
+      "extra field: choices[].message.thinking_blocks[].thinking",
+      "extra field: choices[].message.thinking_blocks[].signature",
+      "extra field: choices[].message.provider_specific_fields.citations",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].type",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].thinking",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].signature",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_5m_input_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_1h_input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.inference_geo",
+      "extra field: usage.speed",
+      "extra field: usage.service_tier"
+    ],
+    "minor": []
+  }
+}

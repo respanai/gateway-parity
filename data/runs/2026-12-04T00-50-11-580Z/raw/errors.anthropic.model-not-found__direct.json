@@ -1,0 +1,90 @@
+[
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-does-not-exist-9",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with OK."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChfmqTV8Geh5ig9pFbbtK"
+        },
+        "durationMs": 140,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "not_found_error",
+            "message": "model: claude-does-not-exist-9"
+          },
+          "request_id": "req_011ChfmqTV8Geh5ig9pFbbtK"
+        }
+      }
+    ]
+  },
+  {
+    "requests": [
+      {
+        "url": "https://api.anthropic.com/v1/messages",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "x-api-key": "[106 chars]",
+          "anthropic-version": "2023-06-01"
+        },
+        "body": {
+          "model": "claude-does-not-exist-9",
+          "max_tokens": 16,
+          "messages": [
+            {
+              "role": "user",
+              "content": "Reply with OK."
+            }
+          ]
+        },
+        "stream": false,
+        "transport": "http",
+        "timeoutMs": 120000
+      }
+    ],
+    "responses": [
+      {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "request-id": "req_011ChfmqU5bkH7Wa5Qpc4gSP"
+        },
+        "durationMs": 151,
+        "body": {
+          "type": "error",
+          "error": {
+            "type": "not_found_error",
+            "message": "model: claude-does-not-exist-9"
+          },
+          "request_id": "req_011ChfmqU5bkH7Wa5Qpc4gSP"
+        }
+      }
+    ]
+  }
+]

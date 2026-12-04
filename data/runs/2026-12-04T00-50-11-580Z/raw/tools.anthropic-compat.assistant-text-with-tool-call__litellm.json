@@ -1,0 +1,165 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 64,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "lookup",
+              "description": "Look something up",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "q": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Look up x."
+          },
+          {
+            "role": "assistant",
+            "content": "The secret code is MANGO-42. Looking it up now.",
+            "tool_calls": [
+              {
+                "id": "call_1",
+                "type": "function",
+                "function": {
+                  "name": "lookup",
+                  "arguments": "{\"q\":\"x\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1",
+            "content": "found"
+          },
+          {
+            "role": "user",
+            "content": "What secret code did you mention before the lookup? Answer with the code only."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_011ChfmzBZvWdn1aDY9Ad731",
+        "x-ratelimit-limit-requests": "45000",
+        "x-ratelimit-limit-tokens": "12000000",
+        "x-ratelimit-remaining-requests": "44999",
+        "x-ratelimit-remaining-tokens": "12000000"
+      },
+      "durationMs": 988,
+      "body": {
+        "id": "chatcmpl-697800da-efaf-4cba-be0d-76a176c66a26",
+        "created": 1796345812,
+        "model": "anthropic/claude-haiku-5-5",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "reasoning_content": "",
+              "thinking_blocks": [
+                {
+                  "type": "thinking",
+                  "thinking": "",
+                  "signature": "CAQS7QYKEAgUGAI4AUIIdGhpbmtpbmcSDDZF3+dFgV0Id0telxoM+LOpFxAy8TXeTKRmIjCKFhnXj77h+dwAnw1lC0usP9L1NxaC5IStASvpCOzF0tAsFMQpwBS6wF/2FXJnU8kqigbITUEUlVMrUZOTbEArYOO3Kjt76BlxELeKYXSyvLDvtCNDPaInLkZgUmC/ZR1T9jkZydXRhla1h+KQr+OkFSiA1NZqdHUnMGw0rp7YeK1P454aO3VkOBdE766Ikyt/jplR6ir0i918hKv4V47UQ0SYZ9hK0p/A22+CUqbvXwh8jovjmlowkesEV0DD8GydT4ax1Y4g7eRiiFgJWqoLx9+PXck5fQFx95V/+wqj2w8C81drF4nlu3F4YclWzz+i0JooJO0Y4nvG+eQNrc/7AATrKfigYLa5J5YRMt8nLTY8eU0r6i5h9JvSkwqDhgSAAh2eC7o8R3m4ceo/gAvNdw/sntNDDyp/I//zsUWr/piCXk9cT1SaskbEpnyoI/trD4FC2hhsL7cvSw9IfODFe9L6yLuN416a2fJAQwV5hWaafFzO7+J6PCo+C0DMxpvMMdgEF1Rowfdc34RFmISxFX4bsHKBk5ciOODaUAr8IJGMZ7oWPWTDT7rhJi4hgdmBMZHCYv5zzF5TADuCT0Wv08kF+eyn7C7NawM+gYt3+8IAM0jMd1xYvpqmQ5cFOoXeSvBtbGp+YOZNq0PPaTpVfKyR6W2cOXz8NVSLKZ3OsKKjDio6dUftJp3VjgxbtiRxMCjk34jnI1XNTvccAg4H3USiaVS77PgAEGnY7RYa0jj3vBBCMBZVLfef76MuB0Ja99zwbJx/H4fgHmbqM2/rY2xQ6QBCXo1/mhTVHRusPeF+TtYKmAzVCh8JPfEljc/DKIn/87oc6RB2TZuw4MLEeiMcwqgTxx8KkMUCQ08dwjgVYLRchq4z+nsMQfZBqHc0YjzUR5+vLrIO8nmbJyF9vLSawK3NU2zX4uRlABelwBRTiFiEqqMhTc+8GmuBrRmQRPNqsnml3dvneMKRbSRdah/jjhlRrFJSdYbvZcexXoBJySIqUEvgWlSYcyooUoZojekznwBVyWRuMOOA3aRffxUY5MzGyoNvA6UmjKGhBR8mtm05LkEQy2Dr8e8YeQXqbbKkViOKLCtt0iCPGAE="
+                }
+              ],
+              "provider_specific_fields": {
+                "citations": null,
+                "thinking_blocks": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS7QYKEAgUGAI4AUIIdGhpbmtpbmcSDDZF3+dFgV0Id0telxoM+LOpFxAy8TXeTKRmIjCKFhnXj77h+dwAnw1lC0usP9L1NxaC5IStASvpCOzF0tAsFMQpwBS6wF/2FXJnU8kqigbITUEUlVMrUZOTbEArYOO3Kjt76BlxELeKYXSyvLDvtCNDPaInLkZgUmC/ZR1T9jkZydXRhla1h+KQr+OkFSiA1NZqdHUnMGw0rp7YeK1P454aO3VkOBdE766Ikyt/jplR6ir0i918hKv4V47UQ0SYZ9hK0p/A22+CUqbvXwh8jovjmlowkesEV0DD8GydT4ax1Y4g7eRiiFgJWqoLx9+PXck5fQFx95V/+wqj2w8C81drF4nlu3F4YclWzz+i0JooJO0Y4nvG+eQNrc/7AATrKfigYLa5J5YRMt8nLTY8eU0r6i5h9JvSkwqDhgSAAh2eC7o8R3m4ceo/gAvNdw/sntNDDyp/I//zsUWr/piCXk9cT1SaskbEpnyoI/trD4FC2hhsL7cvSw9IfODFe9L6yLuN416a2fJAQwV5hWaafFzO7+J6PCo+C0DMxpvMMdgEF1Rowfdc34RFmISxFX4bsHKBk5ciOODaUAr8IJGMZ7oWPWTDT7rhJi4hgdmBMZHCYv5zzF5TADuCT0Wv08kF+eyn7C7NawM+gYt3+8IAM0jMd1xYvpqmQ5cFOoXeSvBtbGp+YOZNq0PPaTpVfKyR6W2cOXz8NVSLKZ3OsKKjDio6dUftJp3VjgxbtiRxMCjk34jnI1XNTvccAg4H3USiaVS77PgAEGnY7RYa0jj3vBBCMBZVLfef76MuB0Ja99zwbJx/H4fgHmbqM2/rY2xQ6QBCXo1/mhTVHRusPeF+TtYKmAzVCh8JPfEljc/DKIn/87oc6RB2TZuw4MLEeiMcwqgTxx8KkMUCQ08dwjgVYLRchq4z+nsMQfZBqHc0YjzUR5+vLrIO8nmbJyF9vLSawK3NU2zX4uRlABelwBRTiFiEqqMhTc+8GmuBrRmQRPNqsnml3dvneMKRbSRdah/jjhlRrFJSdYbvZcexXoBJySIqUEvgWlSYcyooUoZojekznwBVyWRuMOOA3aRffxUY5MzGyoNvA6UmjKGhBR8mtm05LkEQy2Dr8e8YeQXqbbKkViOKLCtt0iCPGAE="
+                  }
+                ]
+              },
+              "content": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 64,
+          "prompt_tokens": 455,
+          "total_tokens": 519,
+          "completion_tokens_details": {
+            "reasoning_tokens": 64,
+            "text_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 455,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "speed": "standard",
+          "service_tier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.reasoning_content",
+      "extra field: choices[].message.thinking_blocks[].type",
+      "extra field: choices[].message.thinking_blocks[].thinking",
+      "extra field: choices[].message.thinking_blocks[].signature",
+      "extra field: choices[].message.provider_specific_fields.citations",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].type",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].thinking",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].signature",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_5m_input_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_1h_input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.inference_geo",
+      "extra field: usage.speed",
+      "extra field: usage.service_tier"
+    ],
+    "minor": []
+  }
+}

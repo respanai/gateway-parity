@@ -1,0 +1,49 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages/count_tokens",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "system": "You are a terse assistant.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 404,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 1379,
+      "body": {
+        "error": {
+          "message": "Not Found",
+          "code": 404
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (404)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

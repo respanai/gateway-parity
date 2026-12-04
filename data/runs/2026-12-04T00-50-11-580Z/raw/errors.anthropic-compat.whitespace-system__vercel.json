@@ -1,0 +1,128 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[67 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "system",
+            "content": " "
+          },
+          {
+            "role": "user",
+            "content": "Reply with OK."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 969,
+      "body": {
+        "error": {
+          "message": "system: text content blocks must contain non-whitespace text",
+          "type": "AI_APICallError",
+          "param": {
+            "error": "system: text content blocks must contain non-whitespace text",
+            "statusCode": 400,
+            "name": "AI_APICallError",
+            "message": "system: text content blocks must contain non-whitespace text",
+            "isRetryable": false,
+            "type": "AI_APICallError"
+          }
+        },
+        "providerMetadata": {
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": false,
+                  "providerAttemptCount": 4,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "system: text content blocks must contain non-whitespace text",
+                      "startTime": 1796345868553,
+                      "endTime": 1796345868680,
+                      "providerRequestId": "req_011Chfn4QygEM7VMttiNb7gk",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "claudeaws",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "system: text content blocks must contain non-whitespace text",
+                      "startTime": 1796345868686,
+                      "endTime": 1796345868824,
+                      "providerRequestId": "req_011Chfn4RcPB2ctPQDTHC2LR",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "bedrock",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "system: text content blocks must contain non-whitespace text",
+                      "startTime": 1796345868831,
+                      "endTime": 1796345869107,
+                      "providerRequestId": "155b9291-7bc3-4200-b0e9-a779b797b7db",
+                      "statusCode": 400
+                    },
+                    {
+                      "provider": "vertexAnthropic",
+                      "credentialType": "system",
+                      "success": false,
+                      "error": "system: text content blocks must contain non-whitespace text",
+                      "startTime": 1796345869113,
+                      "endTime": 1796345869369,
+                      "providerRequestId": "req_vrtx_011Chfn4U3igqaAyFUaXeQyJ",
+                      "statusCode": 400
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 4,
+              "clientSessionId": "c016c612f49988742da32cf893e3ebed",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "generationId": "gen_01M8Z8XC6X3VYS80AEEJFQEZ1E"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (400)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

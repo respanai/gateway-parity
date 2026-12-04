@@ -1,0 +1,155 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 32,
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Transcribe this."
+              },
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=",
+                  "format": "wav"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_011Chfn5MxPXUmwCFNZTC1u5",
+        "x-ratelimit-limit-requests": "45000",
+        "x-ratelimit-limit-tokens": "12000000",
+        "x-ratelimit-remaining-requests": "44999",
+        "x-ratelimit-remaining-tokens": "11990000"
+      },
+      "durationMs": 602,
+      "body": {
+        "id": "chatcmpl-f18df797-983a-4482-85e9-2832987c07ad",
+        "created": 1796345881,
+        "model": "anthropic/claude-haiku-5-5",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "reasoning_content": "",
+              "thinking_blocks": [
+                {
+                  "type": "thinking",
+                  "thinking": "",
+                  "signature": "CAQS+QUKEAgUGAI4AUIIdGhpbmtpbmcSDD2BbJybH20f4TKKTRoMQMP/IrkAfUSgOut1IjBnlTQGmzGfU5G09L9FL2PWbH9jMH4uh6O+SO/AdK1qQRF4jmj8sLnLO2heYGvbMC4qlgXv6s1367pvSW/TuZXMEOeujqtzwp8TMD/QqVOQTDVTDVV2OdLB7O7ynRFnpaTVpQXb4zTePPlsW45POfN0hTYjxPw570exRz5s0n4dcTeOcj/yEyfqyCAF8TSViQmeyY1rhbDjmd6Ah3VEq0gtd2/775xUVPsZoLHYya5RsAQOB0K4F/uBumy98l1LRR812Q88GRu4CRz4sL01tCwRL7rYTqhUnE7YyC3Z8xRb/i6QIVqUOm55c1MX2HB6ZQ8rwW/qr4U9zsOt+m63N6OPL81SscL8mWg/C+Y8ENrM8D5hy79S87fQ+FQVAhmbK38jn7MTEdYgdRWmQj2DepXaeFXvu2t3XKUbcvHkVScMtnnyaBJwgG41WCKvbVUMGEEOdNesmwwvHtwCGQgg6eHXkMqDHlM3uBQ1lQmBTaNMyIhQ9pXVh7g0nzEYNDmVrY/VdkKe0uBtPnF/p3Ndsj5YTGbZjdGYoH2CfxwC0vEikFaRbndZd6NS3bjNRqxoYcGCniShQls4WVkQJ0M8fVVlVb7hjIYHx5nSMcqV/O2mHPnunZWi56MNKDI9pyBujDeVkEzcaHxFb/lAG9fgaRNP5JyIYDTXUZlp5DxDp5SKx+M15UmR9oYVuWnQjaD9l8YjIV10ewhLvSYg/GOnrzcvhlFlrL3u0mPbGL3LgALXa0T0jxP6a5PSgz7KjN7RxpzMJSabR+JXurFQcjnT7SDUaZTV5ihZUD5maLIdjpx9dHYV5rwJdUIm2h4wn3R9XccXpJQKUAzbXbaCN8PLG5EGEGtwu3ApehOav2Hum8wA19sShP+F3rMFKkSSB754pwGloKE/W30CKbzmEM6zOwINmA+qfqgYhAsyNQsFckfAzkKryxeQDKqaAhgB"
+                }
+              ],
+              "provider_specific_fields": {
+                "citations": null,
+                "thinking_blocks": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQS+QUKEAgUGAI4AUIIdGhpbmtpbmcSDD2BbJybH20f4TKKTRoMQMP/IrkAfUSgOut1IjBnlTQGmzGfU5G09L9FL2PWbH9jMH4uh6O+SO/AdK1qQRF4jmj8sLnLO2heYGvbMC4qlgXv6s1367pvSW/TuZXMEOeujqtzwp8TMD/QqVOQTDVTDVV2OdLB7O7ynRFnpaTVpQXb4zTePPlsW45POfN0hTYjxPw570exRz5s0n4dcTeOcj/yEyfqyCAF8TSViQmeyY1rhbDjmd6Ah3VEq0gtd2/775xUVPsZoLHYya5RsAQOB0K4F/uBumy98l1LRR812Q88GRu4CRz4sL01tCwRL7rYTqhUnE7YyC3Z8xRb/i6QIVqUOm55c1MX2HB6ZQ8rwW/qr4U9zsOt+m63N6OPL81SscL8mWg/C+Y8ENrM8D5hy79S87fQ+FQVAhmbK38jn7MTEdYgdRWmQj2DepXaeFXvu2t3XKUbcvHkVScMtnnyaBJwgG41WCKvbVUMGEEOdNesmwwvHtwCGQgg6eHXkMqDHlM3uBQ1lQmBTaNMyIhQ9pXVh7g0nzEYNDmVrY/VdkKe0uBtPnF/p3Ndsj5YTGbZjdGYoH2CfxwC0vEikFaRbndZd6NS3bjNRqxoYcGCniShQls4WVkQJ0M8fVVlVb7hjIYHx5nSMcqV/O2mHPnunZWi56MNKDI9pyBujDeVkEzcaHxFb/lAG9fgaRNP5JyIYDTXUZlp5DxDp5SKx+M15UmR9oYVuWnQjaD9l8YjIV10ewhLvSYg/GOnrzcvhlFlrL3u0mPbGL3LgALXa0T0jxP6a5PSgz7KjN7RxpzMJSabR+JXurFQcjnT7SDUaZTV5ihZUD5maLIdjpx9dHYV5rwJdUIm2h4wn3R9XccXpJQKUAzbXbaCN8PLG5EGEGtwu3ApehOav2Hum8wA19sShP+F3rMFKkSSB754pwGloKE/W30CKbzmEM6zOwINmA+qfqgYhAsyNQsFckfAzkKryxeQDKqaAhgB"
+                  }
+                ]
+              },
+              "content": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 15,
+          "total_tokens": 47,
+          "completion_tokens_details": {
+            "reasoning_tokens": 32,
+            "text_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 15,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "speed": "standard",
+          "service_tier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.code",
+      "missing field: error.message",
+      "missing field: error.type"
+    ],
+    "info": [
+      "extra field: id",
+      "extra field: created",
+      "extra field: model",
+      "extra field: object",
+      "extra field: choices[].finish_reason",
+      "extra field: choices[].index",
+      "extra field: choices[].message.role",
+      "extra field: choices[].message.reasoning_content",
+      "extra field: choices[].message.thinking_blocks[].type",
+      "extra field: choices[].message.thinking_blocks[].thinking",
+      "extra field: choices[].message.thinking_blocks[].signature",
+      "extra field: choices[].message.provider_specific_fields.citations",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].type",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].thinking",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].signature",
+      "extra field: choices[].message.content",
+      "extra field: usage.completion_tokens",
+      "extra field: usage.prompt_tokens",
+      "extra field: usage.total_tokens",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_5m_input_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_1h_input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.inference_geo",
+      "extra field: usage.speed",
+      "extra field: usage.service_tier"
+    ],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}

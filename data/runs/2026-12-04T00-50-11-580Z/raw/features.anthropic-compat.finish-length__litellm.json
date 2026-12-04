@@ -1,0 +1,125 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "req_011Chfmj2KsUP3L2utP3QCG9",
+        "x-ratelimit-limit-requests": "45000",
+        "x-ratelimit-limit-tokens": "12000000",
+        "x-ratelimit-remaining-requests": "44999",
+        "x-ratelimit-remaining-tokens": "12000000"
+      },
+      "durationMs": 498,
+      "body": {
+        "id": "chatcmpl-633cb168-04b1-4ffd-9203-f46b08e01c4a",
+        "created": 1796345605,
+        "model": "anthropic/claude-haiku-5-5",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "reasoning_content": "",
+              "thinking_blocks": [
+                {
+                  "type": "thinking",
+                  "thinking": "",
+                  "signature": "CAQSwQUKEAgUGAI4AUIIdGhpbmtpbmcSDHE6p9sfoHvMzLR5rRoMODgoPqglWUUdLJZrIjD1tHe3sy5RFAlNqplbM1Od85j4JafWoGCPJTXVARIdUdhDzdS3S3rIIpYUg1rD7HQq3gQEXgEFiPoIo8ZKWlnHCs37s+V1SPmhlQ6AjirB2axzakxImnbGAjDNgss/7EhEBo224EfQTuqR4ODrWk/jxBkzgqVWFy6Dzo0dxfnIadn36w/QXxtLCINDuKBrKxNO06v3nJimuxLv5qc8ErbEZbYGUG7PRLKbAQ0PbFetP65ZUHPQTp90Op7Gor2lIo9GVlb+7mhGQskm7SyUIaPn9OZgTTnhrJhVRIfZa5YOzjAelX3u0QcUgKXGsXSbOukg8WC5Fmm/ykcNs3szCV+YLLuC4yBRbItrXpEild7qHCc0nvxoQtoniQqeWkeb+d1UuMMdWqromMybpor1+BpIkRjakJw2rfrX8U7T8Tx0nsh0dMLWFc+tZmlmG5kN/jsQyyIxmDU7LV8jouOeumFtm48Ytao3IP4NtpVD+HXU/KDliRY5Vdpjz2kEZh0myB26JizzOV7XWAOpW4XumMU3p6s05L6UGx5oiDZ+mFV4iWYt/68byommwr7jYui69jjK+t23KgnePWhH70nn6CvKeDqooiQIm5+le/zP3HliPd5moT+qpbJGZQm6s/v0j3vaiuv2LxbAj/N2NDCB1uxMjfpZyi/jrMetcDkj5N+ZcHzOTxkKXjdtFLuhMmCIPvJ/JsOTVPsTA1nvn9C/rVGm172BYhMKpgAMp7jsLfFtLyfWYmevOefJwGmz3s5fGK+2+AfkeoRY7pPypHkp+iegMO0TRWbVhWLM5X0sZtbgKguxuwHB/1BtqDqZc34ukvrmh1n5exp24dN3Y3c0l8zOJAHUNZs/p+rJ5OKKlUJ5rMkYAQ=="
+                }
+              ],
+              "provider_specific_fields": {
+                "citations": null,
+                "thinking_blocks": [
+                  {
+                    "type": "thinking",
+                    "thinking": "",
+                    "signature": "CAQSwQUKEAgUGAI4AUIIdGhpbmtpbmcSDHE6p9sfoHvMzLR5rRoMODgoPqglWUUdLJZrIjD1tHe3sy5RFAlNqplbM1Od85j4JafWoGCPJTXVARIdUdhDzdS3S3rIIpYUg1rD7HQq3gQEXgEFiPoIo8ZKWlnHCs37s+V1SPmhlQ6AjirB2axzakxImnbGAjDNgss/7EhEBo224EfQTuqR4ODrWk/jxBkzgqVWFy6Dzo0dxfnIadn36w/QXxtLCINDuKBrKxNO06v3nJimuxLv5qc8ErbEZbYGUG7PRLKbAQ0PbFetP65ZUHPQTp90Op7Gor2lIo9GVlb+7mhGQskm7SyUIaPn9OZgTTnhrJhVRIfZa5YOzjAelX3u0QcUgKXGsXSbOukg8WC5Fmm/ykcNs3szCV+YLLuC4yBRbItrXpEild7qHCc0nvxoQtoniQqeWkeb+d1UuMMdWqromMybpor1+BpIkRjakJw2rfrX8U7T8Tx0nsh0dMLWFc+tZmlmG5kN/jsQyyIxmDU7LV8jouOeumFtm48Ytao3IP4NtpVD+HXU/KDliRY5Vdpjz2kEZh0myB26JizzOV7XWAOpW4XumMU3p6s05L6UGx5oiDZ+mFV4iWYt/68byommwr7jYui69jjK+t23KgnePWhH70nn6CvKeDqooiQIm5+le/zP3HliPd5moT+qpbJGZQm6s/v0j3vaiuv2LxbAj/N2NDCB1uxMjfpZyi/jrMetcDkj5N+ZcHzOTxkKXjdtFLuhMmCIPvJ/JsOTVPsTA1nvn9C/rVGm172BYhMKpgAMp7jsLfFtLyfWYmevOefJwGmz3s5fGK+2+AfkeoRY7pPypHkp+iegMO0TRWbVhWLM5X0sZtbgKguxuwHB/1BtqDqZc34ukvrmh1n5exp24dN3Y3c0l8zOJAHUNZs/p+rJ5OKKlUJ5rMkYAQ=="
+                  }
+                ]
+              },
+              "content": null
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 24,
+          "total_tokens": 40,
+          "completion_tokens_details": {
+            "reasoning_tokens": 16,
+            "text_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 24,
+            "cache_write_tokens": 0,
+            "cache_creation_tokens": 0,
+            "cache_creation_token_details": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            }
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "inference_geo": "global",
+          "speed": "standard",
+          "service_tier": "standard"
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [
+      "extra field: choices[].message.reasoning_content",
+      "extra field: choices[].message.thinking_blocks[].type",
+      "extra field: choices[].message.thinking_blocks[].thinking",
+      "extra field: choices[].message.thinking_blocks[].signature",
+      "extra field: choices[].message.provider_specific_fields.citations",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].type",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].thinking",
+      "extra field: choices[].message.provider_specific_fields.thinking_blocks[].signature",
+      "extra field: usage.completion_tokens_details.reasoning_tokens",
+      "extra field: usage.completion_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cached_tokens",
+      "extra field: usage.prompt_tokens_details.text_tokens",
+      "extra field: usage.prompt_tokens_details.cache_write_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_5m_input_tokens",
+      "extra field: usage.prompt_tokens_details.cache_creation_token_details.ephemeral_1h_input_tokens",
+      "extra field: usage.cache_creation_input_tokens",
+      "extra field: usage.cache_read_input_tokens",
+      "extra field: usage.inference_geo",
+      "extra field: usage.speed",
+      "extra field: usage.service_tier"
+    ],
+    "minor": []
+  }
+}

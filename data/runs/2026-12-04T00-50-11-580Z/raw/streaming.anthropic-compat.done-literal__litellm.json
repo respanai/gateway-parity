@@ -1,0 +1,57 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "stream": true,
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Reply with exactly this and nothing else: start [DONE] end"
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream; charset=utf-8",
+        "request-id": "req_011Chfn3ZStojmeCcFWTUrB6",
+        "x-ratelimit-limit-requests": "45000",
+        "x-ratelimit-limit-tokens": "12000000",
+        "x-ratelimit-remaining-requests": "44999",
+        "x-ratelimit-remaining-tokens": "12000000"
+      },
+      "durationMs": 548,
+      "events": [
+        {
+          "data": "{\"id\":\"chatcmpl-15a839aa-c725-468a-95e6-644eb3f18d18\",\"created\":1796345857,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"start [DONE] end\",\"role\":\"assistant\"}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-15a839aa-c725-468a-95e6-644eb3f18d18\",\"created\":1796345857,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"delta\":{}}]}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "requests": [
+    {
+      "url": "https://ai-gateway.vercel.sh/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[60 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 728,
+      "body": {
+        "id": "gen_01M8Z8NVQFPNM80F204CWRW1J8",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSvgUKEAgUGAI4AUIIdGhpbmtpbmcSDJgpVGxFQHgLNV5jmxoM0d61oQBebcyGtlJlIjAUZjwccp9iftNr7Tq3igs/Aw32PuaWgWArgvHHbvZAmVTr1nbVW7fTdTH+rSvWYvcq2wQiHDnwMiYHgnqSh26lxt14jWU9YbwGW5mUQGgX8oyQgSaiDD1BwvZCLDANAfv2y1tnUt7WSbU10rJVJBm/cX8XPsx7p/b3KOuJBcHRxOXwoTH3x/YUvJ1Jf4dOSEfni3t4HzVycVRf4EuHh6tAWz/t2IAXGGRS9m/7F1i0N3vt0ERu2dKRp6QwZt4BwMUWIXf9eowT5PD00CMq5lpc8w5YdsZJ8X1jYXXGuHWnvwCSeagY6umVr6kA5VnshRXck9tOYlqkRRaBe8DH4yLZn330WsWJIETYAsdp/FRTDIZbnzLimyIlkfWEdX7YI4CosrR2H0FI1ieRkyXqoj16TCm89R5LmXgbzwkplUkDrby0nGIlY6VVNvZ5ERGPe6vyKUTK9WQxPlCYf7NWIsmc3a94PZ2XueO8K8ij0Il/USQUT9SkdP1PIVE42u5z0jlc7iteLO0qeWT4bKaElNsuSivrs9DUonUsgfSVklDRwo8WkYtAL25C8b4Uiggtn3iDL6VlbiXoueiK56PITMfmoHHgnNPs18MNNIlz51HeK1+W6Rl9SC96wMnwWZrnnHJtPz9BPuoUX5L939OqvEbtJ8hJF49pRRO1MzxSfHhp+gfqbrT4syqaFX/K0VJYGfXhTiX9owgpgJBpHKkFSwa6xXFHPZtS15+hnph3VuwNn84wovKWEXmOo8NaytvvjCmD1Ii+JM80U0Y2dL2s0psDctssoxLcyNaDZu+D94v+/xg20qWSkjyx1wzC9O8DCLISLq7mkj/Re7ilpjzm/eObcCZSfr849eHByR6fT40YAQ=="
+          }
+        ],
+        "container": null,
+        "model": "anthropic/claude-haiku-5-5",
+        "stop_reason": "max_tokens",
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 24,
+          "output_tokens": 16,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "speed": "standard",
+          "service_tier": "standard",
+          "output_tokens_details": {
+            "thinking_tokens": 16
+          }
+        },
+        "provider_metadata": {
+          "anthropic": {
+            "usage": {
+              "input_tokens": 24,
+              "output_tokens": 16,
+              "output_tokens_details": {
+                "thinking_tokens": 16
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 0
+              },
+              "service_tier": "standard",
+              "inference_geo": "global",
+              "speed": "standard"
+            },
+            "cacheCreationInputTokens": 0,
+            "stopSequence": null,
+            "iterations": null,
+            "container": null,
+            "contextManagement": null
+          },
+          "gateway": {
+            "routing": {
+              "originalModelId": "anthropic/claude-haiku-5-5",
+              "resolvedProvider": "anthropic",
+              "fallbacksAvailable": [
+                "bedrock",
+                "claudeaws",
+                "vertexAnthropic"
+              ],
+              "canonicalSlug": "anthropic/claude-haiku-5.5",
+              "finalProvider": "anthropic",
+              "modelAttemptCount": 1,
+              "modelAttempts": [
+                {
+                  "canonicalSlug": "anthropic/claude-haiku-5.5",
+                  "success": true,
+                  "providerAttemptCount": 1,
+                  "providerAttempts": [
+                    {
+                      "provider": "anthropic",
+                      "credentialType": "system",
+                      "success": true,
+                      "startTime": 1796345622300,
+                      "endTime": 1796345622880,
+                      "providerRequestId": "req_011ChfmkG7sbDnzb9GojmTjb",
+                      "statusCode": 200,
+                      "providerResponseId": "msg_011ChfmkGYvFoFzgixXbUHYz"
+                    }
+                  ]
+                }
+              ],
+              "totalProviderAttemptCount": 1,
+              "clientSessionId": "74a5f37fe05cf33b4065e9b1e1281b4f",
+              "clientSessionIdSource": "fingerprint"
+            },
+            "cost": "0.0000104",
+            "marketCost": "0.0000104",
+            "surchargeCost": "0",
+            "gatewayCost": "0.0000104",
+            "inferenceCost": "0.0000104",
+            "inputInferenceCost": "0.0000024",
+            "outputInferenceCost": "0.000008",
+            "generationId": "gen_01M8Z8NVQFPNM80F204CWRW1J8"
+          }
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: provider_metadata.anthropic.usage.input_tokens",
+      "extra field: provider_metadata.anthropic.usage.output_tokens",
+      "extra field: provider_metadata.anthropic.usage.output_tokens_details.thinking_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_creation_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_read_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_5m_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.cache_creation.ephemeral_1h_input_tokens",
+      "extra field: provider_metadata.anthropic.usage.service_tier",
+      "extra field: provider_metadata.anthropic.usage.inference_geo",
+      "extra field: provider_metadata.anthropic.usage.speed",
+      "extra field: provider_metadata.anthropic.cacheCreationInputTokens",
+      "extra field: provider_metadata.anthropic.stopSequence",
+      "extra field: provider_metadata.anthropic.iterations",
+      "extra field: provider_metadata.anthropic.container",
+      "extra field: provider_metadata.anthropic.contextManagement",
+      "extra field: provider_metadata.gateway.routing.originalModelId",
+      "extra field: provider_metadata.gateway.routing.resolvedProvider",
+      "extra field: provider_metadata.gateway.routing.fallbacksAvailable[]",
+      "extra field: provider_metadata.gateway.routing.canonicalSlug",
+      "extra field: provider_metadata.gateway.routing.finalProvider",
+      "extra field: provider_metadata.gateway.routing.modelAttemptCount",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].canonicalSlug",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].success",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttemptCount",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].provider",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].credentialType",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].success",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].startTime",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].endTime",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerRequestId",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].statusCode",
+      "extra field: provider_metadata.gateway.routing.modelAttempts[].providerAttempts[].providerResponseId",
+      "extra field: provider_metadata.gateway.routing.totalProviderAttemptCount",
+      "extra field: provider_metadata.gateway.routing.clientSessionId",
+      "extra field: provider_metadata.gateway.routing.clientSessionIdSource",
+      "extra field: provider_metadata.gateway.cost",
+      "extra field: provider_metadata.gateway.marketCost",
+      "extra field: provider_metadata.gateway.surchargeCost",
+      "extra field: provider_metadata.gateway.gatewayCost",
+      "extra field: provider_metadata.gateway.inferenceCost",
+      "extra field: provider_metadata.gateway.inputInferenceCost",
+      "extra field: provider_metadata.gateway.outputInferenceCost",
+      "extra field: provider_metadata.gateway.generationId"
+    ],
+    "minor": [
+      "missing empty field: stop_details",
+      "missing metadata: usage.inference_geo",
+      "missing empty field: diagnostics"
+    ]
+  }
+}

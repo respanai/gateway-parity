@@ -1,0 +1,96 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 16,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a 300-word story about a lighthouse."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796345621-EMMfX6c30de2jFdhhhUw"
+      },
+      "durationMs": 621,
+      "body": {
+        "id": "msg_011ChfmkDUNevRwztuHycKEY",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSlwUKEAgUGAI4AUIIdGhpbmtpbmcSDNjDh8k8wfrvWEi4YBoMdLQjCQLyDSjtfwnAIjBa518OaiWGMzIQ95s43Mjl4wxFhBxuCoil6A8F6WERyd01npzF4W4d7paFC+iJJ+4qtASD6619jtSjRr8HhZIJMtkaHNqB8djS1gtniI90P+QYORMO2FpGyF5JgfYADxhHdOIFWk+FeZR7C6ob2ZwORyWyvYu+b/oVnErPkVPcWRBhnYBtcX89iHQJ7nbWHFWxoyLQrSompYI4t6hqqRVnPobOwkQuQVZGka9DeqlneJaIOMTGbb1aSEO02T5M+B/g13yqs8GJ78SDLmL3Tq5fjULJbU33gTjw+rjOPNntup8MA/JzPy3RSBTQg6hg4k06+Q1/QQLwwckFiXofGEWLNCqZh8w5UDgsgwznbD1Td35WyVFUdP1BBVR3MbIo4z+5337o4hn7tynK3Ig/usIiu8spHVsQq87UR2M3Qcz9BljQmRNkCWeIzMhhe14plBu2HSZ+jc332TM+Yk7TCxWPeMIEcX4NKAemzRo3YItTaybu6CzynY8BkDbSJBu+LNu+2rl41Y2WuX7ZHUsNUpwl+2USxg4n5K5SSRDW43SuMC2PzpOUljavLQ5V64pxDP6b7lc8Yy4bGip8s6ubSwlGuDq/gwhKmVzwun0IAi0TfxXxvp0ULw18GyXlQMNTK14qZAtbXcC/NkK1iffK0RpLLEbQW+GvmdaoZAOZmCXC4BuyamEDY3+wlGUryfAKOBDwHZSo/pLXs21a0h5veTlTTNyi+7NEP9+PHRK3n3foImw2m6gjO/MXSjICqoUAzgv+IPxWS0JeFhryCbf+3Y8ZIAUrHFMaL1/9Q3zVEwuWeFi5qPJHufsYAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9"
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "max_tokens",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 24,
+          "output_tokens": 16,
+          "output_tokens_details": {
+            "thinking_tokens": 16
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.0000104,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0000104,
+            "upstream_inference_prompt_cost": 0.0000024,
+            "upstream_inference_completions_cost": 0.000008
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: usage.server_tool_use",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: context_management",
+      "extra field: provider"
+    ],
+    "minor": [
+      "missing empty field: diagnostics"
+    ]
+  }
+}

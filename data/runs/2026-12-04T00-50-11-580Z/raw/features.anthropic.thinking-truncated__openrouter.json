@@ -1,0 +1,102 @@
+{
+  "requests": [
+    {
+      "url": "https://openrouter.ai/api/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[73 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Prove that the square root of 2 is irrational, then prove there are infinitely many primes, in full detail."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "request-id": "gen-1796345780-FvvmHpKTjLxV8UvcuLuG"
+      },
+      "durationMs": 2016,
+      "body": {
+        "id": "msg_011ChfmwxHu3f8c7JC8kXQUP",
+        "type": "message",
+        "role": "assistant",
+        "container": null,
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "I'm working through the irrationality of √2 first: assuming it equals a/b in lowest terms, then showing that 2b² = a² forces a to be even.\n\nNow I'm showing that b² is even, which means b must be even too.\n\n",
+            "signature": "CAQStQgKEAgUGAI4AUIIdGhpbmtpbmcSDPeBmhi+4xkaAzmGERoMiybbYv/fJf/Y7BIZIjCkMfgEKyVoA1Q9dqKVS95yBtROX1V5BOhvC79ujicbcfLDubQKGVMmIvLkJGhihxAq0gc2gaZ65vX5EdJFSmsujczTj5YY4R6DhWI6oY3kWK3GCTIH0e37SS8jUaX3WU71Swj5pEU46UQt9a5o328e3ZIxPXMeHVQ70kBazwB21FL9wPPUCNBNgZnC/Mz/h+RJPAsqFvAnBmSumHZ0bipuPZ1liu7tDsAVIDPew28N53rzdw4dLpVmqxtrP8Oz/kiMqCS83ZJm8V8y30RjRZjlM6sblLqxZ1y/wBFKNlPujo0BpC18EHn2MOcmFnivnkZm6+weLo482wAHpNq+MkdKfUXIlfie+HWyFvRToHU3nHpV3ChAxc9gHNfCCsUJamuoYGBqFv5FwVvgNYkAugmUt4JSgJxBMKR84VIOK6ftw278K794jDvF3/RKdUPNf6wEggZVXX0ngTNvkfxck3ggl/dVuH0sgL0x9IsSuawbJmOuMVRXZNojyhn6MrEpxy5wKH6nBfVSxA46/HsY/d3DuoYsL64xQrV5oDPiXOXMy41clITpwRItMn8rlT0QrYpSfqrEYUg38R62oSjRpJ8JC0crMdVT4kQf5649QzjUkllBGPLevjBvBJDGCsuLeR+09s3BpOqdJ12NOmaB21yHjDJ2boNKRTWYXF7BPrSwKkltKr4X9ih6rCbdIgxq/gRHSVPa+yLD99XjV/wpccoej89yz47olFnEP6Gih8na8taCEYLQZ58LW1/Bl5a1rB63/IEOPgNqBrI04DCduW3cc76vj2dtAys/ec48Ni2gwZ+5JnH3R95U53yUi8Lp5dD2rG/7ljTubJ1tso9rBHyBpvsIhyQ+r+H+Vuw20vtotB1WTRW9gJzg6HEtYl8zVgiyzTGppM5/avnrArl2HNI5fKLkm/n/zEBDhbUvlLm2VgnZHzLZXfkTVAvfFEhMo3USNLnbf06tUxLSfCriUzY0yu/h/gOTpeqFAcdJvIdFQLJol+dmBfiCpbZIBmn6SMtVqtEVQbK2pUluCMbZ3UMNLXg+hfbL1rnWQ4sl3TmqP50JYz3vJob/p+V2II/+M8BhjHvBw6c3eupgor+80iw4F1KFfV1N2JIMLh9HJiv4xplVb3oTPUIcoc37ZdbTqgDi9uJ6Gr4FAc8Px7cQVHKC5ab3wUCpziitJLnfjBvSGo661HmeX+HxildeaAe9jIPhMYsV2E6z6cHbRSOne8AcnPIu5nc+IBGkIMDDQ2SqgS9jmVBioVsS+D4pRWTtywAWANJs+sntslGgtAwdCRh8QaSJOX2JrZxXXgBWVsCX9dWCnzGkdkqBwFE23/LhrN/rhQX7O8rm0Y56/5gRHtw4ZlBtLPMYAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8Y2xhdWRlLW9uLWF3cyJ9"
+          }
+        ],
+        "model": "anthropic/claude-haiku-5.5",
+        "stop_reason": "max_tokens",
+        "stop_details": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 42,
+          "output_tokens": 200,
+          "output_tokens_details": {
+            "thinking_tokens": 200
+          },
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "server_tool_use": null,
+          "service_tier": "standard",
+          "speed": "standard",
+          "cost": 0.0001042,
+          "is_byok": false,
+          "cost_details": {
+            "upstream_inference_cost": 0.0001042,
+            "upstream_inference_prompt_cost": 0.0000042,
+            "upstream_inference_completions_cost": 0.0001
+          }
+        },
+        "context_management": null,
+        "provider": "Claude Platform on AWS"
+      }
+    }
+  ],
+  "result": {
+    "verdict": "minor",
+    "diffs": [],
+    "info": [
+      "extra field: usage.server_tool_use",
+      "extra field: usage.cost",
+      "extra field: usage.is_byok",
+      "extra field: usage.cost_details.upstream_inference_cost",
+      "extra field: usage.cost_details.upstream_inference_prompt_cost",
+      "extra field: usage.cost_details.upstream_inference_completions_cost",
+      "extra field: context_management",
+      "extra field: provider"
+    ],
+    "minor": [
+      "missing empty field: diagnostics"
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[14 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 4096,
+        "stream": true,
+        "thinking": {
+          "type": "adaptive"
+        },
+        "output_config": {
+          "effort": "high"
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Is 1000003 a prime number? Check carefully, then answer yes or no."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream; charset=utf-8",
+        "request-id": "req_011Chfmtz9BZkpCkYA9waEnV"
+      },
+      "durationMs": 2605,
+      "events": [
+        {
+          "event": "message_start",
+          "data": "{\"type\":\"message_start\",\"message\":{\"model\":\"anthropic/claude-haiku-5-5\",\"id\":\"msg_011ChfmtzHcoAhuUWf1b9rie\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":34,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":6,\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}}"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}             }"
+        },
+        {
+          "event": "ping",
+          "data": "{\"type\": \"ping\"}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\"}       }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"CAQS+AoKEAgUGAI4AUIIdGhpbmtpbmcSDNO3R4FXhsAxxNVUORoMDCjXAFQu7c0xy3f6IjBlMktIhXQnEUbfeRw2o7bp5++agaIwS+NqzpxO3RrjSvNEZK7KWGAl6Ye+myttwg4qlQoes15zfhOBr3X0pJqjAU//nA6ja9UJvotQc+nNa05wPOINeGuvL7yndqHNmwM69kG64yGScxdZK0yMWIaO7/7MMflvHczheo4T93InLh2ajBGushCY3679dM28ioHfwS4Ht2z7MxEMtZkT9qv3bxGQqh3SlQhSLhrNjsEdrQ44LBlVWHF1yAs8XVzS8atKhpAubePbhdvubNzcmTC0MHBdksSAQwpxx2GhRQrw7jIK/zf4YXf+CckPCj6Yik8DSjVEq543vyop8l9P9v0meUjj9fnWOguBZ/7wL1I22Qk4H9DK7zzAt3Wb7R3l1opQ9W6XPvUj+yUeBj5sppTSUU6mEv4ooM/wRKop+848DRg1O7PLx9Otygj4c5cLL+CkPWL7MniLaRIHXRkGwTDjlmGX7wi/yh8o+rbbPjKoI+KKT557Ykq05qXk55m34KgD2/u+sPdi/9gnK2P1FmFEkZ0TU70rekxXGSflKLmRtuw4o8tAvnC9fbYhAULLUTkvk/LMwayGkax0tHmZqlbd0R+K0+sG0XwFfsFamcda8YXAXFqAzz5iVN6bqkvkNZ10m89m8ZvpO36AEwYshCJXhY5DeTBAFlVjP18DHEDchz3sDmm7t7COzogZhJHH/Dv4aKj0If+aW/QGCJqwNY8Yt+b86AGzcHqx8f33QZPxtq1sH6DAkd55Kz/9g+X3jPoZ5q/91Q/Y1OtfQRnERcgOdMH1gh+cJFo+y9z+3eSOdJCNU/xE+OdH02rr0bAh6LDcmi4qScK/vVLCTX6KCNYfH//KxKQE3AfV7lgoCRYdUdkKj49ZBXLx/Ss7T6CMa4zXtBgLbVtszewwOHHnnVsaM63a8Ni1gANc6wzwsBR57k9D1w1T6+QhU7qloOIt91h3/KF3sqN61TZBfwbqK2a/crkIYZ1hVB8/EGXaJMaZfB1XUC86yfGGs+yvvFvibfqT5UX63owe75iWFWWCaEIaRspxABZvyNU0bz/KNLyMjNh6FII/qNZYISJaMd5UP97hT1cjr9Z92HlqBnhzHLKVpbmuWSh9RdSfwoDQ9oXm8XBBm/HxFYTlF+oqlpP1psqqah/UG7jFJB6E02P2eIoPZ/lsyIQv0WDyp5jq24c/YTo5vndQMcv11uRbpHcE5+Y2VxIm8+axwswCoKa1WCG3udnXJky/1Wua9TbATkfkxFN5gxbwgUDRtgEvFZKbE2yCzaW6oZWzoPR08W1SqCt0YBwMcxZVgp2UOlSpj4xfP3gbaABu3AQiE0+cn1MSgL69b7u8HnZNrqAsPZQDsNjcJgOUxpggFOpMNPJE3aSDOR82n3bNewUiQoxDmLxPRqlOiiqGOauNQIPku6eio7/un+wBSub7lDvsvKIEPv5ZHnSOjjegBtuyNb2nRq+/11qKXXIvuK/vtj8NFNdjqUMt/+IfPjFUb3u9rPIBAUPRQaLrn9aOZa75HrLK+tjXFKuC4/2YKKx5ztWFRC6P3OfeNfmxrlyslPbVY2Pczh+qlCQ1s0n6VzLfckoEah10j9UkxvxY2HgOhgvL66dig/i1jupMVM+T5Fgl7z8UTkfusz08Cg8nPWA5rkhBvjkM4/ffNiY10P8bhOsev1h1XTd1Icq7aKlLtt0vmx0TxaJmzr20tnK937kfieBYqCAfcaCUL3oGHOUvaYWxBuUXQvQZLhw6o7m8x9ttVDHac56Vdi2DqvJyLDQDGHo6xSeH02EKZNaH3rlWnBgB\"}            }"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":0           }"
+        },
+        {
+          "event": "content_block_start",
+          "data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}        }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"**Y\"}      }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"es.** 1000003 \"}               }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"is prime. It is the sm\"}             }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"allest prime greater than \"}     }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"10\"}            }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"⁶.\\n\\nI checked it\"}         }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" by h\"}       }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"and against small primes. It\"}         }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" is not divisible by 2\"}    }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\", 3, 5, \"}   }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"7, 11, or 13\"}  }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\". Test\"}}"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ing all primes up to √\"}      }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"1000003\"}     }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" ≈ 1000\"}           }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" would conf\"}    }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"irm it\"}  }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" f\"}             }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"ully, and\"}        }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" that\"}           }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" is the known\"}               }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\" result\"}           }"
+        },
+        {
+          "event": "content_block_delta",
+          "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\".\"}       }"
+        },
+        {
+          "event": "content_block_stop",
+          "data": "{\"type\":\"content_block_stop\",\"index\":1               }"
+        },
+        {
+          "event": "message_delta",
+          "data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"container\":null},\"usage\":{\"input_tokens\":34,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":499,\"output_tokens_details\":{\"thinking_tokens\":390}}       }"
+        },
+        {
+          "event": "message_stop",
+          "data": "{\"type\":\"message_stop\"      }"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

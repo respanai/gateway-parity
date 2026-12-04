@@ -1,0 +1,90 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:8080/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 256,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return tags a and b."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "o",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "tags": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "tags"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "x-request-id": "99f8d26c-8f0a-45ca-96e8-5fc1b2beda80",
+        "request-id": "req_011ChfmwK7znDXUqiXL9w6wy"
+      },
+      "durationMs": 190,
+      "body": {
+        "is_bifrost_error": false,
+        "status_code": 400,
+        "error": {
+          "type": "invalid_request_error",
+          "message": "output_config.format.schema: For 'anyOf', 'items' is not supported"
+        },
+        "extra_fields": {
+          "routing_info": {
+            "provider": "anthropic",
+            "model": "claude-haiku-5-5",
+            "key": "anthropic",
+            "requested_provider": "anthropic",
+            "requested_model": "claude-haiku-5-5"
+          },
+          "provider": "anthropic",
+          "original_model_requested": "claude-haiku-5-5",
+          "resolved_model_used": "claude-haiku-5-5",
+          "request_type": "chat_completion",
+          "latency": 186
+        }
+      }
+    }
+  ],
+  "result": {
+    "verdict": "fail",
+    "diffs": [
+      "provider accepted (200), gateway rejected (400)"
+    ],
+    "info": [],
+    "minor": []
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 1024,
+        "stream": true,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "book_trip",
+              "description": "Book a trip",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "traveler": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "seat": {
+                        "type": "string",
+                        "enum": [
+                          "window",
+                          "aisle"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "seat"
+                    ]
+                  },
+                  "legs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "from": {
+                          "type": "string"
+                        },
+                        "to": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "from",
+                        "to"
+                      ]
+                    }
+                  },
+                  "budget": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "traveler",
+                  "legs"
+                ]
+              }
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Book Ana a window seat from Paris to Rome on 2026-12-01, budget 300."
+          }
+        ]
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream; charset=utf-8",
+        "request-id": "req_011ChfmnUvMxt6L9xkMBLs9a",
+        "x-ratelimit-limit-requests": "45000",
+        "x-ratelimit-limit-tokens": "12000000",
+        "x-ratelimit-remaining-requests": "44999",
+        "x-ratelimit-remaining-tokens": "11896000"
+      },
+      "durationMs": 1198,
+      "events": [
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"toolu_012vtaNGnRECV7VCRher4DYn\",\"function\":{\"arguments\":\"\",\"name\":\"book_trip\"},\"type\":\"function\",\"index\":0,\"caller\":{\"type\":\"direct\"}}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"trave\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"ler\\\": {\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"\\\"name\\\":\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"\\\"Ana\\\",\\\"\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"seat\\\":\\\"\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"window\\\"\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"}\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\", \\\"legs\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"\\\": [{\\\"f\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"rom\\\":\\\"P\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"aris\\\",\\\"\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"to\\\":\\\"Ro\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"me\\\",\\\"da\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"te\\\":\\\"20\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"26-12-0\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"1\\\"}]\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\", \\\"budg\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"et\\\": \\\"3\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"00\\\"}\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-ac1d4bbf-cb83-468b-bd0c-7cb0cc040e1d\",\"created\":1796345653,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"delta\":{}}]}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "missing event: delta",
+      "missing field: event:delta.id",
+      "missing field: event:delta.choices[].delta.role",
+      "missing field: event:delta.created",
+      "missing field: event:delta.model",
+      "missing field: event:delta.object"
+    ],
+    "info": [
+      "extra field: event:tool_call_delta.choices[].delta.content",
+      "extra field: event:tool_call_delta.choices[].delta.role",
+      "extra field: event:tool_call_delta.choices[].delta.tool_calls[].caller.type"
+    ],
+    "minor": [
+      "missing empty field: event:delta.choices[].index"
+    ]
+  }
+}

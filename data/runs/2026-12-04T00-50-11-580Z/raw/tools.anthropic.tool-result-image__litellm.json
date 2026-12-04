@@ -1,0 +1,224 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[14 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 512,
+        "tool_choice": {
+          "type": "any"
+        },
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    },
+    {
+      "url": "http://localhost:4000/v1/messages",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "[14 chars]",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "max_tokens": 512,
+        "tools": [
+          {
+            "name": "get_weather",
+            "description": "Get the current weather for a city",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ]
+            }
+          }
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use the tool to get the weather in Paris, then tell me in one sentence whether I need an umbrella."
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "tool_use",
+                "id": "toolu_01X3eNexp5z5DPSvvF5KAy1Z",
+                "name": "get_weather",
+                "input": {
+                  "city": "Paris"
+                },
+                "caller": {
+                  "type": "direct"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_01X3eNexp5z5DPSvvF5KAy1Z",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Radar image attached. Rain, 14C."
+                  },
+                  {
+                    "type": "image",
+                    "source": {
+                      "type": "base64",
+                      "media_type": "image/png",
+                      "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "stream": false,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 504,
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "id": "msg_011ChfmgWEpG1HyMK9LoMH7w",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "tool_use",
+            "id": "toolu_01X3eNexp5z5DPSvvF5KAy1Z",
+            "name": "get_weather",
+            "input": {
+              "city": "Paris"
+            },
+            "caller": {
+              "type": "direct"
+            }
+          }
+        ],
+        "container": null,
+        "stop_reason": "tool_use",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 519,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 40,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "durationMs": 859,
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "id": "msg_011ChfmgYMaJAKvNiz461MyC",
+        "type": "message",
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "",
+            "signature": "CAQSxQYKEAgUGAI4AUIIdGhpbmtpbmcSDM5ZiqRaafRKut9WPhoMeGZaMDtwC2H8CM6AIjBqDwhZEYCibBHiPJdTQ1mTAMaCN/m5Ytgk12a3HbDRL95cywMN60ZqSJ/Q0elIDNYq4gWsECd+xNPENwYOrta0yJNTSpARZkREgvt2zz834K8mNmKj/hE5Y6tp4HnMy8BJXwYL2YfUx2Necmdq6mJ4Won4Zd9QSYAcvQIA2MKS45IhMaA4rlBCicZ6zcM6YBhTUDiYiSx8V7JJpE3GMPsSPTUohydl+nEgKGR0yrBhK7U4dEXOliFOdfp3o/itBS7ttG259MAp3LtobShok8moCKEQoAxR00lcpf+ivzKXzVT6pd8pRM32Y5OyrjWplyYux1waORwZJaKQX0aFfpC69wttDvpcV3drCGobuB5NAtxLWxeL3UoIWGAFnEIipvs+tvIwhRyn6jQhRsq8Palf0PS6lrozH88n37XTsGfVICjgNDNnAlU8aCXSJI/JWKgiSosqUOOwix/lXXbVpCHUum5U6n/fYWdzH1uxxeP4rUcLDLzGyw2MvkoGTib25g/ygJQ6D09lfTt+aw5/rdgPLz9xZYwdYcbHxL5+a/YRlHcc+kVfCLEaHWCpWfzx0WWfVHYB6ZYl61GVRYDBcwNen8XGdDYH/oF05nr0tgOeM4mMxgPZbH7plyKIKZLu1LjBpbdYZQczvIgCTaxN+ElezrtGSCgr2fN2JCf9PIjJt/+XxMV4TdyeXsuHUansmseIyzXg/9WBVTOso0UGCds6WZuCJVM5YSyVMEFxED0Gid0iUgC0j6c8Pyl/aJwekjy/EQTMkaRN23wNpmHXK6Abn/0Hjcbgxiu7N7lePBfiyQv4LAxz/izK7+kb7s6sdBeW1vhlBxqEsSVzc8MYePz/+Z1EYsh/BTbSr0+dseunhrMiv4Rs+WoKBx8Lo7RI4qPaHCHvn1u1d/MJCSGFyn9+UxDf+Tc1V9ZZMAN+yyH7AprCamKfEpDphbbLON5wAzmLaO7XswcHt2lJwWd4O2dlRb0MKipajFstn+X4qbNDgcwUTE6oTS6R1mIN3Co8CQnzHYAQ8g/DUouBLrzEDMS46+xxQNUYAQ=="
+          },
+          {
+            "type": "text",
+            "text": "Yes, you should bring an umbrella, since it's currently raining in Paris at 14°C."
+          }
+        ],
+        "container": null,
+        "stop_reason": "end_turn",
+        "stop_sequence": null,
+        "stop_details": null,
+        "usage": {
+          "input_tokens": 491,
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          },
+          "output_tokens": 99,
+          "output_tokens_details": {
+            "thinking_tokens": 66
+          },
+          "service_tier": "standard",
+          "inference_geo": "global",
+          "speed": "standard"
+        },
+        "diagnostics": null
+      }
+    }
+  ],
+  "result": {
+    "verdict": "pass",
+    "diffs": [],
+    "info": [],
+    "minor": []
+  }
+}

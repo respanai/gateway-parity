@@ -1,0 +1,115 @@
+{
+  "requests": [
+    {
+      "url": "http://localhost:4000/v1/chat/completions",
+      "method": "POST",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "[21 chars]"
+      },
+      "body": {
+        "model": "anthropic/claude-haiku-5-5",
+        "stream": true,
+        "max_tokens": 256,
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_weather",
+              "description": "Get the current weather for a city",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "tool_choice": "required",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Use get_weather for Paris."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "r",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "answer"
+              ]
+            }
+          }
+        }
+      },
+      "stream": true,
+      "transport": "http",
+      "timeoutMs": 120000
+    }
+  ],
+  "responses": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "text/event-stream; charset=utf-8",
+        "request-id": "req_011Chfn495TR7VDyk5qnyj2J",
+        "x-ratelimit-limit-requests": "45000",
+        "x-ratelimit-limit-tokens": "12000000",
+        "x-ratelimit-remaining-requests": "44999",
+        "x-ratelimit-remaining-tokens": "11992000"
+      },
+      "durationMs": 1843,
+      "events": [
+        {
+          "data": "{\"id\":\"chatcmpl-b354c110-f67c-4aa1-b1fd-f4deb1494d38\",\"created\":1796345866,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"role\":\"assistant\",\"tool_calls\":[{\"id\":\"toolu_01BUpgWGeteLB9aXo1Wnyu1q\",\"function\":{\"arguments\":\"\",\"name\":\"get_weather\"},\"type\":\"function\",\"index\":0,\"caller\":{\"type\":\"direct\"}}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-b354c110-f67c-4aa1-b1fd-f4deb1494d38\",\"created\":1796345866,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-b354c110-f67c-4aa1-b1fd-f4deb1494d38\",\"created\":1796345866,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"{\\\"city\\\"\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-b354c110-f67c-4aa1-b1fd-f4deb1494d38\",\"created\":1796345866,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\": \\\"Pari\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-b354c110-f67c-4aa1-b1fd-f4deb1494d38\",\"created\":1796345866,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\",\"tool_calls\":[{\"function\":{\"arguments\":\"s\\\"}\"},\"type\":\"function\",\"index\":0}]}}]}"
+        },
+        {
+          "data": "{\"id\":\"chatcmpl-b354c110-f67c-4aa1-b1fd-f4deb1494d38\",\"created\":1796345866,\"model\":\"anthropic/claude-haiku-5-5\",\"object\":\"chat.completion.chunk\",\"choices\":[{\"finish_reason\":\"tool_calls\",\"index\":0,\"delta\":{}}]}"
+        },
+        {
+          "data": "[DONE]"
+        }
+      ]
+    }
+  ],
+  "result": {
+    "verdict": "changed",
+    "diffs": [
+      "provider rejected (400), gateway accepted (200)",
+      "missing field: error.code",
+      "missing field: error.message",
+      "missing field: error.type",
+      "gateway streamed, provider did not"
+    ],
+    "info": [],
+    "minor": [
+      "missing empty field: error.param"
+    ]
+  }
+}
