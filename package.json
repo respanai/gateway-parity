@@ -1,8 +1,8 @@
 {
-  "name": "gateway-bench",
-  "version": "0.1.0",
+  "name": "gateway-parity",
+  "version": "0.2.0",
   "license": "MIT",
-  "description": "Gateway Correctness Benchmark: does a request through an LLM gateway behave like the same request sent to the provider?",
+  "description": "Gateway Parity Benchmark: does a request through an LLM gateway behave like the same request sent to the provider?",
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {

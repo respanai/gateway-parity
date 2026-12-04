@@ -1,4 +1,4 @@
-# Gateway Correctness Benchmark
+# Gateway Parity Benchmark
 
 Does a request sent through an LLM gateway behave like the same request sent straight to the
 provider?
