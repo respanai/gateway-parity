@@ -238,7 +238,7 @@
             "X-Content-Type-Options": "nosniff",
             "Openai-Organization": "user-REDACTED",
             "Openai-Processing-Ms": "614",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "Openai-Version": "2020-10-01",
             "X-Ratelimit-Limit-Tokens": "2000000"
           }
@@ -395,7 +395,7 @@
             "Openai-Organization": "user-REDACTED",
             "Openai-Processing-Ms": "590",
             "X-Request-Id": "req_a1bc3550bd4f4b219c95ce337d1aac05",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "Openai-Version": "2020-10-01"
           }
         }

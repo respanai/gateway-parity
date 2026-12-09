@@ -149,7 +149,7 @@
           "provider_response_headers": {
             "Cf-Cache-Status": "DYNAMIC",
             "Openai-Processing-Ms": "884",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "Openai-Version": "2020-10-01",
             "X-Ratelimit-Limit-Requests": "5000",
             "X-Ratelimit-Remaining-Requests": "4999",
@@ -286,7 +286,7 @@
             "X-Request-Id": "req_eea50e1e1f8e451ba8f14d348788b57e",
             "Cf-Ray": "a5ef2cfadcf4a8a6-LAX",
             "Cf-Cache-Status": "DYNAMIC",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "Openai-Version": "2020-10-01",
             "X-Ratelimit-Limit-Requests": "5000",
             "X-Ratelimit-Reset-Requests": "12ms",

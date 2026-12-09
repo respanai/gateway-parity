@@ -140,7 +140,7 @@
             "X-Ratelimit-Reset-Tokens": "0s",
             "X-Content-Type-Options": "nosniff",
             "Openai-Organization": "user-REDACTED",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "X-Ratelimit-Limit-Requests": "5000",
             "X-Ratelimit-Remaining-Requests": "4999",
             "X-Request-Id": "req_0673222ea4094a979b40b3d3cc459b6e",
