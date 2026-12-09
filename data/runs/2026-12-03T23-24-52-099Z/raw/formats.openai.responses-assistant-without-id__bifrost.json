@@ -151,7 +151,7 @@
           "provider_response_headers": {
             "Openai-Organization": "user-REDACTED",
             "Openai-Processing-Ms": "440",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "X-Ratelimit-Limit-Requests": "5000",
             "X-Request-Id": "req_cf6373b25b2f42dd837081d5f26ad01d",
             "Cf-Ray": "a6466e538d68cd33-LAX",

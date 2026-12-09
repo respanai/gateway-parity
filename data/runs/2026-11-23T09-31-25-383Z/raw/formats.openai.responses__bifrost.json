@@ -139,7 +139,7 @@
             "X-Ratelimit-Remaining-Tokens": "2000000",
             "X-Ratelimit-Reset-Tokens": "0s",
             "Cf-Ray": "a5ef2964fd134b1f-LAX",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "X-Ratelimit-Limit-Requests": "5000",
             "X-Ratelimit-Remaining-Requests": "4999",
             "X-Ratelimit-Reset-Requests": "12ms",

@@ -139,7 +139,7 @@
             "Cf-Cache-Status": "DYNAMIC",
             "X-Content-Type-Options": "nosniff",
             "Openai-Processing-Ms": "530",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "X-Ratelimit-Limit-Requests": "5000",
             "X-Ratelimit-Limit-Tokens": "2000000",
             "X-Ratelimit-Remaining-Requests": "4999",

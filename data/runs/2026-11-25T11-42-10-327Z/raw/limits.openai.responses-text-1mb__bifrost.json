@@ -143,7 +143,7 @@
             "Cf-Cache-Status": "DYNAMIC",
             "Openai-Organization": "user-REDACTED",
             "Openai-Processing-Ms": "1105",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "Openai-Version": "2020-10-01",
             "X-Ratelimit-Limit-Requests": "5000"
           }

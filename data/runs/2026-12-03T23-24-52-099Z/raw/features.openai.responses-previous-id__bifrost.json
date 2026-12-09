@@ -166,7 +166,7 @@
             "X-Ratelimit-Reset-Tokens": "0s",
             "Cf-Ray": "a6465af8c9178904-LAX",
             "Cf-Cache-Status": "DYNAMIC",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R"
+            "Openai-Project": "proj_REDACTED"
           }
         }
       }
@@ -302,7 +302,7 @@
             "X-Ratelimit-Reset-Tokens": "0s",
             "Cf-Cache-Status": "DYNAMIC",
             "Openai-Organization": "user-REDACTED",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "Openai-Version": "2020-10-01"
           }
         }

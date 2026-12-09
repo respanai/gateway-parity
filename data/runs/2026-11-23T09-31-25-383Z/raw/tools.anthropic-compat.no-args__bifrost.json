@@ -102,7 +102,7 @@
           "upstream_latency": 569,
           "chunk_index": 0,
           "provider_response_headers": {
-            "Anthropic-Organization-Id": "4ee35e10-84a1-4308-9811-ef15b6ef375c",
+            "Anthropic-Organization-Id": "REDACTED",
             "Anthropic-Ratelimit-Input-Tokens-Limit": "10000000",
             "Anthropic-Ratelimit-Input-Tokens-Remaining": "10000000",
             "Anthropic-Ratelimit-Input-Tokens-Reset": "2026-11-23T09:35:09Z",

@@ -181,7 +181,7 @@
             "X-Ratelimit-Reset-Tokens": "0s",
             "Cf-Cache-Status": "DYNAMIC",
             "X-Content-Type-Options": "nosniff",
-            "Openai-Project": "proj_ZwZR26s4B3tC4gg62orjqx1R",
+            "Openai-Project": "proj_REDACTED",
             "X-Ratelimit-Remaining-Requests": "4999",
             "X-Ratelimit-Remaining-Tokens": "2000000",
             "X-Request-Id": "req_d827bc288b2e447a83a7e126cc99276b",

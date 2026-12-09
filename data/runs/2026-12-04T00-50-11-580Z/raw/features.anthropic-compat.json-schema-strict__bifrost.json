@@ -116,7 +116,7 @@
           "chunk_index": 0,
           "provider_response_headers": {
             "Accept-Encoding": "gzip, identity",
-            "Anthropic-Organization-Id": "8b96ebc9-abb6-40cc-8cc1-241eb8b991ab",
+            "Anthropic-Organization-Id": "REDACTED",
             "Anthropic-Ratelimit-Input-Tokens-Limit": "10000000",
             "Anthropic-Ratelimit-Input-Tokens-Remaining": "10000000",
             "Anthropic-Ratelimit-Input-Tokens-Reset": "2026-12-04T00:53:33Z",

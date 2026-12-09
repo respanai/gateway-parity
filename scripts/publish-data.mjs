@@ -8,6 +8,8 @@ import { basename, join } from 'node:path';
 const SCRUB = [
   [/org-[A-Za-z0-9]{16,}/g, 'org-REDACTED'], // OpenAI organization ids in error messages
   [/user-[a-z0-9]{20,}/g, 'user-REDACTED'], // account ids some gateways echo from provider headers
+  [/proj_[A-Za-z0-9]{16,}/g, 'proj_REDACTED'], // OpenAI project ids, same headers
+  [/(anthropic-organization-id\\?":\s*(?:\[\s*)?\\?")[0-9a-f-]{36}/gi, '$1REDACTED'], // Anthropic organization ids, same headers
 ];
 const scrub = (text) => SCRUB.reduce((t, [re, to]) => t.replace(re, to), text);
 
